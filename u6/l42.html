@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 42 · The imperative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const KI=['anta','anti','antuma','antum','antunna'];
+const WHO={anta:'a man',anti:'a woman',antuma:'two people',antum:'a group of men',antunna:'a group of women'};
+const PLEASE={anta:'مِنْ فَضْلِكَ',anti:'مِنْ فَضْلِكِ',antuma:'مِنْ فَضْلِكُما',antum:'مِنْ فَضْلِكُمْ',antunna:'مِنْ فَضْلِكُنَّ'};
+const imp=(v,k)=>V.imp(v,k),plain=(v,k)=>V.impPlain(v,k);
+const fixA=s=>s.replace(/مْ\s+ا[ُِ]?/g,'مُ ا');
+const both=s=>[s,s.replace(/^ا[ُِ]/,'ا').replace(/(^|\s)ا[ُِ]/g,'$1ا')];
+const ir=(v,k)=>JW.irab(imp(v,k),'amr',{k});
+const how=v=>`${ar(V.juss(v,'anta'),'sm')} → drop ${ar('تَـ','sm')} → ${ar(V.juss(v,'anta').replace(/^تَ/,''),'sm')} → add ${ar(v.iv==='ُ'?'اُ':'اِ','sm')} (${v.iv==='ُ'?'middle vowel ḍamma':'middle vowel fatḥa or kasra'}) → ${ar(imp(v,'anta'),'sm')}`;
+const G={
+  one(){const v=pick(V.VERBS);return{type:'type',prompt:`Tell <b>a man</b>: <b>${cap(v.en[0])}!</b>`,answers:both(imp(v,'anta')),hint:'From تَفْعَلْ: drop تَـ, add hamzat al-waṣl.',explain:how(v)+'.'+ir(v,'anta'),cat:'amr1'}},
+  pers(){const v=pick(V.VERBS),k=pick(KI.slice(1));return{type:'type',prompt:`Tell <b>${WHO[k]}</b>: <b>${cap(v.en[0])}!</b>`,answers:both(imp(v,k)),hint:'Same as the jussive of أَنْتِ / أَنْتُما / أَنْتُمْ / أَنْتُنَّ, without the تَـ.',explain:`${ar(V.juss(v,k),'sm')} → ${ar(imp(v,k),'sm')}.`+ir(v,k),cat:'amr2'}},
+  fromJ(){const v=pick(V.VERBS),k=pick(KI);return{type:'type',prompt:`Make the imperative from ${ar(V.pres(v,k),'sm')}`,answers:both(imp(v,k)),explain:`${ar(V.pres(v,k),'sm')} → jussive ${ar(V.juss(v,k),'sm')} → ${ar(imp(v,k),'sm')}.`+ir(v,k),cat:k==='anta'?'amr1':'amr2'}},
+  alif(){const v=pick(V.VERBS);return{type:'mc',prompt:`Which is the imperative of ${ar(V.pres(v,'huwa'),'sm')} (to a man)?`,answer:imp(v,'anta'),options:[imp(v,'anta'),imp(v,'anta').replace(/^ا([ُِ])/,(m,x)=>'ا'+(x==='ُ'?'ِ':'ُ')),V.juss(v,'anta'),imp(v,'anta').replace(/ْ$/,'ُ')],explain:how(v)+'.',cat:'amr1'}},
+  sent(){const v=pick(V.VERBS.filter(x=>x.obj&&V.OBJN[x.p])),k=pick(KI);const o=pick(V.OBJN[v.p]);const f=fix(imp(v,k)+' '+o[0]);const p=PLEASE[k];
+    return{type:'type',prompt:`Tell <b>${WHO[k]}</b>, politely: <b>Please ${v.en[0]} ${o[1]}.</b>`,answers:[...both(fix(f+' '+p)),...both(fix(p+' '+f)),...both(fixA(fix(p+' '+f))),...both(fix(f+'، '+p))],hint:`${ar(PLEASE[k],'sm')} at the end or the start.`,explain:`${ar(fix(f+' '+p),'sm')}`+(/ْ$/.test(imp(v,k))&&/^ال/.test(o[0])?`: the sukūn becomes kasra before ${ar('الـ','sm')}.`:'.')+ir(v,k),cat:'amr2'}}
+};
+
+JW.build({
+  id:'U6L42',unit:6,n:42,title:'فِعْلُ الْأَمْرِ: the imperative',short:'The imperative',
+  prev:{href:'l41.html',title:'Lesson 41 · لَنْ, أَنْ and the subjunctive'},next:{href:'l43.html',title:'Lesson 43 · Don\'t! لا النّاهِيَةُ'},
+  cats:{amr1:'الْأَمْرُ (أَنْتَ)',amr2:'الْأَمْرُ (other persons)'},
+  donowLead:'Five minutes, four questions: from Lesson 41, Lesson 38 (four lessons back), Lesson 28 (fourteen back) and Lesson 17.',
+  donow:[
+   {label:'Q1 · Lesson 41',q:{type:'type',prompt:'Translate: <b>I want to go out.</b>',answers:['أُرِيدُ أَنْ أَخْرُجَ','أَنا أُرِيدُ أَنْ أَخْرُجَ'],explain:ar('أُرِيدُ أَنْ أَخْرُجَ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 38',q:{type:'type',prompt:'Translate: <b>Cairo is bigger than Alexandria.</b>',answers:['الْقاهِرَةُ أَكْبَرُ مِنَ الْإِسْكَنْدَرِيَّةِ'],explain:ar('الْقاهِرَةُ أَكْبَرُ مِنَ الْإِسْكَنْدَرِيَّةِ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 28',q:{type:'type',prompt:'Translate: <b>four books</b>',answers:['أَرْبَعَةُ كُتُبٍ'],explain:ar('أَرْبَعَةُ كُتُبٍ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 17',q:{type:'type',prompt:'Translate: <b>She was in the library.</b>',answers:['كانَتْ فِي الْمَكْتَبَةِ','هِيَ كانَتْ فِي الْمَكْتَبَةِ'],explain:ar('كانَتْ فِي الْمَكْتَبَةِ','sm'),cat:'other'}}],
+  why:`Instructions, requests, classroom language, recipes, the Qurʾān's "اِقْرَأْ": all imperatives. If you can make the jussive (Lesson 40), you can make the imperative: it is the jussive of "you" without its ${ar('تَـ','sm')}.`,
+  prereq:[`<b>1. The jussive of أَنْتَ، أَنْتِ، أَنْتُما، أَنْتُمْ، أَنْتُنَّ</b> (Lesson 40).`,`<b>2. The middle vowel of the present</b> (Lesson 13): ${ar('يَكْتُبُ','sm')} (u), ${ar('يَذْهَبُ','sm')} (a), ${ar('يَجْلِسُ','sm')} (i).`],
+  keywords:[
+   {ar:'فِعْلُ الْأَمْرِ',en:'The imperative',def:'The verb of command: always "you".',ex:'اُكْتُبْ'},
+   {ar:'هَمْزَةُ الْوَصْلِ',en:'Connecting hamza',def:'The alif at the start of the imperative: said at the start of speech, silent after a word.',ex:'اِذْهَبْ · وَاذْهَبْ'},
+   {ar:'مَبْنِيٌّ',en:'Fixed (built)',def:'The imperative has no case or mood: it is مَبْنِيٌّ on what its jussive would have.',ex:'اُكْتُبْ: مَبْنِيٌّ عَلَى السُّكُونِ'},
+   {ar:'مَبْنِيٌّ عَلَى حَذْفِ النُّونِ',en:'Built on dropping the nūn',def:'The imperative of أَنْتِ، أَنْتُما، أَنْتُمْ.',ex:'اُكْتُبُوا'}],
+  vocabLead:'Lesson words: polite requests and classroom commands.',
+  vocab:[{ar:'مِنْ فَضْلِكَ',pl:null,en:'please (to a man)',root:'ف ض ل'},{ar:'مِنْ فَضْلِكِ',pl:null,en:'please (to a woman)',root:'ف ض ل'},{ar:'مِنْ فَضْلِكُمْ',pl:null,en:'please (to a group)',root:'ف ض ل'},{ar:'اِقْرَأْ',pl:null,en:'read! (from قَرَأَ، يَقْرَأُ)',root:'ق ر أ'},{ar:'اِسْمَعْ',pl:null,en:'listen!',root:'س م ع'}],
+  wordlist:LEX[42],
+  explore:{lead:'Pick a verb: watch the imperative being built from the jussive.',init(host,done){
+    let v=V.VERBS[0];const r1=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(r1,out);
+    V.VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));out.innerHTML='';
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'To …'),h('th',{},'Jussive'),h('th',{},'Imperative')));
+      KI.forEach(k=>t.append(h('tr',{},h('td',{},WHO[k]),h('td',{class:'ar sm'},V.juss(v,k)),h('td',{class:'ar sm'},imp(v,k)))));out.append(t,h('p',{class:'muted',html:how(v)}));done()}
+    draw()}},
+  los:[
+   {objective:'Form the imperative for أَنْتَ.',title:'اُكْتُبْ · اِذْهَبْ',
+    exitText:'Tell a man, with full vowels: <b>Open the door!</b>',
+    exitA:{type:'type',prompt:'Tell a man, with full vowels: <b>Open the door!</b>',answers:both('اِفْتَحِ الْبابَ'),explain:ar('اِفْتَحِ الْبابَ','sm')+`: ${ar('اِفْتَحْ','sm')}, and the sukūn becomes kasra before ${ar('الـ','sm')}.`+JW.irab('اِفْتَحِ','فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقاءِ السّاكِنَيْنِ، وَالْفاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ أَنْتَ')+JW.irab('الْبابَ','maf'),cat:'amr1'},
+    exitB:{type:'type',prompt:'Second chance. Tell a man: <b>Write!</b>',answers:both('اُكْتُبْ'),explain:how(V.VERBS[0])+'.'+ir(V.VERBS[0],'anta'),cat:'amr1'},
+    lead:`Start from the jussive of ${ar('أَنْتَ','sm')}: ${ar('تَكْتُبْ','sm')}. Drop ${ar('تَـ','sm')}: ${ar('كْتُبْ','sm')}. A word cannot start with a sukūn, so add an alif with a vowel, ${ar('هَمْزَةُ الْوَصْلِ','sm')}: ḍamma if the middle vowel is ḍamma (${ar('اُكْتُبْ','sm')}), otherwise kasra (${ar('اِذْهَبْ','sm')}, ${ar('اِجْلِسْ','sm')}).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Present'),h('th',{},'Jussive'),h('th',{},'Imperative')));V.VERBS.forEach(v=>t.append(h('tr',{},h('td',{class:'ar sm'},v.i),h('td',{class:'ar sm'},V.juss(v,'anta')),h('td',{class:'ar sm'},imp(v,'anta')))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Writing the alif.</b> In fully vowelled text the alif may carry its vowel (${ar('اُكْتُبْ','sm')}); normal print writes plain ${ar('اكتب','sm')}. Both are accepted in answers. After ${ar('وَ','sm')} or another word it is silent: ${ar('وَاكْتُبْ','sm')} "wa-ktub".`,
+           `<b>Three short irregulars.</b> ${ar('كُلْ','sm')} "eat!" (أَكَلَ), ${ar('خُذْ','sm')} "take!" (أَخَذَ), ${ar('مُرْ','sm')} "order!" (أَمَرَ) lose their hamza and need no alif.`,
+           `<b>Verbs whose present starts with يُـ</b> (${ar('يُرِيدُ','sm')}، ${ar('يُرْسِلُ','sm')}) make their imperative differently. They come later, with the derived verb forms.`],
+    steps:['Jussive for أَنْتَ (تَفْعَلْ).','Drop تَـ.','Add اُ if the middle vowel is ḍamma; اِ if fatḥa or kasra.'],
+    pairs:[{ex:{prompt:'Tell a man: <b>Go out!</b>',steps:[`${ar('تَخْرُجْ','sm')} → ${ar('خْرُجْ','sm')}`,`middle vowel ḍamma → ${ar('اُ','sm')}`,`Answer: ${ar('اُخْرُجْ','sm')}`]},yt:{...G.one(),gen:G.one}},
+           {ex:{prompt:`Which is the imperative of ${ar('يَرْجِعُ','sm')}?`,steps:[`${ar('تَرْجِعْ','sm')} → ${ar('رْجِعْ','sm')}`,`kasra → ${ar('اِ','sm')}: ${ar('اِرْجِعْ','sm')}`]},yt:{...G.alif(),gen:G.alif}}],
+    mis:[{en:'Write!',tokens:['اِكْتُبْ'],bad:0,right:'اُكْتُبْ',why:'The middle vowel of يَكْتُبُ is ḍamma, so the alif takes ḍamma.'},
+         {en:'Go!',tokens:['تَذْهَبْ'],bad:0,right:'اِذْهَبْ',why:'The imperative drops the تَـ of the jussive.'}],
+    cloze:{parts:['The imperative is ',{a:'مَبْنِيٌّ'},'. ',ar('اُكْتُبْ','sm'),' is built on ',{a:'السُّكُونُ'},', and its alif is ',{a:'هَمْزَةُ الْوَصْلِ'},'.'],chips:['مَبْنِيٌّ','السُّكُونُ','هَمْزَةُ الْوَصْلِ','مَجْزُومٌ','هَمْزَةُ الْقَطْعِ']},
+    mc:[{type:'mc',prompt:'Which means <b>sit!</b> (to a man)?',answer:'اِجْلِسْ',options:['اِجْلِسْ','اُجْلُسْ','تَجْلِسْ','جَلَسَ'],explain:'يَجْلِسُ: kasra → اِجْلِسْ.',cat:'amr1'},
+        {type:'mc',prompt:'Which means <b>understand!</b> (to a man)?',answer:'اِفْهَمْ',options:['اِفْهَمْ','اُفْهُمْ','اِفْهَمُ','فَهِمْ'],explain:'يَفْهَمُ: fatḥa → اِ.',cat:'amr1'}]},
+   {objective:'Form the imperative for أَنْتِ، أَنْتُما، أَنْتُمْ، أَنْتُنَّ.',title:'اُكْتُبِي · اُكْتُبُوا',
+    exitText:'Tell a group of men, with full vowels: <b>Please listen!</b>',
+    exitA:{type:'type',prompt:'Tell a group of men, with full vowels: <b>Please listen!</b>',answers:[...both('اِسْمَعُوا مِنْ فَضْلِكُمْ'),...both('مِنْ فَضْلِكُمْ اِسْمَعُوا'),...both('مِنْ فَضْلِكُمُ اسْمَعُوا')],explain:ar('اِسْمَعُوا مِنْ فَضْلِكُمْ','sm')+ir(V.VERBS[11],'antum'),cat:'amr2'},
+    exitB:{type:'type',prompt:'Second chance. Tell a woman: <b>Return home!</b>',answers:both('اِرْجِعِي إِلَى الْبَيْتِ'),explain:ar('اِرْجِعِي إِلَى الْبَيْتِ','sm')+ir(V.VERBS[10],'anti'),cat:'amr2'},
+    lead:`The other persons work the same way: take the jussive, drop ${ar('تَـ','sm')}, add the alif. The endings stay: ${ar('تَكْتُبِي','sm')} → ${ar('اُكْتُبِي','sm')}; ${ar('تَكْتُبُوا','sm')} → ${ar('اُكْتُبُوا','sm')}; ${ar('تَكْتُبا','sm')} → ${ar('اُكْتُبا','sm')}; ${ar('تَكْتُبْنَ','sm')} → ${ar('اُكْتُبْنَ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'To …'),...[0,1,3].map(i=>h('th',{class:'ar sm'},V.VERBS[i].p))));KI.forEach(k=>t.append(h('tr',{},h('td',{},WHO[k]),...[0,1,3].map(i=>h('td',{class:'ar sm'},imp(V.VERBS[i],k))))));host.append(t)},
+    notes:[`<b>iʿrāb.</b> ${ar('اُكْتُبِي، اُكْتُبا، اُكْتُبُوا','sm')}: ${ar('مَبْنِيٌّ عَلَى حَذْفِ النُّونِ','sm')}, and the ending (ي، ا، و) is the فاعِلٌ. ${ar('اُكْتُبْنَ','sm')}: ${ar('مَبْنِيٌّ عَلَى السُّكُونِ','sm')}, and the نُونُ النِّسْوَةِ is the فاعِلٌ.`,
+           `<b>Please.</b> ${ar('مِنْ فَضْلِكَ','sm')} "from your kindness": the pronoun matches the person: ${ar('فَضْلِكِ، فَضْلِكُمْ، فَضْلِكُما، فَضْلِكُنَّ','sm')}. Before ${ar('الـ','sm')} or hamzat al-waṣl, ${ar('فَضْلِكُمْ','sm')} becomes ${ar('فَضْلِكُمُ','sm')}.`],
+    steps:['Jussive for the person.','Drop تَـ; keep the ending.','Add اُ or اِ.'],
+    pairs:[{ex:{prompt:'Tell a woman: <b>Drink!</b>',steps:[`${ar('تَشْرَبِي','sm')} → ${ar('شْرَبِي','sm')}`,`Answer: ${ar('اِشْرَبِي','sm')}`]},yt:{...G.pers(),gen:G.pers}},
+           {ex:{prompt:'Tell a group of men, politely: <b>Please open the books.</b>',steps:[`${ar('اِفْتَحُوا الْكُتُبَ','sm')}`,`Answer: ${ar('اِفْتَحُوا الْكُتُبَ مِنْ فَضْلِكُمْ','sm')}`]},yt:{...G.sent(),gen:G.sent}}],
+    mis:[{en:'Write! (to a group of men)',tokens:['اُكْتُبُونَ'],bad:0,right:'اُكْتُبُوا',why:'The imperative comes from the jussive: the nūn has gone, and the alif follows the wāw.'}],
+    cloze:{parts:[ar('اُكْتُبُوا','sm'),' is ',{a:'مَبْنِيٌّ عَلَى حَذْفِ النُّونِ'},'; the wāw is the ',{a:'فاعِلٌ'},'.'],chips:['مَبْنِيٌّ عَلَى حَذْفِ النُّونِ','فاعِلٌ','مَبْنِيٌّ عَلَى السُّكُونِ','مَفْعُولٌ بِهِ']},
+    mc:[{type:'mc',prompt:'Which means <b>study!</b> (to two people)?',answer:'اُدْرُسا',options:['اُدْرُسا','اُدْرُسانِ','اُدْرُسُوا','تَدْرُسا'],explain:'تَدْرُسا → اُدْرُسا.',cat:'amr2'},
+        {type:'mc',prompt:'Which means <b>go out!</b> (to a group of women)?',answer:'اُخْرُجْنَ',options:['اُخْرُجْنَ','اُخْرُجِي','اُخْرُجُوا','اُخْرُجْ'],explain:'ـْنَ stays.',cat:'amr2'}]}],
+  practice:{
+    green:[['G1',G.alif],['G2',G.one],['G3',G.fromJ]],
+    yellow:[['Y1',G.pers],['Y2',G.fromJ],['Y3',G.one]],
+    red:[['R1',G.sent],['R2',G.pers],['R3',G.sent]],
+    ext:{easy:[G.alif,G.one],medium:[G.pers,G.fromJ],hard:[G.sent]},
+    extDesc:'Easy: أَنْتَ. Medium: every person. Hard: polite commands with an object.'},
+  deck:[{id:'g:أمر',front:'اُكْتُبْ · اِذْهَبْ',back:'write! · go!',extra:'jussive − تَـ + اُ / اِ'},{id:'g:أمر5',front:'اُكْتُبِي · اُكْتُبُوا',back:'write! (f. · pl.)',extra:'مَبْنِيٌّ عَلَى حَذْفِ النُّونِ'},
+        {id:'w:مِنْ فَضْلِكَ',front:'مِنْ فَضْلِكَ',back:'please',extra:'فَضْلِكِ · فَضْلِكُمْ'},{id:'w:كُلْ',front:'كُلْ · خُذْ',back:'eat! · take!',extra:'أَكَلَ · أَخَذَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

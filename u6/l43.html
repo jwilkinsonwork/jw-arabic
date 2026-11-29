@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 43 · Don't! لا النّاهِيَةُ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const KI=['anta','anti','antuma','antum','antunna'];
+const WHO={anta:'a man',anti:'a woman',antuma:'two people',antum:'a group of men',antunna:'a group of women'};
+const PLEASE={anta:'مِنْ فَضْلِكَ',anti:'مِنْ فَضْلِكِ',antuma:'مِنْ فَضْلِكُما',antum:'مِنْ فَضْلِكُمْ',antunna:'مِنْ فَضْلِكُنَّ'};
+const nahy=(v,k)=>fix('لا '+V.juss(v,k));
+const IRN=JW.irab('لا','حَرْفُ نَهْيٍ وَجَزْمٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const ir=(v,k)=>JW.irab(V.juss(v,k),'majzum',{by:'لا النّاهِيَةِ',k});
+const G={
+  one(){const v=pick(V.VERBS);return{type:'type',prompt:`Tell <b>a man</b>: <b>Don't ${v.en[0]}!</b>`,answers:[nahy(v,'anta')],hint:'لا + the jussive, with its تَـ.',explain:`${ar(nahy(v,'anta'),'sm')}.`+IRN+ir(v,'anta'),cat:'nahy'}},
+  pers(){const v=pick(V.VERBS),k=pick(KI.slice(1));return{type:'type',prompt:`Tell <b>${WHO[k]}</b>: <b>Don't ${v.en[0]}!</b>`,answers:[nahy(v,k)],hint:'The five verbs drop the nūn; ـْنَ stays.',explain:`${ar(nahy(v,k),'sm')}.`+ir(v,k),cat:'nahy'}},
+  conv(){const v=pick(V.VERBS),k=pick(KI);return{type:'type',prompt:`Make the command negative: ${ar(V.imp(v,k),'sm')}`,answers:[nahy(v,k)],hint:'Not لا + imperative: لا + the jussive with تَـ.',explain:`${ar(V.imp(v,k),'sm')} → ${ar(nahy(v,k),'sm')}.`,cat:'nahy'}},
+  which(){const v=pick(V.VERBS);const t=pick(['nafi','nahy']);const f=t==='nafi'?fix('لا '+V.pres(v,'anta')):nahy(v,'anta');
+    return{type:'mc',arOpts:false,prompt:`What does ${ar(f,'sm')} mean?`,answer:t==='nafi'?`You do not ${v.en[0]}.`:`Don't ${v.en[0]}!`,options:[`You do not ${v.en[0]}.`,`Don't ${v.en[0]}!`,`You did not ${v.en[0]}.`],explain:t==='nafi'?`ḍamma: ${ar('لا النّافِيَةُ','sm')}, a statement.`:`sukūn: ${ar('لا النّاهِيَةُ','sm')}, a command.`,cat:'which'}},
+  sent(){const v=pick(V.VERBS.filter(x=>x.obj&&V.OBJN[x.p])),k=pick(KI);const o=pick(V.OBJN[v.p]);const f=fix(nahy(v,k)+' '+o[0]);const p=PLEASE[k];
+    return{type:'type',prompt:`Tell <b>${WHO[k]}</b>, politely: <b>Please don't ${v.en[0]} ${o[1]}.</b>`,answers:[fix(f+' '+p),fix(p+' '+f),fix(f+'، '+p)],hint:`${ar(p,'sm')} at the end or the start.`,explain:`${ar(fix(f+' '+p),'sm')}`+(/ْ$/.test(V.juss(v,k))&&/^ال/.test(o[0])?`: the sukūn becomes kasra before ${ar('الـ','sm')}.`:'.')+ir(v,k),cat:'nahy'}}
+};
+
+JW.build({
+  id:'U6L43',unit:6,n:43,title:'لا النّاهِيَةُ: negative commands',short:'Don\'t! لا النّاهِيَةُ',
+  prev:{href:'l42.html',title:'Lesson 42 · The imperative'},next:{href:'l44.html',title:'Lesson 44 · Case endings (1)'},
+  cats:{nahy:'لا النّاهِيَةُ',which:'النّافِيَةُ أَمِ النّاهِيَةُ'},
+  donowLead:'Five minutes, four questions: from Lesson 42, Lesson 39 (four lessons back), Lesson 29 (fourteen back) and Lesson 18.',
+  donow:[
+   {label:'Q1 · Lesson 42',q:{type:'type',prompt:'Tell a woman: <b>Sit!</b>',answers:['اِجْلِسِي','اجْلِسِي'],explain:ar('اِجْلِسِي','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 39',q:{type:'type',prompt:'Translate: <b>We do not understand the lesson.</b>',answers:['لا نَفْهَمُ الدَّرْسَ','نَحْنُ لا نَفْهَمُ الدَّرْسَ'],explain:ar('لا نَفْهَمُ الدَّرْسَ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 29',q:{type:'type',prompt:'Translate: <b>twenty workers</b>',answers:['عِشْرُونَ عامِلًا'],explain:ar('عِشْرُونَ عامِلًا','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 18',q:{type:'mc',prompt:`Which word is a ${ar('حَرْفٌ','sm')}?`,answer:'فِي',options:['فِي','كِتابٌ','كَتَبَ'],explain:'فِي: a particle.',cat:'other'}}],
+  why:`"Don't!" is not the imperative with a negative. Arabic uses ${ar('لا','sm')} + the jussive: ${ar('لا تَكْتُبْ','sm')} "don't write". The same little word ${ar('لا','sm')} now has two jobs, and the ending tells you which: ${ar('لا تَكْتُبُ','sm')} "you do not write", ${ar('لا تَكْتُبْ','sm')} "don't write!".`,
+  prereq:[`<b>1. The jussive</b> (Lesson 40).`,`<b>2. The imperative</b> (Lesson 42).`,`<b>3. ${ar('لا النّافِيَةُ','sm')}</b> (Lesson 39).`],
+  keywords:[
+   {ar:'النَّهْيُ',en:'Prohibition',def:'A negative command: "don\'t".',ex:'لا تَذْهَبْ'},
+   {ar:'لا النّاهِيَةُ',en:'Prohibiting lā',def:'لا + jussive: حَرْفُ نَهْيٍ وَجَزْمٍ.',ex:'لا تَكْتُبْ'},
+   {ar:'لا النّافِيَةُ',en:'Negating lā',def:'لا + indicative: a statement. No effect on the verb.',ex:'لا تَكْتُبُ'},
+   {ar:'جَوازِمُ الْمُضارِعِ',en:'Particles of jazm',def:'So far: لَمْ and لا النّاهِيَةُ. (لامُ الْأَمْرِ comes later.)',ex:'لَمْ · لا'}],
+  vocabLead:'Lesson words: signs and warnings.',
+  vocab:[{ar:'لا تَقْلَقْ',pl:null,en:'don\'t worry',root:'ق ل ق'},{ar:'لا تَنْسَ',pl:null,en:'don\'t forget (from نَسِيَ)',root:'ن س ي'},{ar:'مَمْنُوعٌ',pl:null,en:'forbidden',root:'م ن ع'},{ar:'التَّدْخِينُ',pl:null,en:'smoking',root:'د خ ن'}],
+  wordlist:LEX[43],
+  explore:{lead:'Pick a verb: do it, don\'t do it, for every "you".',init(host,done){
+    let v=V.VERBS[0];const r1=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(r1,out);
+    V.VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));out.innerHTML='';
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'To …'),h('th',{},'Do!'),h('th',{},'Don\'t!')));
+      KI.forEach(k=>t.append(h('tr',{},h('td',{},WHO[k]),h('td',{class:'ar sm'},V.imp(v,k)),h('td',{class:'ar sm'},nahy(v,k)))));out.append(t);done()}
+    draw()}},
+  los:[
+   {objective:'Give negative commands with لا + jussive.',title:'لا تَكْتُبْ',
+    exitText:'Tell a group of men, with full vowels: <b>Don\'t go out!</b>',
+    exitA:{type:'type',prompt:'Tell a group of men, with full vowels: <b>Don\'t go out!</b>',answers:['لا تَخْرُجُوا'],explain:ar('لا تَخْرُجُوا','sm')+IRN+ir(V.VERBS[8],'antum'),cat:'nahy'},
+    exitB:{type:'type',prompt:'Second chance. Tell a man: <b>Don\'t open the door!</b>',answers:['لا تَفْتَحِ الْبابَ'],explain:ar('لا تَفْتَحِ الْبابَ','sm')+`: ${ar('تَفْتَحْ','sm')}, kasra before ${ar('الـ','sm')}.`,cat:'nahy'},
+    lead:`Take the jussive of the "you" person <b>with</b> its ${ar('تَـ','sm')} and put ${ar('لا','sm')} in front: ${ar('تَكْتُبْ','sm')} → ${ar('لا تَكْتُبْ','sm')}; ${ar('تَكْتُبِي','sm')} → ${ar('لا تَكْتُبِي','sm')}; ${ar('تَكْتُبُوا','sm')} → ${ar('لا تَكْتُبُوا','sm')}.`,
+    table:host=>{const v=V.VERBS[1];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'To …'),h('th',{},'Imperative'),h('th',{},'Prohibition')));KI.forEach(k=>t.append(h('tr',{},h('td',{},WHO[k]),h('td',{class:'ar sm'},V.imp(v,k)),h('td',{class:'ar sm'},nahy(v,k)))));host.append(t)},
+    notes:[`<b>No alif, no imperative.</b> The prohibition is built on the jussive, not on the imperative: ${ar('لا تَذْهَبْ','sm')}, never ${ar('لا اِذْهَبْ','sm')}.`,
+           `<b>Signs often use a noun instead:</b> ${ar('مَمْنُوعٌ التَّدْخِينُ','sm')} / ${ar('التَّدْخِينُ مَمْنُوعٌ','sm')} "smoking is forbidden".`,
+           `<b>Weak verbs</b> lose a letter in the jussive: ${ar('لا تَنْسَ','sm')} "don't forget" (from ${ar('تَنْسَى','sm')}). You will meet these in the unit on weak verbs.`],
+    steps:['Jussive for the person, with تَـ.','Put لا in front.','Before الـ, a final sukūn becomes kasra.'],
+    pairs:[{ex:{prompt:'Tell a woman: <b>Don\'t drink!</b>',steps:[`${ar('تَشْرَبِي','sm')}`,`Answer: ${ar('لا تَشْرَبِي','sm')}`]},yt:{...G.pers(),gen:G.pers}},
+           {ex:{prompt:`Make the command negative: ${ar('اُدْخُلْ','sm')}`,steps:[`${ar('تَدْخُلْ','sm')}`,`Answer: ${ar('لا تَدْخُلْ','sm')}`]},yt:{...G.conv(),gen:G.conv}}],
+    mis:[{en:"Don't write!",tokens:['لا','اُكْتُبْ'],bad:1,right:'تَكْتُبْ',why:'لا النّاهِيَةُ takes the jussive with its تَـ, not the imperative.'},
+         {en:"Don't write! (to a man)",tokens:['لا','تَكْتُبُ'],bad:1,right:'تَكْتُبْ',why:'With ḍamma it is a statement, "you do not write". A command needs the sukūn.'}],
+    cloze:{parts:['In ',ar('لا تَكْتُبْ','sm'),', ',ar('لا','sm'),' is a ',{a:'حَرْفُ نَهْيٍ وَجَزْمٍ'},' and ',ar('تَكْتُبْ','sm'),' is ',{a:'مَجْزُومٌ'},'. In ',ar('لا تَكْتُبُ','sm'),' it is ',{a:'لا النّافِيَةُ'},'.'],chips:['حَرْفُ نَهْيٍ وَجَزْمٍ','مَجْزُومٌ','لا النّافِيَةُ','مَرْفُوعٌ','لا النّاهِيَةُ']},
+    mc:[{type:'mc',prompt:"Which means <b>don't worry</b> (to a woman)?",answer:'لا تَقْلَقِي',options:['لا تَقْلَقِي','لا تَقْلَقِينَ','لا اِقْلَقِي','لا تَقْلَقْ'],explain:'تَقْلَقِينَ → تَقْلَقِي.',cat:'nahy'},
+        {type:'mc',prompt:"Which means <b>don't listen!</b> (to two people)?",answer:'لا تَسْمَعا',options:['لا تَسْمَعا','لا تَسْمَعانِ','لا اِسْمَعا','لا تَسْمَعُوا'],explain:'تَسْمَعانِ → تَسْمَعا.',cat:'nahy'}]},
+   {objective:'Tell لا النّافِيَةُ from لا النّاهِيَةُ by the ending.',title:'Statement or command?',
+    exitText:`What does ${ar('لا تَدْرُسُونَ','sm')} mean, and why?`,
+    exitA:{type:'mc',arOpts:false,prompt:`What does ${ar('لا تَدْرُسُونَ','sm')} mean?`,answer:'You (pl.) do not study.',options:['You (pl.) do not study.','Don\'t study! (pl.)','You (pl.) did not study.'],explain:`The nūn is still there: indicative, so ${ar('لا النّافِيَةُ','sm')}. "Don't study!" would be ${ar('لا تَدْرُسُوا','sm')}.`,cat:'which'},
+    exitB:{type:'mc',arOpts:false,prompt:`Second chance. What does ${ar('لا تَجْلِسْ','sm')} mean?`,answer:'Don\'t sit!',options:['Don\'t sit!','You do not sit.','You did not sit.'],explain:'Sukūn: jussive, so a command.',cat:'which'},
+    lead:`Look at the end of the verb. Indicative (ḍamma, or nūn kept) → ${ar('لا النّافِيَةُ','sm')}, a statement. Jussive (sukūn, or nūn dropped) → ${ar('لا النّاهِيَةُ','sm')}, a command.`,
+    table:host=>{const v=V.VERBS[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Statement (نافية)'),h('th',{},'Command (ناهية)')));KI.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},fix('لا '+V.pres(v,k))),h('td',{class:'ar sm'},nahy(v,k)))));host.append(t)},
+    notes:[`<b>The feminine plural is the same in both:</b> ${ar('لا تَكْتُبْنَ','sm')} "you (f. pl.) do not write" or "don't write!". Context decides; in iʿrāb the verb is ${ar('مَبْنِيٌّ','sm')} either way.`,
+           `<b>Unvowelled text.</b> In ${ar('لا تكتب','sm')} you cannot see the ending; the sentence decides. With the five verbs you can always see it: ${ar('لا تكتبون','sm')} vs ${ar('لا تكتبوا','sm')}.`],
+    steps:['Find the verb after لا.','Ḍamma or nūn present → statement.','Sukūn or nūn gone → command.'],
+    pairs:[{ex:{prompt:`What does ${ar('لا تَكْتُبِي','sm')} mean?`,steps:['The nūn of تَكْتُبِينَ is gone: jussive.','Answer: Don\'t write! (to a woman)']},yt:{...G.which(),gen:G.which}},
+           {ex:{prompt:'Tell a man, politely: <b>Please don\'t open the book.</b>',steps:[`${ar('لا تَفْتَحِ الْكِتابَ','sm')}`,`Answer: ${ar('لا تَفْتَحِ الْكِتابَ مِنْ فَضْلِكَ','sm')}`]},yt:{...G.sent(),gen:G.sent}}],
+    mis:[{en:"Don't go! (to a group of men)",tokens:['لا','تَذْهَبُونَ'],bad:1,right:'تَذْهَبُوا',why:'With the nūn it means "you do not go". The command drops it.'}],
+    cloze:{parts:['After ',{a:'لا النّافِيَةُ'},' the verb is ',{a:'مَرْفُوعٌ'},'; after ',{a:'لا النّاهِيَةُ'},' it is ',{a:'مَجْزُومٌ'},'.'],chips:['لا النّافِيَةُ','مَرْفُوعٌ','لا النّاهِيَةُ','مَجْزُومٌ','مَنْصُوبٌ']},
+    mc:[{type:'mc',arOpts:false,prompt:`In ${ar('لا تَشْرَبُوا الْقَهْوَةَ','sm')}, لا is …`,answer:'ناهية: a command',options:['ناهية: a command','نافية: a statement'],explain:'تَشْرَبُوا: nūn dropped.',cat:'which'},
+        {type:'mc',arOpts:false,prompt:`In ${ar('لا تَعْرِفِينَ الْمُدِيرَ','sm')}, لا is …`,answer:'نافية: a statement',options:['ناهية: a command','نافية: a statement'],explain:'تَعْرِفِينَ: nūn kept.',cat:'which'}]}],
+  practice:{
+    green:[['G1',G.which],['G2',G.one],['G3',G.conv]],
+    yellow:[['Y1',G.pers],['Y2',G.which],['Y3',G.conv]],
+    red:[['R1',G.sent],['R2',G.pers],['R3',G.sent]],
+    ext:{easy:[G.which,G.one],medium:[G.pers,G.conv],hard:[G.sent]},
+    extDesc:'Easy: statement or command? Medium: every person. Hard: polite prohibitions with an object.'},
+  deck:[{id:'g:نهي',front:'لا تَكْتُبْ',back:'don\'t write!',extra:'لا النّاهِيَةُ + jussive'},{id:'g:نفي-نهي',front:'لا تَكْتُبُ · لا تَكْتُبْ',back:'you do not write · don\'t write!',extra:'نافية · ناهية'},
+        {id:'w:لا تَقْلَقْ',front:'لا تَقْلَقْ',back:'don\'t worry',extra:''},{id:'w:مَمْنُوعٌ',front:'مَمْنُوعٌ التَّدْخِينُ',back:'no smoking',extra:'مَمْنُوعٌ: forbidden'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

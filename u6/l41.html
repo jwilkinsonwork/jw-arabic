@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 41 · لَنْ, أَنْ and the subjunctive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const K=['ana','nahnu','anta','anti','huwa','hiya','hum','antum'];const KALL=[...K,'antuma','humam','hunna'];
+const third=k=>k==='huwa'||k==='hiya';
+const lan=(v,k)=>fix('لَنْ '+V.subj(v,k));
+const WANT={ana:'أُرِيدُ',nahnu:'نُرِيدُ',anta:'تُرِيدُ',anti:'تُرِيدِينَ',huwa:'يُرِيدُ',hiya:'تُرِيدُ',hum:'يُرِيدُونَ',antum:'تُرِيدُونَ'};
+const enWant=k=>`${cap(V.P[k].en)} ${third(k)?'wants':'want'}`;
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const IRLAN=JW.irab('لَنْ','حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبالٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const IRAN=JW.irab('أَنْ','حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const ir=(v,k,by)=>JW.irab(V.subj(v,k),'mansub',{by,k});
+const SIGN={fatha:'الْفَتْحَةُ',hadhf:'حَذْفُ النُّونِ',nun:'مَبْنِيٌّ (نُونُ النِّسْوَةِ)'};
+const G={
+  lan(){const v=pick(V.VERBS),k=pick(K);return{type:'type',prompt:`Translate with ${ar('لَنْ','sm')}: <b>${cap(V.P[k].en)} will not ${v.en[0]}.</b>`,answers:ans(lan(v,k),k),hint:'ḍamma → fatḥa; the five verbs drop the nūn.',explain:`${ar(lan(v,k),'sm')}.`+IRLAN+ir(v,k,'لَنْ'),cat:'lan'}},
+  conv(){const v=pick(V.VERBS),k=pick(KALL);const f=fix('سَ'+V.pres(v,k));return{type:'type',prompt:`Make negative: ${ar(f,'sm')}`,answers:[lan(v,k)],hint:'The future is negated with لَنْ, and the سَـ goes.',explain:`${ar(lan(v,k),'sm')}: ${ar('لَنْ','sm')} already points to the future, so ${ar('سَـ','sm')} is dropped.`+ir(v,k,'لَنْ'),cat:'lan'}},
+  want(){const v=pick(V.VERBS),k=pick(K);const f=fix(WANT[k]+' أَنْ '+V.subj(v,k));return{type:'type',prompt:`Translate: <b>${enWant(k)} to ${v.en[0]}.</b>`,answers:ans(f,k),hint:`${ar('يُرِيدُ','sm')} for the person, then ${ar('أَنْ','sm')} + the subjunctive for the same person.`,explain:`${ar(f,'sm')}.`+IRAN+ir(v,k,'أَنْ'),cat:'an'}},
+  must(){const v=pick(V.VERBS.filter(x=>V.comp(x))),k=pick(K);const c=V.comp(v);const f=fix('يَجِبُ أَنْ '+V.subj(v,k)+' '+c[0]);return{type:'type',prompt:`Translate: <b>${cap(V.P[k].en)} must ${v.en[0]} ${c[1]}.</b>`,answers:[f,fix('يَجِبُ '+{ana:'عَلَيَّ',nahnu:'عَلَيْنا',anta:'عَلَيْكَ',anti:'عَلَيْكِ',huwa:'عَلَيْهِ',hiya:'عَلَيْها',hum:'عَلَيْهِمْ',antum:'عَلَيْكُمْ'}[k]+' أَنْ '+V.subj(v,k)+' '+c[0])],hint:`${ar('يَجِبُ أَنْ','sm')} + subjunctive. (${ar('يَجِبُ','sm')} never changes.)`,explain:`${ar(f,'sm')}.`+ir(v,k,'أَنْ'),cat:'an'}},
+  sign(){const v=pick(V.VERBS),k=pick(KALL);const s=V.moodSign(k,'n');return{type:'mc',prompt:`In ${ar(lan(v,k),'sm')}, the sign of ${ar('النَّصْبُ','sm')} is …`,answer:SIGN[s],options:Object.values(SIGN),explain:ir(v,k,'لَنْ'),cat:s==='fatha'?'lan':'an'}},
+  mood(){const v=pick(V.VERBS),k=pick(['huwa','hiya','nahnu','ana']);const p=pick([['لَمْ',V.juss(v,k),'jussive: sukūn'],['لَنْ',V.subj(v,k),'subjunctive: fatḥa'],['لا',V.pres(v,k),'indicative: ḍamma']]);
+    return{type:'mc',prompt:`Complete: ${ar(p[0]+' … ','sm')} (${V.pres(v,k)})`,answer:fix(p[1]),options:[V.pres(v,k),V.subj(v,k),V.juss(v,k)],explain:`After ${ar(p[0],'sm')}: ${p[2]}.`,cat:'lan'}}
+};
+
+JW.build({
+  id:'U6L41',unit:6,n:41,title:'لَنْ وَأَنْ وَالْمُضارِعُ الْمَنْصُوبُ: the subjunctive',short:'لَنْ, أَنْ and the subjunctive',
+  prev:{href:'l40.html',title:'Lesson 40 · لَمْ and the jussive'},next:{href:'l42.html',title:'Lesson 42 · The imperative'},
+  cats:{lan:'لَنْ + الْمَنْصُوبُ',an:'أَنْ + الْمَنْصُوبُ'},
+  donowLead:'Five minutes, four questions: from Lesson 40, Lesson 37 (four lessons back), Lesson 27 (fourteen back) and Lesson 16.',
+  donow:[
+   {label:'Q1 · Lesson 40',q:{type:'type',prompt:'Translate with لَمْ: <b>They (m.) did not return.</b>',answers:['لَمْ يَرْجِعُوا','هُمْ لَمْ يَرْجِعُوا'],explain:ar('لَمْ يَرْجِعُوا','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 37',q:{type:'type',prompt:'Translate: <b>We will work tomorrow.</b>',answers:['سَنَعْمَلُ غَدًا','سَوْفَ نَعْمَلُ غَدًا','غَدًا سَنَعْمَلُ','نَحْنُ سَنَعْمَلُ غَدًا'],explain:ar('سَنَعْمَلُ غَدًا','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 27',q:{type:'type',prompt:'Translate: <b>from the house to the university</b>',answers:['مِنَ الْبَيْتِ إِلَى الْجامِعَةِ'],explain:ar('مِنَ الْبَيْتِ إِلَى الْجامِعَةِ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 16',q:{type:'type',prompt:'Translate: <b>I understood it</b> (the lesson).',answers:['فَهِمْتُهُ'],explain:ar('فَهِمْتُهُ','sm'),cat:'other'}}],
+  why:`Two particles make the present ${ar('مَنْصُوبٌ','sm')}: ${ar('لَنْ','sm')} "will not" and ${ar('أَنْ','sm')} "to". With them you can say what you will not do and what you want, must or like to do: ${ar('أُرِيدُ أَنْ أَدْرُسَ','sm')} "I want to study". The endings are the jussive pattern with fatḥa in place of sukūn.`,
+  prereq:[`<b>1. The jussive</b> (Lesson 40): sukūn; the nūn drops.`,`<b>2. The future</b> (Lesson 37): ${ar('سَيَكْتُبُ','sm')}.`],
+  keywords:[
+   {ar:'الْمُضارِعُ الْمَنْصُوبُ',en:'The subjunctive',def:'The present after a ناصِبٌ: ḍamma → fatḥa, or the nūn drops.',ex:'لَنْ يَكْتُبَ'},
+   {ar:'ناصِبٌ',en:'Naṣb particle',def:'A particle that makes the present مَنْصُوبٌ: أَنْ، لَنْ، كَيْ، لِـ.',ex:'لَنْ'},
+   {ar:'لَنْ',en:'Will not',def:'حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبالٍ: negates the future.',ex:'لَنْ نَذْهَبَ'},
+   {ar:'أَنْ',en:'That; to',def:'حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ: "to" after want, must, can.',ex:'أُرِيدُ أَنْ أَعْمَلَ'},
+   {ar:'الْمَصْدَرُ الْمُؤَوَّلُ',en:'Interpreted verbal noun',def:'أَنْ + verb stands for a verbal noun: أُرِيدُ أَنْ أَدْرُسَ = أُرِيدُ الدِّراسَةَ.',ex:'أَنْ أَدْرُسَ'}],
+  vocabLead:'Lesson words: verbs that take أَنْ.',
+  vocab:[{ar:'أَرادَ',pl:'يُرِيدُ',en:'to want',root:'ر و د'},{ar:'يَجِبُ أَنْ',pl:null,en:'must (lit. it is necessary that)',root:'و ج ب'},{ar:'أَحَبَّ',pl:'يُحِبُّ',en:'to like; to love',root:'ح ب ب'},{ar:'اسْتَطاعَ',pl:'يَسْتَطِيعُ',en:'to be able',root:'ط و ع'},{ar:'كَيْ',pl:null,en:'so that; in order to',root:'—'}],
+  wordlist:LEX[41],
+  explore:{lead:'One verb, four moods-in-action: لا (indicative), لَنْ (subjunctive), لَمْ (jussive).',init(host,done){
+    let v=V.VERBS[0];const r1=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(r1,out);
+    V.VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));out.innerHTML='';
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'لا (does not)'),h('th',{},'لَنْ (will not)'),h('th',{},'لَمْ (did not)')));
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en),h('td',{class:'ar sm'},V.pres(v,p.k)),h('td',{class:'ar sm'},V.subj(v,p.k)),h('td',{class:'ar sm'},V.juss(v,p.k)))));out.append(t);done()}
+    draw()}},
+  los:[
+   {objective:'Negate the future with لَنْ + subjunctive.',title:'لَنْ يَكْتُبَ',
+    exitText:'Translate, with full vowels: <b>We will not go to the office tomorrow.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>We will not go to the office tomorrow.</b>',answers:['لَنْ نَذْهَبَ إِلَى الْمَكْتَبِ غَدًا','غَدًا لَنْ نَذْهَبَ إِلَى الْمَكْتَبِ','نَحْنُ لَنْ نَذْهَبَ إِلَى الْمَكْتَبِ غَدًا'],explain:ar('لَنْ نَذْهَبَ إِلَى الْمَكْتَبِ غَدًا','sm')+IRLAN+ir(V.VERBS[1],'nahnu','لَنْ'),cat:'lan'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>They (m.) will not understand.</b>',answers:['لَنْ يَفْهَمُوا','هُمْ لَنْ يَفْهَمُوا'],explain:ar('لَنْ يَفْهَمُوا','sm')+ir(V.VERBS[6],'hum','لَنْ'),cat:'lan'},
+    lead:`${ar('لَنْ','sm')} + present = "will not". The ending: ḍamma → <b>fatḥa</b>; the five verbs drop the nūn, as with ${ar('لَمْ','sm')}: ${ar('لَنْ يَكْتُبَ','sm')}, ${ar('لَنْ يَكْتُبُوا','sm')}.`,
+    table:host=>{const v=V.VERBS[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Future'),h('th',{},'Negative')));KALL.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},fix('سَ'+V.pres(v,k))),h('td',{class:'ar sm'},lan(v,k)))));host.append(t)},
+    notes:[`<b>No ${ar('سَـ','sm')} after ${ar('لَنْ','sm')}.</b> ${ar('سَيَذْهَبُ','sm')} → ${ar('لَنْ يَذْهَبَ','sm')}. ${ar('لَنْ','sm')} already carries the future.`,
+           `<b>Jussive and subjunctive differ in one place only:</b> the singular persons (and نَحْنُ): ${ar('لَمْ يَكْتُبْ','sm')} vs ${ar('لَنْ يَكْتُبَ','sm')}. The five verbs look the same in both: ${ar('لَمْ يَكْتُبُوا','sm')}, ${ar('لَنْ يَكْتُبُوا','sm')}.`],
+    steps:['Write the present for the person.','ḍamma → fatḥa; or drop the nūn (alif after the plural wāw); ـْنَ stays.','Put لَنْ in front; no سَـ.'],
+    pairs:[{ex:{prompt:'Translate: <b>She will not return.</b>',steps:[`${ar('تَرْجِعُ','sm')} → ${ar('تَرْجِعَ','sm')}`,`Answer: ${ar('لَنْ تَرْجِعَ','sm')}`]},yt:{...G.lan(),gen:G.lan}},
+           {ex:{prompt:`Make negative: ${ar('سَتَكْتُبِينَ','sm')}`,steps:[`${ar('تَكْتُبِينَ','sm')} → ${ar('تَكْتُبِي','sm')}`,`Answer: ${ar('لَنْ تَكْتُبِي','sm')}`]},yt:{...G.conv(),gen:G.conv}}],
+    mis:[{en:'He will not go.',tokens:['لَنْ','سَيَذْهَبَ'],bad:1,right:'يَذْهَبَ',why:`${ar('لَنْ','sm')} replaces ${ar('سَـ','sm')}.`},{en:'He will not go.',tokens:['لا','سَيَذْهَبُ'],bad:0,right:'لَنْ',why:`The future is negated with ${ar('لَنْ','sm')} + subjunctive: ${ar('لَنْ يَذْهَبَ','sm')}.`}],
+    cloze:{parts:[ar('لَنْ','sm'),' is a ',{a:'حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبالٍ'},'. In ',ar('لَنْ يَكْتُبَ','sm'),' the verb is ',{a:'مَنْصُوبٌ'},' and the sign is ',{a:'الْفَتْحَةُ'},'.'],chips:['حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبالٍ','مَنْصُوبٌ','الْفَتْحَةُ','مَجْزُومٌ','السُّكُونُ']},
+    mc:[{type:'mc',prompt:'Which means <b>I will not drink</b>?',answer:'لَنْ أَشْرَبَ',options:['لَنْ أَشْرَبَ','لَنْ أَشْرَبْ','لا سَأَشْرَبُ','لَمْ أَشْرَبْ'],explain:'لَنْ + subjunctive (fatḥa).',cat:'lan'},
+        {type:'mc',prompt:'Which is <b>you (f. sing.) will not go out</b>?',answer:'لَنْ تَخْرُجِي',options:['لَنْ تَخْرُجِي','لَنْ تَخْرُجِينَ','لَنْ تَخْرُجَ','لَنْ تَخْرُجْنَ'],explain:'تَخْرُجِينَ → تَخْرُجِي.',cat:'lan'}]},
+   {objective:'Use أَنْ + subjunctive after want, must and can.',title:'أُرِيدُ أَنْ أَدْرُسَ',
+    exitText:'Translate, with full vowels: <b>I want to study Arabic.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>I want to study Arabic.</b>',answers:['أُرِيدُ أَنْ أَدْرُسَ اللُّغَةَ الْعَرَبِيَّةَ','أُرِيدُ أَنْ أَدْرُسَ الْعَرَبِيَّةَ','أَنا أُرِيدُ أَنْ أَدْرُسَ اللُّغَةَ الْعَرَبِيَّةَ','أَنا أُرِيدُ أَنْ أَدْرُسَ الْعَرَبِيَّةَ'],explain:ar('أُرِيدُ أَنْ أَدْرُسَ اللُّغَةَ الْعَرَبِيَّةَ','sm')+IRAN+ir(V.VERBS[5],'ana','أَنْ')+JW.irab('أَنْ أَدْرُسَ','الْمَصْدَرُ الْمُؤَوَّلُ مِنْ أَنْ وَالْفِعْلِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ لِـأُرِيدُ'),cat:'an'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>We must work.</b>',answers:['يَجِبُ أَنْ نَعْمَلَ','يَجِبُ عَلَيْنا أَنْ نَعْمَلَ'],explain:ar('يَجِبُ أَنْ نَعْمَلَ','sm'),cat:'an'},
+    lead:`"To" before a verb is ${ar('أَنْ','sm')} + subjunctive, with the verb in the <b>same person</b> as the doer: ${ar('تُرِيدُ أَنْ تَذْهَبَ','sm')} "she wants to go" (lit. "she wants that she goes").`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'… wants to write')));K.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},fix(WANT[k]+' أَنْ '+V.subj(V.VERBS[0],k))))));host.append(t)},
+    notes:[`<b>Four frames:</b> ${ar('أُرِيدُ أَنْ','sm')} "I want to", ${ar('يَجِبُ أَنْ','sm')} "must", ${ar('أَسْتَطِيعُ أَنْ','sm')} "I can", ${ar('أُحِبُّ أَنْ','sm')} "I like to". ${ar('يَجِبُ','sm')} never changes; the person is shown by the second verb: ${ar('يَجِبُ أَنْ تَدْرُسُوا','sm')} "you (pl.) must study". You can add the person with ${ar('عَلَى','sm')}: ${ar('يَجِبُ عَلَيْكُمْ أَنْ تَدْرُسُوا','sm')}.`,
+           `<b>"In order to":</b> ${ar('لِـ','sm')} or ${ar('كَيْ','sm')} + subjunctive: ${ar('ذَهَبْتُ إِلَى الْمَكْتَبَةِ لِأَدْرُسَ','sm')} "I went to the library to study".`,
+           `<b>${ar('الْمَصْدَرُ الْمُؤَوَّلُ','sm')}.</b> ${ar('أَنْ أَدْرُسَ','sm')} works like the noun ${ar('الدِّراسَةَ','sm')}: it is the object of ${ar('أُرِيدُ','sm')}. In iʿrāb: ${ar('الْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ','sm')}.`],
+    steps:['First verb for the person (أُرِيدُ، تُرِيدُ …), or يَجِبُ.','أَنْ.','Second verb, same person, in the subjunctive.'],
+    pairs:[{ex:{prompt:'Translate: <b>They (m.) want to go out.</b>',steps:[`${ar('يُرِيدُونَ','sm')}`,`${ar('أَنْ يَخْرُجُوا','sm')}`,`Answer: ${ar('يُرِيدُونَ أَنْ يَخْرُجُوا','sm')}`]},yt:{...G.want(),gen:G.want}},
+           {ex:{prompt:'Translate: <b>You (f. sing.) must study the lesson.</b>',steps:[`${ar('يَجِبُ أَنْ','sm')}`,`${ar('تَدْرُسِي الدَّرْسَ','sm')}`,`Answer: ${ar('يَجِبُ أَنْ تَدْرُسِي الدَّرْسَ','sm')}`]},yt:{...G.must(),gen:G.must}}],
+    mis:[{en:'I want to write.',tokens:['أُرِيدُ','أَنْ','أَكْتُبُ'],bad:2,right:'أَكْتُبَ',why:`After ${ar('أَنْ','sm')} the verb is ${ar('مَنْصُوبٌ','sm')}: fatḥa.`},
+         {en:'She wants to go.',tokens:['تُرِيدُ','أَنْ','يَذْهَبَ'],bad:2,right:'تَذْهَبَ',why:'The second verb has the same person as the first: she → تَـ.'}],
+    cloze:{parts:['In ',ar('أُرِيدُ أَنْ أَدْرُسَ','sm'),', ',ar('أَنْ','sm'),' is a ',{a:'حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ'},', and ',ar('أَنْ أَدْرُسَ','sm'),' is a ',{a:'الْمَصْدَرُ الْمُؤَوَّلُ'},' in the place of the ',{a:'مَفْعُولٌ بِهِ'},'.'],chips:['حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ','الْمَصْدَرُ الْمُؤَوَّلُ','مَفْعُولٌ بِهِ','فاعِلٌ','حَرْفُ جَرٍّ']},
+    mc:[{type:'mc',prompt:'Which means <b>we want to return</b>?',answer:'نُرِيدُ أَنْ نَرْجِعَ',options:['نُرِيدُ أَنْ نَرْجِعَ','نُرِيدُ أَنْ نَرْجِعُ','نُرِيدُ أَنْ رَجَعْنا','نُرِيدُ نَرْجِعَ'],explain:'أَنْ + subjunctive.',cat:'an'},
+        {type:'mc',prompt:'Which means <b>you (m. pl.) must listen</b>?',answer:'يَجِبُ أَنْ تَسْمَعُوا',options:['يَجِبُ أَنْ تَسْمَعُوا','تَجِبُونَ أَنْ تَسْمَعُوا','يَجِبُ أَنْ تَسْمَعُونَ','يَجِبُ أَنْ يَسْمَعَ'],explain:'يَجِبُ does not change; تَسْمَعُونَ → تَسْمَعُوا.',cat:'an'}]}],
+  practice:{
+    green:[['G1',G.mood],['G2',G.sign],['G3',G.lan]],
+    yellow:[['Y1',G.lan],['Y2',G.conv],['Y3',G.want]],
+    red:[['R1',G.must],['R2',G.want],['R3',G.conv]],
+    ext:{easy:[G.mood,G.sign],medium:[G.lan,G.conv],hard:[G.want,G.must]},
+    extDesc:'Easy: which ending? Medium: لَنْ, every person. Hard: أَنْ after want and must.'},
+  deck:[{id:'g:لَنْ',front:'لَنْ يَكْتُبَ',back:'he will not write',extra:'لَنْ + subjunctive (fatḥa)'},{id:'g:أَنْ',front:'أُرِيدُ أَنْ أَكْتُبَ',back:'I want to write',extra:'أَنْ + subjunctive'},
+        {id:'w:يَجِبُ أَنْ',front:'يَجِبُ أَنْ',back:'must',extra:'يَجِبُ أَنْ نَعْمَلَ'},{id:'w:كَيْ',front:'كَيْ / لِـ',back:'in order to',extra:'لِأَدْرُسَ'},
+        {id:'w:أَرادَ',front:'أَرادَ، يُرِيدُ',back:'to want',extra:''},{id:'w:اسْتَطاعَ',front:'اسْتَطاعَ، يَسْتَطِيعُ',back:'to be able',extra:''}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

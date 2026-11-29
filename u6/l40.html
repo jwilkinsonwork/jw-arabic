@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 40 · لَمْ and the jussive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const K1=['ana','nahnu','anta','huwa','hiya'],K5=['anti','antum','hum','humam','antuma'],KN=['hunna'],KALL=[...K1,...K5,'hunna'];
+const lam=(v,k)=>fix('لَمْ '+V.juss(v,k));
+const enP=(v,k)=>`${cap(V.P[k].en)} did not ${v.en[0]}`;
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const IRLAM=JW.irab('لَمْ','حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const ir=(v,k)=>JW.irab(V.juss(v,k),'majzum',{by:'لَمْ',k});
+const SIGN={sukun:'السُّكُونُ',hadhf:'حَذْفُ النُّونِ',nun:'مَبْنِيٌّ (نُونُ النِّسْوَةِ)'};
+const expl=(v,k)=>`${ar(lam(v,k),'sm')} (from ${ar(V.pres(v,k),'sm')}).`+IRLAM+ir(v,k);
+const G={
+  one(){const v=pick(V.VERBS),k=pick(K1);return{type:'type',prompt:`Translate with ${ar('لَمْ','sm')}: <b>${enP(v,k)}.</b>`,answers:ans(lam(v,k),k),hint:'Present form, ḍamma → sukūn.',explain:expl(v,k),cat:'sukun'}},
+  five(){const v=pick(V.VERBS),k=pick(K5);return{type:'type',prompt:`Translate with ${ar('لَمْ','sm')}: <b>${enP(v,k)}.</b>`,answers:ans(lam(v,k),k),hint:'Drop the nūn. After the wāw of the plural, write an alif.',explain:expl(v,k),cat:'hadhf'}},
+  conv(){const v=pick(V.VERBS),k=pick(KALL);return{type:'type',prompt:`Rewrite with ${ar('لَمْ','sm')}: ${ar(fix('ما '+V.past(v,k)),'sm')}`,answers:[lam(v,k)],hint:'لَمْ takes the present form, with the jussive ending.',explain:expl(v,k),cat:V.moodSign(k,'j')==='sukun'?'sukun':'hadhf'}},
+  sign(){const v=pick(V.VERBS),k=pick(KALL);const s=V.moodSign(k,'j');
+    return{type:'mc',prompt:`In ${ar(lam(v,k),'sm')}, the sign of ${ar('الْجَزْمُ','sm')} is …`,answer:SIGN[s],options:Object.values(SIGN),explain:ir(v,k),cat:s==='sukun'?'sukun':'hadhf'}},
+  pickf(){const v=pick(V.VERBS),k=pick(K5);const right=lam(v,k);const wrong=[fix('لَمْ '+V.pres(v,k)),right.replace(/ُوا$/,'ُو').replace(/ِي$/,'ِ').replace(/ا$/,'')].filter(x=>x!==right);
+    return{type:'mc',prompt:`Which is correct for <b>${enP(v,k)}</b>?`,answer:right,options:[right,...new Set(wrong),fix('ما '+V.pres(v,k))],explain:expl(v,k),cat:'hadhf'}},
+  sent(){const v=pick(V.VERBS.filter(x=>x.obj&&V.OBJN[x.p])),k=pick(KALL.filter(x=>x!=='hunna'));const o=pick(V.OBJN[v.p].filter(x=>/^ال/.test(x[0]))||V.OBJN[v.p]);const f=fix('لَمْ '+V.juss(v,k)+' '+o[0]);
+    return{type:'type',prompt:`Translate with ${ar('لَمْ','sm')}: <b>${enP(v,k)} ${o[1]}.</b>`,answers:ans(f,k),hint:'A sukūn before الـ becomes kasra.',explain:`${ar(f,'sm')}`+(/ْ$/.test(V.juss(v,k))?`: the sukūn of ${ar(V.juss(v,k),'sm')} becomes kasra before ${ar('الـ','sm')} (${ar('الْتِقاءُ السّاكِنَيْنِ','sm')}).`:'.')+ir(v,k),cat:'sukun'}}
+};
+
+JW.build({
+  id:'U6L40',unit:6,n:40,title:'لَمْ وَالْمُضارِعُ الْمَجْزُومُ: lam and the jussive',short:'لَمْ and the jussive',
+  prev:{href:'l39.html',title:'Lesson 39 · Negation: لا and ما'},next:{href:'l41.html',title:'Lesson 41 · لَنْ, أَنْ and the subjunctive'},
+  cats:{sukun:'الْجَزْمُ بِالسُّكُونِ',hadhf:'الْجَزْمُ بِحَذْفِ النُّونِ'},
+  donowLead:'Five minutes, four questions: from Lesson 39, Lesson 36 (four lessons back), Lesson 26 (fourteen back) and Lesson 15.',
+  donow:[
+   {label:'Q1 · Lesson 39',q:{type:'type',prompt:'Translate: <b>They (m.) did not understand.</b>',answers:['ما فَهِمُوا','هُمْ ما فَهِمُوا'],explain:ar('ما فَهِمُوا','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 36',q:{type:'type',prompt:'Translate: <b>the most important lesson</b>',answers:['أَهَمُّ دَرْسٍ'],explain:ar('أَهَمُّ دَرْسٍ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 26',q:{type:'type',prompt:'Translate: <b>Where is the library?</b>',answers:['أَيْنَ الْمَكْتَبَةُ؟'],explain:ar('أَيْنَ الْمَكْتَبَةُ؟','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 15',q:{type:'mc',arOpts:false,prompt:`Which tense is ${ar('يَدْرُسُونَ','sm')}?`,answer:'present',options:['present','past'],explain:'Prefix يَـ: present.',cat:'other'}}],
+  why:`${ar('لَمْ','sm')} is the commonest "did not" in written Arabic: ${ar('لَمْ يَكْتُبْ','sm')} "he did not write". It is your first ${ar('جازِمٌ','sm')}: a particle that changes the ending of the present. The pattern you learn here (sukūn, or dropping the nūn) is the same for every jussive and, almost, for every subjunctive.`,
+  prereq:[`<b>1. The present, every person</b> (Lesson 14).`,`<b>2. ${ar('ما','sm')} + past</b> (Lesson 39).`],
+  keywords:[
+   {ar:'لَمْ',en:'Did not',def:'حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ: it negates, makes the verb مَجْزُومٌ, and turns its meaning to the past.',ex:'لَمْ يَكْتُبْ'},
+   {ar:'الْمُضارِعُ الْمَجْزُومُ',en:'The jussive',def:'The present after a جازِمٌ: ḍamma → sukūn, or the nūn drops.',ex:'لَمْ يَذْهَبُوا'},
+   {ar:'الْجَزْمُ',en:'Jazm',def:'The mood of the jussive; its sign is السُّكُونُ or حَذْفُ النُّونِ.',ex:'يَكْتُبْ'},
+   {ar:'الْأَفْعالُ الْخَمْسَةُ',en:'The five verbs',def:'Present forms ending in ـانِ، ـونَ، ـِينَ: يَفْعَلانِ، تَفْعَلانِ، يَفْعَلُونَ، تَفْعَلُونَ، تَفْعَلِينَ.',ex:'يَكْتُبُونَ'},
+   {ar:'حَذْفُ النُّونِ',en:'Dropping the nūn',def:'The sign of jazm (and naṣb) in the five verbs.',ex:'لَمْ تَكْتُبِي'},
+   {ar:'الْأَلِفُ الْفارِقَةُ',en:'The separating alif',def:'An alif written, not said, after the wāw of the plural: يَكْتُبُوا.',ex:'لَمْ يَكْتُبُوا'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'بَعْدُ',pl:null,en:'yet (لَمْ … بَعْدُ: not yet)',root:'ب ع د'},{ar:'قَطُّ',pl:null,en:'ever (after a past negative: never)',root:'ق ط ط'}],
+  wordlist:LEX[40],
+  explore:{lead:'Pick a verb: the present and the jussive after لَمْ, person by person.',init(host,done){
+    let v=V.VERBS[0];const r1=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(r1,out);
+    V.VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));out.innerHTML='';
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Present'),h('th',{},'After لَمْ'),h('th',{},'Sign')));
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en),h('td',{class:'ar sm'},V.pres(v,p.k)),h('td',{class:'ar sm'},lam(v,p.k)),h('td',{class:'ar sm'},SIGN[V.moodSign(p.k,'j')]))));out.append(t);done()}
+    draw()}},
+  los:[
+   {objective:'Negate the past with لَمْ + jussive (sukūn).',title:'لَمْ يَكْتُبْ',
+    exitText:'Translate with لَمْ, full vowels: <b>I did not understand the lesson.</b>',
+    exitA:{type:'type',prompt:'Translate with لَمْ, full vowels: <b>I did not understand the lesson.</b>',answers:['لَمْ أَفْهَمِ الدَّرْسَ','أَنا لَمْ أَفْهَمِ الدَّرْسَ'],explain:ar('لَمْ أَفْهَمِ الدَّرْسَ','sm')+`: the sukūn of ${ar('أَفْهَمْ','sm')} becomes kasra before ${ar('الـ','sm')}.`+IRLAM+JW.irab('أَفْهَمِ','فِعْلٌ مُضارِعٌ مَجْزُومٌ بِـلَمْ، وَعَلامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقاءِ السّاكِنَيْنِ، وَالْفاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ أَنا'),cat:'sukun'},
+    exitB:{type:'type',prompt:'Second chance. Translate with لَمْ: <b>She did not go out.</b>',answers:['لَمْ تَخْرُجْ','هِيَ لَمْ تَخْرُجْ'],explain:ar('لَمْ تَخْرُجْ','sm')+ir(V.VERBS[8],'hiya'),cat:'sukun'},
+    lead:`${ar('لَمْ','sm')} takes the <b>present</b> form and gives it a <b>past</b> meaning. The final ḍamma becomes a sukūn: ${ar('يَكْتُبُ','sm')} → ${ar('لَمْ يَكْتُبْ','sm')} "he did not write".`,
+    table:host=>{const v=V.VERBS[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Present'),h('th',{},'لَمْ + jussive')));K1.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},V.pres(v,k)),h('td',{class:'ar sm'},lam(v,k)))));host.append(t)},
+    notes:[`<b>Same meaning, different register.</b> ${ar('ما كَتَبَ','sm')} and ${ar('لَمْ يَكْتُبْ','sm')} both mean "he did not write". ${ar('لَمْ','sm')} is the normal choice in formal writing and in the Qurʾān.`,
+           `<b>Two sukūns cannot meet.</b> Before ${ar('الـ','sm')} the sukūn becomes kasra: ${ar('لَمْ يَفْهَمِ الدَّرْسَ','sm')}. The verb is still ${ar('مَجْزُومٌ','sm')}; the kasra is only for pronunciation.`,
+           `<b>${ar('لَمْ … بَعْدُ','sm')}</b> "not yet": ${ar('لَمْ يَرْجِعْ بَعْدُ','sm')} "he has not returned yet".`],
+    steps:['Write the present for the person.','Change the final ḍamma to sukūn.','Put لَمْ in front.'],
+    pairs:[{ex:{prompt:'Translate with لَمْ: <b>We did not return.</b>',steps:[`${ar('نَرْجِعُ','sm')}`,`${ar('نَرْجِعْ','sm')}`,`Answer: ${ar('لَمْ نَرْجِعْ','sm')}`]},yt:{...G.one(),gen:G.one}},
+           {ex:{prompt:'Translate with لَمْ: <b>He did not open the door.</b>',steps:[`${ar('لَمْ يَفْتَحْ','sm')}`,`${ar('لَمْ يَفْتَحِ الْبابَ','sm')}`]},yt:{...G.sent(),gen:G.sent}}],
+    mis:[{en:'He did not write.',tokens:['لَمْ','كَتَبَ'],bad:1,right:'يَكْتُبْ',why:`${ar('لَمْ','sm')} never takes the past form. It takes the present, in the jussive.`},
+         {en:'He did not write.',tokens:['لَمْ','يَكْتُبُ'],bad:1,right:'يَكْتُبْ',why:`After ${ar('لَمْ','sm')} the ḍamma becomes a sukūn.`}],
+    cloze:{parts:[ar('لَمْ','sm'),' is a ',{a:'حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ'},'. The verb after it is ',{a:'مَجْزُومٌ'},', and in ',ar('يَكْتُبْ','sm'),' the sign is ',{a:'السُّكُونُ'},'.'],chips:['حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ','مَجْزُومٌ','السُّكُونُ','مَرْفُوعٌ','الْفَتْحَةُ']},
+    mc:[{type:'mc',prompt:'Which means <b>we did not hear</b>?',answer:'لَمْ نَسْمَعْ',options:['لَمْ نَسْمَعْ','لَمْ سَمِعْنا','لَمْ نَسْمَعُ','لا سَمِعْنا'],explain:'لَمْ + jussive.',cat:'sukun'},
+        {type:'mc',arOpts:false,prompt:`${ar('لَمْ يَذْهَبْ','sm')} refers to …`,answer:'the past',options:['the past','the present','the future'],explain:'The form is present; the meaning is past (قَلْبٌ).',cat:'sukun'}]},
+   {objective:'Form the jussive of the five verbs and the feminine plural.',title:'لَمْ يَكْتُبُوا',
+    exitText:'Translate with لَمْ, full vowels: <b>They (m.) did not go to the office.</b>',
+    exitA:{type:'type',prompt:'Translate with لَمْ, full vowels: <b>They (m.) did not go to the office.</b>',answers:['لَمْ يَذْهَبُوا إِلَى الْمَكْتَبِ','هُمْ لَمْ يَذْهَبُوا إِلَى الْمَكْتَبِ'],explain:ar('لَمْ يَذْهَبُوا إِلَى الْمَكْتَبِ','sm')+ir(V.VERBS[1],'hum'),cat:'hadhf'},
+    exitB:{type:'type',prompt:'Second chance. Translate with لَمْ: <b>You (f. sing.) did not drink.</b>',answers:['لَمْ تَشْرَبِي','أَنْتِ لَمْ تَشْرَبِي'],explain:ar('لَمْ تَشْرَبِي','sm')+ir(V.VERBS[7],'anti'),cat:'hadhf'},
+    lead:`The five verbs end in ${ar('ـانِ، ـونَ، ـِينَ','sm')}. In the jussive they <b>drop the nūn</b>: ${ar('يَكْتُبُونَ','sm')} → ${ar('لَمْ يَكْتُبُوا','sm')}, ${ar('تَكْتُبِينَ','sm')} → ${ar('لَمْ تَكْتُبِي','sm')}, ${ar('يَكْتُبانِ','sm')} → ${ar('لَمْ يَكْتُبا','sm')}. The feminine plural ${ar('يَكْتُبْنَ','sm')} does not change.`,
+    table:host=>{const v=V.VERBS[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Present'),h('th',{},'لَمْ + jussive')));[...K5,'hunna'].forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},V.pres(v,k)),h('td',{class:'ar sm'},lam(v,k)))));host.append(t)},
+    notes:[`<b>The alif after the wāw.</b> ${ar('يَكْتُبُوا','sm')} is written with an alif that is not pronounced, ${ar('الْأَلِفُ الْفارِقَةُ','sm')}, exactly as in the past ${ar('كَتَبُوا','sm')}.`,
+           `<b>Why does ${ar('يَكْتُبْنَ','sm')} not change?</b> With ${ar('نُونُ النِّسْوَةِ','sm')} the verb is ${ar('مَبْنِيٌّ','sm')} (fixed). Its jussive is "in the place of" jazm: ${ar('فِي مَحَلِّ جَزْمٍ','sm')}.`,
+           `<b>Remember the rule, not the table:</b> ḍamma → sukūn; nūn → gone; ـنَ of the feminine plural → stays.`],
+    steps:['Write the present: does it end in ـانِ، ـونَ or ـِينَ?','If so, drop the nūn (add alif after the plural wāw).','If it ends in ـْنَ (feminine plural), leave it.'],
+    pairs:[{ex:{prompt:'Translate with لَمْ: <b>You (m. pl.) did not understand.</b>',steps:[`${ar('تَفْهَمُونَ','sm')}`,`${ar('تَفْهَمُوا','sm')}`,`Answer: ${ar('لَمْ تَفْهَمُوا','sm')}`]},yt:{...G.five(),gen:G.five}},
+           {ex:{prompt:`Rewrite with لَمْ: ${ar('ما خَرَجْنَ','sm')}`,steps:[`${ar('يَخْرُجْنَ','sm')} (no change)`,`Answer: ${ar('لَمْ يَخْرُجْنَ','sm')}`]},yt:{...G.conv(),gen:G.conv}}],
+    mis:[{en:'They did not study.',tokens:['لَمْ','يَدْرُسُونَ'],bad:1,right:'يَدْرُسُوا',why:'The nūn of the five verbs drops in the jussive; add the alif after the wāw.'},
+         {en:'They (f.) did not study.',tokens:['لَمْ','يَدْرُسْ'],bad:1,right:'يَدْرُسْنَ',why:'The feminine plural keeps ـْنَ; it is مَبْنِيٌّ.'}],
+    cloze:{parts:['In ',ar('لَمْ يَكْتُبُوا','sm'),' the sign of jazm is ',{a:'حَذْفُ النُّونِ'},', because ',ar('يَكْتُبُونَ','sm'),' is one of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},'. The unpronounced alif is ',{a:'الْأَلِفُ الْفارِقَةُ'},'.'],chips:['حَذْفُ النُّونِ','الْأَفْعالُ الْخَمْسَةُ','الْأَلِفُ الْفارِقَةُ','السُّكُونُ','الْأَسْماءُ الْخَمْسَةُ']},
+    mc:[{type:'mc',prompt:'Which is <b>you two did not write</b>?',answer:'لَمْ تَكْتُبا',options:['لَمْ تَكْتُبا','لَمْ تَكْتُبانِ','لَمْ تَكْتُبْ','لَمْ تَكْتُبُوا'],explain:'تَكْتُبانِ → تَكْتُبا.',cat:'hadhf'},
+        {type:'mc',prompt:'Which present form is one of الْأَفْعالُ الْخَمْسَةُ?',answer:'تَدْرُسِينَ',options:['تَدْرُسِينَ','تَدْرُسُ','نَدْرُسُ','يَدْرُسْنَ'],explain:'ـِينَ: one of the five.',cat:'hadhf'}]}],
+  practice:{
+    green:[['G1',G.sign],['G2',G.pickf],['G3',G.one]],
+    yellow:[['Y1',G.five],['Y2',G.conv],['Y3',G.one]],
+    red:[['R1',G.sent],['R2',G.conv],['R3',G.five]],
+    ext:{easy:[G.sign,G.pickf],medium:[G.one,G.five],hard:[G.conv,G.sent]},
+    extDesc:'Easy: recognise the sign. Medium: every person. Hard: from ما to لَمْ, and before الـ.'},
+  deck:[{id:'g:لَمْ',front:'لَمْ يَكْتُبْ',back:'he did not write',extra:'لَمْ + jussive (sukūn)'},{id:'g:لَمْ5',front:'لَمْ يَكْتُبُوا',back:'they did not write',extra:'حَذْفُ النُّونِ + الْأَلِفُ الْفارِقَةُ'},
+        {id:'w:بَعْدُ',front:'لَمْ … بَعْدُ',back:'not yet',extra:'لَمْ يَرْجِعْ بَعْدُ'},{id:'w:قَطُّ',front:'ما … قَطُّ',back:'never (past)',extra:'ما رَأَيْتُهُ قَطُّ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

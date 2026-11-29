@@ -84,6 +84,16 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];VB.pick=pick;
 VB.enVerb=(v,third,tense,cont)=>tense==='past'?v.en[2]:cont?(third?'is ':'are ')+v.en[3]:(third?v.en[1]:v.en[0]);
 
 // joining vowel: a final sukūn before الـ takes a vowel (ـتْ → ـتِ, ـمْ → ـمُ, مِنْ → مِنَ)
-VB.wasl=s=>s.normalize('NFC').replace(/(^|\s)(\S+?)ْ(?=\s+ال)/g,(m,sp,w)=>sp+w+(/م$/.test(w)?'ُ':w==='مِن'?'َ':'ِ'));
+VB.wasl=s=>s.normalize('NFC').replace(/(^|\s)(\S+?)ْ(?=\s+ال)/g,(m,sp,w)=>sp+w+(/(هُ|هِ|كُ|تُ)م$/.test(w)?'ُ':w==='مِن'?'َ':'ِ'));   // the plural mīm (هُمْ، كُمْ، تُمْ) takes damma; a jussive or لَمْ takes kasra
+// moods (sound verbs): المَجْزُومُ and المَنْصُوبُ, from the indicative ending
+const JUSS_END={'ُ':'ْ','ِينَ':'ِي','انِ':'ا','ُونَ':'ُوا','ْنَ':'ْنَ'},SUBJ_END={'ُ':'َ','ِينَ':'ِي','انِ':'ا','ُونَ':'ُوا','ْنَ':'ْنَ'};
+VB.juss=(v,k)=>{const [a,b,c]=v.r;return fix(PRE[k]+a+'ْ'+b+v.iv+c+JUSS_END[PRES_END[k]])};
+VB.subj=(v,k)=>{const [a,b,c]=v.r;return fix(PRE[k]+a+'ْ'+b+v.iv+c+SUBJ_END[PRES_END[k]])};
+// the sign of the mood: which ending it lost or changed
+VB.moodSign=(k,mood)=>{const e=PRES_END[k];if(e==='ْنَ')return 'nun';if(e==='ُ')return mood==='j'?'sukun':'fatha';return 'hadhf'};
+// the imperative: from the jussive, drop the prefix; hamzat al-waṣl takes ḍamma when the middle vowel is ḍamma, otherwise kasra
+const IMP_END={anta:'ْ',anti:'ِي',antuma:'ا',antum:'ُوا',antunna:'ْنَ'};
+VB.imp=(v,k)=>{const [a,b,c]=v.r;return fix((v.iv==='ُ'?'اُ':'اِ')+a+'ْ'+b+v.iv+c+IMP_END[k])};
+VB.impPlain=(v,k)=>VB.imp(v,k).replace(/^ا[ُِ]/,'ا');   // the same, without the vowel on the alif
 window.VB=VB;
 })();

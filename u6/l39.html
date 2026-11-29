@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 39 · Negation: لا and ما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const K=['ana','nahnu','anta','anti','huwa','hiya','hum','antum'];
+const third=k=>k==='huwa'||k==='hiya';
+const enNeg=(v,k,t)=>`${cap(V.P[k].en)} ${t==='past'?'did not':third(k)?'does not':'do not'} ${v.en[0]}`;
+const neg=(v,k,t)=>t==='past'?fix('ما '+V.past(v,k)):fix('لا '+V.pres(v,k));
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const IRL=JW.irab('لا','حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const IRM=JW.irab('ما','حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const expl=(v,k,t)=>t==='past'?`${ar(neg(v,k,t),'sm')}: ${ar('ما','sm')} + the past.`+IRM+JW.irab(V.past(v,k),'madi',{k}):`${ar(neg(v,k,t),'sm')}: ${ar('لا','sm')} + the present, which stays ${ar('مَرْفُوعٌ','sm')}.`+IRL+JW.irab(V.pres(v,k),'mudari',{k});
+const TIMEP=[['أَمْسِ','yesterday']],TIMEN=[['الْآنَ','now'],['الْيَوْمَ','today']];
+const G={
+  pres(){const v=pick(V.VERBS),k=pick(K);return{type:'type',prompt:`Translate: <b>${enNeg(v,k,'pres')}.</b>`,answers:ans(neg(v,k,'pres'),k),hint:`${ar('لا','sm')} + present.`,explain:expl(v,k,'pres'),cat:'la'}},
+  past(){const v=pick(V.VERBS),k=pick(K);return{type:'type',prompt:`Translate: <b>${enNeg(v,k,'past')}.</b>`,answers:ans(neg(v,k,'past'),k),hint:`${ar('ما','sm')} + past.`,explain:expl(v,k,'past'),cat:'ma'}},
+  conv(){const v=pick(V.VERBS),k=pick(K),t=pick(['past','pres']);const pos=t==='past'?V.past(v,k):V.pres(v,k);return{type:'type',prompt:`Make negative: ${ar(pos,'sm')}`,answers:[neg(v,k,t)],explain:expl(v,k,t),cat:t==='past'?'ma':'la'}},
+  sent(){const v=pick(V.VERBS.filter(x=>V.comp(x))),k=pick(K),t=pick(['past','pres']);const c=V.comp(v);const tm=pick(t==='past'?TIMEP:TIMEN);const f=neg(v,k,t);
+    const a=[fix(f+' '+c[0]+' '+tm[0]),fix(tm[0]+' '+f+' '+c[0])];return{type:'type',prompt:`Translate: <b>${enNeg(v,k,t)} ${c[1]} ${tm[1]}.</b>`,answers:[...a,...a.map(x=>fix(V.P[k].ar+' '+x))],hint:'Particle + verb, then the rest; the time word at the end or the start.',explain:expl(v,k,t),cat:t==='past'?'ma':'la'}},
+  which(){const v=pick(V.VERBS),k=pick(['huwa','hiya','nahnu','hum']),t=pick(['past','pres']);const right=neg(v,k,t);
+    const wrong=t==='past'?[fix('لا '+V.past(v,k)),fix('ما '+V.pres(v,k)),fix('لَيْسَ '+V.past(v,k))]:[fix('ما '+V.past(v,k)),fix('لا '+V.past(v,k)),fix('لَيْسَ '+V.pres(v,k))];
+    return{type:'mc',prompt:`Which means <b>${enNeg(v,k,t)}</b>?`,answer:right,options:[right,...wrong],explain:expl(v,k,t),cat:t==='past'?'ma':'la'}},
+  tool(){const items=[['a nominal sentence (no verb)','لَيْسَ'],['a present verb','لا'],['a past verb','ما']];const it=pick(items);
+    return{type:'mc',prompt:`Which word negates <b>${it[0]}</b>?`,answer:it[1],options:['لَيْسَ','لا','ما'],explain:`${ar('لَيْسَ','sm')}: nominal sentence · ${ar('لا','sm')}: present · ${ar('ما','sm')}: past.`,cat:'la'}}
+};
+
+JW.build({
+  id:'U6L39',unit:6,n:39,title:'النَّفْيُ: negation with لا and ما',short:'Negation: لا and ما',
+  prev:{href:'../u5/l38.html',title:'Lesson 38 · Unit 5 review and test'},next:{href:'l40.html',title:'Lesson 40 · لَمْ and the jussive'},
+  cats:{la:'لا النّافِيَةُ (present)',ma:'ما النّافِيَةُ (past)'},
+  donowLead:'Five minutes, four questions: from Lesson 38, Lesson 35 (four lessons back), Lesson 25 (fourteen back) and Lesson 14.',
+  donow:[
+   {label:'Q1 · Lesson 38',q:{type:'type',prompt:'Translate: <b>I will go to Egypt next year.</b>',answers:['سَأَذْهَبُ إِلَى مِصْرَ السَّنَةَ الْقادِمَةَ','سَوْفَ أَذْهَبُ إِلَى مِصْرَ السَّنَةَ الْقادِمَةَ','السَّنَةَ الْقادِمَةَ سَأَذْهَبُ إِلَى مِصْرَ'],explain:ar('سَأَذْهَبُ إِلَى مِصْرَ السَّنَةَ الْقادِمَةَ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 35',q:{type:'type',prompt:'Translate: <b>The street is longer than the road.</b>',answers:['الشّارِعُ أَطْوَلُ مِنَ الطَّرِيقِ'],explain:ar('الشّارِعُ أَطْوَلُ مِنَ الطَّرِيقِ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 25',q:{type:'type',prompt:'Translate: <b>two teachers (m.)</b>',answers:['مُعَلِّمانِ'],explain:ar('مُعَلِّمانِ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 14',q:{type:'type',prompt:'Translate: <b>You (m. pl.) write.</b>',answers:['تَكْتُبُونَ','أَنْتُمْ تَكْتُبُونَ'],explain:ar('تَكْتُبُونَ','sm'),cat:'other'}}],
+  why:`Unit 6 is about the particles that change a verb. The first two only negate: ${ar('لا','sm')} before the present, ${ar('ما','sm')} before the past. They change nothing in the verb, so they are the gentle start. In Lesson 8 you met ${ar('لَيْسَ','sm')} for sentences without a verb; now every sentence can be negative.`,
+  prereq:[`<b>1. Past and present, every person</b> (Lessons 11, 14).`,`<b>2. ${ar('لَيْسَ','sm')}</b> (Lesson 8): ${ar('لَيْسَ الْبَيْتُ كَبِيرًا','sm')}.`,`<b>3. ${ar('حَرْفٌ','sm')}</b> (Lesson 18): particles have no case of their own.`],
+  keywords:[
+   {ar:'النَّفْيُ',en:'Negation',def:'Making a sentence negative.',ex:'لا يَكْتُبُ'},
+   {ar:'حَرْفُ نَفْيٍ',en:'Particle of negation',def:'A particle that negates: لا، ما، لَمْ، لَنْ.',ex:'ما كَتَبَ'},
+   {ar:'لا النّافِيَةُ',en:'Negating lā',def:'لا before the present: "does not". The verb stays مَرْفُوعٌ.',ex:'لا يَفْهَمُ'},
+   {ar:'ما النّافِيَةُ',en:'Negating mā',def:'ما before the past: "did not".',ex:'ما فَهِمَ'},
+   {ar:'لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ',en:'Has no place in iʿrāb',def:'Said of particles: they are not مَرْفُوعٌ, مَنْصُوبٌ or مَجْرُورٌ.',ex:'لا، ما'}],
+  vocabLead:'Lesson words: time words for negative sentences.',
+  vocab:[{ar:'أَمْسِ',pl:null,en:'yesterday',root:'أ م س'},{ar:'الْآنَ',pl:null,en:'now',root:'أ و ن'},{ar:'الْيَوْمَ',pl:null,en:'today',root:'ي و م'},{ar:'أَبَدًا',pl:null,en:'never; not at all',root:'أ ب د'}],
+  wordlist:LEX[39],
+  explore:{lead:'Pick a verb and a person: positive and negative, present and past.',init(host,done){
+    let v=V.VERBS[0],k='huwa';const r1=h('div',{class:'nouns'}),r2=h('div',{class:'pgrid',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    V.VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    K.forEach(x=>{const b=h('button',{html:ar(V.P[x].ar,'sm')+'<span class="e">'+V.P[x].en+'</span>'});b._x=x;b.onclick=()=>{k=x;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===k));
+      out.innerHTML=`<div>present: <span class="ar">${V.pres(v,k)}</span> → <span class="ar">${neg(v,k,'pres')}</span> <span class="muted">(${enNeg(v,k,'pres')})</span></div><div>past: <span class="ar">${V.past(v,k)}</span> → <span class="ar">${neg(v,k,'past')}</span> <span class="muted">(${enNeg(v,k,'past')})</span></div>`;done()}
+    draw()}},
+  los:[
+   {objective:'Negate the present with لا.',title:'لا + the present',
+    exitText:'Translate, with full vowels: <b>She does not drink coffee.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>She does not drink coffee.</b>',answers:['لا تَشْرَبُ الْقَهْوَةَ','لا تَشْرَبُ قَهْوَةً','هِيَ لا تَشْرَبُ الْقَهْوَةَ','هِيَ لا تَشْرَبُ قَهْوَةً'],explain:ar('لا تَشْرَبُ الْقَهْوَةَ','sm')+IRL+JW.irab('تَشْرَبُ','mudari',{k:'hiya'}),cat:'la'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>We do not understand the lesson.</b>',answers:['لا نَفْهَمُ الدَّرْسَ','نَحْنُ لا نَفْهَمُ الدَّرْسَ'],explain:ar('لا نَفْهَمُ الدَّرْسَ','sm'),cat:'la'},
+    lead:`Put ${ar('لا','sm')} in front of the present. The verb does not change: ${ar('يَكْتُبُ','sm')} → ${ar('لا يَكْتُبُ','sm')}.`,
+    table:host=>{const v=V.VERBS[6];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Present'),h('th',{},'Negative')));K.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},V.pres(v,k)),h('td',{class:'ar sm'},neg(v,k,'pres')))));host.append(t)},
+    notes:[`<b>Why "stays ${ar('مَرْفُوعٌ','sm')}"?</b> Some particles change the ending of the present (Lessons 40–43). ${ar('لا النّافِيَةُ','sm')} does not: ${ar('لا يَكْتُبُ','sm')}, with ḍamma.`,
+           `<b>Three negatives so far.</b> ${ar('لَيْسَ','sm')} for a sentence with no verb (${ar('لَيْسَ الْمُدِيرُ هُنا','sm')}), ${ar('لا','sm')} for the present, ${ar('ما','sm')} for the past.`,
+           `<b>${ar('أَبَدًا','sm')}</b> strengthens the negative: ${ar('لا أَشْرَبُ الْقَهْوَةَ أَبَدًا','sm')} "I never drink coffee".`],
+    steps:['Write the present for the person.','Put لا in front.','Nothing else changes.'],
+    pairs:[{ex:{prompt:'Translate: <b>They (m.) do not work.</b>',steps:[`${ar('يَعْمَلُونَ','sm')}`,`Answer: ${ar('لا يَعْمَلُونَ','sm')}`]},yt:{...G.pres(),gen:G.pres}},
+           {ex:{prompt:`Make negative: ${ar('تَدْرُسِينَ','sm')}`,steps:[`Answer: ${ar('لا تَدْرُسِينَ','sm')}`]},yt:{...G.conv(),gen:G.conv}}],
+    mis:[{en:'He does not write.',tokens:['ما','يَكْتُبُ'],bad:0,right:'لا',why:`In Modern Standard Arabic the present is normally negated with ${ar('لا','sm')}. (${ar('ما','sm')} + present exists, but it is less common; use ${ar('لا','sm')}.)`}],
+    cloze:{parts:['In ',ar('لا يَفْهَمُ','sm'),', ',ar('لا','sm'),' is a ',{a:'حَرْفُ نَفْيٍ'},' and ',ar('يَفْهَمُ','sm'),' stays ',{a:'مَرْفُوعٌ'},'. A particle has ',{a:'لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ'},'.'],chips:['حَرْفُ نَفْيٍ','مَرْفُوعٌ','لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ','مَجْزُومٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>I do not know</b>?',answer:'لا أَعْرِفُ',options:['لا أَعْرِفُ','ما أَعْرِفُ','لَسْتُ أَعْرِفُ','لا عَرَفْتُ'],explain:'لا + present.',cat:'la'},
+        {type:'mc',prompt:`${ar('لَيْسَ الْبَيْتُ كَبِيرًا','sm')} uses لَيْسَ because …`,arOpts:false,answer:'the sentence has no verb',options:['the sentence has no verb','the verb is past','the verb is present'],explain:'لَيْسَ negates a nominal sentence.',cat:'la'}]},
+   {objective:'Negate the past with ما.',title:'ما + the past',
+    exitText:'Translate, with full vowels: <b>We did not go to the office yesterday.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>We did not go to the office yesterday.</b>',answers:['ما ذَهَبْنا إِلَى الْمَكْتَبِ أَمْسِ','أَمْسِ ما ذَهَبْنا إِلَى الْمَكْتَبِ','نَحْنُ ما ذَهَبْنا إِلَى الْمَكْتَبِ أَمْسِ'],explain:ar('ما ذَهَبْنا إِلَى الْمَكْتَبِ أَمْسِ','sm')+IRM+JW.irab('ذَهَبْنا','madi',{k:'nahnu'})+JW.irab('أَمْسِ','ظَرْفُ زَمانٍ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ'),cat:'ma'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>He did not open the door.</b>',answers:['ما فَتَحَ الْبابَ','هُوَ ما فَتَحَ الْبابَ'],explain:ar('ما فَتَحَ الْبابَ','sm'),cat:'ma'},
+    lead:`Put ${ar('ما','sm')} in front of the past: ${ar('كَتَبَ','sm')} → ${ar('ما كَتَبَ','sm')} "he did not write". Again the verb does not change.`,
+    table:host=>{const v=V.VERBS[1];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Past'),h('th',{},'Negative')));K.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},V.past(v,k)),h('td',{class:'ar sm'},neg(v,k,'past')))));host.append(t)},
+    notes:[`<b>${ar('أَمْسِ','sm')}</b> "yesterday" always ends in kasra: it is ${ar('مَبْنِيٌّ','sm')} (fixed), like a particle.`,
+           `<b>Not ${ar('لا','sm')} + past.</b> ${ar('لا','sm')} before a past verb makes a wish or prayer: ${ar('لا سَمَحَ اللّٰهُ','sm')} "God forbid". For a plain "did not", use ${ar('ما','sm')}.`,
+           `<b>Coming next:</b> ${ar('لَمْ يَكْتُبْ','sm')}, the most formal way to say "he did not write" (Lesson 40).`],
+    steps:['Write the past for the person.','Put ما in front.','Nothing else changes.'],
+    pairs:[{ex:{prompt:'Translate: <b>I did not understand.</b>',steps:[`${ar('فَهِمْتُ','sm')}`,`Answer: ${ar('ما فَهِمْتُ','sm')}`]},yt:{...G.past(),gen:G.past}},
+           {ex:{prompt:'Translate: <b>She did not go home yesterday.</b>',steps:[`${ar('ما ذَهَبَتْ','sm')}`,`${ar('إِلَى الْبَيْتِ','sm')} · ${ar('أَمْسِ','sm')}`,`Answer: ${ar('ما ذَهَبَتْ إِلَى الْبَيْتِ أَمْسِ','sm')}`]},yt:{...G.sent(),gen:G.sent}}],
+    mis:[{en:'He did not go.',tokens:['لا','ذَهَبَ'],bad:0,right:'ما',why:`${ar('لا','sm')} + past is a wish. "Did not" is ${ar('ما','sm')} + past.`}],
+    cloze:{parts:[ar('ما','sm'),' + ',{a:'الْماضِي'},' = "did not". ',ar('لا','sm'),' + ',{a:'الْمُضارِعُ'},' = "does not". A sentence with no verb: ',{a:'لَيْسَ'},'.'],chips:['الْماضِي','الْمُضارِعُ','لَيْسَ','سَوْفَ']},
+    mc:[{type:'mc',prompt:'Which means <b>they (m.) did not return</b>?',answer:'ما رَجَعُوا',options:['ما رَجَعُوا','لا رَجَعُوا','ما يَرْجِعُونَ','لَيْسُوا رَجَعُوا'],explain:'ما + past.',cat:'ma'},
+        {type:'mc',prompt:`In ${ar('ما فَهِمْتُ','sm')}, ${ar('ما','sm')} is …`,answer:'حَرْفُ نَفْيٍ',options:['حَرْفُ نَفْيٍ','اسْمُ اسْتِفْهامٍ','حَرْفُ اسْتِقْبالٍ'],explain:'Here ما negates. (In ما هٰذا؟ it asks.)',cat:'ma'}]}],
+  practice:{
+    green:[['G1',G.tool],['G2',G.which],['G3',G.conv]],
+    yellow:[['Y1',G.pres],['Y2',G.past],['Y3',G.conv]],
+    red:[['R1',G.sent],['R2',G.sent],['R3',G.which]],
+    ext:{easy:[G.tool,G.which],medium:[G.pres,G.past,G.conv],hard:[G.sent]},
+    extDesc:'Easy: choose the particle. Medium: every person, both tenses. Hard: full sentences with time words.'},
+  deck:[{id:'w:أَمْسِ',front:'أَمْسِ',back:'yesterday',extra:'مَبْنِيٌّ عَلَى الْكَسْرِ'},{id:'w:أَبَدًا',front:'أَبَدًا',back:'never; not at all',extra:'لا أَشْرَبُ الْقَهْوَةَ أَبَدًا'},
+        {id:'g:لا',front:'لا يَكْتُبُ',back:'he does not write',extra:'لا + present'},{id:'g:ما',front:'ما كَتَبَ',back:'he did not write',extra:'ما + past'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
