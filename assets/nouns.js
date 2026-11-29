@@ -52,7 +52,7 @@ NB.form=(n,num,c,st)=>{let w;
   if(num==='s'){w=st==='ind'?tanA(n.st,c):n.st+END.def[c]}
   else if(num==='d'){const b=n.st.replace(/ة$/,'ت');w=b+(c==='raf'?(st==='con'?'ا':'انِ'):(st==='con'?'َيْ':'َيْنِ'))}
   else if(n.t==='sm'){w=n.st+(c==='raf'?(st==='con'?'ُو':'ُونَ'):(st==='con'?'ِي':'ِينَ'))}
-  else if(n.t==='sf'){const b=n.st.replace(/ة$/,'');w=b+'ات'+(st==='ind'?(c==='raf'?'ٌ':'ٍ'):(c==='raf'?'ُ':'ِ'))}
+  else if(n.t==='sf'){const b=n.st.replace(/َ?ة$/,'');w=b+'ات'+(st==='ind'?(c==='raf'?'ٌ':'ٍ'):(c==='raf'?'ُ':'ِ'))}
   else{w=n.f+(n.dip&&st==='ind'?END.dip[c]:st==='ind'?(c==='nasb'?'ًا':END.ind[c]):END.def[c])}
   w=nfc(w);return st==='def'?NB.al(w):w};
 NB.pl=(n,c='raf',st='ind')=>NB.form(n,'p',c,st);
@@ -63,5 +63,22 @@ NB.numKey=(n,num)=>num==='d'?'d':num==='p'?(n.t==='sm'?'pm':n.t==='sf'?'pf':n.di
 NB.FIVE={'أَب':{en:'father'},'أَخ':{en:'brother'}};
 NB.five=(base,c,pron)=>nfc(base+{raf:'ُو',nasb:'ا',jarr:'ِي'}[c]+(c==='jarr'?pron.replace(/^هُ/,'هِ'):pron));
 NB.PRON=[['ـهُ','هُ','his'],['ـها','ها','her'],['ـكَ','كَ','your (m.)'],['ـكِ','كِ','your (f.)'],['ـنا','نا','our'],['ـهُمْ','هُمْ','their'],['ـكُمْ','كُمْ','your (pl.)']];
+
+// adjectives: m, f, masc. human plural (sound 'sm' or broken stem), dip: broken plural is a diptote, en
+NB.ADJ=[
+ {m:'كَبِيرٌ',f:'كَبِيرَةٌ',mp:'كِبار',en:'big'},{m:'صَغِيرٌ',f:'صَغِيرَةٌ',mp:'صِغار',en:'small'},{m:'جَدِيدٌ',f:'جَدِيدَةٌ',mp:'جُدُد',en:'new'},
+ {m:'طَوِيلٌ',f:'طَوِيلَةٌ',mp:'طِوال',en:'tall; long'},{m:'سَعِيدٌ',f:'سَعِيدَةٌ',mp:'سُعَداء',dip:1,en:'happy'},
+ {m:'مَشْهُورٌ',f:'مَشْهُورَةٌ',mp:'sm',en:'famous'},{m:'مَشْغُولٌ',f:'مَشْغُولَةٌ',mp:'sm',en:'busy'},{m:'مُجْتَهِدٌ',f:'مُجْتَهِدَةٌ',mp:'sm',en:'hard-working'},
+ {m:'قَدِيمٌ',f:'قَدِيمَةٌ',mp:null,en:'old'},{m:'جَمِيلٌ',f:'جَمِيلَةٌ',mp:null,en:'beautiful'},{m:'واسِعٌ',f:'واسِعَةٌ',mp:null,en:'wide; spacious'}];
+NB.adjBy=m=>NB.ADJ.find(a=>a.m===m);
+// form of adjective a describing noun n in number num ('s','d','p'), case c, state st ('ind'|'def')
+NB.adj=(a,n,num,c,st)=>{const g=n.g;let w;
+  const sgN={st:(g==='f'?a.f:a.m).normalize('NFC').replace(/ٌ$/,''),t:g==='f'?'sf':'sm',g,h:1};
+  if(num==='s'||(num==='p'&&!n.h))w=NB.form(num==='s'?sgN:{...sgN,st:a.f.normalize('NFC').replace(/ٌ$/,'')},'s',c,st);
+  else if(num==='d')w=NB.form(sgN,'d',c,st);
+  else if(g==='f')w=NB.form({st:a.f.normalize('NFC').replace(/ٌ$/,''),t:'sf'},'p',c,st);
+  else if(a.mp==='sm')w=NB.form({st:a.m.normalize('NFC').replace(/ٌ$/,''),t:'sm'},'p',c,st);
+  else w=NB.form({t:'b',f:a.mp,dip:a.dip},'p',c,st);
+  return w};
 window.NB=NB;
 })();

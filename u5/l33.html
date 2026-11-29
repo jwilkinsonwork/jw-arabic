@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 5 Lesson 33 · Adjectives (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));
+const THINGS=NB.NOUNS.filter(n=>!n.h),PEOPLE=NB.NOUNS.filter(n=>n.h&&(n.t==='sm'||n.t==='sf'||n.s==='طالِبٌ'||n.s==='رَجُلٌ'));
+const ADJT=NB.ADJ.filter(a=>['كَبِيرٌ','صَغِيرٌ','جَدِيدٌ','قَدِيمٌ','جَمِيلٌ','واسِعٌ','طَوِيلٌ'].includes(a.m));
+const ADJP=NB.ADJ.filter(a=>a.mp&&!['كَبِيرٌ','صَغِيرٌ'].includes(a.m));
+// which adjectives make sense with which thing
+const OK={'كِتابٌ':'جَدِيدٌ قَدِيمٌ كَبِيرٌ صَغِيرٌ جَمِيلٌ','قَلَمٌ':'جَدِيدٌ قَدِيمٌ','دَرْسٌ':'جَدِيدٌ طَوِيلٌ','بَيْتٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ قَدِيمٌ جَمِيلٌ واسِعٌ','بابٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ قَدِيمٌ',
+ 'مَدِينَةٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ قَدِيمٌ جَمِيلٌ','غُرْفَةٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ واسِعٌ جَمِيلٌ','مَكْتَبٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ واسِعٌ','مَدْرَسَةٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ قَدِيمٌ','رِسالَةٌ':'طَوِيلٌ جَدِيدٌ',
+ 'شارِعٌ':'طَوِيلٌ واسِعٌ جَمِيلٌ قَدِيمٌ','سَيّارَةٌ':'جَدِيدٌ قَدِيمٌ كَبِيرٌ صَغِيرٌ جَمِيلٌ','طاوِلَةٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ قَدِيمٌ','مَكْتَبَةٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ قَدِيمٌ','شَرِكَةٌ':'كَبِيرٌ صَغِيرٌ جَدِيدٌ','جامِعَةٌ':'كَبِيرٌ جَدِيدٌ قَدِيمٌ','ساعَةٌ':'طَوِيلٌ'};
+const adjFor=n=>n.h?pick(ADJP):pick(NB.ADJ.filter(a=>(OK[n.s]||'').split(' ').includes(a.m)));
+const PHYS=['بَيْتٌ','بابٌ','مَدِينَةٌ','غُرْفَةٌ','مَكْتَبٌ','مَدْرَسَةٌ','شارِعٌ','سَيّارَةٌ','طاوِلَةٌ','مَكْتَبَةٌ','جامِعَةٌ','كِتابٌ','قَلَمٌ'];
+const phrase=(n,a,num,c,st)=>`${NB.form(n,num,c,st)} ${NB.adj(a,n,num,c,st)}`.normalize('NFC');
+const enP=(n,a,num,st)=>`${st==='def'?'the ':num==='s'?(/^[aeiou]/.test(a.en)?'an ':'a '):''}${a.m==='طَوِيلٌ'&&!n.h?'long':a.en.split(';')[0]} ${num==='d'?'two ':''}${num==='s'?n.en[0]:n.en[1]}`.replace(/ \(f\.\)/,'').replace(/^(the |an? )?(.+?) two /,'$1two $2 ')+(n.en[0].includes('(f.)')?' (f.)':'');
+const naat=(w,c,o={})=>JW.irab(w,'naat',{cas:c,...o});
+const G={
+  thingsPl(){const n=pick(THINGS),a=adjFor(n),st=pick(['ind','def']);const s=phrase(n,a,'p','raf',st);
+    return{type:'type',prompt:`Translate: <b>${enP(n,a,'p',st)}</b>`,answers:[s],hint:'A plural of things takes a feminine singular adjective.',explain:`${ar(s,'sm')}: ${n.en[1]} are things (${ar('غَيْرُ عاقِلٍ','sm')}), so the adjective is feminine singular.`,cat:'agree'}},
+  peoplePl(){const n=pick(PEOPLE.filter(x=>x.g==='m'||x.t==='sf')),a=pick(ADJP),st=pick(['ind','def']);const s=phrase(n,a,'p','raf',st);
+    return{type:'type',prompt:`Translate: <b>${enP(n,a,'p',st)}</b>`,answers:[s],hint:n.g==='m'?`People: the adjective is plural too: ${ar(NB.adj(a,n,'p','raf','ind'),'sm')}.`:'Women: a feminine plural adjective, ـاتٌ.',explain:`${ar(s,'sm')}.`+naat(NB.adj(a,n,'p','raf',st),'raf',{num:a.mp==='sm'&&n.g==='m'?'pm':''}),cat:'agree'}},
+  mc(){const n=pick([...THINGS,...PEOPLE]),a=adjFor(n);const right=phrase(n,a,'p','raf','def');
+    const wrong=[NB.form(n,'p','raf','def')+' '+(n.h?NB.adj(a,{...n,h:0},'p','raf','def'):NB.adj(a,{...n,h:1,g:'m'},'p','raf','def')),NB.form(n,'p','raf','def')+' '+NB.adj(a,n,'s','raf','ind'),NB.form(n,'p','raf','def')+' '+NB.adj(a,{...n,g:n.g==='m'?'f':'m'},'s','raf','def')].map(x=>x.normalize('NFC'));
+    return{type:'mc',prompt:`Which means <b>${enP(n,a,'p','def')}</b>?`,answer:right,options:[...new Set([right,...wrong])],explain:`${ar(right,'sm')}.`,cat:'agree'}},
+  caseAdj(){const n=pick([...THINGS.filter(x=>!x.dip&&PHYS.includes(x.s)),...PEOPLE]),a=adjFor(n),num=pick(['s','s','p','d']);const ctx=pick(n.h?[['مَعَ','with','jarr'],['رَأَيْتُ','I saw','nasb'],['مِنْ','from','jarr']]:['بَيْتٌ','مَدِينَةٌ','غُرْفَةٌ','مَكْتَبٌ','مَدْرَسَةٌ','شارِعٌ','سَيّارَةٌ','مَكْتَبَةٌ','جامِعَةٌ'].includes(n.s)?[['فِي','in','jarr'],['رَأَيْتُ','I saw','nasb'],['مِنْ','from','jarr']]:[['رَأَيْتُ','I saw','nasb'],['عَلَى','on','jarr']]);
+    const ph=phrase(n,a,num,ctx[2],'def');const s=fix(`${ctx[0]} ${ph}`);
+    return{type:'type',prompt:`Translate: <b>${ctx[1]} ${enP(n,a,num,'def')}</b>`,answers:[s],hint:`The adjective takes the same case as its noun: ${ctx[2]==='jarr'?ar('مَجْرُورٌ','sm'):ar('مَنْصُوبٌ','sm')}.`,explain:`${ar(s,'sm')}.`+naat(NB.adj(a,n,num,ctx[2],'def'),ctx[2],{num:num==='d'?'d':num==='p'&&n.h&&n.g==='m'&&a.mp==='sm'?'pm':num==='p'&&n.h&&n.g==='f'?'pf':''}),cat:'case'}},
+  four(){const n=pick(PEOPLE),a=pick(ADJP);const num=pick(['s','d','p']),c=pick(['raf','nasb','jarr']),st=pick(['ind','def']);const w=NB.adj(a,n,num,c,st);
+    const q=pick(['gender','number','case','def']);const ans={gender:n.g==='m'?'مُذَكَّرٌ':'مُؤَنَّثٌ',number:{s:'مُفْرَدٌ',d:'مُثَنًّى',p:'جَمْعٌ'}[num],case:{raf:'مَرْفُوعٌ',nasb:'مَنْصُوبٌ',jarr:'مَجْرُورٌ'}[c],def:st==='def'?'مَعْرِفَةٌ':'نَكِرَةٌ'}[q];
+    const opts={gender:['مُذَكَّرٌ','مُؤَنَّثٌ','مُثَنًّى'],number:['مُفْرَدٌ','مُثَنًّى','جَمْعٌ'],case:['مَرْفُوعٌ','مَنْصُوبٌ','مَجْرُورٌ'],def:['مَعْرِفَةٌ','نَكِرَةٌ','مُفْرَدٌ']}[q];
+    return{type:'mc',prompt:`In ${ar(phrase(n,a,num,c,st),'sm')}, the ${ar('نَعْتٌ','sm')} ${ar(w,'sm')} is … (${{gender:'gender',number:'number',case:'case',def:'definiteness'}[q]})`,answer:ans,options:opts,explain:`The ${ar('نَعْتٌ','sm')} copies its ${ar('مَنْعُوتٌ','sm')} in four things: case, definiteness, gender, number.`,cat:'agree'}}
+};
+
+JW.build({
+  id:'U5L33',unit:5,n:33,title:'النَّعْتُ: adjectives (2)',short:'Adjectives (2)',
+  prev:{href:'../u4/l32.html',title:'Lesson 32 · Unit 4 review and test'},next:{href:'l34.html',title:'Lesson 34 · Nationality and origin'},
+  cats:{agree:'الْمُطابَقَةُ (agreement)',case:'إِعْرابُ النَّعْتِ (case of the adjective)'},
+  donowLead:'Five minutes, four questions: from Lesson 32, Lesson 29 (four lessons back), Lesson 19 (fourteen back) and Lesson 8.',
+  donow:[
+   {label:'Q1 · Lesson 32',q:{type:'type',prompt:'Translate: <b>When is the meeting?</b>',answers:['مَتَى الِاجْتِماعُ؟'],explain:ar('مَتَى الِاجْتِماعُ؟','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 29',q:{type:'type',prompt:'Translate: <b>How many students (m.) are in the office?</b>',answers:['كَمْ طالِبًا فِي الْمَكْتَبِ؟'],explain:ar('كَمْ طالِبًا فِي الْمَكْتَبِ؟','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 19',q:{type:'type',prompt:'Translate: <b>The sun is big.</b>',answers:['الشَّمْسُ كَبِيرَةٌ'],explain:ar('الشَّمْسُ كَبِيرَةٌ','sm'),cat:'agree'}},
+   {label:'Q4 · Lesson 8',q:{type:'type',prompt:'Translate: <b>I am not a manager.</b>',answers:['لَسْتُ مُدِيرًا'],explain:ar('لَسْتُ مُدِيرًا','sm')+JW.irab('مُدِيرًا','khabarK',{of:'لَيْسَ'}),cat:'other'}}],
+  why:`In Lesson 6 the adjective matched a singular noun in gender and الـ. Now it must match plurals and duals, and their case. Arabic grammar calls the adjective ${ar('النَّعْتُ','sm')}: the first of the ${ar('التَّوابِعُ','sm')}, words that follow another word and copy its case.`,
+  prereq:[`<b>1. Adjective after noun</b> (Lesson 6): ${ar('الْبَيْتُ الْكَبِيرُ','sm')}.`,`<b>2. Plurals of things are feminine singular</b> (Lesson 21): ${ar('هٰذِهِ كُتُبٌ','sm')}.`,`<b>3. Sound plurals and the dual</b> (Lessons 20, 22).`],
+  keywords:[
+   {ar:'النَّعْتُ',en:'Adjective',def:'A word describing the noun before it.',ex:'الْجَدِيدُ'},
+   {ar:'الْمَنْعُوتُ',en:'Described noun',def:'The noun the adjective describes.',ex:'الْكِتابُ'},
+   {ar:'التّابِعُ',en:'Follower',def:'A word that takes the case of the word before it.',ex:'النَّعْتُ'},
+   {ar:'الْمَتْبُوعُ',en:'Followed word',def:'The word whose case the تابِعٌ copies.',ex:'الْمَنْعُوتُ'},
+   {ar:'التَّوابِعُ',en:'The followers',def:'Four kinds: النَّعْتُ، الْعَطْفُ، التَّوْكِيدُ، الْبَدَلُ (Unit 15).',ex:'النَّعْتُ'},
+   {ar:'النَّعْتُ الْحَقِيقِيُّ',en:'True adjective',def:'An adjective describing its own noun: it copies four of ten features.',ex:'الْمُدِيرُونَ الْجُدُدُ'}],
+  vocabLead:'Lesson words: adjectives for people.',
+  vocab:[{ar:'مَشْهُورٌ',pl:'مَشْهُورُونَ',en:'famous',root:'ش ه ر'},{ar:'مَشْغُولٌ',pl:'مَشْغُولُونَ',en:'busy',root:'ش غ ل'},{ar:'مُجْتَهِدٌ',pl:'مُجْتَهِدُونَ',en:'hard-working',root:'ج ه د'},{ar:'جُدُدٌ',pl:null,en:'new (plural, for people)',root:'ج د د'},{ar:'كِبارٌ',pl:null,en:'big; senior (plural, for people)',root:'ك ب ر'}],
+  wordlist:LEX[33],
+  explore:{lead:'Pick a noun, an adjective, a number and a case.',init(host,done){
+    let n=NB.by('مُهَنْدِسٌ'),a=NB.ADJ[2],num='p',c='raf';const N=[...PEOPLE,...THINGS.slice(0,8)];
+    const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),r3=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,r3,out);
+    N.forEach(x=>{const b=h('button',{html:ar(x.s,'sm')});b._x=x;b.onclick=()=>{n=x;if(n.h&&!a.mp)a=ADJP[0];draw()};r1.append(b)});
+    NB.ADJ.forEach(x=>{const b=h('button',{html:ar(x.m,'sm')});b._x=x;b.onclick=()=>{a=x;draw()};r2.append(b)});
+    [['s','one'],['d','two'],['p','plural'],['raf','مَرْفُوعٌ'],['nasb','مَنْصُوبٌ'],['jarr','مَجْرُورٌ']].forEach(([k,l])=>{const b=h('button',{html:/^[a-z]/.test(l)?l:ar(l,'sm')});b._x=k;b.onclick=()=>{if(['s','d','p'].includes(k))num=k;else c=k;draw()};r3.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===n));r2.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b._x===a);b.disabled=n.h&&num==='p'&&!b._x.mp});r3.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===num||b._x===c));
+      out.innerHTML=`<div class="ar xl">${phrase(n,a,num,c,'def')}</div><div class="ar">${phrase(n,a,num,c,'ind')}</div>`;done()}
+    draw()}},
+  los:[
+   {objective:'Use feminine singular adjectives with plurals of things.',title:'Plurals of things',
+    exitText:'Translate, with full vowels: <b>new books</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>new books</b>',answers:['كُتُبٌ جَدِيدَةٌ'],explain:ar('كُتُبٌ جَدِيدَةٌ','sm'),cat:'agree'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>the big cities</b>',answers:['الْمُدُنُ الْكَبِيرَةُ'],explain:ar('الْمُدُنُ الْكَبِيرَةُ','sm'),cat:'agree'},
+    lead:`A plural of things (${ar('جَمْعُ غَيْرِ الْعاقِلِ','sm')}) is treated as feminine singular, so its adjective is feminine singular: ${ar('كُتُبٌ جَدِيدَةٌ','sm')}, ${ar('السَّيّاراتُ الْجَدِيدَةُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Noun'),h('th',{},'"new …"'),h('th',{},'"the new …"')));const a=NB.adjBy('جَدِيدٌ');
+      ['كِتابٌ','سَيّارَةٌ','مَكْتَبٌ','مَدِينَةٌ'].map(NB.by).forEach(n=>{['s','p'].forEach(num=>t.append(h('tr',{},h('td',{},num==='s'?n.en[0]:n.en[1]),h('td',{class:'ar sm'},phrase(n,a,num,'raf','ind')),h('td',{class:'ar sm'},phrase(n,a,num,'raf','def')))))});host.append(t)},
+    notes:[`<b>Diptote plurals still take a tanwīn adjective.</b> ${ar('مَكاتِبُ جَدِيدَةٌ','sm')} "new offices": the noun has no tanwīn, but the adjective has its own.`],
+    steps:['Is the noun a plural of things? Then the adjective is feminine singular.','Copy الـ from the noun.','Copy the case.'],
+    pairs:[{ex:{prompt:'Translate: <b>the old houses</b>',steps:[`${ar('الْبُيُوتُ','sm')}: things.`,`${ar('قَدِيمٌ','sm')} → ${ar('الْقَدِيمَةُ','sm')}`,`Answer: ${ar('الْبُيُوتُ الْقَدِيمَةُ','sm')}`]},yt:{...G.thingsPl(),gen:G.thingsPl}},
+           {ex:{prompt:'Which means <b>the new cars</b>?',steps:['Things: feminine singular adjective with الـ.',`Answer: ${ar('السَّيّاراتُ الْجَدِيدَةُ','sm')}`]},yt:{...G.mc(),gen:G.mc}}],
+    mis:[{en:'new books',tokens:['كُتُبٌ','جُدُدٌ'],bad:1,right:'كُتُبٌ جَدِيدَةٌ',why:`Books are things: feminine singular ${ar('جَدِيدَةٌ','sm')}. ${ar('جُدُدٌ','sm')} is for people.`}],
+    cloze:{parts:['In ',ar('الْكُتُبُ الْجَدِيدَةُ','sm'),', ',ar('الْجَدِيدَةُ','sm'),' is the ',{a:'النَّعْتُ'},' and ',ar('الْكُتُبُ','sm'),' is the ',{a:'الْمَنْعُوتُ'},'.'],chips:['النَّعْتُ','الْمَنْعُوتُ','التّابِعُ','الْمَتْبُوعُ']},
+    mc:[{type:'mc',prompt:'Which means <b>small rooms</b>?',answer:'غُرَفٌ صَغِيرَةٌ',options:['غُرَفٌ صَغِيرَةٌ','غُرَفٌ صِغارٌ','غُرَفٌ صَغِيرٌ'],explain:'Things: feminine singular.',cat:'agree'},
+        {type:'mc',prompt:'Which means <b>the beautiful pictures</b>?',answer:'الصُّوَرُ الْجَمِيلَةُ',options:['الصُّوَرُ الْجَمِيلَةُ','الصُّوَرُ جَمِيلَةٌ','صُوَرٌ الْجَمِيلَةُ'],explain:'Both definite; feminine singular adjective.',cat:'agree'}]},
+   {objective:'Use plural adjectives with plurals of people.',title:'Plurals of people',
+    exitText:'Translate, with full vowels: <b>the new managers</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>the new managers</b> (men)',answers:['الْمُدِيرُونَ الْجُدُدُ'],explain:ar('الْمُدِيرُونَ الْجُدُدُ','sm')+naat('الْجُدُدُ','raf'),cat:'agree'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>busy engineers (f.)</b>',answers:['مُهَنْدِساتٌ مَشْغُولاتٌ'],explain:ar('مُهَنْدِساتٌ مَشْغُولاتٌ','sm'),cat:'agree'},
+    lead:`People keep full agreement: plural nouns take plural adjectives. Some adjectives have a sound plural (${ar('مَشْغُولُونَ','sm')}), others a broken one (${ar('جُدُدٌ، كِبارٌ، سُعَداءُ','sm')}); learn it with the adjective. Women take ${ar('ـاتٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Adjective'),h('th',{},'Men (pl.)'),h('th',{},'Women (pl.)')));
+      ADJP.forEach(a=>t.append(h('tr',{},h('td',{class:'ar sm'},a.m),h('td',{class:'ar sm'},NB.adj(a,NB.by('مُدِيرٌ'),'p','raf','ind')),h('td',{class:'ar sm'},NB.adj(a,NB.by('مُدِيرَةٌ'),'p','raf','ind')))));host.append(t)},
+    notes:[`<b>Dual.</b> The adjective takes the dual too: ${ar('الْمُهَنْدِسانِ الْجَدِيدانِ','sm')}, ${ar('سَيّارَتانِ جَدِيدَتانِ','sm')}. Duals are always in full agreement, people or things.`,
+           `<b>${ar('سُعَداءُ','sm')} takes no tanwīn</b> (pattern ${ar('فُعَلاءُ','sm')}): ${ar('طُلّابٌ سُعَداءُ','sm')}.`],
+    steps:['People? Use the adjective\'s plural.','Men: ـُونَ or the broken plural; women: ـاتٌ.','Copy الـ and case.'],
+    pairs:[{ex:{prompt:'Translate: <b>happy students</b> (men)',steps:[`${ar('طُلّابٌ','sm')}: people.`,`${ar('سَعِيدٌ','sm')} → ${ar('سُعَداءُ','sm')}`,`Answer: ${ar('طُلّابٌ سُعَداءُ','sm')}`]},yt:{...G.peoplePl(),gen:G.peoplePl}},
+           {ex:{prompt:'Which means <b>the famous engineers</b> (men)?',steps:['People: plural adjective.',`Answer: ${ar('الْمُهَنْدِسُونَ الْمَشْهُورُونَ','sm')}`]},yt:{...G.mc(),gen:G.mc}}],
+    mis:[{en:'the new engineers (men)',tokens:['الْمُهَنْدِسُونَ','الْجَدِيدَةُ'],bad:1,right:'الْمُهَنْدِسُونَ الْجُدُدُ',why:`People keep full agreement: ${ar('الْجُدُدُ','sm')}.`}],
+    cloze:{parts:['The adjective is a ',{a:'التّابِعُ'},'; its noun is the ',{a:'الْمَتْبُوعُ'},'. Adjectives belong to ',{a:'التَّوابِعُ'},'.'],chips:['التّابِعُ','الْمَتْبُوعُ','التَّوابِعُ','النَّعْتُ']},
+    mc:[{type:'mc',prompt:'Which means <b>two new cars</b>?',answer:'سَيّارَتانِ جَدِيدَتانِ',options:['سَيّارَتانِ جَدِيدَتانِ','سَيّارَتانِ جَدِيدَةٌ','سَيّارَتانِ جَدِيدانِ'],explain:'Duals: full agreement.',cat:'agree'},
+        {type:'mc',prompt:'Which means <b>hard-working students (f.)</b>?',answer:'طالِباتٌ مُجْتَهِداتٌ',options:['طالِباتٌ مُجْتَهِداتٌ','طالِباتٌ مُجْتَهِدَةٌ','طالِباتٌ مُجْتَهِدُونَ'],explain:'Women: ـاتٌ.',cat:'agree'}]},
+   {objective:'Make the adjective follow its noun\'s case.',title:'The adjective copies the case',
+    exitText:'Translate, with full vowels: <b>in the big house</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>in the big house</b>',answers:['فِي الْبَيْتِ الْكَبِيرِ'],explain:ar('فِي الْبَيْتِ الْكَبِيرِ','sm')+naat('الْكَبِيرِ','jarr'),cat:'case'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>I saw the new engineers</b> (men).',answers:['رَأَيْتُ الْمُهَنْدِسِينَ الْجُدُدَ'],explain:ar('رَأَيْتُ الْمُهَنْدِسِينَ الْجُدُدَ','sm')+naat('الْجُدُدَ','nasb'),cat:'case'},
+    lead:`The ${ar('نَعْتٌ','sm')} copies four things from its noun: case (${ar('الْإِعْرابُ','sm')}), definiteness, gender and number. Grammarians say it agrees in "four of ten": one of three cases, one of two states, one of two genders, one of three numbers.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مَرْفُوعٌ'),h('th',{},'مَنْصُوبٌ'),h('th',{},'مَجْرُورٌ')));const a=NB.adjBy('جَدِيدٌ');
+      [['the new book',NB.by('كِتابٌ'),'s'],['the new engineers',NB.by('مُهَنْدِسٌ'),'p'],['the two new cars',NB.by('سَيّارَةٌ'),'d']].forEach(([en,n,num])=>t.append(h('tr',{},h('td',{},en),...['raf','nasb','jarr'].map(c=>h('td',{class:'ar sm'},phrase(n,a,num,c,'def'))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Each word shows case its own way.</b> In ${ar('مَعَ الْمُهَنْدِسِينَ الْجُدُدِ','sm')} both are ${ar('مَجْرُورٌ','sm')}: the noun with ${ar('الْياءُ','sm')}, the adjective with ${ar('الْكَسْرَةُ','sm')}. Agreement is in the case, not in the ending.`],
+    steps:['Find the case of the noun.','Give the adjective the same case.','Use the adjective\'s own way of showing it (vowel, و / ي, or ـات).'],
+    pairs:[{ex:{prompt:'Translate: <b>with the new managers (men)</b>',steps:[`${ar('مَعَ الْمُدِيرِينَ','sm')}: ${ar('مَجْرُورٌ','sm')}.`,`${ar('الْجُدُدِ','sm')}: ${ar('مَجْرُورٌ','sm')} too.`,`Answer: ${ar('مَعَ الْمُدِيرِينَ الْجُدُدِ','sm')}`]},yt:{...G.caseAdj(),gen:G.caseAdj}},
+           {ex:{prompt:`In ${ar('رَأَيْتُ الْمُهَنْدِسَتَيْنِ الْجَدِيدَتَيْنِ','sm')}, what is the case of the ${ar('نَعْتٌ','sm')}?`,steps:[`The noun is ${ar('مَفْعُولٌ بِهِ','sm')}: ${ar('مَنْصُوبٌ','sm')}.`,`Answer: ${ar('مَنْصُوبٌ','sm')}`]},yt:{...G.four(),gen:G.four}}],
+    mis:[{en:'in the big house',tokens:['فِي','الْبَيْتِ','الْكَبِيرُ'],bad:2,right:'فِي الْبَيْتِ الْكَبِيرِ',why:`The ${ar('نَعْتٌ','sm')} copies the case of its noun: ${ar('مَجْرُورٌ','sm')}.`}],
+    cloze:{parts:['The ',{a:'النَّعْتُ الْحَقِيقِيُّ'},' copies its noun in case, definiteness, gender and number.'],chips:['النَّعْتُ الْحَقِيقِيُّ','الْمَنْعُوتُ','التَّوابِعُ']},
+    mc:[{type:'mc',prompt:'Which means <b>from the small room</b>?',answer:'مِنَ الْغُرْفَةِ الصَّغِيرَةِ',options:['مِنَ الْغُرْفَةِ الصَّغِيرَةِ','مِنَ الْغُرْفَةِ الصَّغِيرَةُ','مِنَ الْغُرْفَةِ صَغِيرَةٍ'],explain:'Same case, same الـ.',cat:'case'},
+        {type:'mc',prompt:'Which means <b>I know the busy managers (women)</b>?',answer:'أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتِ',options:['أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتِ','أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتُ','أَعْرِفُ الْمُدِيراتِ الْمَشْغُولَةَ'],explain:'Both مَنْصُوبٌ by the kasra.',cat:'case'}]}],
+  practice:{
+    green:[['G1',G.thingsPl],['G2',G.mc],['G3',G.peoplePl]],
+    yellow:[['Y1',G.caseAdj],['Y2',G.peoplePl],['Y3',G.four]],
+    red:[['R1',G.caseAdj],['R2',G.four],['R3',G.caseAdj]],
+    ext:{easy:[G.thingsPl,G.mc],medium:[G.peoplePl,G.four],hard:[G.caseAdj]},
+    extDesc:'Easy: plurals of things. Medium: plurals of people; the four agreements. Hard: adjectives in every case.'},
+  deck:[{id:'w:مَشْهُورٌ',front:'مَشْهُورٌ',back:'famous',extra:'pl. مَشْهُورُونَ'},{id:'w:مَشْغُولٌ',front:'مَشْغُولٌ',back:'busy',extra:'pl. مَشْغُولُونَ'},{id:'w:مُجْتَهِدٌ',front:'مُجْتَهِدٌ',back:'hard-working',extra:'pl. مُجْتَهِدُونَ'},{id:'f:جُدُدٌ',front:'جَدِيدٌ → جُدُدٌ · كَبِيرٌ → كِبارٌ · سَعِيدٌ → سُعَداءُ',back:'new · big · happy (plural, people)',extra:''},
+        {id:'g:النَّعْتُ',front:'النَّعْتُ الْحَقِيقِيُّ',back:'adjective: copies case, definiteness, gender, number',extra:'كُتُبٌ جَدِيدَةٌ · الْمُدِيرُونَ الْجُدُدُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

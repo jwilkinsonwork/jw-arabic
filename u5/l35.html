@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 5 Lesson 35 · Comparing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));
+// [adjective, comparative, english, english comparative]
+const ADJ=[['كَبِيرٌ','أَكْبَرُ','big','bigger'],['صَغِيرٌ','أَصْغَرُ','small','smaller'],['طَوِيلٌ','أَطْوَلُ','long; tall','longer'],['قَصِيرٌ','أَقْصَرُ','short','shorter'],['قَدِيمٌ','أَقْدَمُ','old','older'],
+ ['سَهْلٌ','أَسْهَلُ','easy','easier'],['صَعْبٌ','أَصْعَبُ','difficult','more difficult'],['جَمِيلٌ','أَجْمَلُ','beautiful','more beautiful'],['قَرِيبٌ','أَقْرَبُ','near','nearer'],['بَعِيدٌ','أَبْعَدُ','far','further'],
+ ['سَرِيعٌ','أَسْرَعُ','fast','faster'],['واسِعٌ','أَوْسَعُ','wide','wider'],['كَثِيرٌ','أَكْثَرُ','many; much','more'],['قَلِيلٌ','أَقَلُّ','few; little','fewer; less'],['مُهِمٌّ','أَهَمُّ','important','more important'],['رَخِيصٌ','أَرْخَصُ','cheap','cheaper']];
+const A=k=>ADJ.find(a=>a[0]===k);
+// [subject (nom), compared (gen, with الـ), english subject, english compared, adjectives that fit]
+const PAIRS=[['الْمَدِينَةُ','الْقَرْيَةِ','the city','the village','كَبِيرٌ صَغِيرٌ قَدِيمٌ جَمِيلٌ'],['الْمَكْتَبَةُ','الْمَكْتَبِ','the library','the office','كَبِيرٌ صَغِيرٌ قَدِيمٌ قَرِيبٌ بَعِيدٌ'],['الشّارِعُ','الطَّرِيقِ','the street','the road','طَوِيلٌ قَصِيرٌ واسِعٌ قَدِيمٌ'],
+ ['الدَّرْسُ','الْكِتابِ','the lesson','the book','سَهْلٌ صَعْبٌ طَوِيلٌ مُهِمٌّ'],['السَّيّارَةُ','الْقِطارِ','the car','the train','سَرِيعٌ صَغِيرٌ رَخِيصٌ'],['الْبَحْرُ','النَّهْرِ','the sea','the river','كَبِيرٌ واسِعٌ جَمِيلٌ'],['الْبَيْتُ','الْمَدْرَسَةِ','the house','the school','قَرِيبٌ بَعِيدٌ صَغِيرٌ كَبِيرٌ']];
+// أَكْثَرُ + noun for adjectives with no أَفْعَلُ
+const MORE=[['مُفِيدٌ','فائِدَةً','useful'],['مُهِمٌّ','أَهَمِّيَّةً','important'],['مُرِيحٌ','راحَةً','comfortable']];
+const tafdil=w=>JW.irab(w,'خَبَرٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الضَّمَّةُ، وَهُوَ اسْمُ تَفْضِيلٍ مَمْنُوعٌ مِنَ الصَّرْفِ');
+const G={
+  comp(){const a=pick(ADJ);return{type:'type',prompt:`Write the comparative of ${ar(a[0],'sm')} (${a[2]}).`,answers:[a[1]],hint:`Pattern ${ar('أَفْعَلُ','sm')}: ${ar('أَ','sm')} + root, no tanwīn.`,explain:`${ar(a[0],'sm')} → ${ar(a[1],'sm')} "${a[3]}".`,cat:'comp'}},
+  sent(){const p=pick(PAIRS);const a=A(pick(p[4].split(' ')));const s=fix(`${p[0]} ${a[1]} مِنْ ${p[1]}`);
+    return{type:'type',prompt:`Translate: <b>${p[2].replace(/^t/,'T')} is ${a[3]} than ${p[3]}.</b>`,answers:[s],hint:`${ar('أَفْعَلُ','sm')} + ${ar('مِنْ','sm')}. The comparative does not change for gender.`,explain:`${ar(s,'sm')}.`+tafdil(a[1]),cat:'comp'}},
+  gender(){const p=pick(PAIRS.filter(x=>/ةُ$/.test(x[0])));const a=A(pick(p[4].split(' ')));const right=fix(`${p[0]} ${a[1]} مِنْ ${p[1]}`);
+    const fem=a[1].replace(/ُ$/,'').replace(/^أَ/,'')+'ةٌ';const wrong1=fix(`${p[0]} ${a[0].replace(/ٌّ$/,'َّةٌ').replace(/ٌ$/,'َةٌ')} مِنْ ${p[1]}`),wrong2=fix(`${p[0]} ${a[1].replace(/ُ$/,'ٌ')} مِنْ ${p[1]}`);
+    return{type:'mc',prompt:`Which means <b>${p[2].replace(/^t/,'T')} is ${a[3]} than ${p[3]}</b>?`,answer:right,options:[...new Set([right,wrong1,wrong2])],explain:`${ar(a[1],'sm')} stays the same for a feminine subject and takes no tanwīn.`,cat:'comp'}},
+  more(){const m=pick(MORE),p=pick([['هٰذا الْكِتابُ','ذٰلِكَ الْكِتابِ','This book','that book'],['هٰذِهِ الطَّرِيقَةُ','تِلْكَ الطَّرِيقَةِ','This method','that method'],['هٰذا الْبَيْتُ','ذٰلِكَ الْبَيْتِ','This house','that house']]);
+    if(m[0]==='مُرِيحٌ'&&p[2]!=='This house')p[0]='هٰذا الْبَيْتُ',p[1]='ذٰلِكَ الْبَيْتِ',p[2]='This house',p[3]='that house';
+    const s=`${p[0]} أَكْثَرُ ${m[1]} مِنْ ${p[1]}`;return{type:'type',prompt:`Translate: <b>${p[2]} is more ${m[2]} than ${p[3]}.</b>`,answers:[s],hint:`${ar(m[0],'sm')} has no ${ar('أَفْعَلُ','sm')}: use ${ar('أَكْثَرُ','sm')} + the noun ${ar(m[1],'sm')} (${ar('مَنْصُوبٌ','sm')}).`,explain:`${ar(s,'sm')}.`+JW.irab(m[1],'تَمْيِيزٌ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ'),cat:'more'}},
+  pron(){const a=A(pick(['كَبِيرٌ','صَغِيرٌ','طَوِيلٌ','قَصِيرٌ']));const x=pick([['أَنا','I am','مِنْهُ','him'],['هِيَ','She is','مِنِّي','me'],['هُوَ','He is','مِنْها','her'],['أَنْتَ','You are','مِنّا','us']]);const s=`${x[0]} ${a[1]} ${x[2]}`;
+    const en=a[0]==='كَبِيرٌ'?'older':a[0]==='صَغِيرٌ'?'younger':a[0]==='طَوِيلٌ'?'taller':'shorter';
+    return{type:'type',prompt:`Translate: <b>${x[1]} ${en} than ${x[3]}.</b>`,answers:[s],hint:`${ar('مِنْ','sm')} + the pronoun ending (Lesson 27).`,explain:`${ar(s,'sm')}.${a[0]==='كَبِيرٌ'||a[0]==='صَغِيرٌ'?` For age, ${ar('أَكْبَرُ / أَصْغَرُ','sm')} "older / younger".`:''}`,cat:'comp'}},
+  which(){const a=pick(ADJ);return{type:'mc',prompt:`${ar(a[1],'sm')} means …`,answer:a[3],arOpts:false,options:[a[3],...shuffle(ADJ.filter(x=>x!==a)).slice(0,3).map(x=>x[3])],explain:`${ar(a[0],'sm')} → ${ar(a[1],'sm')}.`,cat:'comp'}}
+};
+
+JW.build({
+  id:'U5L35',unit:5,n:35,title:'اسْمُ التَّفْضِيلِ: comparing',short:'Comparing',
+  prev:{href:'l34.html',title:'Lesson 34 · Nationality and origin'},next:{href:'l36.html',title:'Lesson 36 · The superlative'},
+  cats:{comp:'اسْمُ التَّفْضِيلِ (comparative)',more:'أَكْثَرُ + تَمْيِيزٌ'},
+  donowLead:'Five minutes, four questions: from Lesson 34, Lesson 31 (four lessons back), Lesson 21 (fourteen back) and Lesson 10.',
+  donow:[
+   {label:'Q1 · Lesson 34',q:{type:'type',prompt:'Translate: <b>She is Egyptian.</b>',answers:['هِيَ مِصْرِيَّةٌ'],explain:ar('هِيَ مِصْرِيَّةٌ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 31',q:{type:'type',prompt:'Translate: <b>on Thursday</b>',answers:['يَوْمَ الْخَمِيسِ','فِي يَوْمِ الْخَمِيسِ'],explain:ar('يَوْمَ الْخَمِيسِ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 21',q:{type:'type',prompt:`Write the plural of ${ar('قَلَمٌ','sm')}.`,answers:['أَقْلامٌ'],explain:ar('أَقْلامٌ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 10',q:{type:'type',prompt:'Translate: <b>The workers went out.</b>',answers:['خَرَجَ الْعُمّالُ','الْعُمّالُ خَرَجُوا'],explain:ar('خَرَجَ الْعُمّالُ','sm'),cat:'other'}}],
+  why:`"Bigger", "older", "easier" all come from one pattern: ${ar('أَفْعَلُ','sm')}, the ${ar('اسْمُ التَّفْضِيلِ','sm')}. It is also your first look at a word that never takes tanwīn because of its shape: ${ar('الْمَمْنُوعُ مِنَ الصَّرْفِ','sm')}, which you will study in full in Unit 12.`,
+  prereq:[`<b>1. Root and pattern</b> (Lesson 13).`,`<b>2. ${ar('مِنْ','sm')} with pronouns</b> (Lesson 27): ${ar('مِنِّي، مِنْهُ','sm')}.`,`<b>3. Diptotes</b> (Lesson 21): no tanwīn.`],
+  keywords:[
+   {ar:'اسْمُ التَّفْضِيلِ',en:'Comparative / superlative',def:'The pattern أَفْعَلُ: "more …, most …".',ex:'أَكْبَرُ'},
+   {ar:'الْمُفَضَّلُ',en:'The one preferred',def:'The thing that has more of the quality.',ex:'الْمَدِينَةُ'},
+   {ar:'الْمُفَضَّلُ عَلَيْهِ',en:'The one compared with',def:'The thing after مِنْ.',ex:'الْقَرْيَةِ'},
+   {ar:'مَمْنُوعٌ مِنَ الصَّرْفِ',en:'Diptote',def:'A noun that takes no tanwīn: أَفْعَلُ is one.',ex:'أَكْبَرُ'},
+   {ar:'تَمْيِيزٌ',en:'Specifying noun',def:'An indefinite noun, مَنْصُوبٌ, that says "in what respect": أَكْثَرُ فائِدَةً.',ex:'فائِدَةً'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'سَرِيعٌ',pl:null,en:'fast',root:'س ر ع'},{ar:'بَعِيدٌ',pl:null,en:'far',root:'ب ع د'},{ar:'رَخِيصٌ',pl:null,en:'cheap',root:'ر خ ص'},{ar:'صَعْبٌ',pl:null,en:'difficult',root:'ص ع ب'},{ar:'مُفِيدٌ',pl:null,en:'useful',root:'ف ي د'},{ar:'مُرِيحٌ',pl:null,en:'comfortable',root:'ر و ح'},{ar:'قِطارٌ',pl:'قِطاراتٌ',en:'train',root:'ق ط ر'}],
+  wordlist:LEX[35],
+  explore:{lead:'Pick an adjective.',init(host,done){const row=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(row,out);
+    ADJ.forEach(a=>{const b=h('button',{html:ar(a[0],'sm')});b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));out.innerHTML=`<div class="ar xl">${a[0]} → ${a[1]}</div><div class="muted">${a[2]} → ${a[3]}</div>`;done()};row.append(b)});out.textContent='Pick an adjective.'}},
+  los:[
+   {objective:'Form the comparative on the أَفْعَلُ pattern with مِنْ.',title:'أَفْعَلُ مِنْ',
+    exitText:'Translate, with full vowels: <b>The library is bigger than the office.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>The library is bigger than the office.</b>',answers:['الْمَكْتَبَةُ أَكْبَرُ مِنَ الْمَكْتَبِ'],explain:ar('الْمَكْتَبَةُ أَكْبَرُ مِنَ الْمَكْتَبِ','sm')+tafdil('أَكْبَرُ'),cat:'comp'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The lesson is easier than the book.</b>',answers:['الدَّرْسُ أَسْهَلُ مِنَ الْكِتابِ'],explain:ar('الدَّرْسُ أَسْهَلُ مِنَ الْكِتابِ','sm'),cat:'comp'},
+    lead:`Put the three root letters into ${ar('أَفْعَلُ','sm')}, then ${ar('مِنْ','sm')} + the thing compared. The comparative stays the same for masculine, feminine and plural, and it never takes tanwīn.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Adjective'),h('th',{},'Comparative'),h('th',{},'')));ADJ.forEach(a=>t.append(h('tr',{},h('td',{class:'ar sm'},a[0]),h('td',{class:'ar sm'},a[1]),h('td',{class:'muted'},a[3]))));host.append(t)},
+    notes:[`<b>Doubled roots</b> merge: ${ar('قَلِيلٌ','sm')} → ${ar('أَقَلُّ','sm')}, ${ar('مُهِمٌّ','sm')} → ${ar('أَهَمُّ','sm')} (not ${ar('أَقْلَلُ','sm')}).`,
+           `<b>No tanwīn, no feminine.</b> ${ar('الْمَدِينَةُ أَكْبَرُ مِنَ الْقَرْيَةِ','sm')}, ${ar('الْبُيُوتُ أَكْبَرُ مِنَ الْغُرَفِ','sm')}. ${ar('أَفْعَلُ','sm')} is a ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}: its shape is that of a verb (${ar('وَزْنُ الْفِعْلِ','sm')}) and it describes (${ar('الْوَصْفِيَّةُ','sm')}).`,
+           `<b>"Good / better".</b> ${ar('أَحْسَنُ','sm')} or ${ar('أَفْضَلُ','sm')} "better" (from ${ar('حَسَنٌ','sm')} and ${ar('فاضِلٌ','sm')}).`],
+    steps:['Find the root: كَبِيرٌ → ك ب ر.','Put it in أَفْعَلُ: أَكْبَرُ.','Add مِنْ + the noun (مِنَ before الـ).'],
+    pairs:[{ex:{prompt:'Translate: <b>The sea is wider than the river.</b>',steps:[`${ar('واسِعٌ','sm')} → ${ar('أَوْسَعُ','sm')}`,`${ar('مِنَ النَّهْرِ','sm')}`,`Answer: ${ar('الْبَحْرُ أَوْسَعُ مِنَ النَّهْرِ','sm')}`]},yt:{...G.sent(),gen:G.sent}},
+           {ex:{prompt:'Translate: <b>She is older than me.</b>',steps:[`${ar('أَكْبَرُ','sm')} (age)`,`${ar('مِنِّي','sm')}`,`Answer: ${ar('هِيَ أَكْبَرُ مِنِّي','sm')}`]},yt:{...G.pron(),gen:G.pron}}],
+    mis:[{en:'The city is bigger than the village.',tokens:['الْمَدِينَةُ','كُبْرَى','مِنَ','الْقَرْيَةِ'],bad:1,right:'الْمَدِينَةُ أَكْبَرُ مِنَ الْقَرْيَةِ',why:`With ${ar('مِنْ','sm')}, ${ar('أَفْعَلُ','sm')} never changes for the feminine.`}],
+    cloze:{parts:['In ',ar('الْمَدِينَةُ أَكْبَرُ مِنَ الْقَرْيَةِ','sm'),', ',ar('أَكْبَرُ','sm'),' is ',{a:'اسْمُ التَّفْضِيلِ'},'; ',ar('الْمَدِينَةُ','sm'),' is ',{a:'الْمُفَضَّلُ'},'; ',ar('الْقَرْيَةِ','sm'),' is ',{a:'الْمُفَضَّلُ عَلَيْهِ'},'.'],chips:['اسْمُ التَّفْضِيلِ','الْمُفَضَّلُ','الْمُفَضَّلُ عَلَيْهِ','تَمْيِيزٌ']},
+    mc:[{type:'mc',prompt:`Comparative of ${ar('قَلِيلٌ','sm')}?`,answer:'أَقَلُّ',options:['أَقَلُّ','أَقْلَلُ','أَقْلِيلُ'],explain:'Doubled root: the two ل merge.',cat:'comp'},
+        {type:'mc',prompt:'Which is right?',answer:'السَّيّارَةُ أَسْرَعُ مِنَ الْقِطارِ',options:['السَّيّارَةُ أَسْرَعُ مِنَ الْقِطارِ','السَّيّارَةُ أَسْرَعٌ مِنَ الْقِطارِ','السَّيّارَةُ سُرْعَى مِنَ الْقِطارِ'],explain:'No tanwīn, no feminine.',cat:'comp'}]},
+   {objective:'Use أَكْثَرُ with a مَنْصُوب noun where أَفْعَلُ is not possible.',title:'أَكْثَرُ + noun',
+    exitText:'Translate, with full vowels: <b>This book is more useful than that book.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>This book is more useful than that book.</b>',answers:['هٰذا الْكِتابُ أَكْثَرُ فائِدَةً مِنْ ذٰلِكَ الْكِتابِ'],explain:ar('هٰذا الْكِتابُ أَكْثَرُ فائِدَةً مِنْ ذٰلِكَ الْكِتابِ','sm')+JW.irab('فائِدَةً','تَمْيِيزٌ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ'),cat:'more'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>This house is more comfortable than that house.</b>',answers:['هٰذا الْبَيْتُ أَكْثَرُ راحَةً مِنْ ذٰلِكَ الْبَيْتِ'],explain:ar('هٰذا الْبَيْتُ أَكْثَرُ راحَةً مِنْ ذٰلِكَ الْبَيْتِ','sm'),cat:'more'},
+    lead:`Some adjectives cannot become ${ar('أَفْعَلُ','sm')}: those with more than three root letters or extra letters, such as ${ar('مُفِيدٌ','sm')}. Then say "more in usefulness": ${ar('أَكْثَرُ فائِدَةً','sm')}. The noun after ${ar('أَكْثَرُ','sm')} is indefinite and ${ar('مَنْصُوبٌ','sm')}: a ${ar('تَمْيِيزٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Adjective'),h('th',{},'"more …"')));MORE.forEach(m=>t.append(h('tr',{},h('td',{class:'ar sm'},m[0]),h('td',{class:'ar sm'},'أَكْثَرُ '+m[1]))));t.append(h('tr',{},h('td',{class:'ar sm'},'مُهِمٌّ'),h('td',{class:'ar sm'},'أَهَمُّ / أَكْثَرُ أَهَمِّيَّةً')));host.append(t)},
+    notes:[`Classical grammar sets conditions for building ${ar('أَفْعَلُ','sm')} directly (${ar('شُرُوطُ صَوْغِهِ','sm')}): the verb must be three-letter, fully conjugated, and not a colour or defect, among others. When a condition fails, use ${ar('أَكْثَرُ / أَشَدُّ','sm')} + a noun. You will study the list with ${ar('قَطْرُ النَّدَى','sm')}.`],
+    steps:['No أَفْعَلُ for this adjective?','Use أَكْثَرُ.','Add the related noun, indefinite, with ـًا / ـَةً, then مِنْ.'],
+    pairs:[{ex:{prompt:'Translate: <b>This method is more important than that method.</b>',steps:[`${ar('أَكْثَرُ أَهَمِّيَّةً','sm')} (or ${ar('أَهَمُّ','sm')})`,`Answer: ${ar('هٰذِهِ الطَّرِيقَةُ أَكْثَرُ أَهَمِّيَّةً مِنْ تِلْكَ الطَّرِيقَةِ','sm')}`]},yt:{...G.more(),gen:G.more}},
+           {ex:{prompt:`${ar('أَسْرَعُ','sm')} means …`,steps:['Answer: faster']},yt:{...G.which(),gen:G.which}}],
+    mis:[{en:'more useful',tokens:['أَكْثَرُ','فائِدَةٌ'],bad:1,right:'أَكْثَرُ فائِدَةً',why:`The ${ar('تَمْيِيزٌ','sm')} is ${ar('مَنْصُوبٌ','sm')}.`}],
+    cloze:{parts:['In ',ar('أَكْثَرُ فائِدَةً','sm'),', ',ar('فائِدَةً','sm'),' is a ',{a:'تَمْيِيزٌ'},', and ',ar('أَكْثَرُ','sm'),' is ',{a:'مَمْنُوعٌ مِنَ الصَّرْفِ'},'.'],chips:['تَمْيِيزٌ','مَمْنُوعٌ مِنَ الصَّرْفِ','الْمُفَضَّلُ']},
+    mc:[{type:'mc',prompt:'Which means <b>more useful</b>?',answer:'أَكْثَرُ فائِدَةً',options:['أَكْثَرُ فائِدَةً','أَفْيَدُ','أَكْثَرُ مُفِيدٌ'],explain:'مُفِيدٌ has no أَفْعَلُ.',cat:'more'},
+        {type:'mc',prompt:'Which means <b>more important</b>? (both possible forms)',answer:'أَهَمُّ / أَكْثَرُ أَهَمِّيَّةً',options:['أَهَمُّ / أَكْثَرُ أَهَمِّيَّةً','أَمْهَمُ','مُهِمٌّ أَكْثَرُ'],explain:'Either.',cat:'more'}]}],
+  practice:{
+    green:[['G1',G.comp],['G2',G.which],['G3',G.gender]],
+    yellow:[['Y1',G.sent],['Y2',G.pron],['Y3',G.comp]],
+    red:[['R1',G.more],['R2',G.sent],['R3',G.gender]],
+    ext:{easy:[G.comp,G.which],medium:[G.sent,G.pron,G.gender],hard:[G.more,G.sent]},
+    extDesc:'Easy: form and read comparatives. Medium: sentences. Hard: أَكْثَرُ + noun.'},
+  deck:[{id:'w:سَرِيعٌ',front:'سَرِيعٌ',back:'fast',extra:'أَسْرَعُ'},{id:'w:بَعِيدٌ',front:'بَعِيدٌ',back:'far',extra:'أَبْعَدُ'},{id:'w:رَخِيصٌ',front:'رَخِيصٌ',back:'cheap',extra:'أَرْخَصُ'},{id:'w:صَعْبٌ',front:'صَعْبٌ',back:'difficult',extra:'أَصْعَبُ'},{id:'w:مُفِيدٌ',front:'مُفِيدٌ',back:'useful',extra:'أَكْثَرُ فائِدَةً'},{id:'w:مُرِيحٌ',front:'مُرِيحٌ',back:'comfortable',extra:'أَكْثَرُ راحَةً'},{id:'w:قِطارٌ',front:'قِطارٌ',back:'train',extra:'pl. قِطاراتٌ'},
+        {id:'g:أَفْعَلُ مِنْ',front:'أَكْبَرُ مِنْ',back:'bigger than (أَفْعَلُ: no tanwīn, no feminine)',extra:'أَكْثَرُ فائِدَةً مِنْ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

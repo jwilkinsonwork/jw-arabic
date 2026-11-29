@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 5 Lesson 34 · Nationality and origin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const nfc=s=>s.normalize('NFC');
+// [country, nisba stem (no ending), English country, English adjective, rule]
+const C=[['مِصْرُ','مِصْر','Egypt','Egyptian','add'],['لُبْنانُ','لُبْنان','Lebanon','Lebanese','add'],['قَطَرُ','قَطَر','Qatar','Qatari','add'],['تُونِسُ','تُونِس','Tunisia','Tunisian','add'],
+ ['الْعِراقُ','عِراق','Iraq','Iraqi','al'],['الْيَمَنُ','يَمَن','Yemen','Yemeni','al'],['الْكُوَيْتُ','كُوَيْت','Kuwait','Kuwaiti','al'],['الْمَغْرِبُ','مَغْرِب','Morocco','Moroccan','al'],['الْجَزائِرُ','جَزائِر','Algeria','Algerian','al'],['الصِّينُ','صِين','China','Chinese','al'],['الْيابانُ','يابان','Japan','Japanese','al'],['الْهِنْدُ','هِنْد','India','Indian','al'],['الْأُرْدُنُّ','أُرْدُنّ','Jordan','Jordanian','al'],
+ ['بِرِيطانِيا','بِرِيطان','Britain','British','ya'],['أَلْمانِيا','أَلْمان','Germany','German','ya'],['إِسْبانِيا','إِسْبان','Spain','Spanish','ya'],['سُورِيا','سُور','Syria','Syrian','ya'],['فَرَنْسا','فَرَنْس','France','French','a'],['أَمْرِيكا','أَمْرِيك','America','American','a'],
+ ['السُّعُودِيَّةُ','سُعُود','Saudi Arabia','Saudi','iyya'],['الْإِماراتُ','إِمارات','the Emirates','Emirati','al']].map(([c,st,en,adj,r])=>({c,st,en,adj,r,m:nfc(st+'ِيٌّ'),f:nfc(st+'ِيَّةٌ'),mp:nfc(st+'ِيُّونَ'),fp:nfc(st+'ِيّاتٌ')}));
+const RULE={add:'add ـِيٌّ to the name',al:'drop الـ, then add ـِيٌّ',ya:'drop the final ـيا, then add ـِيٌّ',a:'drop the final ـا, then add ـِيٌّ',iyya:'drop الـ and ـِيَّة, then add ـِيٌّ'};
+const LANG=[['الْعَرَبِيَّةُ','Arabic'],['الْإِنْجِلِيزِيَّةُ','English'],['الْفَرَنْسِيَّةُ','French'],['الْأَلْمانِيَّةُ','German'],['الْإِسْبانِيَّةُ','Spanish'],['الصِّينِيَّةُ','Chinese'],['الْيابانِيَّةُ','Japanese']];
+const JOBS=['مُهَنْدِسٌ','مُعَلِّمٌ','مُدِيرٌ','طالِبٌ'].map(NB.by);
+const why=x=>`${ar(x.c,'sm')} → ${ar(x.m,'sm')}: ${RULE[x.r]}.`;
+const al=w=>NB.al(w);
+const G={
+  nisba(){const x=pick(C);return{type:'type',prompt:`Write the nationality adjective (masculine) from ${ar(x.c,'sm')} (${x.en}).`,answers:[x.m],hint:RULE[x.r]+'.',explain:why(x),cat:'nisba'}},
+  country(){const x=pick(C);return{type:'mc',prompt:`${ar(x.m,'sm')} comes from …`,answer:x.c,options:[x.c,...shuffle(C.filter(y=>y!==x)).slice(0,3).map(y=>y.c)],explain:why(x),cat:'nisba'}},
+  iAm(){const x=pick(C);const p=pick([['أَنا','I am','m'],['أَنا','I am','f'],['هُوَ','He is','m'],['هِيَ','She is','f'],['هُمْ','They (m.) are','mp'],['نَحْنُ','We (f.) are','fp']]);const s=`${p[0]} ${x[p[2]]}`;
+    return{type:'type',prompt:`Translate: <b>${p[1]} ${x.adj}${p[2]==='f'&&p[0]==='أَنا'?' (a woman speaking)':''}.</b>`,answers:[s],hint:{m:'ـِيٌّ',f:'ـِيَّةٌ',mp:'ـِيُّونَ',fp:'ـِيّاتٌ'}[p[2]],explain:`${ar(s,'sm')}.`,cat:'nisba'}},
+  job(){const x=pick(C),j=pick(JOBS),fem=Math.random()<.5&&j.s!=='طالِبٌ';const n=fem?NB.by(j.s.replace('ٌ','َةٌ')):j;const def=Math.random()<.4;
+    const s=def?`${NB.sg(n,'raf','def')} ${al(fem?x.f:x.m).replace(/ٌّ$/,'ُّ').replace(/ٌ$/,'ُ')}`:`${NB.sg(n)} ${fem?x.f:x.m}`;
+    return{type:'type',prompt:`Translate: <b>${def?'the':/^[aeiou]/.test(x.adj)?'an':'a'} ${x.adj} ${n.en[0].replace(' (f.)','')}${fem?' (f.)':''}</b>`,answers:[nfc(s)],hint:fem?'Feminine: ـِيَّةٌ.':'Masculine: ـِيٌّ.',explain:`${ar(s,'sm')}. The nisba is an ordinary adjective: it agrees with its noun.`,cat:'nisba'}},
+  lang(){const l=pick(LANG);const s=`اللُّغَةُ ${l[0]}`;return{type:'type',prompt:`Translate: <b>the ${l[1]} language</b>`,answers:[s,l[0]],hint:`${ar('اللُّغَةُ','sm')} is feminine, so ${ar('ـِيَّةُ','sm')}.`,explain:`${ar(s,'sm')}; often just ${ar(l[0],'sm')}.`,cat:'nisba'}},
+  plural(){const x=pick(C);const g=pick(['m','f']);const n=NB.by(g==='m'?'مُهَنْدِسٌ':'مُهَنْدِسَةٌ');const s=`${NB.pl(n,'raf','def')} ${al(g==='m'?x.mp:x.fp).replace(/ٌ$/,'ُ')}`;
+    return{type:'type',prompt:`Translate: <b>the ${x.adj} engineers${g==='f'?' (f.)':''}</b>`,answers:[nfc(s)],hint:g==='m'?'ـِيُّونَ':'ـِيّاتُ',explain:`${ar(s,'sm')}.`,cat:'nisba'}}
+};
+
+JW.build({
+  id:'U5L34',unit:5,n:34,title:'النَّسَبُ: nationality and origin',short:'Nationality and origin',
+  prev:{href:'l33.html',title:'Lesson 33 · Adjectives (2)'},next:{href:'l35.html',title:'Lesson 35 · Comparing'},
+  cats:{nisba:'النَّسَبُ (nisba)'},
+  donowLead:'Five minutes, four questions: from Lesson 33, Lesson 30 (four lessons back), Lesson 20 (fourteen back) and Lesson 9.',
+  donow:[
+   {label:'Q1 · Lesson 33',q:{type:'type',prompt:'Translate: <b>the new managers</b> (men)',answers:['الْمُدِيرُونَ الْجُدُدُ'],explain:ar('الْمُدِيرُونَ الْجُدُدُ','sm'),cat:'agree'}},
+   {label:'Q2 · Lesson 30',q:{type:'type',prompt:'Write <b>4:15</b> in words.',answers:['السّاعَةُ الرّابِعَةُ وَالرُّبْعُ'],explain:ar('السّاعَةُ الرّابِعَةُ وَالرُّبْعُ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 20',q:{type:'type',prompt:'Translate: <b>with the teachers</b> (men)',answers:['مَعَ الْمُعَلِّمِينَ'],explain:ar('مَعَ الْمُعَلِّمِينَ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 9',q:{type:'type',prompt:'Translate: <b>The library is not small.</b>',answers:['لَيْسَتِ الْمَكْتَبَةُ صَغِيرَةً','الْمَكْتَبَةُ لَيْسَتْ صَغِيرَةً'],explain:ar('لَيْسَتِ الْمَكْتَبَةُ صَغِيرَةً','sm'),cat:'other'}}],
+  why:`"Egyptian", "British", "Arabic": Arabic makes all of these with one ending, ${ar('ياءُ النَّسَبِ','sm')}: ${ar('مِصْرُ','sm')} → ${ar('مِصْرِيٌّ','sm')}. You already know two: ${ar('عَرَبِيٌّ','sm')} and ${ar('كُرْسِيٌّ','sm')}. Classical grammar has a whole chapter on it, ${ar('بابُ النَّسَبِ','sm')}, because the ending changes the word in regular ways.`,
+  prereq:[`<b>1. Adjectives</b> (Lessons 6, 33).`,`<b>2. Sound plurals</b> (Lesson 20).`,`<b>3. Shadda</b> (Lesson 2).`],
+  keywords:[
+   {ar:'النَّسَبُ',en:'Nisba (relation)',def:'Making an adjective "of / from X" with ـِيٌّ.',ex:'مِصْرِيٌّ'},
+   {ar:'ياءُ النَّسَبِ',en:'The nisba yāʾ',def:'The doubled yāʾ of ـِيٌّ.',ex:'عَرَبِيٌّ'},
+   {ar:'الِاسْمُ الْمَنْسُوبُ',en:'Nisba adjective',def:'The word that has the nisba ending.',ex:'لُبْنانِيٌّ'},
+   {ar:'الْمَنْسُوبُ إِلَيْهِ',en:'The source word',def:'The word you build the nisba from.',ex:'لُبْنانُ'},
+   {ar:'الْمَصْدَرُ الصِّناعِيُّ',en:'Abstract noun in ـِيَّةٌ',def:'An abstract noun made with ـِيَّةٌ: الْحُرِّيَّةُ، الْمَسْؤُولِيَّةُ.',ex:'إِنْسانِيَّةٌ'}],
+  vocabLead:'Lesson words: languages.',
+  vocab:LANG.map(l=>({ar:l[0],pl:null,en:l[1]+' (the language)',root:'—'})),
+  wordlist:LEX[34],
+  explore:{lead:'Tap a country.',init(host,done){
+    const row=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(row,out);
+    C.forEach(x=>{const b=h('button',{html:ar(x.c,'sm')});b.onclick=()=>{row.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));
+      const t=h('table',{class:'pron'});[['m.',x.m],['f.',x.f],['m. pl.',x.mp],['f. pl.',x.fp]].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]))));out.innerHTML=`<p>${x.en} → ${x.adj}. ${why(x)}</p>`;out.append(t);done()};row.append(b)});out.textContent='Pick a country.'}},
+  los:[{objective:'Form nisba adjectives with ـِيٌّ and ـِيَّةٌ.',title:'Nisba: ـِيٌّ',
+    exitText:'Translate, separated by a comma: <b>a British engineer (f.); the Arabic language</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels, separated by a comma: <b>a British engineer (f.); the Arabic language</b>',answers:['مُهَنْدِسَةٌ بِرِيطانِيَّةٌ، اللُّغَةُ الْعَرَبِيَّةُ'],explain:ar('مُهَنْدِسَةٌ بِرِيطانِيَّةٌ، اللُّغَةُ الْعَرَبِيَّةُ','sm'),cat:'nisba'},
+    exitB:{type:'type',prompt:'Second chance. Translate, separated by a comma: <b>an Egyptian teacher (m.); the French language</b>',answers:['مُعَلِّمٌ مِصْرِيٌّ، اللُّغَةُ الْفَرَنْسِيَّةُ'],explain:ar('مُعَلِّمٌ مِصْرِيٌّ، اللُّغَةُ الْفَرَنْسِيَّةُ','sm'),cat:'nisba'},
+    lead:`Add ${ar('ـِيٌّ','sm')} (feminine ${ar('ـِيَّةٌ','sm')}) to the name, after removing what does not belong to it: الـ, a final ة, or a final ${ar('ـا','sm')} / ${ar('ـيا','sm')}. The nisba is then an ordinary adjective.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Rule'),h('th',{},'Examples')));
+      Object.entries(RULE).forEach(([k,v])=>t.append(h('tr',{},h('td',{},v),h('td',{class:'ar sm'},C.filter(x=>x.r===k).slice(0,3).map(x=>x.c+' ← '+x.m).join(' · ')))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Four forms.</b> ${ar('مِصْرِيٌّ، مِصْرِيَّةٌ، مِصْرِيُّونَ، مِصْرِيّاتٌ','sm')}. Some have a broken plural too: ${ar('عَرَبٌ','sm')} "Arabs".`,
+           `<b>Irregular ones you must learn.</b> ${ar('مَدِينَةٌ','sm')} → ${ar('مَدَنِيٌّ','sm')} "civil" (the ي of the pattern drops); ${ar('إِنْجِلْتِرا','sm')} → ${ar('إِنْجِلِيزِيٌّ','sm')} "English". Classical grammar lists such changes in ${ar('بابُ النَّسَبِ','sm')}; you will meet the harder cases in Unit 16.`,
+           `<b>Abstract nouns.</b> ${ar('ـِيَّةٌ','sm')} also makes abstract nouns: ${ar('حُرِّيَّةٌ','sm')} "freedom", ${ar('مَسْؤُولِيَّةٌ','sm')} "responsibility": ${ar('الْمَصْدَرُ الصِّناعِيُّ','sm')}.`],
+    steps:['Take the name.','Remove الـ, a final ة, ـا or ـيا.','Add ـِيٌّ (m.), ـِيَّةٌ (f.), ـِيُّونَ (m. pl.), ـِيّاتٌ (f. pl.).'],
+    pairs:[{ex:{prompt:`Nisba of ${ar('الْعِراقُ','sm')}`,steps:['Drop الـ: عِراق',`Add ${ar('ـِيٌّ','sm')}`,`Answer: ${ar('عِراقِيٌّ','sm')}`]},yt:{...G.nisba(),gen:G.nisba}},
+           {ex:{prompt:'Translate: <b>She is Lebanese.</b>',steps:[`${ar('هِيَ','sm')}`,`${ar('لُبْنانِيَّةٌ','sm')}`,`Answer: ${ar('هِيَ لُبْنانِيَّةٌ','sm')}`]},yt:{...G.iAm(),gen:G.iAm}}],
+    mis:[{en:'I am Iraqi.',tokens:['أَنا','الْعِراقِيٌّ'],bad:1,right:'أَنا عِراقِيٌّ',why:`Drop الـ from ${ar('الْعِراقُ','sm')} before the nisba.`},{en:'a German engineer',tokens:['مُهَنْدِسٌ','أَلْمانِيايٌّ'],bad:1,right:'مُهَنْدِسٌ أَلْمانِيٌّ',why:`Drop ${ar('ـيا','sm')} first: ${ar('أَلْمانِيٌّ','sm')}.`}],
+    cloze:{parts:['In ',ar('مِصْرِيٌّ','sm'),', ',ar('ـِيٌّ','sm'),' is ',{a:'ياءُ النَّسَبِ'},'; ',ar('مِصْرُ','sm'),' is ',{a:'الْمَنْسُوبُ إِلَيْهِ'},'; ',ar('مِصْرِيٌّ','sm'),' is ',{a:'الِاسْمُ الْمَنْسُوبُ'},'.'],chips:['ياءُ النَّسَبِ','الْمَنْسُوبُ إِلَيْهِ','الِاسْمُ الْمَنْسُوبُ','الْمَصْدَرُ الصِّناعِيُّ']},
+    mc:[{type:'mc',prompt:'Which means <b>Saudi (m.)</b>?',answer:'سُعُودِيٌّ',options:['سُعُودِيٌّ','سُعُودِيَّةٌ','السُّعُودِيَّةِيٌّ'],explain:'Drop الـ and ـِيَّة.',cat:'nisba'},
+        {type:'mc',prompt:'Which means <b>Emirati engineers</b> (men)?',answer:'مُهَنْدِسُونَ إِماراتِيُّونَ',options:['مُهَنْدِسُونَ إِماراتِيُّونَ','مُهَنْدِسُونَ إِماراتِيَّةٌ','مُهَنْدِسُونَ إِماراتِيّاتٌ'],explain:'People: plural nisba ـِيُّونَ.',cat:'nisba'}]}],
+  practice:{
+    green:[['G1',G.nisba],['G2',G.country],['G3',G.lang]],
+    yellow:[['Y1',G.iAm],['Y2',G.job],['Y3',G.nisba]],
+    red:[['R1',G.plural],['R2',G.job],['R3',G.iAm]],
+    ext:{easy:[G.nisba,G.country,G.lang],medium:[G.iAm,G.job],hard:[G.plural,G.job]},
+    extDesc:'Easy: form the nisba, name the language. Medium: nationalities in sentences. Hard: plurals and definite phrases.'},
+  deck:[...LANG.map(l=>({id:'w:'+l[0],front:l[0],back:l[1],extra:'اللُّغَةُ …'})),{id:'g:النَّسَبُ',front:'مِصْرُ → مِصْرِيٌّ / مِصْرِيَّةٌ',back:'nisba: ـِيٌّ, ـِيَّةٌ',extra:'drop الـ, ة, ـا, ـيا first'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
