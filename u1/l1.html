@@ -367,7 +367,7 @@ function check(given,answers){
   const g=norm(given);if(!g)return{state:'empty'};
   for(const a of answers){if(norm(a)===g)return{state:'right'}}
   for(const a of answers){if(skel(a)===skel(given)){
-      return settings.strict?{state:'vowels'}:{state:'right',note:'Letters right. Check the vowels against the answer: '+answers[0]}}}
+      return settings.strict?{state:'vowels'}:{state:'right',loose:true}}}
   return{state:'wrong'};
 }
 
@@ -470,7 +470,9 @@ function Question(spec,host){
     if(res.state==='right'){
       if(btn){btn.classList.add('right');box.querySelectorAll('button').forEach(b=>b.disabled=true)}
       if(input)input.disabled=true;
-      finish(fb,'ok','<b>Correct.</b> '+(res.note?res.note+' ':'')+(q.explain||''));return}
+      if(res.loose&&norm(val)!==norm(q.answers[0])){const ex=q.explain||'';const hasAns=skel(ex.replace(/<[^>]+>/g,'')).includes(skel(q.answers[0]));
+        finish(fb,'ok','<b>Letters correct.</b> Your vowels differ from the full answer: '+(hasAns?ex:ar(q.answers[0],'sm')+' '+ex));return}
+      finish(fb,'ok','<b>Correct.</b> '+(q.explain||''));return}
     tries++;marks();
     if(btn)btn.classList.add('wrong'),btn.disabled=true;
     const cat=res.state==='vowels'?'vowels':(q.type==='mc'?(q.cat||'other'):guessCat(val,q.answers[0],q.cat));
