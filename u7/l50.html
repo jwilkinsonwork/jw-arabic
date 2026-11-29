@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 7 Lesson 50 · Form II: present and moods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const II=FM.of(2);
+const K=['ana','nahnu','anta','anti','huwa','hiya','hum','antum'],KALL=[...K,'hunna','antuma','humam'];
+const third=k=>k==='huwa'||k==='hiya';
+const OBJ={درس:[['الطُّلّابَ','the students']],علم:[['الْأَوْلادَ','the children']],نظف:[['الْغُرْفَةَ','the room']],رتب:[['الْكُتُبَ','the books']],جهز:[['الطَّعامَ','the food']],سجل:[['الِاجْتِماعَ','the meeting']],
+  قدم:[['الْمَشْرُوعَ','the project']],نظم:[['الِاجْتِماعَ','the meeting']],شجع:[['الطُّلّابَ','the students']],كلم:[['الْمُدِيرَ','the manager']],ذكر:[['الْمُدِيرَ','the manager']]};
+const T=II.filter(v=>OBJ[v.r]);
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const enP=(v,k)=>`${cap(V.P[k].en)} ${third(k)?FM.en3(v.en[0]):v.en[0]}`;
+const MOOD=[['لا','does not','pres',null],['لَمْ','did not','juss','لَمْ'],['لَنْ','will not','subj','لَنْ']];
+const G={
+  pres(){const v=pick(II),k=pick(KALL);const f=FM.pres(v,k);return{type:'type',prompt:`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(V.P[k].ar,'sm')} فِي الْمُضارِعِ.`,answers:ans(f,k),hint:'حَرْفُ الْمُضارَعَةِ مَضْمُومٌ، وَالْحَرْفُ الْمُشَدَّدُ مَكْسُورٌ.',explain:`${ar(f,'sm')}.`+JW.irab(f,'mudari',{k}),cat:'pres2'}},
+  tr(){const v=pick(T),k=pick(K),o=OBJ[v.r][0];const f=fix(FM.pres(v,k)+' '+o[0]);return{type:'type',prompt:`تَرْجِمْ: <b>${enP(v,k)} ${o[1]}.</b>`,answers:ans(f,k),hint:`${ar(v.i,'sm')}`,explain:`${ar(f,'sm')}.`+JW.irab(FM.pres(v,k),'mudari',{k}),cat:'pres2'}},
+  mood(){const v=pick(T),k=pick(K),m=pick(MOOD),o=OBJ[v.r][0];const vf=m[2]==='pres'?FM.pres(v,k):m[2]==='juss'?FM.juss(v,k):FM.subj(v,k);const f=fix(m[0]+' '+vf+' '+o[0]);
+    return{type:'type',prompt:`تَرْجِمْ: <b>${cap(V.P[k].en)} ${m[1]==='does not'&&!third(k)?'do not':m[1]} ${v.en[0]} ${o[1]}.</b>`,answers:ans(f,k),hint:m[2]==='pres'?'لا + الْمُضارِعِ الْمَرْفُوعِ.':m[2]==='juss'?'لَمْ + الْمَجْزُومِ.':'لَنْ + الْمَنْصُوبِ.',
+    explain:`${ar(f,'sm')}.`+(m[3]?JW.irab(vf,m[2]==='juss'?'majzum':'mansub',{by:m[3],k}):JW.irab(vf,'mudari',{k})),cat:'mood2'}},
+  want(){const v=pick(T),k=pick(['ana','nahnu','huwa','hiya']),o=OBJ[v.r][0];const W={ana:'أُرِيدُ',nahnu:'نُرِيدُ',huwa:'يُرِيدُ',hiya:'تُرِيدُ'}[k];const f=fix(W+' أَنْ '+FM.subj(v,k)+' '+o[0]);
+    return{type:'type',prompt:`تَرْجِمْ: <b>${cap(V.P[k].en)} ${third(k)?'wants':'want'} to ${v.en[0]} ${o[1]}.</b>`,answers:ans(f,k),hint:'أَنْ + الْمُضارِعِ الْمَنْصُوبِ.',explain:`${ar(f,'sm')}.`+JW.irab(FM.subj(v,k),'mansub',{by:'أَنْ',k}),cat:'mood2'}},
+  pick(){const v=pick(II),k=pick(['huwa','hiya','ana','nahnu']);const right=FM.pres(v,k);const [a,b,c]=[...v.r];const pre=V.PRE[k];
+    const w1=fix(pre+a+'َ'+b+'ِّ'+c+'ُ'),w2=fix(pre+a+'ْ'+b+'ُ'+c+'ُ');
+    return{type:'mc',prompt:`أَيُّ صِيغَةٍ صَحِيحَةٌ لِمُضارِعِ ${ar(v.p,'sm')} مَعَ ${ar(V.P[k].ar,'sm')}؟`,answer:right,options:[right,w1,w2],explain:`${ar(right,'sm')}: ضَمَّةٌ عَلَى حَرْفِ الْمُضارَعَةِ، وَكَسْرَةٌ تَحْتَ الْمُشَدَّدِ.`,cat:'pres2'}}
+};
+
+JW.build({
+  lang:'ar',id:'U7L50',unit:7,n:50,title:'فَعَّلَ: الْمُضارِعُ وَالْمَنْصُوبُ وَالْمَجْزُومُ',short:'Form II: present and moods',
+  prev:{href:'l49.html',title:'الدَّرْسُ ٤٩ · فَعَّلَ فِي الْماضِي'},next:{href:'l51.html',title:'الدَّرْسُ ٥١ · التَّفْعِيلُ وَالْأَمْرُ'},
+  cats:{pres2:'مُضارِعُ فَعَّلَ',mood2:'الْمَنْصُوبُ وَالْمَجْزُومُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٤٩ وَ٤٦ وَ٣٦ وَ٢٥.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٤٩',q:{type:'type',prompt:'تَرْجِمْ: <b>They (m.) taught the students.</b>',answers:['دَرَّسُوا الطُّلّابَ','عَلَّمُوا الطُّلّابَ','هُمْ دَرَّسُوا الطُّلّابَ','هُمْ عَلَّمُوا الطُّلّابَ'],explain:ar('دَرَّسُوا الطُّلّابَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٤٦',q:{type:'type',prompt:'تَرْجِمْ: <b>four books</b>',answers:['أَرْبَعَةُ كُتُبٍ'],explain:ar('أَرْبَعَةُ كُتُبٍ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٣٦',q:{type:'type',prompt:'تَرْجِمْ: <b>the oldest university</b>',answers:['أَقْدَمُ جامِعَةٍ'],explain:ar('أَقْدَمُ جامِعَةٍ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٢٥',q:{type:'type',prompt:'تَرْجِمْ: <b>the two teachers (f.)</b>',answers:['الْمُعَلِّمَتانِ'],explain:ar('الْمُعَلِّمَتانِ','sm'),cat:'other'}}],
+  why:`فِي الْمُضارِعِ يَخْتَلِفُ ${ar('فَعَّلَ','sm')} عَنْ ${ar('فَعَلَ','sm')} فِي حَرَكَتَيْنِ: حَرْفُ الْمُضارَعَةِ مَضْمُومٌ (${ar('يُـ','sm')})، وَالْحَرْفُ الْمُشَدَّدُ مَكْسُورٌ: ${ar('يُدَرِّسُ','sm')}. وَالنَّصْبُ وَالْجَزْمُ كَما تَعَلَّمْتَ فِي الْوَحْدَةِ السّادِسَةِ.`,
+  prereq:[`<b>١. الْمُضارِعُ مَعَ كُلِّ الضَّمائِرِ</b> (الدَّرْسُ ١٤).`,`<b>٢. لَمْ وَلَنْ وَأَنْ</b> (الدُّرُوسُ ٤٠–٤١).`],
+  keywords:[
+   {ar:'حَرْفُ الْمُضارَعَةِ',en:'Present prefix',def:'أَحَدُ حُرُوفِ «أَنَيْتُ» فِي أَوَّلِ الْمُضارِعِ. يُضَمُّ فِي فَعَّلَ وَفاعَلَ وَأَفْعَلَ، وَيُفْتَحُ فِي غَيْرِها.',ex:'يُدَرِّسُ · يَدْرُسُ'},
+   {ar:'يُفَعِّلُ',en:'Form II present',def:'مُضارِعُ فَعَّلَ: ضَمَّةٌ عَلَى الْحَرْفِ الْأَوَّلِ، وَكَسْرَةٌ تَحْتَ الْعَيْنِ الْمُشَدَّدَةِ.',ex:'يُعَلِّمُ'},
+   {ar:'أَنَيْتُ',en:'The four prefixes',def:'كَلِمَةٌ تَجْمَعُ حُرُوفَ الْمُضارَعَةِ: أ، ن، ي، ت.',ex:'أُدَرِّسُ · نُدَرِّسُ'},
+   {ar:'الْأَفْعالُ الْخَمْسَةُ',en:'The five verbs',def:'تُرْفَعُ بِثُبُوتِ النُّونِ، وَتُنْصَبُ وَتُجْزَمُ بِحَذْفِها.',ex:'يُدَرِّسُونَ · لَمْ يُدَرِّسُوا'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ: الْماضِي وَالْمُضارِعُ.',
+  vocab:II.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[50],
+  explore:{lead:'اِخْتَرْ فِعْلًا: الْمُضارِعُ، وَبَعْدَ لَنْ، وَبَعْدَ لَمْ، مَعَ كُلِّ الضَّمائِرِ.',init(host,done){
+    let v=II[0];const r1=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(r1,out);
+    II.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));out.innerHTML='';const t=h('table',{class:'pron'});
+      t.append(h('tr',{},h('th',{},''),h('th',{},'الْمُضارِعُ'),h('th',{},'لَنْ'),h('th',{},'لَمْ')));
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},FM.pres(v,p.k)),h('td',{class:'ar sm'},FM.subj(v,p.k)),h('td',{class:'ar sm'},FM.juss(v,p.k)))));out.append(t);done()}
+    draw()}},
+  los:[
+   {objective:'أُصَرِّفُ فَعَّلَ فِي الْمُضارِعِ.',title:'يُفَعِّلُ',
+    exitText:'تَرْجِمْ: <b>She teaches the students.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ مَعَ التَّشْكِيلِ: <b>She teaches the students.</b>',answers:['تُدَرِّسُ الطُّلّابَ','تُعَلِّمُ الطُّلّابَ','هِيَ تُدَرِّسُ الطُّلّابَ','هِيَ تُعَلِّمُ الطُّلّابَ'],explain:ar('تُدَرِّسُ الطُّلّابَ','sm')+JW.irab('تُدَرِّسُ','mudari',{k:'hiya'})+JW.irab('الطُّلّابَ','maf',{amil:'تُدَرِّسُ'}),cat:'pres2'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ نَظَّفَ مَعَ «نَحْنُ» فِي الْمُضارِعِ.',answers:['نُنَظِّفُ','نَحْنُ نُنَظِّفُ'],explain:ar('نُنَظِّفُ','sm'),cat:'pres2'},
+    lead:`مُضارِعُ ${ar('فَعَّلَ','sm')} عَلَى وَزْنِ ${ar('يُفَعِّلُ','sm')}. النِّهاياتُ هِيَ نِهاياتُ ${ar('يَفْعَلُ','sm')} نَفْسُها: ${ar('يُدَرِّسُونَ، تُدَرِّسِينَ، يُدَرِّسْنَ','sm')}.`,
+    table:host=>{const v=II[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'يَفْعُلُ'),h('th',{},'يُفَعِّلُ')));V.PERS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},V.pres(V.VERBS[5],p.k)),h('td',{class:'ar sm'},FM.pres(v,p.k)))));host.append(t)},
+    notes:[`<b>اِنْتَبِهْ إِلَى الضَّمَّةِ:</b> ${ar('يَدْرُسُ','sm')} "he studies"، وَ${ar('يُدَرِّسُ','sm')} "he teaches". فِي نَصٍّ بِلا تَشْكِيلٍ تَراهُما: ${ar('يدرس','sm')}. السِّياقُ يُوَضِّحُ.`,
+           `<b>الْإِعْرابُ كَما هُوَ:</b> ${ar('يُدَرِّسُ','sm')}: فِعْلٌ مُضارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النّاصِبِ وَالْجازِمِ، وَعَلامَةُ رَفْعِهِ الضَّمَّةُ.`],
+    steps:['حَرْفُ الْمُضارَعَةِ بِالضَّمِّ: أُ، نُ، يُ، تُ.','الْحَرْفُ الْأَوَّلُ مِنَ الْجَذْرِ مَفْتُوحٌ، وَالثّانِي مُشَدَّدٌ مَكْسُورٌ.','النِّهايَةُ: ـُ، ـِينَ، ـُونَ، ـانِ، ـْنَ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('شَجَّعَ','sm')} مَعَ ${ar('أَنْتُمْ','sm')}.`,steps:[`${ar('تُـ','sm')} + ${ar('شَجِّع','sm')} + ${ar('ـُونَ','sm')}`,`الْإِجابَةُ: ${ar('تُشَجِّعُونَ','sm')}`]},yt:{...G.pres(),gen:G.pres}},
+           {ex:{prompt:'تَرْجِمْ: <b>I organise the meeting.</b>',steps:[`${ar('أُنَظِّمُ','sm')}`,`الْإِجابَةُ: ${ar('أُنَظِّمُ الِاجْتِماعَ','sm')}`]},yt:{...G.tr(),gen:G.tr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "He presents the project":',tokens:['يَقَدِّمُ','الْمَشْرُوعَ'],bad:0,right:'يُقَدِّمُ',why:'حَرْفُ الْمُضارَعَةِ فِي فَعَّلَ مَضْمُومٌ: يُـ.'}],
+    cloze:{parts:['فِي ',ar('يُعَلِّمُ','sm'),' حَرْفُ ',{a:'الْمُضارَعَةِ'},' مَضْمُومٌ، وَالْعَيْنُ ',{a:'مَكْسُورَةٌ'},' مُشَدَّدَةٌ.'],chips:['الْمُضارَعَةِ','مَكْسُورَةٌ','مَفْتُوحَةٌ','الْجَرِّ']},
+    mc:[{type:'mc',prompt:'أَيُّ فِعْلٍ مَعْناهُ <b>they (m.) arrange</b>؟',answer:'يُرَتِّبُونَ',options:['يُرَتِّبُونَ','يَرْتُبُونَ','رَتَّبُوا','يُرَتَّبُونَ'],explain:'يُـ + رَتِّب + ـُونَ.',cat:'pres2'},
+        {type:'mc',prompt:`${ar('يُدَرِّسُ','sm')} أَمْ ${ar('يَدْرُسُ','sm')}: "the teacher teaches"؟`,answer:'يُدَرِّسُ',options:['يُدَرِّسُ','يَدْرُسُ'],explain:'يُدَرِّسُ: يُعَلِّمُ.',cat:'pres2'}]},
+   {objective:'أَسْتَعْمِلُ فَعَّلَ بَعْدَ لا وَلَمْ وَلَنْ وَأَنْ.',title:'لا يُدَرِّسُ · لَمْ يُدَرِّسْ · لَنْ يُدَرِّسَ',
+    exitText:'تَرْجِمْ: <b>They (m.) did not clean the room.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ مَعَ «لَمْ»: <b>They (m.) did not clean the room.</b>',answers:['لَمْ يُنَظِّفُوا الْغُرْفَةَ','هُمْ لَمْ يُنَظِّفُوا الْغُرْفَةَ'],explain:ar('لَمْ يُنَظِّفُوا الْغُرْفَةَ','sm')+JW.irab('يُنَظِّفُوا','majzum',{by:'لَمْ',k:'hum'}),cat:'mood2'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>I want to organise the meeting.</b>',answers:['أُرِيدُ أَنْ أُنَظِّمَ الِاجْتِماعَ'],explain:ar('أُرِيدُ أَنْ أُنَظِّمَ الِاجْتِماعَ','sm')+JW.irab('أُنَظِّمَ','mansub',{by:'أَنْ',k:'ana'}),cat:'mood2'},
+    lead:`الْقَواعِدُ هِيَ قَواعِدُ الْوَحْدَةِ السّادِسَةِ: بَعْدَ ${ar('لَمْ','sm')} السُّكُونُ أَوْ حَذْفُ النُّونِ، وَبَعْدَ ${ar('لَنْ','sm')} وَ${ar('أَنْ','sm')} الْفَتْحَةُ أَوْ حَذْفُ النُّونِ.`,
+    table:host=>{const v=II[1];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'لا'),h('th',{},'لَنْ'),h('th',{},'لَمْ')));['ana','huwa','hiya','anti','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},V.P[k].ar),h('td',{class:'ar sm'},'لا '+FM.pres(v,k)),h('td',{class:'ar sm'},'لَنْ '+FM.subj(v,k)),h('td',{class:'ar sm'},'لَمْ '+FM.juss(v,k)))));host.append(t)},
+    notes:[`<b>قَبْلَ الـ:</b> ${ar('لَمْ يُنَظِّفِ الْغُرْفَةَ','sm')}: السُّكُونُ يَصِيرُ كَسْرَةً لِالْتِقاءِ السّاكِنَيْنِ.`,
+           `<b>${ar('أَنْ','sm')} بَعْدَ الْأَفْعالِ:</b> ${ar('أُرِيدُ أَنْ أُعَلِّمَ','sm')}، ${ar('يَجِبُ أَنْ نُرَتِّبَ','sm')}، ${ar('أَسْتَطِيعُ أَنْ أُجَهِّزَ','sm')}.`],
+    steps:['اُكْتُبِ الْمُضارِعَ: يُفَعِّلُ.','لا: لا تَغْيِيرَ. لَنْ/أَنْ: ـُ ← ـَ. لَمْ: ـُ ← ـْ.','الْأَفْعالُ الْخَمْسَةُ: اِحْذِفِ النُّونَ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>We will not present the project.</b>',steps:[`${ar('نُقَدِّمُ','sm')} ← ${ar('لَنْ نُقَدِّمَ','sm')}`,`الْإِجابَةُ: ${ar('لَنْ نُقَدِّمَ الْمَشْرُوعَ','sm')}`]},yt:{...G.mood(),gen:G.mood}},
+           {ex:{prompt:'تَرْجِمْ: <b>He wants to speak to the manager.</b>',steps:[`${ar('يُرِيدُ أَنْ','sm')}`,`${ar('يُكَلِّمَ الْمُدِيرَ','sm')}`]},yt:{...G.want(),gen:G.want}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "You (f.) will not prepare the food":',tokens:['لَنْ','تُجَهِّزِينَ','الطَّعامَ'],bad:1,right:'تُجَهِّزِي',why:'بَعْدَ لَنْ تُحْذَفُ النُّونُ مِنَ الْأَفْعالِ الْخَمْسَةِ.'}],
+    cloze:{parts:['فِي ',ar('لَمْ يُسَجِّلُوا','sm'),' الْفِعْلُ ',{a:'مَجْزُومٌ'},'، وَعَلامَةُ جَزْمِهِ ',{a:'حَذْفُ النُّونِ'},'.'],chips:['مَجْزُومٌ','حَذْفُ النُّونِ','مَنْصُوبٌ','السُّكُونُ']},
+    mc:[{type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'لَمْ يُرَتِّبِ الْكُتُبَ',options:['لَمْ يُرَتِّبِ الْكُتُبَ','لَمْ يُرَتِّبُ الْكُتُبَ','لَمْ رَتَّبَ الْكُتُبَ','لَنْ يُرَتِّبْ الْكُتُبَ'],explain:'لَمْ + الْمَجْزُومِ، وَالسُّكُونُ يَصِيرُ كَسْرَةً قَبْلَ الـ.',cat:'mood2'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ بَعْدَ «يَجِبُ أَنْ» مَعَ «هُمْ»؟',answer:'يُنَظِّفُوا',options:['يُنَظِّفُوا','يُنَظِّفُونَ','يُنَظِّفْ','نَظَّفُوا'],explain:'أَنْ + الْمَنْصُوبِ: حَذْفُ النُّونِ.',cat:'mood2'}]}],
+  practice:{
+    green:[['أ١',G.pick],['أ٢',G.pres],['أ٣',G.pick]],
+    yellow:[['ب١',G.pres],['ب٢',G.tr],['ب٣',G.mood]],
+    red:[['ج١',G.mood],['ج٢',G.want],['ج٣',G.mood]],
+    ext:{easy:[G.pick],medium:[G.pres,G.tr],hard:[G.mood,G.want]},
+    extDesc:'سَهْلٌ: اِخْتَرِ الصِّيغَةَ. مُتَوَسِّطٌ: صَرِّفْ وَتَرْجِمْ. صَعْبٌ: لا وَلَمْ وَلَنْ وَأَنْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ مُعَلِّمٍ أَوْ مُدِيرٍ تَعْرِفُهُ: ماذا يُعَلِّمُ أَوْ يُنَظِّمُ كُلَّ يَوْمٍ؟ ماذا لَمْ يُقَدِّمْ بَعْدُ؟ ماذا يُرِيدُ أَنْ يُغَيِّرَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['ثَلاثَةُ أَفْعالٍ عَلَى وَزْنِ يُفَعِّلُ','لَمْ + الْمَجْزُومِ مَرَّةً واحِدَةً عَلَى الْأَقَلِّ','أَنْ أَوْ لَنْ + الْمَنْصُوبِ','التَّشْكِيلُ كامِلًا']},
+  deck:[{id:'g:يفعّل',front:'يُفَعِّلُ',back:'Form II present: يُـ + kasra under the doubled letter',extra:'يُدَرِّسُ · لَمْ يُدَرِّسْ · لَنْ يُدَرِّسَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 7 Lesson 51 · Form II: verbal noun and imperative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const II=FM.of(2),M=II.filter(v=>FM.ok(FM.masdar(v)));
+const KI=['anta','anti','antum'];const WHO={anta:'لِرَجُلٍ',anti:'لِامْرَأَةٍ',antum:'لِمَجْمُوعَةٍ مِنَ الرِّجالِ'};
+const PLEASE={anta:'مِنْ فَضْلِكَ',anti:'مِنْ فَضْلِكِ',antum:'مِنْ فَضْلِكُمْ'};
+const OBJ={نظف:['الْغُرْفَةَ','the room'],رتب:['الْكُتُبَ','the books'],جهز:['الطَّعامَ','the food'],سجل:['الِاجْتِماعَ','the meeting'],قدم:['الْمَشْرُوعَ','the project'],
+  نظم:['الِاجْتِماعَ','the meeting'],شجع:['الطُّلّابَ','the students'],كلم:['الْمُدِيرَ','the manager'],ذكر:['الْمُدِيرَ','the manager'],درس:['الطُّلّابَ','the students'],علم:['الْأَوْلادَ','the children']};
+const MEN={درس:'teaching',علم:'education; teaching',نظف:'cleaning',رتب:'arranging; order',جهز:'preparation',سجل:'recording; registration',فكر:'thinking',قدم:'presentation',نظم:'organisation',شجع:'encouragement',ذكر:'reminding',كلم:'speaking to'};
+const MM=M.filter(v=>MEN[v.r]);
+const G={
+  mas(){const v=pick(MM);const m=FM.masdar(v);return{type:'type',prompt:`ما مَصْدَرُ ${ar(v.p,'sm')}؟`,answers:[m,m.replace(/ٌ$/,'')],hint:'وَزْنُهُ تَفْعِيلٌ.',explain:`${ar(v.p,'sm')} ← ${ar(m,'sm')} (${MEN[v.r]}).`,cat:'masdar2'}},
+  verb(){const v=pick(MM);const m=FM.masdar(v);return{type:'mc',prompt:`${ar(m,'sm')} مَصْدَرُ أَيِّ فِعْلٍ؟`,answer:v.p,options:[v.p,...shuffle(II.filter(x=>x!==v).map(x=>x.p)).slice(0,3)],explain:`${ar(m,'sm')} مَصْدَرُ ${ar(v.p,'sm')}.`,cat:'masdar2'}},
+  men(){const v=pick(MM);const m=FM.masdar(v);return{type:'mc',arOpts:false,prompt:`ما مَعْنَى ${ar(m,'sm')}؟`,answer:MEN[v.r],options:[MEN[v.r],...shuffle(MM.filter(x=>x!==v).map(x=>MEN[x.r])).slice(0,3)],explain:`${ar(m,'sm')}: ${MEN[v.r]}.`,cat:'masdar2'}},
+  imp(){const v=pick(II),k=pick(KI);const f=FM.imp(v,k);return{type:'type',prompt:`قُلْ ${WHO[k]}: <b>${cap(v.en[0])}!</b>`,answers:[f],hint:'اُكْتُبِ الْمَجْزُومَ، ثُمَّ احْذِفْ تُـ.',explain:`${ar(FM.juss(v,k),'sm')} ← ${ar(f,'sm')}.`+JW.irab(f,'amr',{k}),cat:'amr2'}},
+  imp2(){const v=pick(II.filter(x=>OBJ[x.r])),k=pick(KI),o=OBJ[v.r];const f=fix(FM.imp(v,k)+' '+o[0]);const p=PLEASE[k];return{type:'type',prompt:`قُلْ ${WHO[k]} بِأَدَبٍ: <b>Please ${v.en[0]} ${o[1]}.</b>`,answers:[fix(f+' '+p),fix(p+' '+f),fix(f+'، '+p)],hint:`${ar(p,'sm')} فِي الْأَوَّلِ أَوْ فِي الْآخِرِ.`,explain:`${ar(fix(f+' '+p),'sm')}.`+JW.irab(FM.imp(v,k),'amr',{k}),cat:'amr2'}},
+  nahy(){const v=pick(II.filter(x=>OBJ[x.r])),k=pick(KI),o=OBJ[v.r];const f=fix('لا '+FM.juss(v,k)+' '+o[0]);return{type:'type',prompt:`قُلْ ${WHO[k]}: <b>Don't ${v.en[0]} ${o[1]}!</b>`,answers:[f],hint:'لا + الْمَجْزُومِ، مَعَ تُـ.',explain:`${ar(f,'sm')}.`+JW.irab(FM.juss(v,k),'majzum',{by:'لا النّاهِيَةِ',k}),cat:'amr2'}}
+};
+
+JW.build({
+  lang:'ar',id:'U7L51',unit:7,n:51,title:'فَعَّلَ: الْمَصْدَرُ (التَّفْعِيلُ) وَالْأَمْرُ',short:'Form II: maṣdar, imperative',
+  prev:{href:'l50.html',title:'الدَّرْسُ ٥٠ · يُفَعِّلُ'},next:{href:'l52.html',title:'الدَّرْسُ ٥٢ · الْوَزْنُ الثّالِثُ: فاعَلَ'},
+  cats:{masdar2:'مَصْدَرُ فَعَّلَ',amr2:'أَمْرُ فَعَّلَ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٥٠ وَ٤٧ وَ٣٧ وَ٢٦.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٥٠',q:{type:'type',prompt:'تَرْجِمْ: <b>We prepare the food.</b>',answers:['نُجَهِّزُ الطَّعامَ','نَحْنُ نُجَهِّزُ الطَّعامَ'],explain:ar('نُجَهِّزُ الطَّعامَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٤٧',q:{type:'type',prompt:'تَرْجِمْ: <b>Don\'t drink! (to a woman)</b>',answers:['لا تَشْرَبِي'],explain:ar('لا تَشْرَبِي','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٣٧',q:{type:'type',prompt:'تَرْجِمْ: <b>She will return in a week.</b>',answers:['سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','سَوْفَ تَرْجِعُ بَعْدَ أُسْبُوعٍ','هِيَ سَتَرْجِعُ بَعْدَ أُسْبُوعٍ'],explain:ar('سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٢٦',q:{type:'type',prompt:'تَرْجِمْ: <b>Where is the library?</b>',answers:['أَيْنَ الْمَكْتَبَةُ؟'],explain:ar('أَيْنَ الْمَكْتَبَةُ؟','sm'),cat:'other'}}],
+  why:`لِكُلِّ وَزْنٍ مَزِيدٍ مَصْدَرٌ واحِدٌ تَقْرِيبًا، وَهٰذا مِنْ أَكْبَرِ أَسْرارِ الْمُفْرَداتِ الْعَرَبِيَّةِ: إِذا عَرَفْتَ ${ar('نَظَّمَ','sm')} عَرَفْتَ ${ar('تَنْظِيمٌ','sm')} "organisation". وَأَمْرُ ${ar('فَعَّلَ','sm')} سَهْلٌ: لا هَمْزَةَ فِي أَوَّلِهِ.`,
+  prereq:[`<b>١. يُفَعِّلُ وَمَجْزُومُهُ</b> (الدَّرْسُ ٥٠).`,`<b>٢. فِعْلُ الْأَمْرِ وَلا النّاهِيَةُ</b> (الدَّرْسانِ ٤٢–٤٣).`],
+  keywords:[
+   {ar:'الْمَصْدَرُ',en:'Verbal noun',def:'اسْمٌ يَدُلُّ عَلَى الْحَدَثِ بِلا زَمَنٍ.',ex:'تَدْرِيسٌ'},
+   {ar:'تَفْعِيلٌ',en:'Form II verbal noun',def:'وَزْنُ مَصْدَرِ فَعَّلَ: تَـ + سُكُونٌ عَلَى الْحَرْفِ الْأَوَّلِ + ياءٌ قَبْلَ الْأَخِيرِ.',ex:'تَنْظِيفٌ'},
+   {ar:'فَعِّلْ',en:'Form II imperative',def:'أَمْرُ فَعَّلَ: الْمَجْزُومُ بِلا حَرْفِ الْمُضارَعَةِ.',ex:'رَتِّبْ'},
+   {ar:'الْمَصْدَرُ الصَّرِيحُ',en:'Explicit verbal noun',def:'الْمَصْدَرُ نَفْسُهُ، لا «أَنْ» + الْفِعْلِ.',ex:'أُحِبُّ التَّدْرِيسَ'}],
+  vocabLead:'مَصادِرُ الدَّرْسِ.',
+  vocab:MM.map(v=>({ar:FM.masdar(v),pl:null,en:MEN[v.r],root:v.root})),
+  wordlist:LEX[51],
+  explore:{lead:'اِخْتَرْ فِعْلًا: الْماضِي، الْمُضارِعُ، الْمَصْدَرُ، الْأَمْرُ.',init(host,done){
+    let v=II[0];const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    II.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));const m=FM.masdar(v);
+      out.innerHTML=`<div>الْماضِي: ${ar(v.p,'sm')} · الْمُضارِعُ: ${ar(v.i,'sm')}</div><div>الْمَصْدَرُ: ${ar(m,'sm')}${MEN[v.r]?' ('+MEN[v.r]+')':''}</div><div>الْأَمْرُ: ${['anta','anti','antum'].map(k=>ar(FM.imp(v,k),'sm')).join(' · ')}</div><div>النَّهْيُ: ${ar('لا '+FM.juss(v,'anta'),'sm')}</div>`;done()}
+    draw()}},
+  los:[
+   {objective:'أُكَوِّنُ مَصْدَرَ فَعَّلَ وَأَسْتَعْمِلُهُ.',title:'التَّفْعِيلُ',
+    exitText:`ما مَصْدَرُ ${ar('نَظَّمَ','sm')}، وَما مَعْناهُ؟`,
+    exitA:{type:'type',prompt:`ما مَصْدَرُ ${ar('نَظَّمَ','sm')}؟`,answers:['تَنْظِيمٌ','تَنْظِيم'],explain:`${ar('تَنْظِيمٌ','sm')}: organisation.`,cat:'masdar2'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما مَصْدَرُ ${ar('جَهَّزَ','sm')}؟`,answers:['تَجْهِيزٌ','تَجْهِيز'],explain:`${ar('تَجْهِيزٌ','sm')}: preparation.`,cat:'masdar2'},
+    lead:`مَصْدَرُ ${ar('فَعَّلَ','sm')} عَلَى وَزْنِ ${ar('تَفْعِيلٌ','sm')}: ${ar('دَرَّسَ','sm')} ← ${ar('تَدْرِيسٌ','sm')}. الشَّدَّةُ تَذْهَبُ، وَتَأْتِي ${ar('تَـ','sm')} فِي الْأَوَّلِ وَياءٌ قَبْلَ الْحَرْفِ الْأَخِيرِ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْفِعْلُ'),h('th',{},'الْمَصْدَرُ'),h('th',{},'')));MM.forEach(v=>t.append(h('tr',{},h('td',{class:'ar sm'},v.p),h('td',{class:'ar sm'},FM.masdar(v)),h('td',{},MEN[v.r]))));host.append(t)},
+    notes:[`<b>الْمَصْدَرُ اسْمٌ:</b> يُعْرَبُ كَأَيِّ اسْمٍ. ${ar('التَّعْلِيمُ مُهِمٌّ','sm')}: مُبْتَدَأٌ. ${ar('أُحِبُّ التَّدْرِيسَ','sm')}: مَفْعُولٌ بِهِ. ${ar('بَعْدَ تَنْظِيفِ الْغُرْفَةِ','sm')}: مُضافٌ إِلَيْهِ، وَهُوَ مُضافٌ.`,
+           `<b>الْمَصْدَرُ بَدَلَ «أَنْ» + الْفِعْلِ:</b> ${ar('أُرِيدُ أَنْ أُنَظِّمَ الِاجْتِماعَ','sm')} = ${ar('أُرِيدُ تَنْظِيمَ الِاجْتِماعِ','sm')}. فِي الثّانِيَةِ ${ar('الِاجْتِماعِ','sm')} مُضافٌ إِلَيْهِ مَجْرُورٌ.`,
+           `<b>مَصادِرُ أُخْرَى:</b> بَعْضُ أَفْعالِ فَعَّلَ لَها مَصْدَرٌ عَلَى ${ar('تَفْعِلَةٌ','sm')}، مِثْلُ ${ar('تَجْرِبَةٌ','sm')} مِنْ ${ar('جَرَّبَ','sm')}. اِحْفَظْها مِنَ الْمُعْجَمِ.`],
+    steps:['اُكْتُبِ الْجَذْرَ: ف ع ل.','ضَعْهُ فِي تَفْعِيلٌ: تَـ + فْ + عِي + لٌ.','الْمَصْدَرُ اسْمٌ: أَعْرِبْهُ بِحَسَبِ مَكانِهِ.'],
+    pairs:[{ex:{prompt:`ما مَصْدَرُ ${ar('سَجَّلَ','sm')}؟`,steps:[`${ar('س ج ل','sm')}`,`${ar('تَسْجِيلٌ','sm')}: recording; registration`]},yt:{...G.mas(),gen:G.mas}},
+           {ex:{prompt:`${ar('تَشْجِيعٌ','sm')} مَصْدَرُ أَيِّ فِعْلٍ؟`,steps:[`الْجَذْرُ ${ar('ش ج ع','sm')}`,`الْإِجابَةُ: ${ar('شَجَّعَ','sm')}`]},yt:{...G.verb(),gen:G.verb}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "after cleaning the room":',tokens:['بَعْدَ','تَنْظِيفٌ','الْغُرْفَةِ'],bad:1,right:'تَنْظِيفِ',why:'الْمَصْدَرُ هُنا مُضافٌ إِلَيْهِ (بَعْدَ ظَرْفٌ)، وَهُوَ مُضافٌ أَيْضًا: لا تَنْوِينَ، وَالْعَلامَةُ الْكَسْرَةُ.'}],
+    cloze:{parts:[ar('تَعْلِيمٌ','sm'),' ',{a:'مَصْدَرُ'},' ',ar('عَلَّمَ','sm'),'، وَوَزْنُهُ ',{a:'تَفْعِيلٌ'},'.'],chips:['مَصْدَرُ','تَفْعِيلٌ','فِعْلُ','فَعِّلْ']},
+    mc:[{type:'mc',prompt:'أَيُّ كَلِمَةٍ مَعْناها <b>organisation</b>؟',answer:'تَنْظِيمٌ',options:['تَنْظِيمٌ','تَنْظِيفٌ','نَظَّمَ','نِظامٌ'],explain:'تَنْظِيمٌ مَصْدَرُ نَظَّمَ.',cat:'masdar2'},
+        {type:'mc',prompt:`فِي ${ar('أُحِبُّ التَّدْرِيسَ','sm')}، ${ar('التَّدْرِيسَ','sm')} …`,answer:'مَفْعُولٌ بِهِ مَنْصُوبٌ',options:['مَفْعُولٌ بِهِ مَنْصُوبٌ','فِعْلٌ ماضٍ','مُضافٌ إِلَيْهِ مَجْرُورٌ'],explain:JW.irab('التَّدْرِيسَ','maf',{amil:'أُحِبُّ'}),cat:'masdar2'}]},
+   {objective:'أَسْتَعْمِلُ أَمْرَ فَعَّلَ وَنَهْيَهُ.',title:'فَعِّلْ · لا تُفَعِّلْ',
+    exitText:'قُلْ لِمَجْمُوعَةٍ مِنَ الرِّجالِ: <b>Arrange the books!</b>',
+    exitA:{type:'type',prompt:'قُلْ لِمَجْمُوعَةٍ مِنَ الرِّجالِ: <b>Arrange the books!</b>',answers:['رَتِّبُوا الْكُتُبَ'],explain:ar('رَتِّبُوا الْكُتُبَ','sm')+JW.irab('رَتِّبُوا','amr',{k:'antum'}),cat:'amr2'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. قُلْ لِامْرَأَةٍ: <b>Don\'t clean the room!</b>',answers:['لا تُنَظِّفِي الْغُرْفَةَ'],explain:ar('لا تُنَظِّفِي الْغُرْفَةَ','sm'),cat:'amr2'},
+    lead:`خُذِ الْمَجْزُومَ وَاحْذِفْ ${ar('تُـ','sm')}: ${ar('تُرَتِّبْ','sm')} ← ${ar('رَتِّبْ','sm')}. الْحَرْفُ الْأَوَّلُ مُتَحَرِّكٌ (مَفْتُوحٌ)، فَلا نَحْتاجُ إِلَى هَمْزَةٍ. وَفِي النَّهْيِ نُبْقِي ${ar('تُـ','sm')}: ${ar('لا تُرَتِّبْ','sm')}.`,
+    table:host=>{const v=II[3];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'الْأَمْرُ'),h('th',{},'النَّهْيُ')));['anta','anti','antuma','antum','antunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},V.P[k].ar),h('td',{class:'ar sm'},FM.imp(v,k)),h('td',{class:'ar sm'},'لا '+FM.juss(v,k)))));host.append(t)},
+    notes:[`<b>تَعْرِفُ هٰذِهِ الْأَوامِرَ:</b> ${ar('صَرِّفْ','sm')}، ${ar('صَحِّحْ','sm')}، ${ar('حَوِّلْ','sm')}، ${ar('جَرِّبْ','sm')}: كُلُّها مِنْ وَزْنِ ${ar('فَعَّلَ','sm')}.`,
+           `<b>الْإِعْرابُ:</b> ${ar('رَتِّبْ','sm')}: فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ؛ ${ar('رَتِّبُوا','sm')}: مَبْنِيٌّ عَلَى حَذْفِ النُّونِ.`],
+    steps:['اُكْتُبِ الْمَجْزُومَ: تُفَعِّلْ، تُفَعِّلِي، تُفَعِّلُوا.','الْأَمْرُ: اِحْذِفْ تُـ.','النَّهْيُ: لا + الْمَجْزُومِ كَما هُوَ.'],
+    pairs:[{ex:{prompt:'قُلْ لِرَجُلٍ: <b>Prepare the food, please.</b>',steps:[`${ar('تُجَهِّزْ','sm')} ← ${ar('جَهِّزْ','sm')}`,`${ar('جَهِّزِ الطَّعامَ مِنْ فَضْلِكَ','sm')}`]},yt:{...G.imp2(),gen:G.imp2}},
+           {ex:{prompt:'قُلْ لِرَجُلٍ: <b>Don\'t remind the manager!</b>',steps:[`${ar('لا تُذَكِّرِ الْمُدِيرَ','sm')}`]},yt:{...G.nahy(),gen:G.nahy}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Organise the meeting!" (لِرَجُلٍ):',tokens:['اِنَظِّمْ','الِاجْتِماعَ'],bad:0,right:'نَظِّمِ',why:'أَمْرُ فَعَّلَ لا يَبْدَأُ بِهَمْزَةٍ: نَظِّمْ، وَقَبْلَ الـ: نَظِّمِ.'}],
+    cloze:{parts:[ar('صَحِّحُوا','sm'),' فِعْلُ ',{a:'أَمْرٍ'},' مَبْنِيٌّ عَلَى ',{a:'حَذْفِ النُّونِ'},'.'],chips:['أَمْرٍ','حَذْفِ النُّونِ','السُّكُونِ','ماضٍ']},
+    mc:[{type:'mc',prompt:'أَيُّ أَمْرٍ صَحِيحٌ لِامْرَأَةٍ: <b>Think!</b>',answer:'فَكِّرِي',options:['فَكِّرِي','فَكِّرْ','اِفْكِرِي','تُفَكِّرِي'],explain:'تُفَكِّرِي ← فَكِّرِي.',cat:'amr2'},
+        {type:'mc',prompt:'أَيُّ نَهْيٍ صَحِيحٌ لِرِجالٍ: <b>Don\'t record!</b>',answer:'لا تُسَجِّلُوا',options:['لا تُسَجِّلُوا','لا سَجِّلُوا','لا تُسَجِّلُونَ','لا تَسْجِيلُ'],explain:'لا + الْمَجْزُومِ.',cat:'amr2'}]}],
+  practice:{
+    green:[['أ١',G.men],['أ٢',G.verb],['أ٣',G.imp]],
+    yellow:[['ب١',G.mas],['ب٢',G.imp],['ب٣',G.nahy]],
+    red:[['ج١',G.imp2],['ج٢',G.mas],['ج٣',G.nahy]],
+    ext:{easy:[G.men,G.verb],medium:[G.mas,G.imp],hard:[G.imp2,G.nahy]},
+    extDesc:'سَهْلٌ: الْمَصْدَرُ وَمَعْناهُ. مُتَوَسِّطٌ: اُكْتُبِ الْمَصْدَرَ وَالْأَمْرَ. صَعْبٌ: جُمَلٌ كامِلَةٌ.'},
+  writing:{task:`<p>زَمِيلٌ جَدِيدٌ يَبْدَأُ الْعَمَلَ غَدًا. اُكْتُبْ لَهُ تَعْلِيماتٍ (٤٠–٦٠ كَلِمَةً): ماذا يَجِبُ أَنْ يَفْعَلَ؟ وَماذا لا يَفْعَلُ؟</p>`,words:[40,60],scheme:'short',
+    checks:['ثَلاثَةُ أَوامِرَ مِنْ وَزْنِ فَعَّلَ (رَتِّبْ، نَظِّمْ …)','نَهْيٌ واحِدٌ عَلَى الْأَقَلِّ (لا تُفَعِّلْ)','مَصْدَرانِ عَلَى وَزْنِ تَفْعِيلٌ','التَّشْكِيلُ كامِلًا']},
+  deck:[...MM.map(v=>({id:'w:'+FM.masdar(v),front:FM.masdar(v),back:MEN[v.r],extra:'مَصْدَرُ '+v.p})),{id:'g:فعّل-أمر',front:'رَتِّبْ · لا تُرَتِّبْ',back:'arrange! · don\'t arrange!',extra:'أَمْرُ فَعَّلَ: لا هَمْزَةَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
