@@ -429,6 +429,21 @@ function buildWriting(){const W=C.writing,crit=WCRIT[W.scheme||'short'],total=cr
   drawLog();
 }
 JW.WCRIT=WCRIT;JW.parseCode=parseCode;
+
+/* ---------- unit test: config.test = {items:[{l, A, B}], pass} — one try each, strict vowels, versions A/B alternate ---------- */
+function buildTest(){const T=C.test,N=T.items.length,PASS=T.pass||Math.ceil(N*.8),AR=C.lang==='ar';const key=LESSON+':test';
+  const s=panel('test',AR?'الِاخْتِبارُ':'Unit test',AR?`اخْتِبارُ الْوَحْدَةِ · ${N} سُؤالًا · النَّجاحُ ${PASS}`:`Unit test · ${N} questions · pass at ${PASS}`);
+  const rec=store.get(key,{best:null,tries:0});
+  s.append(h('h2',{},AR?`اخْتِبارُ الْوَحْدَةِ ${C.unit}`:`Unit ${C.unit} test`),h('p',{class:'lead'},AR?`${N} سُؤالًا، مُحاوَلَةٌ واحِدَةٌ لِكُلِّ سُؤالٍ. التَّشْكِيلُ الدَّقِيقُ مَطْلُوبٌ. النَّجاحُ: ${PASS} مِنْ ${N}.`:`${N} questions, one try each. Strict vowels apply. Pass mark: ${PASS} of ${N}.`));
+  const status=h('div',{class:'card'}),host=h('div'),result=h('div',{class:'card',style:'display:none'});s.append(status,host,result);
+  const drawStatus=()=>{status.innerHTML=rec.best==null?(AR?'<b>لَمْ تَأْخُذِ الِاخْتِبارَ بَعْدُ.</b>':'<b>Not taken yet.</b>'):(AR?`<b>أَعْلَى دَرَجَةٍ:</b> <span class="score">${rec.best}/${N}</span> ${rec.best>=PASS?'· <b style="color:var(--ok)">ناجِحٌ</b>':''} · الْمُحاوَلاتُ: ${rec.tries}`:`<b>Best score:</b> <span class="score">${rec.best}/${N}</span> ${rec.best>=PASS?'· <b style="color:var(--ok)">passed</b>':'· not passed yet'} · attempts: ${rec.tries}`)};drawStatus();
+  function start(){host.innerHTML='';result.style.display='none';const ver=rec.tries%2===0?'A':'B';const prev=settings.strict;settings.strict=true;let answered=0,right=0;const missed=[];
+    T.items.forEach((it,i)=>{const box=h('div');host.append(box);Question({single:true,label:AR?`${i+1} · الدَّرْسُ ${it.l} · ${ver==='A'?'أ':'ب'}`:`Q${i+1} · Lesson ${it.l} · version ${ver}`,first:it[ver],onDone:ok=>{answered++;if(ok)right++;else missed.push(it.l);if(answered===N)finish()}},box)});
+    function finish(){settings.strict=prev;rec.tries++;rec.best=Math.max(rec.best||0,right);store.set(key,rec);drawStatus();const pass=right>=PASS;const ls=[...new Set(missed)].sort((a,b)=>a-b);
+      const link=n=>`<a href="${T.href?T.href(n):'l'+n+'.html'}">${AR?'الدَّرْسُ ':'Lesson '}${n}</a>`;
+      result.style.display='block';result.innerHTML=`<div class="score">${right}/${N} · ${pass?(AR?'ناجِحٌ':'Pass'):(AR?'لَيْسَ بَعْدُ':'Not yet')}</div>`+(pass?`<p>${AR?'الْوَحْدَةُ مُتْقَنَةٌ.':'This unit is secure.'}</p>`:`<p>${AR?`تَحْتاجُ إِلَى ${PASS}. راجِعِ الدُّرُوسَ، ثُمَّ أَعِدِ الِاخْتِبارَ.`:`You need ${PASS}. Revise, then take the test again.`}</p>`)+(ls.length?`<p>${AR?'الْأَخْطاءُ مِنْ: ':'Questions missed came from: '}${ls.map(link).join('، ')}.</p>`:'');
+      const again=h('button',{class:'btn3'},AR?'أَعِدِ الِاخْتِبارَ':'Take the test again');again.onclick=start;result.append(again);if(pass)markDone('test');window.scrollTo({top:result.offsetTop-120})}}
+  const go=h('button',{class:'btn2'},rec.tries?(AR?'أَعِدِ الِاخْتِبارَ':'Retake the test'):(AR?'اِبْدَأْ':'Start the test'));go.onclick=()=>{go.remove();start()};status.after(go);s.append(navLinks())}
 function buildExit(){const s=panel('exit',tx('Exit Ticket'));
   s.append(h('h2',{},tx('Exit ticket')),h('p',{class:'lead'},tx('One question per objective, one try each. If you miss one, a second version appears. Rate your confidence for each question.')));
   const host=h('div');const sum=h('div',{class:'card',style:'display:none'});s.append(host,sum);
@@ -539,6 +554,7 @@ JW.build=function(config){
   (C.custom||[]).forEach(cp=>{const s=panel(cp.id,cp.tab,cp.lo);cp.init(s,()=>markDone(cp.id));if(cp.onShow)s._onShow=cp.onShow});
   if(C.practice)buildPractice();
   if(C.writing)buildWriting();
+  if(C.test)buildTest();
   if(C.los&&C.los.length&&!C.noExit)buildExit();
   buildReview();renderErr();
   panels=[...document.querySelectorAll('section.panel')];tabsEl=$('#tabs');

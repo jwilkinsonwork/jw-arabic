@@ -1,7 +1,7 @@
 # Build notes (for whoever builds the next lessons)
 
 ## Lesson numbering (after Unit 3 grew to 8 lessons)
-- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33–38 (built) · Unit 6: L39–47 (built)
+- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33–38 (built) · Unit 6: L39–47 (built) · Unit 7: L48–57 (built, Arabic-medium)
 - Unit 4 (questions, prepositions, numbers, time, dates): L26–32 (programme L24–30 + 2)
 - Unit 5 (adjectives, nisba, comparative, superlative, future): L33–38
 - Unit 6 (negation, moods, commands, case endings, Phase 1 review, checkpoint): L39–47
@@ -61,3 +61,4 @@
   - Unit 10 (kāna and inna, relatives, letters, weeks 23–25): L79 sisters of kāna · L80 their iʿrāb · L81 إِنَّ، أَنَّ · L82 لٰكِنَّ، كَأَنَّ، لَيْتَ، لَعَلَّ · L83 إِنَّ vs أَنَّ; after قالَ · L84 relative pronouns and الْعائِدُ · L85 relative clause after an indefinite noun; ما and مَنْ · L86 informal letter · L87 formal letter · L88 review, test, letter (130–140)
   - Unit 11 (moods in context, conditionals, weeks 26–28): L89 لِـ، كَيْ، حَتَّى · L90 أَنْ vs أَنَّ · L91 إِنْ + jussive, الْفاءُ · L92 إِذا · L93 لَوْ … لَـ · L94 مَنْ، ما، مَهْما، أَيْنَما · L95 مُنْذُ; يَجِبُ، يَنْبَغِي، يُمْكِنُ أَنْ · L96 connectors for formal writing · L97 review, test, formal writing
   - Unit 12 (weeks 29–30, Gate 1): L98 passive past · L99 passive present and derived forms · L100 diptotes in full · L101 manqūṣ, maqṣūr, mamdūd · L102 complex iḍāfa · L103 number agreement in full · L104 Phase 2 review · L105 Gate 1
+- Engine: config test:{items:[{l,A,B}],pass} builds the unit test tab (bilingual). L57 is the template for Arabic-medium reviews.
