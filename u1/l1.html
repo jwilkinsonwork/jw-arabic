@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 1 Lesson 1 · Pronouns (1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0E5E67; --petrol-dk:#0A474E; --petrol-lt:#E3F0F1;
+  --saffron:#E3A72F; --saffron-lt:#FBF1DA;
+  --grey:#F2F4F5; --line:#DDE3E5; --ink:#1C2529; --muted:#5B696E;
+  --green:#2E8B57; --green-lt:#E4F3EA; --yellow:#C99700; --yellow-lt:#FBF4D9; --red:#B83A2E; --red-lt:#F8E4E1;
+  --ok:#1E8E5A; --bad:#C2410C; --stamp:#C0392B;
+  --ar-size:1.55rem;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--grey);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.5}
+body.big{--ar-size:1.95rem;font-size:18px}
+.ar{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:var(--ar-size);line-height:2;direction:rtl;unicode-bidi:isolate}
+.ar.sm{font-size:calc(var(--ar-size)*.8)}
+.ar.lg{font-size:calc(var(--ar-size)*1.5)}
+.ar.xl{font-size:calc(var(--ar-size)*2.1)}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+/* top bar */
+.top{background:var(--petrol);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 20px;position:sticky;top:0;z-index:20}
+.top .brand{font-weight:700;letter-spacing:.02em;opacity:.85;font-size:.85rem;text-transform:uppercase}
+.top h1{font-size:1.05rem;margin:0;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 12px}
+.top .btn:hover{background:rgba(255,255,255,.22)}
+.tabs{background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;position:sticky;top:52px;z-index:19;scrollbar-width:thin}
+.tabs button{background:none;border:0;padding:12px 16px;color:var(--muted);font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--petrol);border-bottom-color:var(--saffron);font-weight:600}
+.tabs button .tick{color:var(--ok);margin-left:4px}
+main{max-width:980px;margin:22px auto;padding:0 16px 40px}
+section.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px}
+section.panel.on{display:block}
+h2{font-size:1.5rem;margin:0 0 6px;color:var(--petrol-dk)}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--petrol-dk)}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;background:#fff}
+.card.tint{background:var(--petrol-lt);border-color:#C7E0E2}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--petrol-lt);color:var(--petrol-dk);letter-spacing:.02em;text-transform:uppercase}
+.pill.green{background:var(--green-lt);color:var(--green)} .pill.yellow{background:var(--yellow-lt);color:#8A6800} .pill.red{background:var(--red-lt);color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr} section.panel{padding:20px 16px}}
+table.pron{width:100%;border-collapse:collapse;margin:8px 0}
+table.pron th,table.pron td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:middle}
+table.pron th{font-size:.8rem;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+table.pron td.ar{text-align:right}
+.suffix{color:var(--saffron);font-weight:700}
+.note{background:var(--saffron-lt);border-left:4px solid var(--saffron);padding:10px 14px;border-radius:8px;margin:12px 0}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn2{background:var(--petrol);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600}
+.btn2:hover{background:var(--petrol-dk)}
+.btn3{background:#fff;color:var(--petrol);border:1px solid var(--petrol);border-radius:8px;padding:7px 14px;font-weight:600}
+.btn3:hover{background:var(--petrol-lt)}
+.btn2:disabled,.btn3:disabled{opacity:.45;cursor:default}
+/* questions */
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;position:relative}
+.q.green{border-left:5px solid var(--green)} .q.yellow{border-left:5px solid var(--yellow)} .q.red{border-left:5px solid var(--red)}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.q .prompt{margin:4px 0 10px;font-size:1.05rem}
+.q .scaffold{font-size:.92rem;color:var(--muted);margin:-4px 0 10px}
+.attempts{display:flex;gap:4px}
+.attempts span{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.attempts span.x{background:var(--bad);border-color:var(--bad)}
+.answer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.arin{font-family:'Noto Naskh Arabic',serif;font-size:var(--ar-size);direction:rtl;padding:4px 12px;border:2px solid var(--line);border-radius:10px;min-width:260px;flex:1;line-height:1.9}
+input.arin:focus{outline:none;border-color:var(--petrol)}
+.kbtoggle{background:var(--grey);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--green-lt);color:#16613E}
+.fb.no{background:var(--red-lt);color:#8E2C21}
+.fb.warn{background:var(--yellow-lt);color:#6E5400}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center}
+.opt:hover{border-color:var(--petrol)}
+.opt.right{border-color:var(--ok);background:var(--green-lt)}
+.opt.wrong{border-color:var(--bad);background:var(--red-lt)}
+.opt:disabled{cursor:default}
+.again{margin-top:10px}
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;padding:8px 10px 8px 44px;position:relative;border-radius:8px;margin:6px 0;background:var(--grey)}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--petrol);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps li.hidden{display:none}
+/* key words */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.flip{perspective:900px;height:190px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff}
+.flip .back{transform:rotateY(180deg);background:var(--petrol-lt)}
+.flip .face .en{font-weight:600;color:var(--petrol-dk)}
+/* match */
+.modal{position:fixed;inset:0;background:rgba(15,30,33,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:90vh;overflow:auto;padding:22px 24px;position:relative}
+.modal .close{position:absolute;right:14px;top:12px;background:none;border:0;font-size:1.4rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px 22px}
+.match button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left;min-height:52px}
+.match button.sel{border-color:var(--saffron);background:var(--saffron-lt)}
+.match button.paired{border-color:var(--petrol)}
+.match button.bad{border-color:var(--bad);background:var(--red-lt)}
+.match button.good{border-color:var(--ok);background:var(--green-lt)}
+.match .badge{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:var(--petrol);color:#fff;font-size:.75rem;text-align:center;line-height:22px;margin-right:8px;font-weight:700}
+/* concept check */
+.cloze{line-height:2.4;font-size:1.05rem}
+.gap{display:inline-block;min-width:110px;border-bottom:2px dashed var(--petrol);text-align:center;padding:0 8px;margin:0 3px;cursor:pointer;border-radius:4px}
+.gap.sel{background:var(--saffron-lt)}
+.gap.good{border-bottom-color:var(--ok);background:var(--green-lt)}
+.gap.bad{border-bottom-color:var(--bad);background:var(--red-lt)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{background:var(--petrol-lt);border:1px solid #BFDCDF;border-radius:999px;padding:4px 14px}
+.chip.used{opacity:.3;pointer-events:none}
+/* misconception */
+.tokens{display:flex;gap:10px;flex-wrap:wrap;direction:rtl;justify-content:flex-start;margin:8px 0}
+.tok{background:#fff;border:2px dashed var(--line);border-radius:10px;padding:0 12px;font-family:'Caveat','Noto Naskh Arabic',serif}
+.tok:hover{border-color:var(--saffron)}
+.tok.hit{border-style:solid;border-color:var(--bad);background:var(--red-lt)}
+.tok.miss{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* explore */
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:720px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pgrid button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 4px}
+.pgrid button .e{display:block;font-size:.72rem;color:var(--muted)}
+.pgrid button.on{border-color:var(--saffron);background:var(--saffron-lt)}
+.nouns{display:flex;gap:8px;flex-wrap:wrap}
+.nouns button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:2px 14px}
+.nouns button.on{border-color:var(--petrol);background:var(--petrol-lt)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:620px){.result{grid-template-columns:1fr}}
+.result .box{border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center}
+.result .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+/* review */
+.srs{border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.srs .gr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.srs .gr button{min-width:90px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 14px}
+.stat{background:var(--grey);border-radius:10px;padding:8px 14px}
+.stat b{font-size:1.25rem;color:var(--petrol-dk)}
+table.log{width:100%;border-collapse:collapse;font-size:.9rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+/* objectives */
+.lo{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.lo .num{font-weight:700;color:var(--saffron);margin-right:6px}
+.lo .exitq{margin-top:10px;background:var(--grey);border-radius:10px;padding:10px 14px}
+.lo .exitq small{color:var(--muted);display:block;font-size:.8rem}
+/* keyboard */
+.kb{position:fixed;left:0;right:0;bottom:0;background:#E9EDEE;border-top:1px solid #C9D2D4;padding:8px;z-index:40;display:none}
+.kb.on{display:block}
+.kb .r{display:flex;justify-content:center;gap:5px;margin:4px 0;flex-wrap:wrap}
+.kb button{font-family:'Noto Naskh Arabic',serif;font-size:1.3rem;min-width:40px;height:44px;border-radius:8px;border:1px solid #C3CCCF;background:#fff;padding:0 6px}
+.kb button.dia{background:var(--saffron-lt)}
+.kb button.wide{min-width:120px;font-family:'IBM Plex Sans';font-size:.9rem}
+.kb .hide{position:absolute;right:10px;top:6px;font-family:'IBM Plex Sans';font-size:.85rem;min-width:auto;height:30px}
+/* footer */
+footer{max-width:980px;margin:0 auto;padding:10px 16px 90px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.8rem}
+footer .lotag{flex:1}
+.stamp{font-family:'Caveat',cursive;color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;padding:0 6px;font-weight:700;transform:rotate(-6deg);display:inline-block;font-size:1rem;line-height:1.3}
+.settings{position:absolute;right:16px;top:52px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:14px 16px;display:none;width:290px;z-index:30}
+.settings.on{display:block}
+.settings label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;font-size:.92rem}
+.conf{display:flex;gap:6px;margin-top:8px}
+.conf button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px}
+.conf button.on{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.hidden{display:none!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <span class="brand">JW Arabic</span>
+  <h1>Unit 1 · Lesson 1 · Pronouns (1): who and whose</h1>
+  <button class="btn" id="setBtn" aria-haspopup="true">Settings</button>
+  <div class="settings" id="settings">
+    <label>Strict vowels <input type="checkbox" id="optStrict" checked></label>
+    <div class="muted" style="font-size:.8rem;margin-top:-6px">On: an answer only counts if every vowel is right. Off: correct letters are accepted, with a note.</div>
+    <label>Arabic keyboard on screen <input type="checkbox" id="optKb" checked></label>
+    <label>Larger text <input type="checkbox" id="optBig"></label>
+    <hr style="border:0;border-top:1px solid var(--line)">
+    <button class="btn3" id="resetBtn" style="width:100%">Reset this lesson's progress</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main">
+
+<!-- DO NOW -->
+<section class="panel" id="donow" data-tab="Do Now">
+  <h2>Do Now</h2>
+  <p class="lead">Five minutes, four questions. These come from your placement test, so they check what you already knew before this lesson.</p>
+  <div id="donowQs"></div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="panel" id="objectives" data-tab="Objectives">
+  <div class="row" style="justify-content:space-between"><h2>Today's learning objectives</h2><button class="btn3" id="prereqBtn">Prerequisite knowledge</button></div>
+  <p class="lead">By the end of this lesson you should be able to answer the exit ticket question under each objective.</p>
+  <div class="lo"><span class="num">L.O.1</span><b>Use stand-alone pronouns as the subject of a sentence.</b>
+    <div class="exitq"><small>By the end of the lesson you should be able to answer this</small>Translate into Arabic, with full vowels: <b>They (f.) are managers.</b></div></div>
+  <div class="lo"><span class="num">L.O.2</span><b>Attach possessive endings to nouns.</b>
+    <div class="exitq"><small>By the end of the lesson you should be able to answer this</small>Translate into Arabic, with full vowels: <b>their (m.) houses</b></div></div>
+  <div class="note">Why this lesson first: your placement test read <span class="ar sm">هُوَ</span> as "him" and <span class="ar sm">يَعْمَلُ</span> as past tense. This lesson fixes the first; Unit 2 fixes the second.</div>
+</section>
+
+<!-- KEY WORDS -->
+<section class="panel" id="keywords" data-tab="Key Words">
+  <div class="row" style="justify-content:space-between"><h2>Key words</h2><button class="btn3" id="matchBtn">Match the definitions</button></div>
+  <p class="lead">Tap a card to flip it. These are the grammar terms Arabic teachers and grammar books use.</p>
+  <div class="cards" id="kwCards"></div>
+  <h3>Today's vocabulary</h3>
+  <p class="muted" style="margin-top:-4px">Every word below was checked against a dictionary entry before going into your review deck. Verbs from these roots join the deck in Unit 2, when you learn verbs.</p>
+  <table class="pron" id="vocabTable"></table>
+</section>
+
+<!-- EXPLORE -->
+<section class="panel" id="explore" data-tab="Explore">
+  <h2>Explore: build it yourself</h2>
+  <p class="lead">Pick a noun and a person. Watch which pronoun stands alone and which ending sticks to the noun.</p>
+  <div class="row" style="margin-bottom:10px"><b>Noun:</b><div class="nouns" id="exNouns"></div><label class="row" style="gap:6px;margin-left:8px"><input type="checkbox" id="exPl"> plural</label></div>
+  <div class="pgrid" id="exPron"></div>
+  <div class="result">
+    <div class="box"><div class="lbl">Stand-alone pronoun</div><div class="ar xl" id="exStand"></div><div id="exStandEn" class="muted"></div></div>
+    <div class="box"><div class="lbl">Noun with attached ending</div><div class="ar xl" id="exPoss"></div><div id="exPossEn" class="muted"></div></div>
+  </div>
+  <div class="card tint" id="exHow"></div>
+  <div class="row"><button class="btn3" id="exAl">What if I add الـ as well?</button></div>
+  <div class="fb no" id="exAlFb"></div>
+</section>
+
+<!-- LO1 -->
+<section class="panel" id="lo1" data-tab="L.O.1" data-lo="L.O.1 · Use stand-alone pronouns as the subject">
+  <h2>L.O.1 · Stand-alone pronouns as the subject</h2>
+  <p class="lead">A stand-alone pronoun (<span class="ar sm">ضَمِيرٌ مُنْفَصِلٌ</span>) is a word on its own. It is the subject of the sentence.</p>
+  <table class="pron" id="lo1Table"></table>
+  <div class="note">In the present, Arabic has no word for "is", "am" or "are". <span class="ar sm">هُوَ مُدِيرٌ</span> is a complete sentence: <i>He is a manager.</i> This is a nominal sentence (<span class="ar sm">جُمْلَةٌ اسْمِيَّةٌ</span>).</div>
+  <h3>Method</h3>
+  <ol class="steps">
+    <li>Find the subject in English and choose its stand-alone pronoun.</li>
+    <li>Choose the noun for the job, and make it match: masculine, feminine, masculine plural or feminine plural.</li>
+    <li>Put the noun after the pronoun, with its ending: usually <span class="ar sm">ـٌ</span>, but a sound masculine plural ends <span class="ar sm">ـُونَ</span>.</li>
+    <li>For a question, put <span class="ar sm">هَلْ</span> in front and <span class="ar sm">؟</span> at the end.</li>
+  </ol>
+  <h3>Worked example, then your turn</h3>
+  <div class="grid2" id="lo1Pairs"></div>
+  <h3>Spot the mistake</h3>
+  <div id="lo1Mis"></div>
+  <h3>Concept check</h3>
+  <div id="lo1Cloze"></div>
+  <h3>Multiple choice</h3>
+  <div id="lo1MC"></div>
+</section>
+
+<!-- LO2 -->
+<section class="panel" id="lo2" data-tab="L.O.2" data-lo="L.O.2 · Attach possessive endings to nouns">
+  <h2>L.O.2 · Attached endings show possession</h2>
+  <p class="lead">An attached pronoun (<span class="ar sm">ضَمِيرٌ مُتَّصِلٌ</span>) is an ending that sticks to a noun: <span class="ar sm">كِتابُ<span class="suffix">هُ</span></span> = his book.</p>
+  <table class="pron" id="lo2Table"></table>
+  <div class="note"><b>Three rules.</b> (1) A noun with an ending is already definite, so it never takes <span class="ar sm">الـ</span>. (2) <span class="ar sm">ة</span> becomes <span class="ar sm">ت</span> before an ending: <span class="ar sm">مَكْتَبَة ← مَكْتَبَتُها</span>. (3) "My" (<span class="ar sm">ـِي</span>) replaces the case vowel: <span class="ar sm">كِتابِي</span>, not <span class="ar sm">كِتابُي</span>.</div>
+  <p class="muted" style="font-size:.9rem">In this lesson every noun is the subject, so the case vowel before the ending is <span class="ar sm">ـُ</span>. After <span class="ar sm">ـِ</span> the endings <span class="ar sm">ـهُ، ـهُما، ـهُمْ، ـهُنَّ</span> change to <span class="ar sm">ـهِ، ـهِما، ـهِمْ، ـهِنَّ</span>; you meet that in Lesson 2.</p>
+  <h3>Method</h3>
+  <ol class="steps">
+    <li>Take the noun without <span class="ar sm">الـ</span> and without its ending.</li>
+    <li>If it ends in <span class="ar sm">ة</span>, change it to <span class="ar sm">ت</span>.</li>
+    <li>Add the case vowel <span class="ar sm">ـُ</span>, then the ending. For "my", add <span class="ar sm">ـِي</span> instead.</li>
+  </ol>
+  <h3>Worked example, then your turn</h3>
+  <div class="grid2" id="lo2Pairs"></div>
+  <h3>Spot the mistake</h3>
+  <div id="lo2Mis"></div>
+  <h3>Concept check</h3>
+  <div id="lo2Cloze"></div>
+  <h3>Multiple choice</h3>
+  <div id="lo2MC"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="panel" id="practice" data-tab="Practice">
+  <h2>Practice</h2>
+  <p class="lead">Green builds up step by step, yellow is the standard, red makes you think. Two wrong tries unlock a hint; a third shows the answer and gives you a similar question. After a correct answer you can practise the same type again with new words.</p>
+  <h3><span class="pill green">Green</span></h3><div id="pGreen"></div>
+  <h3><span class="pill yellow">Yellow</span></h3><div id="pYellow"></div>
+  <h3><span class="pill red">Red</span></h3><div id="pRed"></div>
+  <h3>Extension: endless practice</h3>
+  <div class="card tint"><div class="row"><b>Level:</b>
+    <button class="btn3 lvl" data-l="easy">Easy</button><button class="btn3 lvl" data-l="medium">Medium</button><button class="btn3 lvl" data-l="hard">Hard</button></div>
+    <p class="muted" style="margin:8px 0 0">Easy: pronouns and singular nouns. Medium: plurals and the <span class="ar sm" dir="rtl">ة ← ت</span> change. Hard: full sentences that use both objectives.</p>
+    <div id="pExt"></div></div>
+</section>
+
+<!-- EXIT -->
+<section class="panel" id="exit" data-tab="Exit Ticket">
+  <h2>Exit ticket</h2>
+  <p class="lead">One question per objective, one try each. If you miss one, a second version appears. Rate your confidence for each question.</p>
+  <div id="exitQs"></div>
+  <div class="card" id="exitSummary" style="display:none"></div>
+</section>
+
+<!-- REVIEW -->
+<section class="panel" id="review" data-tab="Review">
+  <h2>Review</h2>
+  <p class="lead">Your spaced-review deck for this lesson, your error log, and the Anki export. Everything is saved in this browser.</p>
+  <div class="stats" id="srsStats"></div>
+  <div class="srs" id="srsBox"></div>
+  <div class="row" style="margin-top:12px"><button class="btn3" id="ankiBtn">Download Anki deck (.txt)</button><span class="muted" style="font-size:.85rem">In Anki: File → Import, choose this file.</span></div>
+  <h3>Error log</h3>
+  <p class="muted" style="margin-top:-6px">Every wrong answer is logged with its type. A type that keeps coming up gets a targeted drill.</p>
+  <div id="errSummary"></div>
+  <div style="overflow-x:auto"><table class="log" id="errTable"></table></div>
+  <div class="row" style="margin-top:10px"><button class="btn3" id="errCsv">Download error log (.csv)</button><button class="btn3" id="errClear">Clear error log</button></div>
+</section>
+
+</main>
+<footer><span class="stamp">JW</span><span class="lotag" id="lotag"></span><span>© J. Wilkinson 2026 · All rights reserved</span></footer>
+
+<div class="modal" id="matchModal"><div class="box"><button class="close" data-close>×</button><h2>Match the definitions</h2><p class="muted">Tap a term, then its definition. When all are paired, they are checked.</p><div class="match" id="matchArea"></div><div class="row" style="margin-top:14px"><button class="btn3" id="matchRetry">Try again</button></div><div class="fb ok" id="matchFb">Correct!</div></div></div>
+<div class="modal" id="prereqModal"><div class="box"><button class="close" data-close>×</button><h2>Prerequisite knowledge</h2>
+  <div class="card"><b>1. Reading short vowels.</b> <span class="ar sm">كَتَبَ</span> = <i>kataba</i>; <span class="ar sm">كُتُبٌ</span> = <i>kutubun</i>. Fatha <span class="ar sm">ـَ</span> a, kasra <span class="ar sm">ـِ</span> i, damma <span class="ar sm">ـُ</span> u, sukun <span class="ar sm">ـْ</span> no vowel, shadda <span class="ar sm">ـّ</span> doubled letter.</div>
+  <div class="card"><b>2. Indefinite ending (tanwīn).</b> <span class="ar sm">بَيْتٌ</span> = <i>a house</i>. The doubled vowel <span class="ar sm">ـٌ</span> means "a".</div>
+  <div class="card"><b>3. The definite article.</b> <span class="ar sm">الْبَيْتُ</span> = <i>the house</i>. With <span class="ar sm">الـ</span> there is no tanwīn.</div>
+</div></div>
+
+<div class="kb" id="kb"></div>
+
+<script>
+(function(){
+'use strict';
+const LESSON='U1L1';
+/* ---------- storage ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('jwar:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('jwar:'+k,JSON.stringify(v))}catch(e){}}};
+const settings=store.get('settings',{strict:true,kb:true,big:false});
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k==='html')e.innerHTML=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else if(attrs[k]!==false&&attrs[k]!=null)e.setAttribute(k,attrs[k])}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const ar=(t,cls)=>`<span class="ar${cls?' '+cls:''}">${t}</span>`;
+const arx=(parts,cls='sm')=>`<span class="ar ${cls}" dir="rtl">${parts.join(' + ')}</span>`;
+const TAA=`<span class="ar sm" dir="rtl">ة ← ت</span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- Arabic answer checking ---------- */
+const HARAKAT=/[ً-ٰٟ]/g;
+function norm(s){
+  s=(s||'').normalize('NFD').replace(/ـ/g,'').replace(/\?/g,'؟').replace(/,/g,'،');
+  s=s.replace(/[.،؟!:؛"'()]/g,' ');
+  s=s.replace(/ْ/g,'');                 // sukun optional
+  s=s.replace(/َ(?=ا|ى)/g,''); // fatha before alif optional
+  s=s.replace(/ِ(?=ي)/g,'');        // kasra before ya optional
+  s=s.replace(/ُ(?=و)/g,'');        // damma before waw optional
+  s=s.replace(/[آأإٱ]/g,m=>m); // hamza seats kept as typed
+  s=s.replace(/\s+/g,' ').trim();
+  s=s.replace(/(^| )(و[ً-ٟ]*) /g,'$1$2'); // و joins the next word
+  return s.normalize('NFC');
+}
+const skel=s=>norm(s).replace(HARAKAT,'');
+function check(given,answers){
+  const g=norm(given);if(!g)return{state:'empty'};
+  for(const a of answers){if(norm(a)===g)return{state:'right'}}
+  for(const a of answers){if(skel(a)===skel(given)){
+      return settings.strict?{state:'vowels'}:{state:'right',note:'Letters right. Check the vowels against the answer: '+answers[0]}}}
+  return{state:'wrong'};
+}
+
+/* ---------- data ---------- */
+const PR=[
+ {k:'ana',en:'I',ar:'أَنا',suf:'ِي',poss:'my'},
+ {k:'nahnu',en:'we',ar:'نَحْنُ',suf:'نا',poss:'our'},
+ {k:'anta',en:'you (m. sing.)',ar:'أَنْتَ',suf:'كَ',poss:'your (m. sing.)'},
+ {k:'anti',en:'you (f. sing.)',ar:'أَنْتِ',suf:'كِ',poss:'your (f. sing.)'},
+ {k:'antuma',en:'you two',ar:'أَنْتُما',suf:'كُما',poss:'your (two)'},
+ {k:'antum',en:'you (m. pl.)',ar:'أَنْتُمْ',suf:'كُمْ',poss:'your (m. pl.)'},
+ {k:'antunna',en:'you (f. pl.)',ar:'أَنْتُنَّ',suf:'كُنَّ',poss:'your (f. pl.)'},
+ {k:'huwa',en:'he',ar:'هُوَ',suf:'هُ',poss:'his'},
+ {k:'hiya',en:'she',ar:'هِيَ',suf:'ها',poss:'her'},
+ {k:'huma',en:'they two',ar:'هُما',suf:'هُما',poss:'their (two)'},
+ {k:'hum',en:'they (m.)',ar:'هُمْ',suf:'هُمْ',poss:'their (m.)'},
+ {k:'hunna',en:'they (f.)',ar:'هُنَّ',suf:'هُنَّ',poss:'their (f.)'}];
+const P=Object.fromEntries(PR.map(p=>[p.k,p]));
+const NOUNS=[
+ {sg:'كِتاب',pl:'كُتُب',en:'book',enpl:'books',masc:true},
+ {sg:'بَيْت',pl:'بُيُوت',en:'house',enpl:'houses',masc:true},
+ {sg:'مَكْتَب',pl:'مَكاتِب',en:'office',enpl:'offices',masc:true},
+ {sg:'مَكْتَبَة',pl:'مَكْتَبات',en:'library',enpl:'libraries',masc:false},
+ {sg:'عَمَل',pl:'أَعْمال',en:'job',enpl:'jobs',masc:true}];
+const JOBS=[
+ {m:'مُدِير',f:'مُدِيرَة',mpl:'مُدِيرُونَ',fpl:'مُدِيرات',en:'manager',enpl:'managers'},
+ {m:'كاتِب',f:'كاتِبَة',mpl:'كُتّاب',fpl:'كاتِبات',en:'writer',enpl:'writers'},
+ {m:'عامِل',f:'عامِلَة',mpl:'عُمّال',fpl:'عامِلات',en:'worker',enpl:'workers'}];
+const SUBJ=[
+ {k:'huwa',en:'He is',g:'m'},{k:'hiya',en:'She is',g:'f'},{k:'hum',en:'They (m.) are',g:'mpl'},{k:'hunna',en:'They (f.) are',g:'fpl'},
+ {k:'anta',en:'You (m. sing.) are',g:'m'},{k:'anti',en:'You (f. sing.) are',g:'f'},{k:'antum',en:'You (m. pl.) are',g:'mpl'},{k:'antunna',en:'You (f. pl.) are',g:'fpl'},
+ {k:'ana',en:'I (a man) am',g:'m'},{k:'nahnu',en:'We (men) are',g:'mpl'}];
+function possess(stem,p){const s=stem.endsWith('ة')?stem.slice(0,-1)+'ت':stem;return p.k==='ana'?s+'ِي':s+'ُ'+p.suf}
+function possessHTML(stem,p){const s=stem.endsWith('ة')?stem.slice(0,-1)+'<span class="suffix">ت</span>':stem;return p.k==='ana'?s+'<span class="suffix">ِي</span>':s+'ُ<span class="suffix">'+p.suf+'</span>'}
+function pred(job,g){if(g==='m')return job.m+'ٌ';if(g==='f')return job.f+'ٌ';if(g==='mpl')return job.mpl.endsWith('نَ')?job.mpl:job.mpl+'ٌ';return job.fpl+'ٌ'}
+const enJob=(job,g)=>(g==='m'||g==='f')?'a '+job.en:job.enpl;
+const VOCAB=[
+ {ar:'كِتابٌ',pl:'كُتُبٌ',en:'book',root:'ك ت ب'},
+ {ar:'كاتِبٌ',pl:'كُتّابٌ',en:'writer',root:'ك ت ب'},
+ {ar:'مَكْتَبٌ',pl:'مَكاتِبُ',en:'office; desk',root:'ك ت ب'},
+ {ar:'مَكْتَبَةٌ',pl:'مَكْتَباتٌ',en:'library; bookshop',root:'ك ت ب'},
+ {ar:'بَيْتٌ',pl:'بُيُوتٌ',en:'house',root:'ب ي ت'},
+ {ar:'عَمَلٌ',pl:'أَعْمالٌ',en:'work; job',root:'ع م ل'},
+ {ar:'عامِلٌ',pl:'عُمّالٌ',en:'worker',root:'ع م ل'},
+ {ar:'مُدِيرٌ',pl:'مُدِيرُونَ / مُدَراءُ',en:'manager; director',root:'د و ر'},
+ {ar:'صَعْبٌ',pl:'—',en:'difficult',root:'ص ع ب'}];
+const VSRC='Checked against Wiktionary entries that cite Hans Wehr (1979), Nov 2026';
+
+/* ---------- error log ---------- */
+const CATS={vowels:'Vowels wrong, letters right',pronoun:'Stand-alone vs attached pronoun',al:'الـ with an ending',taa:'ة not changed to ت',agree:'Agreement (gender/number)',vocab:'Vocabulary',other:'Other'};
+function logErr(prompt,given,expected,cat){const log=store.get('errlog',[]);log.push({d:new Date().toISOString().slice(0,16).replace('T',' '),l:LESSON,q:prompt.replace(/<[^>]+>/g,''),g:given,e:expected,c:cat});store.set('errlog',log);renderErr()}
+function guessCat(given,ans,base){
+  const g=skel(given),a=skel(ans);
+  if(/(^| )و?ال\S*(ه|ها|هما|هم|هن|ك|كما|كم|كن|نا|ي)( |$)/.test(g)&&!/(^| )و?ال\S*(ه|ها|هما|هم|هن|ك|كما|كم|كن|نا)( |$)/.test(a))return'al';
+  if(/ة(ه|ها|هما|هم|هن|ك|كما|كم|كن|نا|ي)/.test(g))return'taa';
+  if(/(^| )(ه|ها|هم|هن|هما)( |$)/.test(g))return'pronoun';
+  return base||'other';
+}
+
+/* ---------- question engine ---------- */
+let qCount=0;
+function Question(spec,host){
+  const wrap=h('div',{class:'q '+(spec.level||'')});host.append(wrap);
+  let q,tries,done,input;
+  function load(nq){q=nq;tries=0;done=false;render()}
+  function render(){
+    wrap.innerHTML='';qCount++;
+    const head=h('div',{class:'qhead'},h('span',{class:'muted',style:'font-size:.85rem;font-weight:600'},spec.label||''),h('div',{class:'attempts',title:'Wrong attempts'},[0,1,2].map(()=>h('span'))));
+    wrap.append(head,h('div',{class:'prompt',html:q.prompt}));
+    if(q.scaffold)wrap.append(h('div',{class:'scaffold',html:q.scaffold}));
+    const fb=h('div',{class:'fb'});
+    if(q.type==='mc'){
+      const box=h('div',{class:'opts'});
+      shuffle(q.options).forEach(o=>{const b=h('button',{class:'opt',html:q.arOpts===false?o:ar(o)});b.onclick=()=>submit(o,b,fb,box);box.append(b)});
+      wrap.append(box,fb);
+    }else{
+      input=h('input',{class:'arin',dir:'rtl',lang:'ar',autocomplete:'off',spellcheck:'false','aria-label':'Your answer in Arabic'});
+      const go=h('button',{class:'btn2'},'Check');
+      input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go.click()}});
+      input.addEventListener('focus',()=>KB.attach(input));
+      go.onclick=()=>submit(input.value,null,fb);
+      wrap.append(h('div',{class:'answer-row'},input,go),fb);
+    }
+    wrap._fb=fb;
+  }
+  function marks(){wrap.querySelectorAll('.attempts span').forEach((s,i)=>s.classList.toggle('x',i<tries))}
+  function finish(fb,cls,html){fb.className='fb show '+cls;fb.innerHTML=html;done=true;
+    const again=h('div',{class:'row again'});
+    if(spec.gen){again.append(h('button',{class:'btn3',onclick:()=>load(spec.gen())},cls==='ok'?'Practise again with new words':'Try a similar question'))}
+    fb.append(again);
+    if(cls==='ok'&&spec.onRight)spec.onRight();
+    if(spec.onDone)spec.onDone(cls==='ok',tries);
+  }
+  function submit(val,btn,fb,box){
+    if(done)return;
+    let res;
+    if(q.type==='mc')res={state:val===q.answer?'right':'wrong'};
+    else res=check(val,q.answers);
+    if(res.state==='empty'){fb.className='fb show warn';fb.textContent='Type your answer first.';return}
+    if(res.state==='right'){
+      if(btn){btn.classList.add('right');box.querySelectorAll('button').forEach(b=>b.disabled=true)}
+      if(input)input.disabled=true;
+      finish(fb,'ok','<b>Correct.</b> '+(res.note?res.note+' ':'')+(q.explain||''));return}
+    tries++;marks();
+    if(btn)btn.classList.add('wrong'),btn.disabled=true;
+    const cat=res.state==='vowels'?'vowels':(q.type==='mc'?(q.cat||'other'):guessCat(val,q.answers[0],q.cat));
+    logErr(q.prompt,val,q.type==='mc'?q.answer:q.answers[0],cat);
+    if(spec.single){ // exit ticket: one try
+      if(input)input.disabled=true;if(box)box.querySelectorAll('button').forEach(b=>b.disabled=true);
+      finish(fb,'no','<b>Not quite.</b> Answer: '+ar(q.type==='mc'?q.answer:q.answers[0],'sm')+' '+(q.explain||''));return}
+    if(tries>=3){
+      if(input)input.disabled=true;if(box)box.querySelectorAll('button').forEach(b=>b.disabled=true);
+      finish(fb,'no','<b>The answer is</b> '+ar(q.type==='mc'?q.answer:q.answers[0],'sm')+'. '+(q.explain||''));return}
+    fb.className='fb show '+(res.state==='vowels'?'warn':'no');
+    fb.innerHTML=(res.state==='vowels'?'<b>Letters right, vowels wrong.</b> Check every vowel, including the ending.':'<b>Not yet.</b> Try again.')+(tries>=2&&q.hint?'<div style="margin-top:6px"><b>Hint:</b> '+q.hint+'</div>':'');
+  }
+  load(spec.first||spec.gen());
+  return{reload:()=>load(spec.gen())};
+}
+
+/* ---------- generators ---------- */
+const optsFrom=(ans,pool,n=4)=>{const s=new Set([ans]);for(const x of shuffle(pool)){if(s.size>=n)break;s.add(x)}return[...s]};
+const G={
+  standAlone(){const p=pick(PR);return{type:'mc',prompt:`Choose the stand-alone pronoun for <b>${p.en}</b>.`,answer:p.ar,options:optsFrom(p.ar,PR.map(x=>x.ar)),cat:'pronoun',explain:`${ar(p.ar,'sm')} = ${p.en}.`}},
+  endingOnly(){const p=pick(PR.filter(x=>x.k!=='ana'));const n=pick(NOUNS.filter(x=>x.masc));const a=possess(n.sg,p);
+    return{type:'type',prompt:`Write <b>${p.poss} ${n.en}</b> in Arabic.`,scaffold:`Start: ${arx([n.sg,'ـُ','ـ'+p.suf])} (${p.poss})`,answers:[a],hint:`Join the three parts with no spaces.`,explain:`${ar(possessHTML(n.sg,p),'sm')}`,cat:'other'}},
+  my(){const n=pick(NOUNS);const a=possess(n.sg,P.ana);
+    return{type:'type',prompt:`Write <b>my ${n.en}</b> in Arabic.`,scaffold:`For "my", ${ar('ـِي','sm')} replaces the case vowel.${n.masc?'':' Watch the ة.'}`,answers:[a],hint:n.masc?arx([n.sg,'ـِي']):`${ar('ة','sm')} becomes ${ar('ت','sm')} first.`,explain:ar(possessHTML(n.sg,P.ana),'sm'),cat:n.masc?'other':'taa'}},
+  plural(){const p=pick(PR);const n=pick(NOUNS);const a=possess(n.pl,p);
+    return{type:'type',prompt:`Write <b>${p.poss} ${n.enpl}</b> in Arabic.`,answers:[a],hint:`The plural of ${ar(n.sg,'sm')} is ${ar(n.pl,'sm')}.`,explain:`${ar(possessHTML(n.pl,p),'sm')}`,cat:'vocab'}},
+  taa(){const p=pick(PR);const n=NOUNS[3];const a=possess(n.sg,p);
+    return{type:'type',prompt:`Write <b>${p.poss} library</b> in Arabic.`,answers:[a],hint:`${ar('مَكْتَبَة','sm')}: change ${ar('ة','sm')} to ${ar('ت','sm')} before the ending.`,explain:ar(possessHTML(n.sg,p),'sm'),cat:'taa'}},
+  sentence(){const s=pick(SUBJ),j=pick(JOBS);const a=P[s.k].ar+' '+pred(j,s.g);
+    return{type:'type',prompt:`Translate: <b>${s.en} ${enJob(j,s.g)}.</b>`,answers:[a],hint:`Pronoun ${ar(P[s.k].ar,'sm')}, then the ${s.g==='m'?'masculine':s.g==='f'?'feminine':s.g==='mpl'?'masculine plural':'feminine plural'} noun.`,explain:ar(a,'sm'),cat:'agree'}},
+  question(){const s=pick(SUBJ.filter(x=>!['ana','nahnu'].includes(x.k))),j=pick(JOBS);const a='هَلْ '+P[s.k].ar+' '+pred(j,s.g)+'؟';
+    const en=s.en.replace(/^(\S+(?: \([^)]*\))?) (is|are|am)$/,(m,x,v)=>v[0].toUpperCase()+v.slice(1)+' '+x.toLowerCase().replace(/^i /,'I '));
+    return{type:'type',prompt:`Translate: <b>${en} ${enJob(j,s.g)}?</b>`,answers:[a],hint:`Start with ${ar('هَلْ','sm')}.`,explain:ar(a,'sm'),cat:'agree'}},
+  combo(){const s=pick(SUBJ),j=pick(JOBS);const p=P[s.k];const a=p.ar+' '+pred(j,s.g)+'، وَ'+possess('عَمَل',p)+' صَعْبٌ';
+    return{type:'type',prompt:`Translate: <b>${s.en} ${enJob(j,s.g)}, and ${p.poss.replace(/^./,c=>c)} work is difficult.</b>`,answers:[a],hint:`Two sentences joined by ${ar('وَ','sm')}. "${p.poss} work" = ${ar('عَمَل','sm')} + ending.`,explain:ar(a,'sm'),cat:'other'}},
+  fix(){const s=pick(SUBJ),j=pick(JOBS);const p=P[s.k];const n=pick(NOUNS.filter(x=>x.masc&&x.en!=='job'));
+    const wrong=p.ar+' '+pred(j,s.g)+'، وَالْ'+possess(n.sg,p)+' كَبِيرٌ';const right=p.ar+' '+pred(j,s.g)+'، وَ'+possess(n.sg,p)+' كَبِيرٌ';
+    return{type:'type',prompt:`This sentence has one mistake. Type the corrected sentence:<div style="margin-top:6px">${ar(wrong)}</div>`,answers:[right],hint:`Look at the noun with the ending. Can it have ${ar('الـ','sm')} too?`,explain:`${ar(right,'sm')} A noun with an ending is already definite. <i>Coming next: in Lesson 2 these same endings attach to prepositions.</i>`,cat:'al'}}
+};
+
+/* ---------- worked example + your turn ---------- */
+function pair(host,ex,yt){
+  const c1=h('div',{class:'card'},h('span',{class:'pill'},'Worked example'),h('div',{class:'prompt',style:'margin-top:8px',html:ex.prompt}));
+  const ol=h('ol',{class:'steps'});ex.steps.forEach((s,i)=>ol.append(h('li',{class:i?'hidden':'',html:s})));
+  const nb=h('button',{class:'btn3'},'Next step');nb.onclick=()=>{const hid=ol.querySelector('li.hidden');if(hid)hid.classList.remove('hidden');if(!ol.querySelector('li.hidden'))nb.disabled=true};
+  c1.append(ol,nb);
+  const c2=h('div',{class:'card'},h('span',{class:'pill yellow'},'Your turn'));
+  host.append(c1,c2);
+  Question({label:'',first:yt,gen:yt.gen},c2);
+}
+
+/* ---------- misconception ---------- */
+function misconception(host,m){
+  const c=h('div',{class:'card'});
+  c.append(h('div',{html:`A learner translated <b>${m.en}</b> and wrote this. Tap the word with the mistake.`}));
+  const toks=h('div',{class:'tokens'});const fb=h('div',{class:'fb'});
+  m.tokens.forEach((t,i)=>{const b=h('button',{class:'tok ar'},t);b.onclick=()=>{
+    if(i===m.bad){b.classList.add('hit');fb.className='fb show ok';fb.innerHTML=m.why+'<div style="margin-top:6px">Correct version: '+ar(m.right,'sm')+'</div>';toks.querySelectorAll('button').forEach(x=>x.disabled=true)}
+    else{b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');fb.className='fb show warn';fb.textContent='That word is fine. Look again.'}};toks.append(b)});
+  c.append(toks,fb);host.append(c);
+}
+
+/* ---------- concept check ---------- */
+function cloze(host,parts,chips){
+  const c=h('div',{class:'card'});const p=h('div',{class:'cloze'});const gaps=[];let sel=null;
+  parts.forEach(x=>{if(typeof x==='string')p.append(h('span',{html:x}));else{const g=h('span',{class:'gap',tabindex:0});g._ans=x.a;g._val=null;g.onclick=()=>{if(g._val!=null){g._chip.classList.remove('used');g._val=null;g.innerHTML='';g.className='gap'}sel=g;gaps.forEach(z=>z.classList.toggle('sel',z===g))};gaps.push(g);p.append(g)}});
+  const cb=h('div',{class:'chips'});
+  shuffle(chips).forEach(t=>{const ch=h('button',{class:'chip',html:/[؀-ۿ]/.test(t)?ar(t,'sm'):t});ch.onclick=()=>{const g=sel&&sel._val==null?sel:gaps.find(z=>z._val==null);if(!g)return;g._val=t;g._chip=ch;g.innerHTML=ch.innerHTML;g.classList.remove('sel');ch.classList.add('used');sel=null};cb.append(ch)});
+  const fb=h('div',{class:'fb'});
+  const chk=h('button',{class:'btn2'},'Check');chk.onclick=()=>{let ok=0;gaps.forEach(g=>{g.classList.remove('good','bad');if(g._val==null)return;const r=g._val===g._ans;g.classList.add(r?'good':'bad');if(r)ok++});
+    if(ok===gaps.length){fb.className='fb show ok';fb.textContent='Correct!'}else{fb.className='fb show no';fb.textContent=`${ok} of ${gaps.length} right. Tap a wrong word to take it out.`;logErr('Concept check','','', 'other')}};
+  c.append(p,cb,h('div',{class:'row'},chk),fb);host.append(c);
+}
+
+/* ---------- build: tabs ---------- */
+const panels=[...document.querySelectorAll('section.panel')];
+const tabsEl=$('#tabs');const doneTabs=new Set(store.get(LESSON+':done',[]));
+function markDone(id){doneTabs.add(id);store.set(LESSON+':done',[...doneTabs]);renderTabs()}
+function renderTabs(){tabsEl.innerHTML='';panels.forEach(p=>{const b=h('button',{class:p.classList.contains('on')?'on':''},p.dataset.tab,doneTabs.has(p.id)?h('span',{class:'tick'},'✓'):null);b.onclick=()=>show(p.id);tabsEl.append(b)})}
+function show(id){panels.forEach(p=>p.classList.toggle('on',p.id===id));const p=$('#'+id);$('#lotag').textContent=p.dataset.lo||'';renderTabs();history.replaceState(null,'','#'+id);window.scrollTo({top:0});KB.hide();if(id==='review')renderSrs()}
+
+/* ---------- Do Now ---------- */
+(function(){const host=$('#donow #donowQs');let right=0,count=0;const done=()=>{count++;if(count===4)markDone('donow')};
+  const qs=[
+    {label:'Q1 · placement',first:{type:'mc',prompt:`What does ${ar('هُوَ','sm')} mean?`,answer:'he',options:['he','him','his','she'],arOpts:false,explain:`${ar('هُوَ','sm')} is the stand-alone pronoun: "he". "Him" and "his" are the attached ending ${ar('ـهُ','sm')}.`,cat:'pronoun'}},
+    {label:'Q2 · placement',first:{type:'type',prompt:`Write the plural of ${ar('كِتابٌ','sm')}, with vowels.`,answers:['كُتُبٌ','كُتُب'],hint:'Two short u vowels.',explain:ar('كُتُبٌ','sm'),cat:'vocab'}},
+    {label:'Q3 · placement',first:{type:'type',prompt:'Translate, with full vowels: <b>The house is big.</b>',answers:['الْبَيْتُ كَبِيرٌ'],hint:`${ar('الْبَيْتُ','sm')} has no tanwīn because it has ${ar('الـ','sm')}; ${ar('كَبِيرٌ','sm')} has tanwīn.`,explain:ar('الْبَيْتُ كَبِيرٌ','sm'),cat:'vowels'}},
+    {label:'Q4 · placement',first:{type:'mc',prompt:`What does ${ar('يَعْمَلُ','sm')} mean?`,answer:'he works',options:['he works','he worked','work','they work'],arOpts:false,explain:`The prefix ${ar('يَـ','sm')} and the ending ${ar('ـُ','sm')} mark the present: "he works". The past is ${ar('عَمِلَ','sm')}.`,cat:'other'}}];
+  qs.forEach(s=>{s.onDone=done;s.gen=null;Question(s,host)});
+})();
+
+/* ---------- Key words ---------- */
+const KW=[
+ {ar:'ضَمِيرٌ مُنْفَصِلٌ',en:'Stand-alone pronoun',def:'A pronoun that is a word on its own.',ex:'هُوَ'},
+ {ar:'ضَمِيرٌ مُتَّصِلٌ',en:'Attached pronoun',def:'A pronoun ending joined to another word.',ex:'كِتابُهُ'},
+ {ar:'جُمْلَةٌ اسْمِيَّةٌ',en:'Nominal sentence',def:'A sentence that starts with a noun or pronoun, with no verb "is".',ex:'هُوَ مُدِيرٌ'},
+ {ar:'مُبْتَدَأٌ',en:'Subject (of a nominal sentence)',def:'The word the sentence is about; it comes first.',ex:'هُوَ'},
+ {ar:'خَبَرٌ',en:'Predicate',def:'What is said about the subject.',ex:'مُدِيرٌ'},
+ {ar:'تاءٌ مَرْبُوطَةٌ',en:'Tā\' marbūṭa (ة)',def:'The ending ة; it becomes ت before an attached ending.',ex:'مَكْتَبَتُها'}];
+KW.forEach(k=>{const f=h('div',{class:'flip',tabindex:0,role:'button'},h('div',{class:'inner'},
+   h('div',{class:'face'},h('div',{html:ar(k.ar,'lg')}),h('div',{class:'en'},k.en)),
+   h('div',{class:'face back'},h('div',{class:'en'},k.en),h('div',{},k.def),h('div',{html:'e.g. '+ar(k.ex)}))));
+ f.onclick=()=>{f.classList.toggle('on');markDone('keywords')};f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}};$('#kwCards').append(f)});
+(function(){const t=$('#vocabTable');t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Plural'),h('th',{},'Meaning'),h('th',{},'Root')));
+  VOCAB.forEach(v=>t.append(h('tr',{},h('td',{class:'ar'},v.ar),h('td',{class:'ar'},v.pl),h('td',{},v.en),h('td',{class:'ar sm'},v.root))));
+  t.after(h('p',{class:'muted',style:'font-size:.8rem'},'Source: '+VSRC+'. '+ 'مُدِيرٌ has two accepted plurals; مُدَراءُ is common in modern writing.'))})();
+// match
+(function(){const area=$('#matchArea'),fb=$('#matchFb');let pairs,selL,n;
+  function build(){area.innerHTML='';fb.className='fb ok';pairs={};selL=null;n=0;
+    const L=KW.map((k,i)=>h('button',{'data-i':i,html:ar(k.ar,'sm')+' <span class="muted" style="font-size:.85rem">'+k.en+'</span>'}));
+    const R=shuffle(KW.map((k,i)=>h('button',{'data-i':i},k.def)));
+    for(let i=0;i<KW.length;i++){area.append(L[i],R[i])}
+    L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.classList.remove('sel'));selL=b;b.classList.add('sel')});
+    R.forEach(b=>b.onclick=()=>{if(!selL)return;const li=selL.dataset.i;for(const k in pairs)if(pairs[k]===b)delete pairs[k];
+      if(pairs[li]){pairs[li].querySelector('.badge')?.remove();pairs[li].classList.remove('paired')}
+      b.querySelector('.badge')?.remove();pairs[li]=b;n++;const badge=h('span',{class:'badge'},String(+li+1));
+      selL.querySelector('.badge')?.remove();selL.prepend(badge.cloneNode(true));b.prepend(badge);b.classList.add('paired');selL.classList.remove('sel');selL.classList.add('paired');selL=null;
+      if(Object.keys(pairs).length===KW.length)verify()});
+    function verify(){let all=true;for(const li in pairs){const ok=pairs[li].dataset.i===li;pairs[li].classList.toggle('good',ok);pairs[li].classList.toggle('bad',!ok);if(!ok)all=false}
+      if(all){const kids=[...area.children];area.innerHTML='';const Ls=kids.filter((_,i)=>i%2===0);Ls.forEach(l=>{area.append(l,pairs[l.dataset.i])});fb.className='fb ok show';markDone('keywords')}}
+  }
+  $('#matchBtn').onclick=()=>{build();$('#matchModal').classList.add('on')};$('#matchRetry').onclick=build;})();
+
+/* ---------- Explore ---------- */
+(function(){let noun=NOUNS[0],pr=P.huwa;
+  const nb=$('#exNouns'),pg=$('#exPron');
+  NOUNS.forEach(n=>{const b=h('button',{html:ar(n.sg,'sm')});b.onclick=()=>{noun=n;draw()};b._n=n;nb.append(b)});
+  PR.forEach(p=>{const b=h('button',{html:ar(p.ar,'sm')+'<span class="e">'+p.en+'</span>'});b.onclick=()=>{pr=p;draw()};b._p=p;pg.append(b)});
+  $('#exPl').onchange=draw;
+  function draw(){const pl=$('#exPl').checked;const stem=pl?noun.pl:noun.sg;
+    nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._n===noun));pg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._p===pr));
+    $('#exStand').innerHTML=pr.ar;$('#exStandEn').textContent=pr.en;
+    $('#exPoss').innerHTML=possessHTML(stem,pr);$('#exPossEn').textContent=pr.poss+' '+(pl?noun.enpl:noun.en);
+    const s2=stem.endsWith('ة')?stem.slice(0,-1)+'ت':stem;const parts=pr.k==='ana'?[s2,'ـِي']:[s2,'ـُ','ـ'+pr.suf];
+    $('#exHow').innerHTML='<b>How it is built</b> (read right to left): '+`<span class="ar" dir="rtl">${parts.join(' + ')} = ${possess(stem,pr)}</span>`+(stem.endsWith('ة')?'<div class="muted" style="font-size:.9rem">First '+TAA+': '+ar(stem,'sm')+' becomes '+ar(s2,'sm')+'.</div>':'')+(pr.k==='ana'?'<div class="muted" style="font-size:.9rem">"My" replaces the case vowel.</div>':'');
+    $('#exAlFb').className='fb no';markDone('explore')}
+  $('#exAl').onclick=()=>{const fb=$('#exAlFb');fb.className='fb no show';fb.innerHTML=`${ar('الْ'+possess($('#exPl').checked?noun.pl:noun.sg,pr),'sm')} is never correct. The ending already makes the noun definite ("his book" is a particular book), so ${ar('الـ','sm')} has nothing to add.`};
+  draw();})();
+
+/* ---------- LO tables ---------- */
+(function(){const t=$('#lo1Table');t.append(h('tr',{},h('th',{},'Person'),h('th',{},'Pronoun'),h('th',{},'Example sentence')));
+  const ex={ana:'أَنا مُدِيرٌ',nahnu:'نَحْنُ عُمّالٌ',anta:'أَنْتَ كاتِبٌ',anti:'أَنْتِ مُدِيرَةٌ',antuma:'—',antum:'أَنْتُمْ مُدِيرُونَ',antunna:'أَنْتُنَّ كاتِباتٌ',huwa:'هُوَ عامِلٌ',hiya:'هِيَ كاتِبَةٌ',huma:'—',hum:'هُمْ كُتّابٌ',hunna:'هُنَّ عامِلاتٌ'};
+  PR.forEach(p=>t.append(h('tr',{},h('td',{},p.en),h('td',{class:'ar'},p.ar),h('td',{class:'ar sm'},ex[p.k]))));
+  t.after(h('p',{class:'muted',style:'font-size:.85rem'},'The dual (you two, they two) needs dual noun forms, which come in Unit 3; learn the pronouns now.'));
+  const t2=$('#lo2Table');t2.append(h('tr',{},h('th',{},'Owner'),h('th',{},'Ending'),h('th',{},'book'),h('th',{},'library')));
+  PR.forEach(p=>t2.append(h('tr',{},h('td',{},p.poss),h('td',{class:'ar sm suffix'},'ـ'+p.suf),h('td',{class:'ar',html:possessHTML('كِتاب',p)}),h('td',{class:'ar',html:possessHTML('مَكْتَبَة',p)}))));})();
+
+/* ---------- LO1 content ---------- */
+pair($('#lo1Pairs'),{prompt:'Translate: <b>They (m.) are workers.</b>',steps:[`Subject "they (m.)" → ${ar('هُمْ','sm')}`,`Job "worker" → ${ar('عامِل','sm')}; masculine plural → ${ar('عُمّال','sm')}`,`Add the ending: ${ar('عُمّالٌ','sm')}`,`Answer: ${ar('هُمْ عُمّالٌ','sm')}`]},
+  {type:'type',prompt:'Translate: <b>She is a manager.</b>',answers:['هِيَ مُدِيرَةٌ'],hint:`"She" is ${ar('هِيَ','sm')}; the job must be feminine.`,explain:ar('هِيَ مُدِيرَةٌ','sm'),cat:'agree',gen:G.sentence});
+pair($('#lo1Pairs'),{prompt:'Translate: <b>Are you (f. sing.) a writer?</b>',steps:[`Question → start with ${ar('هَلْ','sm')}`,`Subject "you (f. sing.)" → ${ar('أَنْتِ','sm')}`,`Feminine "writer" → ${ar('كاتِبَةٌ','sm')}`,`Answer: ${ar('هَلْ أَنْتِ كاتِبَةٌ؟','sm')}`]},
+  {type:'type',prompt:'Translate: <b>Are they (m.) managers?</b>',answers:['هَلْ هُمْ مُدِيرُونَ؟'],hint:`Masculine plural of ${ar('مُدِير','sm')} is ${ar('مُدِيرُونَ','sm')}, with no tanwīn.`,explain:ar('هَلْ هُمْ مُدِيرُونَ؟','sm'),cat:'agree',gen:G.question});
+misconception($('#lo1Mis'),{en:'She is a writer and he is a manager.',tokens:['هِيَ','كاتِبَةٌ','وَهُ','مُدِيرٌ'],bad:2,right:'هِيَ كاتِبَةٌ وَهُوَ مُدِيرٌ',why:`${ar('ـهُ','sm')} is an attached ending ("his/him"); it cannot stand as the subject. The subject needs the stand-alone ${ar('هُوَ','sm')}, joined to ${ar('وَ','sm')}: ${ar('وَهُوَ','sm')}.`});
+cloze($('#lo1Cloze'),['A stand-alone pronoun such as ',{a:'هُوَ'},' is the ',{a:'subject'},' of a nominal sentence. In the present there is no word for ',{a:'"is"'},', so ',ar('هِيَ مُدِيرَةٌ','sm'),' already means "She is a manager".'],['هُوَ','subject','"is"','ـهُ','object']);
+(function(){const host=$('#lo1MC');let n=0;const d=()=>{if(++n===2)markDone('lo1')};
+  Question({label:'MC 1',onDone:d,first:{type:'mc',prompt:'Which word means <b>they (f.)</b>?',answer:'هُنَّ',options:['هُمْ','هُنَّ','هُما','أَنْتُنَّ'],explain:`${ar('هُمْ','sm')} is they (m.), ${ar('هُما','sm')} they two, ${ar('أَنْتُنَّ','sm')} you (f. pl.).`,cat:'pronoun'}},host);
+  Question({label:'MC 2',onDone:d,first:{type:'mc',prompt:'Choose the translation of <b>You (m. pl.) are managers.</b>',answer:'أَنْتُمْ مُدِيرُونَ',options:['أَنْتُمْ مُدِيرُونَ','أَنْتَ مُدِيرٌ','أَنْتُنَّ مُدِيراتٌ','هُمْ مُدِيرُونَ'],explain:'Plural "you" and a masculine plural noun.',cat:'agree'}},host);})();
+
+/* ---------- LO2 content ---------- */
+pair($('#lo2Pairs'),{prompt:'Write: <b>our house</b>',steps:[`Noun without ${ar('الـ','sm')}: ${ar('بَيْت','sm')}`,`No ${ar('ة','sm')}, so no change`,`Case vowel and "our": ${arx(['بَيْت','ـُ','ـنا'])}`,`Answer: ${ar('بَيْتُنا','sm')}`]},
+  {type:'type',prompt:'Write: <b>your (f. sing.) books</b>',answers:['كُتُبُكِ'],hint:`Plural: ${arx(['كُتُب','ـُ','ـكِ'])}.`,explain:ar('كُتُبُكِ','sm'),cat:'other',gen:G.plural});
+pair($('#lo2Pairs'),{prompt:'Write: <b>his library</b>',steps:[`Noun: ${ar('مَكْتَبَة','sm')}`,`${TAA}: ${ar('مَكْتَبَت','sm')}`,`Case vowel and "his": ${arx(['مَكْتَبَت','ـُ','ـهُ'])}`,`Answer: ${ar('مَكْتَبَتُهُ','sm')}`]},
+  {type:'type',prompt:'Write: <b>my library</b>',answers:['مَكْتَبَتِي'],hint:`${TAA}, then ${ar('ـِي','sm')} replaces the case vowel.`,explain:ar('مَكْتَبَتِي','sm'),cat:'taa',gen:G.taa});
+misconception($('#lo2Mis'),{en:'Her library is big.',tokens:['الْمَكْتَبَتُها','كَبِيرَةٌ'],bad:0,right:'مَكْتَبَتُها كَبِيرَةٌ',why:`A noun with an ending is already definite, so it cannot also take ${ar('الـ','sm')}. (${ar('كَبِيرَةٌ','sm')} is right: it is feminine to match the library.)`});
+misconception($('#lo2Mis'),{en:'His library and his books',tokens:['مَكْتَبَةُهُ','وَكُتُبُهُ'],bad:0,right:'مَكْتَبَتُهُ وَكُتُبُهُ',why:`${ar('ة','sm')} must become ${ar('ت','sm')} before an ending: ${ar('مَكْتَبَتُهُ','sm')}.`});
+cloze($('#lo2Cloze'),['An attached ending shows ',{a:'possession'},'. A noun with an ending is already ',{a:'definite'},', so it never takes ',ar('الـ','sm'),'. Before an ending, ',ar('ة','sm'),' turns into ',{a:'ت'},'. The ending for "my" is ',{a:'ـِي'},'.'],['possession','definite','ت','ـِي','indefinite','ـهُ']);
+(function(){const host=$('#lo2MC');let n=0;const d=()=>{if(++n===2)markDone('lo2')};
+  Question({label:'MC 1',onDone:d,first:{type:'mc',prompt:'Which means <b>their (two) house</b>?',answer:'بَيْتُهُما',options:['بَيْتُهُما','بَيْتُهُمْ','بَيْتُها','الْبَيْتُهُما'],explain:`${ar('ـهُما','sm')} is "their (two)".`,cat:'pronoun'}},host);
+  Question({label:'MC 2',onDone:d,first:{type:'mc',prompt:'Which is correct for <b>your (m. sing.) library</b>?',answer:'مَكْتَبَتُكَ',options:['مَكْتَبَتُكَ','مَكْتَبَةُكَ','الْمَكْتَبَتُكَ','مَكْتَبَتُكِ'],explain:`${TAA}, no ${ar('الـ','sm')}, and ${ar('ـكَ','sm')} (fatha) for a man.`,cat:'taa'}},host);})();
+
+/* ---------- Practice ---------- */
+(function(){const prog=store.get(LESSON+':prac',{});let n=0;const d=(id)=>ok=>{if(ok){prog[id]=1;store.set(LESSON+':prac',prog)}if(Object.keys(prog).length>=9)markDone('practice')};
+  const set=[['pGreen','green',[['G1',G.standAlone],['G2',G.endingOnly],['G3',G.my]]],['pYellow','yellow',[['Y1',G.plural],['Y2',G.taa],['Y3',G.sentence]]],['pRed','red',[['R1',()=>{const p=pick(PR.filter(x=>!['huma','antuma'].includes(x.k)));const a=possess('مَكْتَبَة',p)+' كَبِيرَةٌ';const opts=[a,'الْ'+possess('مَكْتَبَة',p)+' كَبِيرَةٌ',(p.k==='ana'?'مَكْتَبَةِي':'مَكْتَبَةُ'+p.suf)+' كَبِيرَةٌ',possess('مَكْتَبَة',pick(PR.filter(x=>x!==p&&x.k!=='ana')))+' كَبِيرَةٌ'];
+      return{type:'mc',prompt:`Which sentence means <b>${p.poss.replace(/^./,c=>c.toUpperCase())} library is big</b>?`,answer:a,options:[...new Set(opts)],explain:`Three checks: ${TAA}, no ${ar('الـ','sm')}, and the right ending ${ar('ـ'+p.suf,'sm')}.`,cat:'taa'}}],['R2',G.combo],['R3',G.fix]]]];
+  set.forEach(([id,lvl,qs])=>qs.forEach(([lab,gen])=>Question({level:lvl,label:lab,gen,onDone:d(lab)},$('#'+id))));
+  let ext=null;document.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lvl').forEach(x=>x.classList.toggle('btn2',x===b));const L=b.dataset.l;
+    const pool=L==='easy'?[G.standAlone,G.endingOnly,G.my]:L==='medium'?[G.plural,G.taa,G.my]:[G.sentence,G.question,G.combo,G.fix];
+    $('#pExt').innerHTML='';const box=h('div');$('#pExt').append(box);Question({level:L==='easy'?'green':L==='medium'?'yellow':'red',label:'Endless · '+b.textContent,gen:()=>pick(pool)()},box)});})();
+
+/* ---------- Exit ticket ---------- */
+(function(){const host=$('#exitQs');const res=store.get(LESSON+':exit',{});
+  const items=[
+   {lo:'L.O.1',A:{type:'type',prompt:'Translate, with full vowels: <b>They (f.) are managers.</b>',answers:['هُنَّ مُدِيراتٌ'],explain:ar('هُنَّ مُدِيراتٌ','sm'),cat:'agree'},
+               B:{type:'type',prompt:'Second chance. Translate: <b>You (m. sing.) are a writer.</b>',answers:['أَنْتَ كاتِبٌ'],explain:ar('أَنْتَ كاتِبٌ','sm'),cat:'agree'}},
+   {lo:'L.O.2',A:{type:'type',prompt:'Translate, with full vowels: <b>their (m.) houses</b>',answers:['بُيُوتُهُمْ'],explain:ar('بُيُوتُهُمْ','sm'),cat:'vocab'},
+               B:{type:'type',prompt:'Second chance. Translate: <b>your (f. pl.) library</b>',answers:['مَكْتَبَتُكُنَّ'],explain:ar('مَكْتَبَتُكُنَّ','sm'),cat:'taa'}}];
+  items.forEach((it,i)=>{const c=h('div',{class:'card'},h('span',{class:'pill'},it.lo));host.append(c);
+    const conf=h('div',{class:'conf'},h('span',{class:'muted',style:'font-size:.85rem;align-self:center'},'Confidence:'),...[1,2,3].map(v=>{const b=h('button',{},String(v));b.onclick=()=>{conf.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));res['c'+i]=v;store.set(LESSON+':exit',res);summary()};return b}));
+    const qa=h('div');c.append(qa,conf);
+    Question({single:true,first:it.A,onDone:(ok)=>{res['a'+i]=ok;store.set(LESSON+':exit',res);if(!ok){const qb=h('div');c.insertBefore(qb,conf);Question({single:true,first:it.B,onDone:(ok2)=>{res['b'+i]=ok2;store.set(LESSON+':exit',res);summary()}},qb)}summary()}},qa)});
+  function summary(){const s=$('#exitSummary');const parts=[];items.forEach((it,i)=>{if(res['a'+i]===undefined)return;parts.push(`<b>${it.lo}</b>: ${res['a'+i]?'secure':res['b'+i]?'secure on second try':res['b'+i]===false?'not yet secure, repeat this objective':'try the second question'}${res['c'+i]?' · confidence '+res['c'+i]+'/3':''}`)});
+    if(parts.length){s.style.display='block';s.innerHTML=parts.join('<br>');}if(items.every((_,i)=>res['a'+i]!==undefined))markDone('exit')}
+})();
+
+/* ---------- SRS ---------- */
+const DECK=[...VOCAB.map(v=>({id:'v:'+v.ar,front:v.ar,back:v.en,extra:'Plural: '+v.pl+' · root '+v.root})),...PR.map(p=>({id:'p:'+p.k,front:p.ar,back:p.en,extra:'Attached: ـ'+p.suf+' ('+p.poss+')'}))];
+const CARDS=[];DECK.forEach(d=>{CARDS.push({id:d.id+':r',dir:'r',d});CARDS.push({id:d.id+':p',dir:'p',d})});
+let srs=store.get('srs',{});let queue=[],cur=null,revealed=false;
+const DAY=864e5,NEW_PER_DAY=20;
+function buildQueue(){const now=Date.now();const today=new Date().toDateString();const nd=store.get('newday',{d:today,n:0});if(nd.d!==today){nd.d=today;nd.n=0;store.set('newday',nd)}
+  const due=CARDS.filter(c=>srs[c.id]&&srs[c.id].due<=now).sort((a,b)=>srs[a.id].due-srs[b.id].due);
+  const fresh=CARDS.filter(c=>!srs[c.id]).slice(0,Math.max(0,NEW_PER_DAY-nd.n));
+  queue=[...due,...fresh]}
+function grade(g){const s=srs[cur.id]||{iv:0,ease:2.5,reps:0,isNew:true};const now=Date.now();
+  if(s.isNew){const nd=store.get('newday',{d:new Date().toDateString(),n:0});nd.n++;store.set('newday',nd)}
+  if(g===0){s.iv=0;s.ease=Math.max(1.3,s.ease-.2);s.due=now+60e3;queue.push(cur)}
+  else if(g===1){s.iv=Math.max(1,s.iv*1.2);s.ease=Math.max(1.3,s.ease-.15);s.due=now+s.iv*DAY}
+  else if(g===2){s.iv=s.iv<1?1:s.iv<3?3:s.iv*s.ease;s.due=now+s.iv*DAY}
+  else{s.iv=s.iv<1?4:s.iv*s.ease*1.3;s.ease+=.15;s.due=now+s.iv*DAY}
+  s.reps++;s.isNew=false;srs[cur.id]=s;store.set('srs',srs);nextCard()}
+function nextCard(){cur=queue.shift()||null;revealed=false;drawCard();drawStats()}
+function drawStats(){const now=Date.now();const due=CARDS.filter(c=>srs[c.id]&&srs[c.id].due<=now).length;const mature=CARDS.filter(c=>srs[c.id]&&srs[c.id].iv>=21).length;const seen=CARDS.filter(c=>srs[c.id]).length;
+  $('#srsStats').innerHTML=`<div class="stat"><b>${queue.length+(cur?1:0)}</b> to review now</div><div class="stat"><b>${seen}</b> of ${CARDS.length} cards started</div><div class="stat"><b>${mature}</b> mature (21+ days)</div>`}
+function drawCard(){const box=$('#srsBox');box.innerHTML='';
+  if(!cur){box.append(h('div',{html:'<b>All done for now.</b><div class="muted">Come back tomorrow; cards return when they are due.</div>'}));return}
+  const r=cur.dir==='r';
+  box.append(h('div',{class:'muted',style:'font-size:.85rem'},r?'What does this mean?':'Say or write it in Arabic, then reveal'));
+  box.append(h('div',{html:r?ar(cur.d.front,'xl'):'<div style="font-size:1.6rem;font-weight:600">'+cur.d.back+'</div>'}));
+  if(!revealed){box.append(h('div',{},h('button',{class:'btn2',onclick:()=>{revealed=true;drawCard()}},'Show answer')));return}
+  box.append(h('div',{html:r?'<div style="font-size:1.3rem;font-weight:600">'+cur.d.back+'</div>':ar(cur.d.front,'xl')}),h('div',{class:'muted ar sm',style:'direction:ltr'},cur.d.extra));
+  const gr=h('div',{class:'gr'});[['Again',0],['Hard',1],['Good',2],['Easy',3]].forEach(([l,g])=>gr.append(h('button',{class:g===2?'btn2':'btn3',onclick:()=>grade(g)},l)));box.append(gr)}
+function renderSrs(){buildQueue();nextCard()}
+$('#ankiBtn').onclick=()=>{const lines=['#separator:tab','#html:true','#tags column:3'];
+  DECK.forEach(d=>{lines.push(`<span style="font-size:2em">${d.front}</span>\t${d.back}<br><small>${d.extra}</small>\tJW_Arabic U1L1`)});
+  download('JW-Arabic-U1L1-anki.txt',lines.join('\n'),'text/plain')};
+function download(name,text,type){const a=h('a',{href:URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'})),download:name});document.body.append(a);a.click();a.remove()}
+
+/* ---------- error log view ---------- */
+function renderErr(){const log=store.get('errlog',[]);const t=$('#errTable');if(!t)return;t.innerHTML='';
+  const counts={};log.forEach(e=>counts[e.c]=(counts[e.c]||0)+1);
+  $('#errSummary').innerHTML=log.length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span class="stat" style="display:inline-block;margin:0 6px 6px 0"><b>${n}</b> ${CATS[c]||c}${n>=3?' · <span style="color:var(--bad)">drill due</span>':''}</span>`).join(''):'<p class="muted">No errors logged yet.</p>';
+  if(!log.length)return;t.append(h('tr',{},h('th',{},'When'),h('th',{},'Question'),h('th',{},'You wrote'),h('th',{},'Answer'),h('th',{},'Type')));
+  log.slice().reverse().slice(0,50).forEach(e=>t.append(h('tr',{},h('td',{},e.d),h('td',{},e.q.slice(0,90)),h('td',{class:'ar sm'},e.g||'—'),h('td',{class:'ar sm'},e.e||'—'),h('td',{},CATS[e.c]||e.c))))}
+$('#errCsv').onclick=()=>{const log=store.get('errlog',[]);const esc=s=>'"'+String(s??'').replace(/"/g,'""')+'"';download('JW-Arabic-error-log.csv','﻿'+['date,lesson,question,given,expected,type',...log.map(e=>[e.d,e.l,e.q,e.g,e.e,CATS[e.c]||e.c].map(esc).join(','))].join('\n'),'text/csv')};
+$('#errClear').onclick=()=>{if(confirm('Clear the whole error log?')){store.set('errlog',[]);renderErr()}};
+renderErr();
+
+/* ---------- on-screen Arabic keyboard ---------- */
+const KB=(function(){const kb=$('#kb');let target=null;
+  const rows=[['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د'],['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],['ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ','ذ'],['أ','إ','آ','،','؟']];
+  const dia=[['َ','fatha'],['ِ','kasra'],['ُ','damma'],['ْ','sukun'],['ّ','shadda'],['ً','tanwin a'],['ٍ','tanwin i'],['ٌ','tanwin u']];
+  rows.forEach(r=>{const d=h('div',{class:'r'});r.forEach(k=>d.append(key(k,k)));kb.append(d)});
+  const dr=h('div',{class:'r'});dia.forEach(([c,n])=>{const b=key('◌'+c,c);b.classList.add('dia');b.title=n;dr.append(b)});kb.append(dr);
+  const last=h('div',{class:'r'});last.append(key('space',' ','wide'),key('⌫','BS','wide'));kb.append(last);
+  kb.append(h('button',{class:'hide',onmousedown:e=>e.preventDefault(),onclick:()=>{kb.classList.remove('on')}},'Hide keyboard'));
+  function key(label,val,cls){const b=h('button',{class:cls||'',type:'button'},label);b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>ins(val);return b}
+  function ins(v){if(!target||target.disabled)return;const s=target.selectionStart??target.value.length,e=target.selectionEnd??s;
+    if(v==='BS'){if(s===e&&s>0){target.value=target.value.slice(0,s-1)+target.value.slice(e);target.setSelectionRange(s-1,s-1)}else{target.value=target.value.slice(0,s)+target.value.slice(e);target.setSelectionRange(s,s)}}
+    else{target.value=target.value.slice(0,s)+v+target.value.slice(e);target.setSelectionRange(s+v.length,s+v.length)}target.focus()}
+  return{attach(inp){target=inp;if(settings.kb)kb.classList.add('on')},hide(){kb.classList.remove('on')}}})();
+
+/* ---------- settings ---------- */
+$('#setBtn').onclick=e=>{e.stopPropagation();$('#settings').classList.toggle('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('#settings')&&e.target.id!=='setBtn')$('#settings').classList.remove('on')});
+$('#optStrict').checked=settings.strict;$('#optKb').checked=settings.kb;$('#optBig').checked=settings.big;document.body.classList.toggle('big',settings.big);
+$('#optStrict').onchange=e=>{settings.strict=e.target.checked;store.set('settings',settings)};
+$('#optKb').onchange=e=>{settings.kb=e.target.checked;store.set('settings',settings);if(!settings.kb)KB.hide()};
+$('#optBig').onchange=e=>{settings.big=e.target.checked;document.body.classList.toggle('big',settings.big);store.set('settings',settings)};
+$('#resetBtn').onclick=()=>{if(confirm('Reset ticks, practice and exit ticket for this lesson? Your review deck and error log are kept.')){['done','prac','exit'].forEach(k=>store.set(LESSON+':'+k,k==='done'?[]:{}));location.reload()}};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+$('#prereqBtn').onclick=()=>$('#prereqModal').classList.add('on');
+
+window.__jw={G,check,possess,norm};
+const start=(location.hash||'#donow').slice(1);show(panels.some(p=>p.id===start)?start:'donow');
+})();
+</script>
+</body>
+</html>
