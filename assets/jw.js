@@ -77,7 +77,7 @@ function skeleton(){
     h('hr',{style:'border:0;border-top:1px solid var(--line)'}),
     h('button',{class:'btn3',id:'resetBtn',style:'width:100%'},"Reset this lesson's progress"));
   body.append(
-    h('header',{class:'top'},h('a',{class:'home',href:C.home||'../index.html'},'JW Arabic'),h('h1',{},`Unit ${C.unit} · Lesson ${C.n} · ${C.title}`),h('button',{class:'btn',id:'setBtn','aria-haspopup':'true'},'Settings'),set),
+    h('header',{class:'top'},h('a',{class:'home',href:C.home||'../index.html#/p'+(C.unit<=6?1:C.unit<=12?2:C.unit<=17?3:4)+'/u'+C.unit,title:'Back to this unit'},'JW Arabic'),h('h1',{},`Unit ${C.unit} · Lesson ${C.n} · ${C.title}`),h('button',{class:'btn',id:'setBtn','aria-haspopup':'true'},'Settings'),set),
     h('nav',{class:'tabs',id:'tabs'}),
     h('main',{id:'main'}),
     h('footer',{},h('span',{class:'stamp'},'JW'),h('span',{class:'lotag',id:'lotag'}),h('span',{},'© J. Wilkinson 2026 · All rights reserved')),

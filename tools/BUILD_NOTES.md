@@ -42,3 +42,8 @@
 - Lexicon overrides added (Hans Wehr plurals): زِيّ/أَزْياء, colours (بِيض، حُمْر، خُضْر، صُفْر), ظَنّ/ظُنُون, ذِكْرَى/ذِكْرَيات, بَصَر/أَبْصار.
 - Fixed: Saudi is سَعُودِيٌّ (not سُعُودِيٌّ) in L34/L38.
 - Next: write the Unit 7–12 lesson tables in the Programme of study tab (Stage 2 is Arabic-medium from Unit 7), then build L48+.
+
+## Course homepage (index.html)
+- The page is built from `const COURSE=[…]` in index.html: phases → units → lessons `{n, href, t, ex}`. Add each new lesson there; a unit with no lessons shows as "not built yet".
+- Views: `#/` phases, `#/p2` units of a phase, `#/p2/u7` lessons of a unit, `#/all` everything. Lesson status (open / in progress / done) is read from each lesson's saved `:done`, `:exit` and `:test` records.
+- Each lesson's "JW Arabic" header link returns to its unit view (jw.js maps unit → phase: 1–6 → 1, 7–12 → 2, 13–17 → 3, 18 → 4).

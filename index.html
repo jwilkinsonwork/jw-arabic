@@ -26,83 +26,157 @@ div.lesson{opacity:.55}
 .ar{font-family:'Noto Naskh Arabic',serif;font-size:1.3rem;direction:rtl}
 footer{max-width:900px;margin:0 auto;padding:10px 16px 40px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.8rem}
 .stamp{font-family:'Caveat',cursive;color:#C0392B;border:2px solid #C0392B;border-radius:6px;padding:0 6px;transform:rotate(-6deg);display:inline-block}
+
+.views{display:flex;gap:6px;margin-top:14px}
+.views a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);font-size:.9rem;font-weight:600}
+.views a.on{background:#fff;color:var(--petrol-dk);border-color:#fff}
+.crumbs{font-size:.9rem;color:var(--muted);margin:0 0 14px}.crumbs a{color:var(--petrol-dk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+a.tile,div.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+a.tile:hover{border-color:var(--saffron);box-shadow:0 2px 0 var(--saffron)}
+div.tile{opacity:.6}
+.tile .k{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--petrol)}
+.tile h3{margin:4px 0 6px;font-size:1.08rem;color:var(--petrol-dk)}
+.tile p{margin:0;color:var(--muted);font-size:.92rem}
+.bar{height:6px;border-radius:99px;background:var(--grey);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--petrol)}
+.meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:6px}
+.cont{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#FBF1DA;border:1px solid var(--saffron);border-radius:14px;padding:14px 18px;margin:0 0 18px;text-decoration:none;color:var(--ink)}
+.tag.done{background:#E3F4E8;color:#1a7f37}.tag.prog{background:#FBF1DA;color:#8a5a00}.tag.soon{background:var(--grey);color:var(--muted)}
+.phase-h{margin:26px 0 10px;color:var(--petrol-dk);font-size:1.35rem}.phase-h small{color:var(--muted);font-weight:400;font-size:.9rem}
+h2.page{margin:0 0 4px;color:var(--petrol-dk)}p.page{margin:0 0 16px;color:var(--muted)}
+.ar.ex{display:block;margin-top:2px;unicode-bidi:isolate}
+.tag{white-space:nowrap}
+@media(max-width:520px){.top{padding:18px 16px}main{padding:0 16px 40px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>JW Arabic</h1><p>Modern Standard and Classical Arabic, from the first pronoun to 10,000 words</p></div></header>
-<main>
-  <section class="unit">
-    <h2>Unit 1 · Pronouns and simple sentences</h2>
-    <p class="sub">Phase 1 · weeks 1–3</p>
-    <a class="lesson" href="u1/l1.html"><span><b>Lesson 1</b> · Pronouns (1): who and whose <span class="ar">هُوَ · كِتابُهُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l2.html"><span><b>Lesson 2</b> · Pronouns (2): endings on prepositions <span class="ar">مَعَهُ · فِيهِ · عَلَيْهِ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l3.html"><span><b>Lesson 3</b> · The article: sun and moon letters <span class="ar">الشَّمْسُ · الْقَمَرُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l4.html"><span><b>Lesson 4</b> · This and these <span class="ar">هٰذا · هٰذِهِ · هٰؤُلاءِ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l5.html"><span><b>Lesson 5</b> · That and those <span class="ar">ذٰلِكَ · تِلْكَ · أُولٰئِكَ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l6.html"><span><b>Lesson 6</b> · Describing: noun and adjective <span class="ar">بَيْتٌ كَبِيرٌ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l7.html"><span><b>Lesson 7</b> · Where things are <span class="ar">فِي الْبَيْتِ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l8.html"><span><b>Lesson 8</b> · Negation with <span class="ar">لَيْسَ</span> <span class="ar">لَسْتُ · لَيْسَتْ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u1/l9.html"><span><b>Lesson 9</b> · Unit 1 review and test</span><span class="tag">Open</span></a>
-  </section>
-  <section class="unit">
-    <h2>Unit 2 · The verb: past and present</h2>
-    <p class="sub">Phase 1 · weeks 3–5</p>
-    <a class="lesson" href="u2/l10.html"><span><b>Lesson 10</b> · Past tense (1): he, she, they <span class="ar">ذَهَبَ · كَتَبَتْ · ذَهَبُوا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l11.html"><span><b>Lesson 11</b> · Past tense (2): every person <span class="ar">كَتَبْتُ · كَتَبْتُمْ · كَتَبا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l12.html"><span><b>Lesson 12</b> · <span class="ar">كانَ</span>: "was" <span class="ar">كُنْتُ · كانَ مُدِيرًا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l13.html"><span><b>Lesson 13</b> · Present tense (1): he, she, I, we <span class="ar">يَكْتُبُ · يَجْلِسُ · يَفْتَحُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l14.html"><span><b>Lesson 14</b> · Present tense (2): every person <span class="ar">يَكْتُبُونَ · تَكْتُبِينَ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l15.html"><span><b>Lesson 15</b> · Reading tense</span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l16.html"><span><b>Lesson 16</b> · Object pronouns <span class="ar">فَهِمَنِي · كَتَبُوهُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u2/l17.html"><span><b>Lesson 17</b> · Unit 2 review and test</span><span class="tag">Open</span></a>
-  </section>
-  <section class="unit">
-    <h2>Unit 3 · Nouns: gender, number and possession</h2>
-    <p class="sub">Phase 1 · weeks 5–7</p>
-    <a class="lesson" href="u3/l18.html"><span><b>Lesson 18</b> · Noun, verb, particle <span class="ar">اسْمٌ · فِعْلٌ · حَرْفٌ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l19.html"><span><b>Lesson 19</b> · Gender (2) <span class="ar">صَحْراءُ · شَكْوَى · الشَّمْسُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l20.html"><span><b>Lesson 20</b> · Sound plurals <span class="ar">مُهَنْدِسُونَ · مُهَنْدِساتٌ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l21.html"><span><b>Lesson 21</b> · Broken plurals <span class="ar">كُتُبٌ · أَقْلامٌ · مَدارِسُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l22.html"><span><b>Lesson 22</b> · The dual <span class="ar">كِتابانِ · كِتابَيْنِ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l23.html"><span><b>Lesson 23</b> · Idafa and "to have" <span class="ar">مَكْتَبُ الْمُدِيرِ · عِنْدَنا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l24.html"><span><b>Lesson 24</b> · The five nouns <span class="ar">أَبُوكَ · أَباكَ · أَبِيكَ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u3/l25.html"><span><b>Lesson 25</b> · Unit 3 review and test</span><span class="tag">Open</span></a>
-  </section>
-  <section class="unit">
-    <h2>Unit 4 · Questions, numbers and time</h2>
-    <p class="sub">Phase 1 · weeks 7–9</p>
-    <a class="lesson" href="u4/l26.html"><span><b>Lesson 26</b> · Question words <span class="ar">مَنْ · أَيْنَ · ماذا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u4/l27.html"><span><b>Lesson 27</b> · Prepositions (2) <span class="ar">مِنْ … إِلَى · مِنِّي</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u4/l28.html"><span><b>Lesson 28</b> · Numbers 1–10 <span class="ar">ثَلاثَةُ كُتُبٍ · ثَلاثُ سَيّاراتٍ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u4/l29.html"><span><b>Lesson 29</b> · Numbers 11–100 <span class="ar">عِشْرُونَ كِتابًا · كَمْ؟</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u4/l30.html"><span><b>Lesson 30</b> · Telling the time <span class="ar">السّاعَةُ الْخامِسَةُ وَالنِّصْفُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u4/l31.html"><span><b>Lesson 31</b> · Days and dates <span class="ar">يَوْمَ الْخَمِيسِ · مارِسُ / آذارُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u4/l32.html"><span><b>Lesson 32</b> · Unit 4 review and test</span><span class="tag">Open</span></a>
-  </section>
-  <section class="unit">
-    <h2>Unit 5 · Describing and comparing</h2>
-    <p class="sub">Phase 1 · weeks 10–11</p>
-    <a class="lesson" href="u5/l33.html"><span><b>Lesson 33</b> · Adjectives (2) <span class="ar">كُتُبٌ جَدِيدَةٌ · الْمُدِيرُونَ الْجُدُدُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u5/l34.html"><span><b>Lesson 34</b> · Nisba adjectives <span class="ar">مِصْرِيٌّ · الْعَرَبِيَّةُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u5/l35.html"><span><b>Lesson 35</b> · The comparative <span class="ar">أَكْبَرُ مِنْ · أَكْثَرُ فائِدَةً</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u5/l36.html"><span><b>Lesson 36</b> · The superlative <span class="ar">أَكْبَرُ مَدِينَةٍ · الصُّغْرَى</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u5/l37.html"><span><b>Lesson 37</b> · The future <span class="ar">سَيَكْتُبُ · سَوْفَ يَكْتُبُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u5/l38.html"><span><b>Lesson 38</b> · Unit 5 review and test</span><span class="tag">Open</span></a>
-  </section>
-  <section class="unit">
-    <h2>Unit 6 · Negation, moods and commands</h2>
-    <p class="sub">Phase 1 · weeks 11–13 · checkpoint</p>
-    <a class="lesson" href="u6/l39.html"><span><b>Lesson 39</b> · Negation <span class="ar">لا يَكْتُبُ · ما كَتَبَ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l40.html"><span><b>Lesson 40</b> · لَمْ and the jussive <span class="ar">لَمْ يَكْتُبْ · لَمْ يَكْتُبُوا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l41.html"><span><b>Lesson 41</b> · لَنْ, أَنْ and the subjunctive <span class="ar">لَنْ يَكْتُبَ · أُرِيدُ أَنْ أَكْتُبَ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l42.html"><span><b>Lesson 42</b> · The imperative <span class="ar">اُكْتُبْ · اِذْهَبُوا</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l43.html"><span><b>Lesson 43</b> · Don't! <span class="ar">لا تَكْتُبْ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l44.html"><span><b>Lesson 44</b> · Case endings (1) <span class="ar">الْمَرْفُوعاتُ · الْمَنْصُوباتُ · الْمَجْرُوراتُ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l45.html"><span><b>Lesson 45</b> · Case endings (2), reading aloud <span class="ar">مُدِيرانِ · مُدِيرِينَ · مُدِيراتٍ</span></span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l46.html"><span><b>Lesson 46</b> · Phase 1 review from your error log</span><span class="tag">Open</span></a>
-    <a class="lesson" href="u6/l47.html"><span><b>Lesson 47</b> · Checkpoint: reading paper in IGCSE format</span><span class="tag">Open</span></a>
-  </section>
-</main>
+<header class="top"><div class="in"><h1>JW Arabic</h1><p>Modern Standard and Classical Arabic, from the first pronoun to 10,000 words</p>
+<nav class="views"><a href="#/" id="vBrowse">Browse</a><a href="#/all" id="vAll">All lessons</a></nav></div></header>
+<main id="app"></main>
 <footer><span class="stamp">JW</span><span>© J. Wilkinson 2026 · All rights reserved</span></footer>
+<script>
+// The course map. To add a lesson: add {n, href, t, ex} to its unit. A unit with no lessons shows as "not built yet".
+const COURSE=[
+{p:1,words:'to 1,000 words',weeks:'weeks 1–13',about:"The sentence, the verb, the noun, numbers, comparison, the moods. Ends with a checkpoint in Cambridge IGCSE format.",units:[
+  {u:1,t:"Pronouns and simple sentences",weeks:'weeks 1–3',lessons:[
+   {n:1,href:'u1/l1.html',t:"Pronouns (1): who and whose",ex:'هُوَ · كِتابُهُ'},
+   {n:2,href:'u1/l2.html',t:"Pronouns (2): endings on prepositions",ex:'مَعَهُ · فِيهِ · عَلَيْهِ'},
+   {n:3,href:'u1/l3.html',t:"The article: sun and moon letters",ex:'الشَّمْسُ · الْقَمَرُ'},
+   {n:4,href:'u1/l4.html',t:"This and these",ex:'هٰذا · هٰذِهِ · هٰؤُلاءِ'},
+   {n:5,href:'u1/l5.html',t:"That and those",ex:'ذٰلِكَ · تِلْكَ · أُولٰئِكَ'},
+   {n:6,href:'u1/l6.html',t:"Describing: noun and adjective",ex:'بَيْتٌ كَبِيرٌ'},
+   {n:7,href:'u1/l7.html',t:"Where things are",ex:'فِي الْبَيْتِ'},
+   {n:8,href:'u1/l8.html',t:"Negation with <span class=\"ar\">لَيْسَ</span>",ex:'لَسْتُ · لَيْسَتْ'},
+   {n:9,href:'u1/l9.html',t:"Unit 1 review and test",ex:''},
+  ]},
+  {u:2,t:"The verb: past and present",weeks:'weeks 3–5',lessons:[
+   {n:10,href:'u2/l10.html',t:"Past tense (1): he, she, they",ex:'ذَهَبَ · كَتَبَتْ · ذَهَبُوا'},
+   {n:11,href:'u2/l11.html',t:"Past tense (2): every person",ex:'كَتَبْتُ · كَتَبْتُمْ · كَتَبا'},
+   {n:12,href:'u2/l12.html',t:"<span class=\"ar\">كانَ</span>: \"was\"",ex:'كُنْتُ · كانَ مُدِيرًا'},
+   {n:13,href:'u2/l13.html',t:"Present tense (1): he, she, I, we",ex:'يَكْتُبُ · يَجْلِسُ · يَفْتَحُ'},
+   {n:14,href:'u2/l14.html',t:"Present tense (2): every person",ex:'يَكْتُبُونَ · تَكْتُبِينَ'},
+   {n:15,href:'u2/l15.html',t:"Reading tense",ex:''},
+   {n:16,href:'u2/l16.html',t:"Object pronouns",ex:'فَهِمَنِي · كَتَبُوهُ'},
+   {n:17,href:'u2/l17.html',t:"Unit 2 review and test",ex:''},
+  ]},
+  {u:3,t:"Nouns: gender, number and possession",weeks:'weeks 5–7',lessons:[
+   {n:18,href:'u3/l18.html',t:"Noun, verb, particle",ex:'اسْمٌ · فِعْلٌ · حَرْفٌ'},
+   {n:19,href:'u3/l19.html',t:"Gender (2)",ex:'صَحْراءُ · شَكْوَى · الشَّمْسُ'},
+   {n:20,href:'u3/l20.html',t:"Sound plurals",ex:'مُهَنْدِسُونَ · مُهَنْدِساتٌ'},
+   {n:21,href:'u3/l21.html',t:"Broken plurals",ex:'كُتُبٌ · أَقْلامٌ · مَدارِسُ'},
+   {n:22,href:'u3/l22.html',t:"The dual",ex:'كِتابانِ · كِتابَيْنِ'},
+   {n:23,href:'u3/l23.html',t:"Idafa and \"to have\"",ex:'مَكْتَبُ الْمُدِيرِ · عِنْدَنا'},
+   {n:24,href:'u3/l24.html',t:"The five nouns",ex:'أَبُوكَ · أَباكَ · أَبِيكَ'},
+   {n:25,href:'u3/l25.html',t:"Unit 3 review and test",ex:''},
+  ]},
+  {u:4,t:"Questions, numbers and time",weeks:'weeks 7–9',lessons:[
+   {n:26,href:'u4/l26.html',t:"Question words",ex:'مَنْ · أَيْنَ · ماذا'},
+   {n:27,href:'u4/l27.html',t:"Prepositions (2)",ex:'مِنْ … إِلَى · مِنِّي'},
+   {n:28,href:'u4/l28.html',t:"Numbers 1–10",ex:'ثَلاثَةُ كُتُبٍ · ثَلاثُ سَيّاراتٍ'},
+   {n:29,href:'u4/l29.html',t:"Numbers 11–100",ex:'عِشْرُونَ كِتابًا · كَمْ؟'},
+   {n:30,href:'u4/l30.html',t:"Telling the time",ex:'السّاعَةُ الْخامِسَةُ وَالنِّصْفُ'},
+   {n:31,href:'u4/l31.html',t:"Days and dates",ex:'يَوْمَ الْخَمِيسِ · مارِسُ / آذارُ'},
+   {n:32,href:'u4/l32.html',t:"Unit 4 review and test",ex:''},
+  ]},
+  {u:5,t:"Describing and comparing",weeks:'weeks 10–11',lessons:[
+   {n:33,href:'u5/l33.html',t:"Adjectives (2)",ex:'كُتُبٌ جَدِيدَةٌ · الْمُدِيرُونَ الْجُدُدُ'},
+   {n:34,href:'u5/l34.html',t:"Nisba adjectives",ex:'مِصْرِيٌّ · الْعَرَبِيَّةُ'},
+   {n:35,href:'u5/l35.html',t:"The comparative",ex:'أَكْبَرُ مِنْ · أَكْثَرُ فائِدَةً'},
+   {n:36,href:'u5/l36.html',t:"The superlative",ex:'أَكْبَرُ مَدِينَةٍ · الصُّغْرَى'},
+   {n:37,href:'u5/l37.html',t:"The future",ex:'سَيَكْتُبُ · سَوْفَ يَكْتُبُ'},
+   {n:38,href:'u5/l38.html',t:"Unit 5 review and test",ex:''},
+  ]},
+  {u:6,t:"Negation, moods and commands",weeks:'weeks 11–13 · checkpoint',lessons:[
+   {n:39,href:'u6/l39.html',t:"Negation",ex:'لا يَكْتُبُ · ما كَتَبَ'},
+   {n:40,href:'u6/l40.html',t:"لَمْ and the jussive",ex:'لَمْ يَكْتُبْ · لَمْ يَكْتُبُوا'},
+   {n:41,href:'u6/l41.html',t:"لَنْ, أَنْ and the subjunctive",ex:'لَنْ يَكْتُبَ · أُرِيدُ أَنْ أَكْتُبَ'},
+   {n:42,href:'u6/l42.html',t:"The imperative",ex:'اُكْتُبْ · اِذْهَبُوا'},
+   {n:43,href:'u6/l43.html',t:"Don't!",ex:'لا تَكْتُبْ'},
+   {n:44,href:'u6/l44.html',t:"Case endings (1)",ex:'الْمَرْفُوعاتُ · الْمَنْصُوباتُ · الْمَجْرُوراتُ'},
+   {n:45,href:'u6/l45.html',t:"Case endings (2), reading aloud",ex:'مُدِيرانِ · مُدِيرِينَ · مُدِيراتٍ'},
+   {n:46,href:'u6/l46.html',t:"Phase 1 review from your error log",ex:''},
+   {n:47,href:'u6/l47.html',t:"Checkpoint: reading paper in IGCSE format",ex:''},
+  ]},
+]},
+{p:2,words:'to 2,500 words',weeks:'weeks 14–30',about:"Derived verb forms, weak verbs, kāna and inna, conditionals, the passive. Ends at Gate 1. From Unit 7, instructions and feedback are in Arabic.",units:[
+  {u:7,t:"Verb Forms II–IV: meaning, conjugation, verbal nouns",weeks:'weeks 14–16',lessons:[]},
+  {u:8,t:"Forms V–X; active and passive participles",weeks:'weeks 17–19',lessons:[]},
+  {u:9,t:"Weak verbs: hollow, defective, assimilated, hamzated, doubled",weeks:'weeks 20–22',lessons:[]},
+  {u:10,t:"The sisters of kāna; inna and its sisters; relative pronouns",weeks:'weeks 23–25',lessons:[]},
+  {u:11,t:"Subjunctive and jussive in context; conditionals",weeks:'weeks 26–28',lessons:[]},
+  {u:12,t:"Passive; diptotes and weak nouns; complex iḍāfa · Gate 1",weeks:'weeks 29–30',lessons:[]},
+]},
+{p:3,words:'to 5,000 words',weeks:'weeks 31–60',about:"Tense and aspect, the accusatives, emphasis and connectors, essays. Gates 2 and 3. The classical track starts alongside.",units:[
+  {u:13,t:"Pluperfect, future perfect, every use of قَدْ, the passive",weeks:'weeks 31–35',lessons:[]},
+  {u:14,t:"Ḥāl, tamyīz, cognate accusative, exception, absolute negation",weeks:'weeks 36–40',lessons:[]},
+  {u:15,t:"Apposition, emphasis, the vocative, connectors · Gate 2",weeks:'weeks 41–46',lessons:[]},
+  {u:16,t:"Diminutive; indeclinable and defective nouns; dates",weeks:'weeks 47–52',lessons:[]},
+  {u:17,t:"Consolidation: the complex-language list · Gate 3",weeks:'weeks 53–60',lessons:[]},
+]},
+{p:4,words:'to 10,000 words',weeks:'weeks 61–113',about:"No new core grammar: extended reading from the A-level set works, the news and your own fields.",units:[
+  {u:18,t:"Extended reading: set works, news and your domains",weeks:'weeks 61–113',lessons:[]},
+]},
+{p:5,words:'beyond 10,000 words',weeks:'weeks 114–230',about:"The expert stage: the classical grammar texts, balāgha, and the Muʿallaqāt as the capstone.",units:[
+  {u:"X1",t:"Alfiyyat Ibn Mālik with Ibn ʿAqīl (first half); Shadhā al-ʿarf",weeks:'weeks 114–165',lessons:[]},
+  {u:"X2",t:"The Alfiyya (second half); al-khilāf al-naḥwī",weeks:'weeks 166–190',lessons:[]},
+  {u:"X3",t:"Mughnī al-labīb; Dalāʾil al-iʿjāz; the Muʿallaqāt",weeks:'weeks 191–230',lessons:[]},
+]},
+];
+(function(){
+const app=document.getElementById('app');
+const get=k=>{try{const v=localStorage.getItem('jwar:'+k);return v?JSON.parse(v):null}catch(e){return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// lesson status from what the lesson pages save: finished = exit ticket or unit test done; started = any tab done
+function status(u,n){const id='U'+u+'L'+n;const ex=get(id+':exit')||{},te=get(id+':test'),dn=get(id+':done')||[];
+  if(Object.keys(ex).some(k=>/^a/.test(k))||(te&&te.best!=null))return 'done';return dn.length?'prog':'new'}
+const TAG={done:'<span class="tag done">Done</span>',prog:'<span class="tag prog">In progress</span>',new:'<span class="tag">Open</span>'};
+const allLessons=[];COURSE.forEach(p=>p.units.forEach(u=>u.lessons.forEach(l=>allLessons.push({p:p.p,u:u.u,l}))));
+const prog=list=>{const d=list.filter(x=>status(x.u,x.l.n)==='done').length;return{d,t:list.length,pc:list.length?Math.round(100*d/list.length):0}};
+const lessonsOf=(p,u)=>allLessons.filter(x=>x.p===p&&(u==null||x.u===u));
+const uLabel=u=>typeof u==='number'?'Unit '+u:'Unit '+u;
+const row=(x)=>`<a class="lesson" href="${x.l.href}"><span><b>Lesson ${x.l.n}</b> · ${x.l.t}${x.l.ex?'<span class="ar ex">'+x.l.ex+'</span>':''}</span>${TAG[status(x.u,x.l.n)]}</a>`;
+function next(){return allLessons.find(x=>status(x.u,x.l.n)!=='done')}
+function home(){const nx=next();let h='';
+  if(nx)h+=`<a class="cont" href="${nx.l.href}"><span><b>Next:</b> Lesson ${nx.l.n} · ${nx.l.t}<br><span style="color:var(--muted);font-size:.85rem">Phase ${nx.p} · ${uLabel(nx.u)}</span></span><span class="tag prog">Continue</span></a>`;
+  h+='<h2 class="page">Choose a phase</h2><p class="page">Phase → unit → lesson.</p><div class="grid">';
+  COURSE.forEach(p=>{const ls=lessonsOf(p.p),g=prog(ls),built=p.units.filter(u=>u.lessons.length).length;
+    const inner=`<div class="k">Phase ${p.p} · ${p.weeks}</div><h3>${p.words[0].toUpperCase()+p.words.slice(1)}</h3><p>${esc(p.about)}</p>`+
+      (ls.length?`<div class="bar"><i style="width:${g.pc}%"></i></div><div class="meta"><span>${g.d} of ${g.t} lessons done</span><span>${built} of ${p.units.length} units built</span></div>`:`<div class="meta"><span>${p.units.length} units · not built yet</span></div>`);
+    h+=ls.length?`<a class="tile" href="#/p${p.p}">${inner}</a>`:`<a class="tile" href="#/p${p.p}" style="opacity:.75">${inner}</a>`});
+  return h+'</div>'}
+function phase(pn){const p=COURSE.find(x=>x.p===pn);if(!p)return home();let h=`<p class="crumbs"><a href="#/">Phases</a> › Phase ${p.p}</p><h2 class="page">Phase ${p.p} · ${p.words}</h2><p class="page">${p.weeks} · ${esc(p.about)}</p><div class="grid">`;
+  p.units.forEach(u=>{const ls=lessonsOf(p.p,u.u),g=prog(ls);const inner=`<div class="k">${uLabel(u.u)} · ${u.weeks}</div><h3>${esc(u.t)}</h3>`+(ls.length?`<p>Lessons ${ls[0].l.n}–${ls[ls.length-1].l.n}</p><div class="bar"><i style="width:${g.pc}%"></i></div><div class="meta"><span>${g.d} of ${g.t} done</span></div>`:'<p>Not built yet</p>');
+    h+=ls.length?`<a class="tile" href="#/p${p.p}/u${u.u}">${inner}</a>`:`<div class="tile">${inner}</div>`});
+  return h+'</div>'}
+function unit(pn,un){const p=COURSE.find(x=>x.p===pn);const u=p&&p.units.find(x=>String(x.u)===un);if(!u)return phase(pn);
+  const ls=lessonsOf(p.p,u.u);return `<p class="crumbs"><a href="#/">Phases</a> › <a href="#/p${p.p}">Phase ${p.p}</a> › ${uLabel(u.u)}</p><section class="unit"><h2>${uLabel(u.u)} · ${esc(u.t)}</h2><p class="sub">Phase ${p.p} · ${u.weeks}</p>${ls.map(row).join('')||'<p>Not built yet.</p>'}</section>`}
+function all(){let h='';COURSE.forEach(p=>{h+=`<h2 class="phase-h">Phase ${p.p} <small>· ${p.words} · ${p.weeks}</small></h2>`;
+  p.units.forEach(u=>{const ls=lessonsOf(p.p,u.u);h+=`<section class="unit"><h2>${uLabel(u.u)} · ${esc(u.t)}</h2><p class="sub">Phase ${p.p} · ${u.weeks}</p>${ls.length?ls.map(row).join(''):'<div class="lesson"><span>Not built yet</span><span class="tag soon">Soon</span></div>'}</section>`})});return h}
+function route(){const hsh=location.hash.replace(/^#\/?/,'');let m;let out;
+  if(hsh==='all')out=all();else if(m=/^p(\d+)\/u(\w+)$/.exec(hsh))out=unit(+m[1],m[2]);else if(m=/^p(\d+)$/.exec(hsh))out=phase(+m[1]);else out=home();
+  app.innerHTML=out;document.getElementById('vAll').classList.toggle('on',hsh==='all');document.getElementById('vBrowse').classList.toggle('on',hsh!=='all');window.scrollTo(0,0)}
+addEventListener('hashchange',route);addEventListener('pageshow',route);route();
+})();
+</script>
 </body>
 </html>
