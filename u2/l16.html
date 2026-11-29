@@ -19,10 +19,10 @@
 (function(){
 const {ar,pick,shuffle,h}=JW;const V=VB;const cap=V.cap;
 const fix=s=>VB.wasl(s.normalize('NFC'));
-const TV=V.VERBS.filter(v=>v.obj);                                  // verbs that take an object
+const TV=V.VERBS.filter(v=>v.obj);                                  // verbs that take a <span class="ar sm">مَفْعُولٌ بِهِ</span>
 const SUBJK=V.PERS.filter(p=>!['antum','antuma'].includes(p.k)).map(p=>p.k);   // كَتَبْتُمُوهُ comes later
 const O=V.O;
-// definite objects with their gender, for "replace it with a pronoun"
+// definite <span class="ar sm">مَفْعُولٌ بِهِ</span> with their gender, for "replace it with a pronoun"
 const OBJ=[['الدَّرْسَ','m','the lesson','كَتَبَ دَرَسَ فَهِمَ سَمِعَ'],['الْكِتابَ','m','the book','كَتَبَ فَتَحَ دَرَسَ فَهِمَ'],['الرِّسالَةَ','f','the letter','كَتَبَ فَتَحَ فَهِمَ'],['الْبابَ','m','the door','فَتَحَ'],
  ['الْقَهْوَةَ','f','the coffee','شَرِبَ'],['الْبَيْتَ','m','the house','دَخَلَ'],['الْغُرْفَةَ','f','the room','دَخَلَ فَتَحَ'],['الْمُدِيرَ','m','the manager','عَرَفَ سَمِعَ فَهِمَ'],['الطّالِبَةَ','f','the student (f.)','عَرَفَ سَمِعَ فَهِمَ']];
 const enSubj=k=>k==='ana'?'I':cap(V.P[k].en);
@@ -30,7 +30,7 @@ const enVerb=(v,k,tense)=>tense==='past'?v.en[2]:(V.isThird(k)?v.en[1]:v.en[0]);
 const why=(f,o,res)=>{let w=`${ar(f,'sm')} + ${ar('ـ'+o.ar,'sm')} = ${ar(res,'sm')}.`;
   if(/ُوا$/.test(f))w+=` The alif of ${ar('ـُوا','sm')} drops before the ending.`;
   if(o.k==='me')w+=` "Me" on a verb is ${ar('ـنِي','sm')}, with a nūn.`;
-  if(/هِ/.test(res)&&!/هِ/.test(o.ar))w+=` After i, ${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')} (Lesson 2).`;return w};
+  if(/هِ/.test(res)&&!/هِ/.test(o.ar))w+=` After i, ${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')} (Lesson 2).`;return w+JW.irab('ـ'+(/هِ/.test(res)&&!/هِ/.test(o.ar)?o.ar.replace('هُ','هِ'):o.ar),'objpron',{amil:f})};
 function item(tense,ks,os){let v,k,o;do{v=pick(TV);k=pick(ks||SUBJK);o=pick(os?V.OBJ.filter(x=>os.includes(x.k)):V.OBJ)}while(!V.objOK(k,o));
   const f=tense==='past'?V.past(v,k):V.pres(v,k);const res=V.withObj(f,o);const en=`${enSubj(k)} ${enVerb(v,k,tense)} ${o.en.replace(' / it (m.)','').replace(' / it (f.)','')}.`;
   return{answers:V.pronAns(res,k),en,why:why(f,o,res),f,o,res,v,k}}
@@ -42,7 +42,7 @@ const G={
   me:()=>{const it=item('past',['huwa','hiya','hum','hunna'],['me','us']);return tq(it,'obj',{hint:'"me" = ـنِي, "us" = ـنا.'})},
   third:()=>{const it=item('past',['huwa','hiya','ana','nahnu'],['him','her','themm','themf']);return tq(it,'obj',{hint:'Verb + ending, no space.'})},
   replace(){const ob=pick(OBJ);const vp=pick(ob[3].split(' '));const v=V.VERBS.find(x=>x.p===vp);const k=pick(SUBJK.filter(x=>x!=='anti'||true));const f=V.past(v,k);const o=ob[1]==='m'?O.him:O.her;
-    const full=fix(f+' '+ob[0]),res=V.withObj(f,o);return{type:'type',prompt:`Replace the object with a pronoun: ${ar(full,'sm')}`,answers:[res,fix(V.P[k].ar+' '+res)],hint:`${ar(ob[0],'sm')} is ${ob[1]==='m'?'masculine: ـهُ':'feminine: ـها'}.`,explain:`${ar(res,'sm')} = ${enSubj(k).toLowerCase()==='i'?'I':enSubj(k)} ${v.en[2]} it. ${why(f,o,res)}`,cat:'obj'}},
+    const full=fix(f+' '+ob[0]),res=V.withObj(f,o);return{type:'type',prompt:`Replace the <span class="ar sm">مَفْعُولٌ بِهِ</span> with a pronoun: ${ar(full,'sm')}`,answers:[res,fix(V.P[k].ar+' '+res)],hint:`${ar(ob[0],'sm')} is ${ob[1]==='m'?'masculine: ـهُ':'feminine: ـها'}.`,explain:`${ar(res,'sm')} = ${enSubj(k).toLowerCase()==='i'?'I':enSubj(k)} ${v.en[2]} it. ${why(f,o,res)}`,cat:'obj'}},
   pres:()=>{const it=item('pres');return tq(it,'obj')},
   question(){const it=item('pres',['anta','anti','antunna'],['him','her','themm','me','us']);const q=fix('هَلْ '+it.res+'؟');
     return{type:'type',prompt:`Translate: <b>Do ${V.P[it.k].en} ${it.v.en[0]} ${it.o.en.replace(' / it (m.)','').replace(' / it (f.)','')}?</b>`,answers:[q,fix('هَلْ '+V.P[it.k].ar+' '+it.res+'؟')],hint:`${ar('هَلْ','sm')} + verb + ending.`,explain:`${ar(q,'sm')}. ${it.why}`,cat:'obj'}},
@@ -58,51 +58,51 @@ const G={
 JW.build({
   id:'U2L16',unit:2,n:16,title:'Object pronouns',short:'Object pronouns',
   prev:{href:'l15.html',title:'Lesson 15 · Reading tense'},next:{href:'l17.html',title:'Lesson 17 · Unit 2 review and test'},
-  cats:{obj:'Object ending on a verb',waw:'Alif of ـوا before an ending'},
+  cats:{obj:'ضَمِيرُ النَّصْبِ عَلَى الْفِعْلِ (object ending)',waw:'الْأَلِفُ الْفارِقَةُ قَبْلَ الضَّمِيرِ'},
   donowLead:'Five minutes, four questions: from Lesson 15, Lesson 12 (four lessons back), Lesson 2 (fourteen back) and Lesson 14.',
   donow:[
    {label:'Q1 · Lesson 15',q:{type:'mc',arOpts:false,prompt:`Tense and person: ${ar('تَدْرُسُونَ','sm')}`,answer:'present · you (m. pl.)',options:['present · you (m. pl.)','past · you (m. pl.)','present · they (m.)','present · you (f. sing.)'],explain:'تَـ … ـُونَ.',cat:'tense'}},
    {label:'Q2 · Lesson 12',q:{type:'type',prompt:'Translate: <b>I (a man) was a manager.</b>',answers:['كُنْتُ مُدِيرًا','أَنا كُنْتُ مُدِيرًا'],explain:ar('كُنْتُ مُدِيرًا','sm'),cat:'acc'}},
    {label:'Q3 · Lesson 2',q:{type:'type',prompt:`Write: <b>with me</b> (use ${ar('مَعَ','sm')})`,answers:['مَعِي'],explain:`${ar('مَعِي','sm')}: on a preposition "me" is ${ar('ـِي','sm')}. Today, on verbs, it is ${ar('ـنِي','sm')}.`,cat:'other'}},
    {label:'Q4 · Lesson 14',q:{type:'type',prompt:'Write: <b>you (f. sing.) return</b>',answers:['تَرْجِعِينَ','أَنْتِ تَرْجِعِينَ'],explain:ar('تَرْجِعِينَ','sm'),cat:'you'}}],
-  why:`You know the attached endings from nouns (${ar('كِتابُهُ','sm')}) and prepositions (${ar('مَعَهُ','sm')}). On a verb they mean the object: ${ar('كَتَبَهُ','sm')} = he wrote it. Only "me" is different.`,
+  why:`You know the attached endings from nouns (${ar('كِتابُهُ','sm')}) and prepositions (${ar('مَعَهُ','sm')}). On a verb they mean the <span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('كَتَبَهُ','sm')} = he wrote it. Only "me" is different.`,
   prereq:[`<b>1. The attached endings</b> (Lessons 1 and 2): ${ar('ـِي، ـنا، ـكَ، ـكِ، ـهُ، ـها، ـهُمْ، ـهُنَّ','sm')}.`,`<b>2. ـهُ → ـهِ after i</b> (Lesson 2).`,`<b>3. Every past and present form</b> (Lessons 10–14).`],
   keywords:[
-   {ar:'ضَمِيرٌ مُتَّصِلٌ',en:'Attached pronoun',def:'An ending joined to a word; on a verb it is the object.',ex:'كَتَبَهُ'},
+   {ar:'ضَمِيرٌ مُتَّصِلٌ',en:'Attached pronoun',def:'An ending joined to a word; on a verb it is the مَفْعُولٌ بِهِ.',ex:'كَتَبَهُ'},
    {ar:'مَفْعُولٌ بِهِ',en:'Object',def:'What the action is done to.',ex:'ـهُ'},
    {ar:'نُونُ الْوِقايَةِ',en:'The protecting nūn',def:'The ن placed before ـي "me" on a verb.',ex:'فَهِمَنِي'},
    {ar:'ياءُ الْمُتَكَلِّمِ',en:'The "me / my" ending',def:'The ending ـي.',ex:'كِتابِي'},
    {ar:'واوُ الْجَماعَةِ',en:'The plural wāw',def:'The و of ـُوا for a group of men.',ex:'كَتَبُوا'},
    {ar:'الْأَلِفُ الْفارِقَةُ',en:'The separating alif',def:'The silent alif after ـُوا; it drops when an ending is added.',ex:'كَتَبُوهُ'}],
-  vocabLead:'No new words. The object endings are the ones you already know, plus ـنِي.',vocab:[],
-  explore:{lead:'Pick a verb form and an object. Watch the ending attach, and the spelling adjust.',init(host,done){
+  vocabLead:'No new words. The <span class="ar sm">مَفْعُولٌ بِهِ</span> endings are the ones you already know, plus ـنِي.',vocab:[],
+  explore:{lead:'Pick a verb form and a <span class="ar sm">مَفْعُولٌ بِهِ</span>. Watch the ending attach, and the spelling adjust.',init(host,done){
     let v=TV[0],k='huwa',tense='past',o=O.him;const vb=h('div',{class:'nouns'}),kb=h('div',{class:'pgrid'}),ob=h('div',{class:'nouns'}),tb=h('div',{class:'nouns'});
-    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Verb + object'),h('div',{class:'ar xl',id:'exF'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'How'),h('div',{id:'exW',style:'margin-top:12px'})));
-    host.append(h('div',{class:'row'},h('b',{},'Verb:'),vb),h('div',{class:'row',style:'margin-top:8px'},h('b',{},'Tense:'),tb),h('div',{style:'margin-top:8px'},kb),h('div',{class:'row',style:'margin-top:8px'},h('b',{},'Object:'),ob),out);
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Verb + مَفْعُولٌ بِهِ'),h('div',{class:'ar xl',id:'exF'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'How'),h('div',{id:'exW',style:'margin-top:12px'})));
+    host.append(h('div',{class:'row'},h('b',{},'Verb:'),vb),h('div',{class:'row',style:'margin-top:8px'},h('b',{},'Tense:'),tb),h('div',{style:'margin-top:8px'},kb),h('div',{class:'row',style:'margin-top:8px'},h('b',{html:'<span class="ar sm">مَفْعُولٌ بِهِ</span>:'}),ob),out);
     TV.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._v=x;b.onclick=()=>{v=x;draw()};vb.append(b)});
     ['past','pres'].forEach(x=>{const b=h('button',{},x==='past'?'past':'present');b._t=x;b.onclick=()=>{tense=x;draw()};tb.append(b)});
     V.PERS.filter(p=>SUBJK.includes(p.k)).forEach(x=>{const b=h('button',{html:ar(x.ar,'sm')+'<span class="e">'+x.en+'</span>'});b._k=x.k;b.onclick=()=>{k=x.k;draw()};kb.append(b)});
     V.OBJ.forEach(x=>{const b=h('button',{html:ar('ـ'+x.ar,'sm')+' <span class="muted" style="font-size:.75rem">'+x.en+'</span>'});b._o=x;b.onclick=()=>{o=x;draw()};ob.append(b)});
     function draw(){[vb,tb,kb,ob].forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._v===v||b._t===tense||b._k===k||b._o===o)));
       const f=tense==='past'?V.past(v,k):V.pres(v,k);
-      if(!V.objOK(k,o)){host.querySelector('#exF').textContent='—';host.querySelector('#exE').textContent='';host.querySelector('#exW').innerHTML=`Subject and object are the same person. Arabic says "myself" another way, taught later.`;done();return}
+      if(!V.objOK(k,o)){host.querySelector('#exF').textContent='—';host.querySelector('#exE').textContent='';host.querySelector('#exW').innerHTML=`<span class="ar sm">فاعِلٌ</span> and <span class="ar sm">مَفْعُولٌ بِهِ</span> are the same person. Arabic says "myself" another way, taught later.`;done();return}
       const res=V.withObj(f,o);host.querySelector('#exF').textContent=res;host.querySelector('#exE').textContent=`${enSubj(k)} ${enVerb(v,k,tense)} ${o.en}`;host.querySelector('#exW').innerHTML=why(f,o,res);done()}
     draw()}},
   los:[
-   {objective:`Attach object endings to verbs, with ${ar('ـنِي','sm')} for "me".`,title:'Object endings on verbs',
+   {objective:`Attach <span class="ar sm">مَفْعُولٌ بِهِ</span> endings to verbs, with ${ar('ـنِي','sm')} for "me".`,title:'<span class="ar sm">مَفْعُولٌ بِهِ</span> endings on verbs',
     exitText:'Translate, with full vowels: <b>The manager understood me.</b>',
-    exitA:{type:'type',prompt:'Translate, with full vowels: <b>The manager understood me.</b>',answers:['فَهِمَنِي الْمُدِيرُ','الْمُدِيرُ فَهِمَنِي'],explain:`${ar('فَهِمَنِي الْمُدِيرُ','sm')}: the object ending goes straight onto the verb, before the subject.`,cat:'obj'},
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>The manager understood me.</b>',answers:['فَهِمَنِي الْمُدِيرُ','الْمُدِيرُ فَهِمَنِي'],explain:`${ar('فَهِمَنِي الْمُدِيرُ','sm')}: the <span class="ar sm">مَفْعُولٌ بِهِ</span> ending goes straight onto the verb, before the <span class="ar sm">فاعِلٌ</span>.`,cat:'obj'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>She knows him.</b>',answers:['تَعْرِفُهُ','هِيَ تَعْرِفُهُ'],explain:ar('تَعْرِفُهُ','sm'),cat:'obj'},
-    lead:`The endings from Lesson 1 attach to verbs as objects: ${ar('كَتَبَهُ','sm')} (he wrote it), ${ar('يَعْرِفُها','sm')} (he knows her). For "me", a verb takes ${ar('ـنِي','sm')}: the extra ${ar('ن','sm')} (${ar('نُونُ الْوِقايَةِ','sm')}) protects the verb's last vowel.`,
-    table:host=>{const v=V.VERBS.find(x=>x.p==='فَهِمَ');const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Object'),h('th',{},'Ending'),h('th',{},'he understood …'),h('th',{},'he understands …')));
+    lead:`The endings from Lesson 1 attach to verbs as <span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('كَتَبَهُ','sm')} (he wrote it), ${ar('يَعْرِفُها','sm')} (he knows her). For "me", a verb takes ${ar('ـنِي','sm')}: the extra ${ar('ن','sm')} (${ar('نُونُ الْوِقايَةِ','sm')}) protects the verb's last vowel.`,
+    table:host=>{const v=V.VERBS.find(x=>x.p==='فَهِمَ');const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'مَفْعُولٌ بِهِ'),h('th',{},'Ending'),h('th',{},'he understood …'),h('th',{},'he understands …')));
       V.OBJ.forEach(o=>t.append(h('tr',{},h('td',{},o.en),h('td',{class:'ar sm suffix'},'ـ'+o.ar),h('td',{class:'ar'},V.withObj(V.past(v,'huwa'),o)),h('td',{class:'ar'},V.withObj(V.pres(v,'huwa'),o)))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>"Me" or "my"?</b> On a noun: ${ar('كِتابِي','sm')} (my book). On a verb: ${ar('فَهِمَنِي','sm')} (he understood me). The ${ar('ن','sm')} tells you it is an object.`,
+    notes:[`<b>"Me" or "my"?</b> On a noun: ${ar('كِتابِي','sm')} (my book). On a verb: ${ar('فَهِمَنِي','sm')} (he understood me). The ${ar('ن','sm')} tells you it is a <span class="ar sm">مَفْعُولٌ بِهِ</span>.`,
            `<b>"It" follows gender.</b> ${ar('كَتَبَ الرِّسالَةَ','sm')} → ${ar('كَتَبَها','sm')}; ${ar('فَتَحَ الْبابَ','sm')} → ${ar('فَتَحَهُ','sm')}. Plurals of things take ${ar('ـها','sm')}, as in Lesson 4.`,
            `<b>After ${ar('ـْتِ','sm')}</b> (you, f.), ${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')}: ${ar('كَتَبْتِهِ','sm')}, the Lesson 2 rule.`],
     small:`"You (m. pl.) wrote it" changes the verb as well (${ar('كَتَبْتُمُوهُ','sm')}); it is taught later, so this lesson leaves it out.`,
-    steps:['Write the verb in the right tense and person.','Add the object ending with no space. "Me" = ـنِي.','Check the vowel before ـهُ.'],
+    steps:['Write the verb in the right tense and person.','Add the <span class="ar sm">مَفْعُولٌ بِهِ</span> ending with no space. "Me" = ـنِي.','Check the vowel before ـهُ.'],
     pairs:[{ex:{prompt:'Translate: <b>She heard us.</b>',steps:[`${ar('سَمِعَتْ','sm')}`,`"us": ${ar('ـنا','sm')}`,`Answer: ${ar('سَمِعَتْنا','sm')}`]},yt:{...G.me(),gen:G.me}},
-           {ex:{prompt:`Replace the object: ${ar('فَتَحَتِ الْغُرْفَةَ','sm')}`,steps:[`${ar('الْغُرْفَةَ','sm')} is feminine → ${ar('ـها','sm')}`,`${ar('فَتَحَتْ','sm')} + ${ar('ـها','sm')}`,`Answer: ${ar('فَتَحَتْها','sm')}`]},yt:{...G.replace(),gen:G.replace}}],
+           {ex:{prompt:`Replace the <span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('فَتَحَتِ الْغُرْفَةَ','sm')}`,steps:[`${ar('الْغُرْفَةَ','sm')} is feminine → ${ar('ـها','sm')}`,`${ar('فَتَحَتْ','sm')} + ${ar('ـها','sm')}`,`Answer: ${ar('فَتَحَتْها','sm')}`]},yt:{...G.replace(),gen:G.replace}}],
     mis:[{en:'He understood me.',tokens:['فَهِمَي'],bad:0,right:'فَهِمَنِي',why:`"Me" on a verb is ${ar('ـنِي','sm')}.`},{en:'my book',tokens:['كِتابُنِي'],bad:0,right:'كِتابِي',why:`${ar('ـنِي','sm')} is for verbs only. On a noun, "my" is ${ar('ـِي','sm')}.`}],
     cloze:{parts:['In ',ar('فَهِمَنِي','sm'),', the ',ar('ن','sm'),' is the ',{a:'نُونُ الْوِقايَةِ'},' and ',ar('ـي','sm'),' is the ',{a:'ياءُ الْمُتَكَلِّمِ'},'. The whole ending is the ',{a:'مَفْعُولٌ بِهِ'},'.'],chips:['نُونُ الْوِقايَةِ','ياءُ الْمُتَكَلِّمِ','مَفْعُولٌ بِهِ','واوُ الْجَماعَةِ']},
     mc:[{...G.meMC()},{type:'mc',prompt:'Which means <b>We know her</b>?',answer:'نَعْرِفُها',options:['نَعْرِفُها','نَعْرِفُهُ','عَرَفْناها','يَعْرِفُها'],explain:'Present, we, + ـها.',cat:'obj'}]},
@@ -111,7 +111,7 @@ JW.build({
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>They (m.) wrote it.</b>',answers:['كَتَبُوهُ','هُمْ كَتَبُوهُ','كَتَبُوها','هُمْ كَتَبُوها'],explain:`${ar('كَتَبُوهُ','sm')} (or ${ar('كَتَبُوها','sm')} for a feminine "it"): the alif drops.`,cat:'waw'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>They (m.) opened it (the door).</b>',answers:['فَتَحُوهُ','هُمْ فَتَحُوهُ'],explain:ar('فَتَحُوهُ','sm'),cat:'waw'},
     lead:`The alif at the end of ${ar('كَتَبُوا','sm')} (${ar('الْأَلِفُ الْفارِقَةُ','sm')}) is only there to mark the end of the word. When an ending follows, the word has not ended, so the alif goes: ${ar('كَتَبُوهُ، فَهِمُونا، عَرَفُوها','sm')}.`,
-    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Without object'),h('th',{},'+ ـهُ'),h('th',{},'+ ـنِي')));
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Without مَفْعُولٌ بِهِ'),h('th',{},'+ ـهُ'),h('th',{},'+ ـنِي')));
       TV.slice(0,4).forEach(v=>{const f=V.past(v,'hum');t.append(h('tr',{},h('td',{class:'ar'},f),h('td',{class:'ar'},V.withObj(f,O.him)),h('td',{class:'ar'},V.withObj(f,O.me))))});host.append(t)},
     notes:[`<b>Only the alif goes.</b> The ${ar('و','sm')} stays and is still said: <span class="translit">katabūhu</span>.`,`<b>The present is unaffected:</b> ${ar('يَكْتُبُونَهُ','sm')} keeps everything, because ${ar('ـُونَ','sm')} has no extra alif.`],
     steps:['They (m.), past: كَتَبُوا.','Remove the final alif: كَتَبُو.','Add the ending: كَتَبُوهُ.'],
@@ -125,7 +125,7 @@ JW.build({
     yellow:[['Y1',G.replace],['Y2',G.pres],['Y3',G.question]],
     red:[['R1',G.waw],['R2',G.wawMC],['R3',G.fix]],
     ext:{easy:[G.meMC,G.me,G.third],medium:[G.replace,G.pres,G.question],hard:[G.waw,G.wawMC,G.fix]},
-    extDesc:'Easy: me, us, him, her. Medium: replace the object, present tense, questions. Hard: ـُوا + ending, corrections.'},
+    extDesc:'Easy: me, us, him, her. Medium: replace the <span class="ar sm">مَفْعُولٌ بِهِ</span>, present tense, questions. Hard: ـُوا + ending, corrections.'},
   deck:[{id:'f:فَهِمَنِي',front:'فَهِمَنِي',back:'he understood me',extra:'ـنِي on verbs'},{id:'f:كَتَبُوهُ',front:'كَتَبُوهُ',back:'they (m.) wrote it',extra:'alif of ـُوا drops'},{id:'f:يَعْرِفُها',front:'يَعْرِفُها',back:'he knows her',extra:''}]
 });
 window.__jw={G};

@@ -23,7 +23,7 @@ const VERBS=V.VERBS;
 // every person that shares a form: "present · she, or you (m. sing.)"
 function label(v,tense,k){const f=tense==='past'?V.past(v,k):V.pres(v,k);const who=V.PERS.filter(p=>(tense==='past'?V.past(v,p.k):V.pres(v,p.k))===f).map(p=>p.en);return `${tense} · ${who.join(', or ')}`}
 function parse(v,tense,k){const f=tense==='past'?V.past(v,k):V.pres(v,k);
-  return tense==='past'?`No prefix, so past. The ending ${ar(V.PAST_END[k]==='َ'?'ـَ':'ـ'+V.PAST_END[k],'sm')} shows the person.`:`The prefix ${ar(V.PRE[k]+'ـ','sm')} shows present; with the ending ${ar('ـ'+V.PRES_END[k],'sm')} it points to the person.`}
+  return (tense==='past'?`No prefix, so past. The ending ${ar(V.PAST_END[k]==='َ'?'ـَ':'ـ'+V.PAST_END[k],'sm')} shows the person.`:`The prefix ${ar(V.PRE[k]+'ـ','sm')} shows present; with the ending ${ar('ـ'+V.PRES_END[k],'sm')} it points to the person.`)+(tense==='past'?JW.irab(f,'madi',{k}):JW.irab(f,'mudari'))}
 const TIME=[['أَمْسِ','Yesterday','past'],['الْيَوْمَ','Today','pres'],['الْآنَ','Now','pres'],['كُلَّ يَوْمٍ','Every day','pres'],['فِي الصَّباحِ','In the morning','pres']];
 // fixed reading paragraphs: Arabic, correct English, three wrong English versions
 const PARA=[
@@ -63,7 +63,7 @@ const G={
 JW.build({
   id:'U2L15',unit:2,n:15,title:'Reading tense',short:'Reading tense',
   prev:{href:'l14.html',title:'Lesson 14 · Present tense (2)'},next:{href:'l16.html',title:'Lesson 16 · Object pronouns'},
-  cats:{tense:'Tense and person'},
+  cats:{tense:'الزَّمَنُ وَالضَّمِيرُ (tense and person)'},
   donowLead:'Five minutes, four questions: from Lesson 14, Lesson 11 (four lessons back), Lesson 1 (fourteen back) and Lesson 12.',
   donow:[
    {label:'Q1 · Lesson 14',q:{type:'type',prompt:'Write: <b>you (m. pl.) sit</b>',answers:['تَجْلِسُونَ','أَنْتُمْ تَجْلِسُونَ'],explain:ar('تَجْلِسُونَ','sm'),cat:'you'}},
@@ -111,13 +111,13 @@ JW.build({
    {objective:'Translate a short paragraph that mixes past and present.',title:'Reading a paragraph',
     exitText:'Translate a three-sentence paragraph.',
     exitA:{type:'mc',arOpts:false,prompt:`Choose the translation:<div class="ar" style="margin-top:8px">أَمْسِ ذَهَبَ الطُّلّابُ إِلَى الْمَكْتَبَةِ. كانُوا هُناكَ فِي الصَّباحِ. الْيَوْمَ يَدْرُسُونَ فِي الْبَيْتِ.</div>`,answer:'Yesterday the students went to the library. They were there in the morning. Today they are studying at home.',
-      options:['Yesterday the students went to the library. They were there in the morning. Today they are studying at home.','Yesterday the students go to the library. They are there in the morning. Today they studied at home.','Yesterday the student went to the library. He was there in the morning. Today he is studying at home.','Yesterday the students went to the library. They were here in the morning. Today we are studying at home.'],explain:'ذَهَبَ before a plural subject is still past and plural in meaning; كانُوا = they were; يَدْرُسُونَ = they are studying.',cat:'tense'},
+      options:['Yesterday the students went to the library. They were there in the morning. Today they are studying at home.','Yesterday the students go to the library. They are there in the morning. Today they studied at home.','Yesterday the student went to the library. He was there in the morning. Today he is studying at home.','Yesterday the students went to the library. They were here in the morning. Today we are studying at home.'],explain:'ذَهَبَ before a plural <span class="ar sm">فاعِلٌ</span> is still past and plural in meaning; كانُوا = they were; يَدْرُسُونَ = they are studying.',cat:'tense'},
     exitB:{type:'mc',arOpts:false,prompt:`Second chance. Choose the translation:<div class="ar" style="margin-top:8px">كُنْتُ فِي الْمَكْتَبِ أَمْسِ. كَتَبْتُ رِسالَةً. الْآنَ أَشْرَبُ قَهْوَةً.</div>`,answer:'I was in the office yesterday. I wrote a letter. Now I am drinking coffee.',
       options:['I was in the office yesterday. I wrote a letter. Now I am drinking coffee.','She was in the office yesterday. She wrote a letter. Now she is drinking coffee.','I am in the office today. I am writing a letter. Then I drank coffee.','You were in the office yesterday. You wrote a letter. Now you are drinking coffee.'],explain:'كُنْتُ, كَتَبْتُ: past, I. أَشْرَبُ: present, I.',cat:'tense'},
-    lead:`A time word (${ar('ظَرْفُ زَمانٍ','sm')}) often signals the tense early. Then decode each verb as in L.O.1, and follow ${ar('وَ','sm')} to see which verbs share a subject.`,
+    lead:`A time word (${ar('ظَرْفُ زَمانٍ','sm')}) often signals the tense early. Then decode each verb as in L.O.1, and follow ${ar('وَ','sm')} to see which verbs share a <span class="ar sm">فاعِلٌ</span>.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Time word'),h('th',{},'Meaning'),h('th',{},'Usual tense')));
       TIME.forEach(x=>t.append(h('tr',{},h('td',{class:'ar'},x[0]),h('td',{},x[1].toLowerCase()),h('td',{},x[2]==='past'?'past':'present (fi ṣ-ṣabāḥ: either)'))));host.append(t)},
-    notes:[`<b>Verbs joined by ${ar('وَ','sm')} share the subject.</b> ${ar('يَجْلِسُ عَلَى الْكُرْسِيِّ وَيَكْتُبُ رِسالَةً','sm')}: he is sitting on the chair and writing a letter.`],
+    notes:[`<b>Verbs joined by ${ar('وَ','sm')} share the <span class="ar sm">فاعِلٌ</span>.</b> ${ar('يَجْلِسُ عَلَى الْكُرْسِيِّ وَيَكْتُبُ رِسالَةً','sm')}: he is sitting on the chair and writing a letter.`],
     steps:['Find the time word.','Decode every verb: tense, then person.','Translate sentence by sentence; join with "and" where Arabic has وَ.'],
     pairs:[{ex:{prompt:`Read: ${ar('أَمْسِ دَرَسْنا الدَّرْسَ فِي الْبَيْتِ.','sm')}`,steps:[`${ar('أَمْسِ','sm')} = yesterday`,`${ar('دَرَسْنا','sm')}: no prefix, ${ar('ـْنا','sm')}: past, we`,`Yesterday we studied the lesson at home.`]},yt:{...G.timeSent(),gen:G.timeSent}},
            {ex:{prompt:`Read: ${ar('الْآنَ يَعْمَلُونَ فِي الْمَكْتَبِ.','sm')}`,steps:[`${ar('الْآنَ','sm')} = now`,`${ar('يَعْمَلُونَ','sm')}: ${ar('يَـ … ـُونَ','sm')}, present, they (m.)`,`Now they are working in the office.`]},yt:{...G.read(),gen:G.read}}],

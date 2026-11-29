@@ -26,7 +26,7 @@ const vowelOf=v=>VN[v.iv];
 const midAr={'ُ':'ـُـ','ِ':'ـِـ','َ':'ـَـ'};
 const enP=k=>({huwa:'He',hiya:'She',ana:'I',nahnu:'We'})[k];
 const enV=(v,k)=>V.isThird(k)?v.en[1]:v.en[0];
-const why=(v,k)=>`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1],'sm')} + the present vowel <b>${vowelOf(v)}</b> + ${ar(v.r[2]+'ُ','sm')} = ${ar(V.pres(v,k),'sm')}.`;
+const why=(v,k)=>`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1],'sm')} + the present vowel <b>${vowelOf(v)}</b> + ${ar(v.r[2]+'ُ','sm')} = ${ar(V.pres(v,k),'sm')}.`+JW.irab(V.pres(v,k),'mudari');
 function sent(v,k){const c=V.comp(v);const f=V.pres(v,k);const a=fix(f+(c?' '+c[0]:''));return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${enP(k)} ${enV(v,k)}${c?' '+c[1]:''}.`,why:why(v,k)}}
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
 const wrongVowel=(v,k)=>Object.keys(VN).filter(x=>x!==v.iv).map(x=>{const [a,b,c]=v.r;return fix(V.PRE[k]+a+'ْ'+b+x+c+'ُ')});
@@ -41,7 +41,7 @@ const G={
     return{type:'type',prompt:`Change to the present: ${ar(past,'sm')}`,answers:[pres,fix(V.P[k].ar+' '+pres)],hint:`Same person. ${ar(v.p,'sm')} → ${ar(v.i,'sm')}.`,explain:`${ar(pres,'sm')}. ${why(v,k)}`,cat:'pres'}},
   noun(){const v=pick(VERBS),s=pick(V.SUBJ);const c=V.comp(v);const vf=V.pres(v,s.g==='m'?'huwa':'hiya');const vso=fix(vf+' '+s.ar+(c?' '+c[0]:''));const ans=[vso];
     if(s.n==='sg')ans.push(fix(s.ar+' '+vf+(c?' '+c[0]:'')));
-    return{type:'type',prompt:`Translate: <b>${cap(s.en)} ${s.n==='sg'?v.en[1]:v.en[0]}${c?' '+c[1]:''}.</b>`,answers:ans,hint:`Verb first: ${ar('يَـ','sm')} for a masculine subject, ${ar('تَـ','sm')} for a feminine one, singular even before a plural.`,explain:`${ar(vso,'sm')}. Verb first, singular, as in the past.`,cat:'vso'}},
+    return{type:'type',prompt:`Translate: <b>${cap(s.en)} ${s.n==='sg'?v.en[1]:v.en[0]}${c?' '+c[1]:''}.</b>`,answers:ans,hint:`Verb first: ${ar('يَـ','sm')} for a masculine <span class="ar sm">فاعِلٌ</span>, ${ar('تَـ','sm')} for a feminine one, singular even before a plural.`,explain:`${ar(vso,'sm')}. Verb first, singular, as in the past.`,cat:'vso'}},
   question(){const v=pick(VERBS.filter(v=>v.obj||v.prep)),k=pick(['huwa','hiya','nahnu']);const c=V.comp(v);const body=fix(V.pres(v,k)+' '+c[0]);const q=fix('هَلْ '+body+'؟');
     const en=`${k==='nahnu'?'Do we':k==='huwa'?'Does he':'Does she'} ${v.en[0]} ${c[1]}?`;
     return{type:'type',prompt:`Translate: <b>${en}</b>`,answers:[q,fix('هَلْ '+V.P[k].ar+' '+body+'؟')],hint:`${ar('هَلْ','sm')} + present verb. No "do" in Arabic.`,explain:`${ar(q,'sm')}. ${why(v,k)}`,cat:'pres'}},
@@ -52,7 +52,7 @@ const G={
 JW.build({
   id:'U2L13',unit:2,n:13,title:'Present tense (1): he, she, I, we',short:'Present tense (1)',
   prev:{href:'l12.html',title:'Lesson 12 · كانَ'},next:{href:'l14.html',title:'Lesson 14 · Present tense (2)'},
-  cats:{pref:'Present prefix',vowel:'Present vowel',pres:'Present-tense form',vso:'Verb before its subject'},
+  cats:{pref:'حُرُوفُ الْمُضارَعَةِ (prefix)',vowel:'حَرَكَةُ عَيْنِ الْمُضارِعِ (present vowel)',pres:'صِيغَةُ الْمُضارِعِ (present form)',vso:'الْفِعْلُ قَبْلَ الْفاعِلِ (agreement)'},
   donowLead:'Five minutes, four questions: from Lesson 12, Lesson 9 (four lessons back), Lesson 11 and Lesson 10.',
   donow:[
    {label:'Q1 · Lesson 12',q:{type:'type',prompt:'Translate: <b>They (m.) were here.</b>',answers:['كانُوا هُنا','هُمْ كانُوا هُنا'],explain:ar('كانُوا هُنا','sm'),cat:'kana'}},
@@ -60,7 +60,7 @@ JW.build({
    {label:'Q3 · Lesson 11',q:{type:'type',prompt:'Write: <b>you (f. sing.) wrote</b>',answers:['كَتَبْتِ','أَنْتِ كَتَبْتِ'],explain:ar('كَتَبْتِ','sm'),cat:'past'}},
    {label:'Q4 · Lesson 10',q:{type:'type',prompt:'Translate: <b>She opened the door.</b>',answers:['فَتَحَتِ الْبابَ','هِيَ فَتَحَتِ الْبابَ'],explain:ar('فَتَحَتِ الْبابَ','sm'),cat:'acc'}}],
   why:`Your placement test read ${ar('يَعْمَلُ','sm')} as past. Lesson 1 promised Unit 2 would fix that: here it is. The past adds endings; the present adds a prefix at the front.`,
-  prereq:[`<b>1. Roots</b>: ${ar('ك ت ب','sm')} in ${ar('كَتَبَ','sm')} (Lesson 10).`,`<b>2. Sukūn</b>: ${ar('ـْ','sm')} means no vowel.`,`<b>3. Verb-first agreement</b> (Lesson 10): singular verb before a plural subject.`],
+  prereq:[`<b>1. Roots</b>: ${ar('ك ت ب','sm')} in ${ar('كَتَبَ','sm')} (Lesson 10).`,`<b>2. Sukūn</b>: ${ar('ـْ','sm')} means no vowel.`,`<b>3. Verb-first agreement</b> (Lesson 10): singular verb before a plural <span class="ar sm">فاعِلٌ</span>.`],
   keywords:[
    {ar:'فِعْلٌ مُضارِعٌ',en:'Present verb',def:'A verb for now, or for what usually happens.',ex:'يَكْتُبُ'},
    {ar:'حُرُوفُ الْمُضارَعَةِ',en:'Present prefixes',def:'The four letters أ ن ي ت that start a present verb.',ex:'نَكْتُبُ'},
@@ -94,7 +94,7 @@ JW.build({
     steps:['Prefix: he يَـ, she تَـ, I أَـ, we نَـ.','First root letter with a sukūn.','Second root letter with the verb\'s present vowel.','Third root letter with ـُ.'],
     pairs:[{ex:{prompt:'Write: <b>I study</b>',steps:[`Prefix for I: ${ar('أَـ','sm')}`,`Root ${ar('د ر س','sm')}, present vowel u`,`Answer: ${ar('أَدْرُسُ','sm')}`]},
             yt:{...G.form(),gen:G.form}},
-           {ex:{prompt:'Translate: <b>She drinks coffee.</b>',steps:[`${ar('شَرِبَ','sm')} → present ${ar('يَشْرَبُ','sm')}`,`She: ${ar('تَشْرَبُ','sm')}`,`Object: ${ar('قَهْوَةً','sm')}`,`Answer: ${ar('تَشْرَبُ قَهْوَةً','sm')}`]},
+           {ex:{prompt:'Translate: <b>She drinks coffee.</b>',steps:[`${ar('شَرِبَ','sm')} → present ${ar('يَشْرَبُ','sm')}`,`She: ${ar('تَشْرَبُ','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('قَهْوَةً','sm')}`,`Answer: ${ar('تَشْرَبُ قَهْوَةً','sm')}`]},
             yt:{...G.sent(),gen:G.sent}}],
     mis:[{en:'We return home.',tokens:['يَرْجِعُ','إِلَى','الْبَيْتِ'],bad:0,right:'نَرْجِعُ إِلَى الْبَيْتِ',why:`"We" takes ${ar('نَـ','sm')}: ${ar('نَرْجِعُ','sm')}.`},
          {en:'I understand the lesson.',tokens:['أَفَهْمُ','الدَّرْسَ'],bad:0,right:'أَفْهَمُ الدَّرْسَ',why:`The first root letter takes a sukūn, the second the vowel: ${ar('أَفْهَمُ','sm')}.`}],
@@ -124,7 +124,7 @@ JW.build({
     yellow:[['Y1',G.vowelMC],['Y2',G.sent],['Y3',G.switchT]],
     red:[['R1',G.noun],['R2',G.question],['R3',G.fix]],
     ext:{easy:[G.prefix,G.given,G.form],medium:[G.vowelMC,G.sent,G.switchT],hard:[G.noun,G.question,G.fix]},
-    extDesc:'Easy: prefixes, with the vowel given. Medium: recall the vowel, sentences, past → present. Hard: noun subjects, questions, corrections.'},
+    extDesc:'Easy: prefixes, with the vowel given. Medium: recall the vowel, sentences, past → present. Hard: noun <span class="ar sm">فاعِلٌ</span>, questions, corrections.'},
   deck:VERBS.map(v=>({id:'p:'+v.i,front:v.i,back:'he '+v.en[1],extra:'past '+v.p+' · vowel '+vowelOf(v)}))
 });
 window.__jw={G};

@@ -24,7 +24,7 @@ const PLUR=['hum','hunna'],YOU=['anta','anti','antum','antunna'],DUAL=['antuma',
 const ALL=V.PERS.map(p=>p.k);
 const END={hum:'ـُونَ',hunna:'ـْنَ',anta:'ـُ',anti:'ـِينَ',antum:'ـُونَ',antunna:'ـْنَ',antuma:'ـانِ',humam:'ـانِ',humaf:'ـانِ',huwa:'ـُ',hiya:'ـُ',ana:'ـُ',nahnu:'ـُ'};
 const PRE={hum:'يَـ',hunna:'يَـ',anta:'تَـ',anti:'تَـ',antum:'تَـ',antunna:'تَـ',antuma:'تَـ',humam:'يَـ',humaf:'تَـ',huwa:'يَـ',hiya:'تَـ',ana:'أَـ',nahnu:'نَـ'};
-const why=(v,k)=>`${ar(PRE[k],'sm')} … ${ar(END[k],'sm')}: ${ar(V.pres(v,k),'sm')}.`;
+const why=(v,k)=>`${ar(PRE[k],'sm')} … ${ar(END[k],'sm')}: ${ar(V.pres(v,k),'sm')}.`+JW.irab(V.pres(v,k),'mudari');
 const enS=(v,k,cont)=>{const p=V.P[k];return `${cap(p.en)} ${cont?(V.isThird(k)?'is ':'are ')+v.en[3]:(V.isThird(k)?v.en[1]:v.en[0])}`};
 function sent(v,k,withComp=true,cont=false){const c=withComp?V.comp(v):null;const a=fix(V.pres(v,k)+(c?' '+c[0]:''));return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${enS(v,k,cont)}${c?' '+c[1]:''}.`,why:why(v,k)}}
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${why2(it)}`,cat,...extra});
@@ -35,7 +35,7 @@ const G={
   plForm(){const v=pick(VERBS),k=pick(PLUR);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[0]}</b>. Present of ${ar(v.p,'sm')}: ${ar(v.i,'sm')}.`,answers:V.pronAns(V.pres(v,k),k),hint:`${ar(END[k],'sm')} replaces the final ${ar('ـُ','sm')}.`,explain:why(v,k),cat:'pres'}},
   plSent:()=>{const k=pick(PLUR);return tq(sent(pick(VERBS),k,true,Math.random()<.5),'pres')},
   nounPl(){const v=pick(VERBS),s=pick(V.SUBJ.filter(x=>x.n==='pl'));const c=V.comp(v);const svo=fix(s.ar+' '+V.pres(v,V.subjPerson(s))+(c?' '+c[0]:''));const vso=fix(V.pres(v,s.g==='m'?'huwa':'hiya')+' '+s.ar+(c?' '+c[0]:''));
-    return{type:'type',prompt:`Translate, <b>subject first</b>: <b>${cap(s.en)} ${v.en[0]}${c?' '+c[1]:''}.</b>`,answers:[svo],hint:'Subject first: the verb agrees fully, ـُونَ or ـْنَ.',explain:`${ar(svo,'sm')}. Verb first it would be singular: ${ar(vso,'sm')}.`,cat:'vso'}},
+    return{type:'type',prompt:`Translate, <b><span class="ar sm">مُبْتَدَأٌ</span> first</b>: <b>${cap(s.en)} ${v.en[0]}${c?' '+c[1]:''}.</b>`,answers:[svo],hint:'<span class="ar sm">مُبْتَدَأٌ</span> first: the verb agrees fully, ـُونَ or ـْنَ.',explain:`${ar(svo,'sm')}. Verb first it would be singular: ${ar(vso,'sm')}.`,cat:'vso'}},
   youForm(){const v=pick(VERBS),k=pick(YOU);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[0]}</b> (${ar(v.i,'sm')}).`,answers:V.pronAns(V.pres(v,k),k),hint:`All "you" forms start ${ar('تَـ','sm')}; the ending tells them apart.`,explain:why(v,k),cat:'you'}},
   youQ(){const v=pick(VERBS.filter(x=>x.obj||x.prep)),k=pick(YOU);const cont=Math.random()<.5;const c=V.comp(v);const body=fix(V.pres(v,k)+' '+c[0]);const q=fix('هَلْ '+body+'؟');
     const en=cont?`Are ${V.P[k].en} ${v.en[3]} ${c[1]}?`:`Do ${V.P[k].en} ${v.en[0]} ${c[1]}?`;
@@ -54,7 +54,7 @@ const G={
 JW.build({
   id:'U2L14',unit:2,n:14,title:'Present tense (2): every person',short:'Present tense (2)',
   prev:{href:'l13.html',title:'Lesson 13 · Present tense (1)'},next:{href:'l15.html',title:'Lesson 15 · Reading tense'},
-  cats:{pres:'Present-tense form',you:'"You" forms',dual:'Dual ending',vso:'Verb and subject agreement'},
+  cats:{pres:'صِيغَةُ الْمُضارِعِ (present form)',you:'صِيَغُ الْمُخاطَبِ ("you" forms)',dual:'الْمُثَنّى (dual ending)',vso:'الْمُبْتَدَأُ وَالْفِعْلُ (agreement)'},
   donowLead:'Five minutes, four questions: from Lesson 13, Lesson 10 (four lessons back), Lesson 12 and Lesson 11.',
   donow:[
    {label:'Q1 · Lesson 13',q:{type:'type',prompt:'Write: <b>I study</b>',answers:['أَدْرُسُ','أَنا أَدْرُسُ'],explain:ar('أَدْرُسُ','sm'),cat:'pres'}},
@@ -87,11 +87,11 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...VERBS.slice(0,4).map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
       ['huwa','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},END[k]),...VERBS.slice(0,4).map(v=>h('td',{class:'ar c'},V.pres(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Past and present plurals compared.</b> ${ar('كَتَبُوا','sm')} → ${ar('يَكْتُبُونَ','sm')} (the alif becomes ${ar('نَ','sm')}); ${ar('كَتَبْنَ','sm')} → ${ar('يَكْتُبْنَ','sm')} (same ending).`,
-           `<b>Verb first, still singular:</b> ${ar('يَكْتُبُ الطُّلّابُ','sm')}. <b>Subject first, full agreement:</b> ${ar('الطُّلّابُ يَكْتُبُونَ','sm')}.`],
+           `<b>Verb first, still singular:</b> ${ar('يَكْتُبُ الطُّلّابُ','sm')}. <b><span class="ar sm">مُبْتَدَأٌ</span> first, full agreement:</b> ${ar('الطُّلّابُ يَكْتُبُونَ','sm')}.`],
     steps:['Prefix يَـ.','Middle vowel as for the verb.','Men: ـُونَ. Women: sukūn, then ـنَ.'],
     pairs:[{ex:{prompt:'Write: <b>they (m.) study</b>',steps:[`${ar('يَدْرُسُ','sm')}`,`${ar('ـُ','sm')} → ${ar('ـُونَ','sm')}`,`Answer: ${ar('يَدْرُسُونَ','sm')}`]},
             yt:{...G.plForm(),gen:G.plForm}},
-           {ex:{prompt:'Translate, subject first: <b>The students (f.) drink coffee.</b>',steps:[`${ar('الطّالِباتُ','sm')}`,`Subject first, so "they (f.)": ${ar('يَشْرَبْنَ','sm')}`,`Answer: ${ar('الطّالِباتُ يَشْرَبْنَ قَهْوَةً','sm')}`]},
+           {ex:{prompt:'Translate, <span class="ar sm">مُبْتَدَأٌ</span> first: <b>The students (f.) drink coffee.</b>',steps:[`${ar('الطّالِباتُ','sm')}`,`<span class="ar sm">مُبْتَدَأٌ</span> first, so "they (f.)": ${ar('يَشْرَبْنَ','sm')}`,`Answer: ${ar('الطّالِباتُ يَشْرَبْنَ قَهْوَةً','sm')}`]},
             yt:{...G.nounPl(),gen:G.nounPl}}],
     mis:[{en:'They (m.) understand.',tokens:['يَفْهَمُوا'],bad:0,right:'يَفْهَمُونَ',why:`On its own, the present plural ends in ${ar('ـُونَ','sm')}. (${ar('يَفْهَمُوا','sm')} does exist, but only after particles such as ${ar('لَنْ','sm')} and ${ar('لَمْ','sm')}, which you meet in Unit 5.)`}],
     cloze:{parts:['In ',ar('يَكْتُبُونَ','sm'),' the ',ar('و','sm'),' is the ',{a:'واوُ الْجَماعَةِ'},'. In ',ar('يَكْتُبْنَ','sm'),' the ',ar('ن','sm'),' is the ',{a:'نُونُ النِّسْوَةِ'},'. Both are forms of the ',{a:'فِعْلٌ مُضارِعٌ'},'.'],
@@ -109,7 +109,7 @@ JW.build({
     steps:['Prefix تَـ.','One man: ـُ. One woman: ـِينَ. Men: ـُونَ. Women: ـْنَ.'],
     pairs:[{ex:{prompt:'Write: <b>you (f. sing.) return</b>',steps:[`${ar('يَرْجِعُ','sm')} → ${ar('تَرْجِعُ','sm')}`,`One woman: ${ar('ـُ','sm')} → ${ar('ـِينَ','sm')}`,`Answer: ${ar('تَرْجِعِينَ','sm')}`]},
             yt:{...G.youForm(),gen:G.youForm}},
-           {ex:{prompt:'Translate: <b>Do you (f. pl.) know the manager?</b>',steps:[`${ar('هَلْ','sm')}`,`${ar('تَعْرِفْنَ','sm')}`,`Object: ${ar('الْمُدِيرَ','sm')}`,`Answer: ${ar('هَلْ تَعْرِفْنَ الْمُدِيرَ؟','sm')}`]},
+           {ex:{prompt:'Translate: <b>Do you (f. pl.) know the manager?</b>',steps:[`${ar('هَلْ','sm')}`,`${ar('تَعْرِفْنَ','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('الْمُدِيرَ','sm')}`,`Answer: ${ar('هَلْ تَعْرِفْنَ الْمُدِيرَ؟','sm')}`]},
             yt:{...G.youQ(),gen:G.youQ}}],
     mis:[{en:'Do you (f. sing.) drink coffee?',tokens:['هَلْ','تَشْرَبِي','قَهْوَةً؟'],bad:1,right:'هَلْ تَشْرَبِينَ قَهْوَةً؟',why:`The ending is ${ar('ـِينَ','sm')}, with its nūn: ${ar('تَشْرَبِينَ','sm')}. (The form without nūn exists, after certain particles; you meet it in Unit 5.)`}],
     cloze:{parts:['In ',ar('تَكْتُبِينَ','sm'),' the ',ar('ي','sm'),' is the ',{a:'ياءُ الْمُخاطَبَةِ'},'. ',ar('تَكْتُبِينَ','sm'),' and ',ar('تَكْتُبُونَ','sm'),' are two of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},', which end in a nūn.'],

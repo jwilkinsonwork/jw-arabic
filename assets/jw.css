@@ -176,3 +176,6 @@ table.pron td.c{text-align:center}
 textarea.arin{font-family:'Noto Naskh Arabic',serif;font-size:var(--ar-size);direction:rtl;padding:8px 12px;border:2px solid var(--line);border-radius:10px;width:100%;line-height:1.9;min-height:180px}
 .checklist label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
 .score{font-size:1.4rem;font-weight:700;color:var(--petrol-dk)}
+
+.irab{display:block;font-family:'Noto Naskh Arabic',serif;font-size:calc(var(--ar-size)*.72);line-height:1.9;direction:rtl;text-align:right;background:var(--grey);border-right:3px solid var(--petrol);border-radius:8px;padding:2px 12px;margin:6px 0 0}
+.irab b{color:var(--petrol-dk)}

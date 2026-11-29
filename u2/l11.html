@@ -25,7 +25,7 @@ const SPEAK=['ana','nahnu','anta','anti','antum','antunna'];   // L.O.1
 const DUAL=['antuma','humam','humaf'];                           // L.O.2
 const END=V.PAST_END;
 const endAr=k=>'ـ'+END[k];
-const simpleWhy=(v,k)=>`${ar(V.past(v,k),'sm')}: ${V.P[k].en} → ${ar(endAr(k),'sm')}${['ana','nahnu','anta','anti','antum','antunna','antuma','hunna'].includes(k)?', with a sukūn on the last root letter':''}.`;
+const simpleWhy=(v,k)=>`${ar(V.past(v,k),'sm')}: ${V.P[k].en} → ${ar(endAr(k),'sm')}${['ana','nahnu','anta','anti','antum','antunna','antuma','hunna'].includes(k)?', with a sukūn on the last root letter':''}.`+JW.irab(V.past(v,k),'madi',{k});
 function sent(v,k,withComp=true){const f=V.past(v,k);const c=withComp?V.comp(v):null;const a=fix(f+(c?' '+c[0]:''));
   return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${cap(V.P[k].en)} ${v.en[2]}${c?' '+c[1]:''}.`,why:simpleWhy(v,k)}}
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
@@ -51,7 +51,7 @@ const G={
 JW.build({
   id:'U2L11',unit:2,n:11,title:'Past tense (2): every person',short:'Past tense (2)',
   prev:{href:'l10.html',title:'Lesson 10 · Past tense (1)'},next:{href:'l12.html',title:'Lesson 12 · كانَ: "was"'},
-  cats:{past:'Past-tense ending',dual:'Dual ending'},
+  cats:{past:'بِناءُ الْماضِي (past ending)',dual:'الْمُثَنّى (dual ending)'},
   donowLead:'Five minutes, four questions: from Lesson 10 (two), Lesson 7 (four lessons back) and Lesson 5.',
   donow:[
    {label:'Q1 · Lesson 10',q:{type:'type',prompt:'Translate: <b>They (f.) sat.</b>',answers:['جَلَسْنَ','هُنَّ جَلَسْنَ'],explain:ar('جَلَسْنَ','sm'),cat:'past'}},
@@ -92,7 +92,7 @@ JW.build({
     steps:['Take the "he" form: كَتَبَ.','Put a sukūn on the last root letter: كَتَبْـ.','Add the ending: ـتُ, ـنا, ـتَ, ـتِ, ـتُمْ or ـتُنَّ.'],
     pairs:[{ex:{prompt:'Write: <b>we understood</b>',steps:[`${ar('فَهِمَ','sm')} → ${ar('فَهِمْـ','sm')}`,`+ ${ar('ـنا','sm')}`,`Answer: ${ar('فَهِمْنا','sm')}`]},
             yt:{...G.form(),gen:G.form}},
-           {ex:{prompt:'Translate: <b>Did you (f. sing.) drink the coffee?</b>',steps:[`${ar('هَلْ','sm')}`,`"you (f.) drank": ${ar('شَرِبْتِ','sm')}`,`Object: ${ar('الْقَهْوَةَ','sm')}`,`Answer: ${ar('هَلْ شَرِبْتِ الْقَهْوَةَ؟','sm')}`]},
+           {ex:{prompt:'Translate: <b>Did you (f. sing.) drink the coffee?</b>',steps:[`${ar('هَلْ','sm')}`,`"you (f.) drank": ${ar('شَرِبْتِ','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('الْقَهْوَةَ','sm')}`,`Answer: ${ar('هَلْ شَرِبْتِ الْقَهْوَةَ؟','sm')}`]},
             yt:{...G.question(),gen:G.question}}],
     mis:[{en:'I returned home.',tokens:['رَجَعَتُ','إِلَى','الْبَيْتِ'],bad:0,right:'رَجَعْتُ إِلَى الْبَيْتِ',why:`Before ${ar('ـتُ','sm')} the last root letter takes a sukūn: ${ar('رَجَعْتُ','sm')}.`},
          {en:'You (f. sing.) heard the lesson.',tokens:['سَمِعْتَ','الدَّرْسَ'],bad:0,right:'سَمِعْتِ الدَّرْسَ',why:`For a woman, "you" ends in a kasra: ${ar('سَمِعْتِ','sm')}.`}],

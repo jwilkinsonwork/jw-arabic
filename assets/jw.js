@@ -62,7 +62,9 @@ Object.assign(JW,{store,settings,$,h,ar,arx,shuffle,pick,optsFrom,cap,norm,skel,
 
 /* ---------- page skeleton ---------- */
 let C,LESSON,KB,panels,tabsEl,doneTabs;
-const CATS={vowels:'Vowels wrong, letters right',pronoun:'Stand-alone vs attached pronoun',al:'الـ with an ending',taa:'ة not changed to ت',agree:'Agreement (gender/number)',vocab:'Vocabulary',other:'Other'};
+const CATS={vowels:'Vowels wrong, letters right',pronoun:'Stand-alone vs attached pronoun',al:'الـ with an ending',taa:'ة not changed to ت',agree:'Agreement (gender/number)',vocab:'Vocabulary',other:'Other',
+  sun:'Sun and moon letters',wasl:'The alif of الـ after a vowel',dem:'This / that: wrong word',phrase:'Sentence or phrase',def:'الـ on noun and adjective',gen:'الْجَرُّ بَعْدَ حَرْفِ الْجَرِّ',order:'خَبَرٌ مُقَدَّمٌ (there is)',laysa:'صِيغَةُ لَيْسَ',acc:'النَّصْبُ',hi:'ـهُ → ـهِ after i/y',maqsura:'ى → ي before an ending',
+  past:'بِناءُ الْماضِي (past ending)',vso:'الْفِعْلُ قَبْلَ الْفاعِلِ (agreement)',dual:'الْمُثَنّى (dual)',kana:'صِيغَةُ كانَ',pref:'حُرُوفُ الْمُضارَعَةِ',vowel:'حَرَكَةُ عَيْنِ الْمُضارِعِ',pres:'صِيغَةُ الْمُضارِعِ',you:'صِيَغُ الْمُخاطَبِ',tense:'الزَّمَنُ وَالضَّمِيرُ',obj:'ضَمِيرُ النَّصْبِ عَلَى الْفِعْلِ',waw:'الْأَلِفُ الْفارِقَةُ'};
 
 function skeleton(){
   document.title=`JW Arabic · Unit ${C.unit} Lesson ${C.n} · ${C.short||C.title}`;
@@ -128,6 +130,7 @@ function Question(spec,host){
     if(spec.onDone)spec.onDone(cls==='ok',tries);
   }
   const shown=()=>q.type==='mc'?(q.arOpts===false?q.answer:ar(q.answer,'sm')):ar(q.answers[0],'sm');
+  const withAns=()=>{const ex=q.explain||'';const ans=q.type==='mc'?q.answer:q.answers[0];return skel(ex.replace(/<[^>]+>/g,' ')).includes(skel(ans))&&q.type!=='mc'?ex:shown()+'. '+ex};
   function submit(val,btn,fb,box){
     if(done)return;
     let res;
@@ -146,12 +149,12 @@ function Question(spec,host){
     logErr(q.prompt,val,q.type==='mc'?q.answer:q.answers[0],cat);
     if(spec.single){
       if(input)input.disabled=true;if(box)box.querySelectorAll('button').forEach(b=>b.disabled=true);
-      finish(fb,'no','<b>Not quite.</b> Answer: '+shown()+' '+(q.explain||''));return}
+      finish(fb,'no','<b>Not quite.</b> '+withAns());return}
     if(tries>=3){
       if(input)input.disabled=true;if(box)box.querySelectorAll('button').forEach(b=>b.disabled=true);
-      finish(fb,'no','<b>The answer is</b> '+shown()+'. '+(q.explain||''));return}
+      finish(fb,'no','<b>The answer:</b> '+withAns());return}
     fb.className='fb show '+(res.state==='vowels'?'warn':'no');
-    fb.innerHTML=(res.state==='vowels'?'<b>Letters right, vowels wrong.</b> Check every vowel, including the ending.':'<b>Not yet.</b> '+(res.msg||'Try again.'))+(tries>=2&&q.hint?'<div style="margin-top:6px"><b>Hint:</b> '+q.hint+'</div>':'');
+    fb.innerHTML=(res.state==='vowels'?'<b>Letters right, vowels wrong.</b> Check every vowel, including the حَرَكَةُ الْإِعْرابِ (case ending) at the end.':'<b>Not yet.</b> '+(res.msg||'Try again.'))+(tries>=2&&q.hint?'<div style="margin-top:6px"><b>Hint:</b> '+q.hint+'</div>':'');
   }
   load(spec.first||spec.gen());
   return{reload:()=>load(spec.gen())};
@@ -190,6 +193,31 @@ function cloze(host,parts,chips){
   c.append(p,cb,h('div',{class:'row'},chk),fb);host.append(c);
 }
 Object.assign(JW,{pair,misconception,cloze});
+
+/* ---------- إعراب lines: word, role, case, sign, عامل ---------- */
+const SIGN={nasb:w=>/ِينَ$/.test(w)?'الْياءُ':/(اتٍ|اتِ)$/.test(w)?'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ':'الْفَتْحَةُ',
+  raf:w=>/ُونَ$/.test(w)?'الْواوُ':'الضَّمَّةُ', jarr:w=>/ِينَ$/.test(w)?'الْياءُ':'الْكَسْرَةُ'};
+const NOUN={nasb:'نَصْبِهِ',raf:'رَفْعِهِ',jarr:'جَرِّهِ'};
+const MABNI={ana:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',anta:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',anti:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',antuma:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',antum:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',antunna:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',
+  nahnu:'السُّكُونِ لِاتِّصالِهِ بِـ«نا» الْفاعِلِينَ',hunna:'السُّكُونِ لِاتِّصالِهِ بِنُونِ النِّسْوَةِ',hum:'الضَّمِّ لِاتِّصالِهِ بِواوِ الْجَماعَةِ',huwa:'الْفَتْحِ',hiya:'الْفَتْحِ',humam:'الْفَتْحِ',humaf:'الْفَتْحِ'};
+function irab(word,role,o={}){const w=(word||'').normalize('NFC');let t;
+  const sign=(c)=>`وَعَلامَةُ ${NOUN[c]} ${SIGN[c](w)}`;
+  switch(role){
+    case 'maf':t=`مَفْعُولٌ بِهِ مَنْصُوبٌ ${sign('nasb')}`;break;
+    case 'fail':t=`فاعِلٌ مَرْفُوعٌ ${sign('raf')}`;break;
+    case 'mubtada':t=`مُبْتَدَأٌ مَرْفُوعٌ ${sign('raf')}`;o.amil=o.amil||'الِابْتِداءُ';break;
+    case 'khabar':t=`خَبَرٌ مَرْفُوعٌ ${sign('raf')}`;o.amil=o.amil||'الْمُبْتَدَأُ';break;
+    case 'ism':t=`اسْمُ ${o.of||'كانَ'} مَرْفُوعٌ ${sign('raf')}`;break;
+    case 'khabarK':t=`خَبَرُ ${o.of||'كانَ'} مَنْصُوبٌ ${sign('nasb')}`;break;
+    case 'shibh':t=`شِبْهُ جُمْلَةٍ فِي مَحَلِّ نَصْبٍ خَبَرُ ${o.of||'كانَ'}`;break;
+    case 'majrur':t=`اسْمٌ مَجْرُورٌ بِحَرْفِ الْجَرِّ ${sign('jarr')}`;break;
+    case 'mudari':t=/ْنَ$/.test(w)?'فِعْلٌ مُضارِعٌ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصالِهِ بِنُونِ النِّسْوَةِ':`فِعْلٌ مُضارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النّاصِبِ وَالْجازِمِ، وَعَلامَةُ رَفْعِهِ ${/(ُونَ|ِينَ|انِ)$/.test(w)?'ثُبُوتُ النُّونِ':'الضَّمَّةُ'}`;break;
+    case 'madi':t=`فِعْلٌ ماضٍ مَبْنِيٌّ عَلَى ${MABNI[o.k]||'الْفَتْحِ'}`;break;
+    case 'objpron':t=`ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ`;break;
+    default:t=role}
+  return `<span class="irab" dir="rtl"><b>${w}</b>: ${t}.${o.amil?` الْعامِلُ: ${o.amil}.`:''}</span>`}
+JW.irab=irab;
+
 
 /* ---------- tabs ---------- */
 function markDone(id){doneTabs.add(id);store.set(LESSON+':done',[...doneTabs]);renderTabs()}
