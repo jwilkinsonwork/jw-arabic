@@ -60,6 +60,11 @@ const PR=[
 const P=Object.fromEntries(PR.map(p=>[p.k,p]));
 Object.assign(JW,{store,settings,$,h,ar,arx,shuffle,pick,optsFrom,cap,norm,skel,check,PR,P});
 
+/* ---------- interface language: English, or Arabic from Phase 2 (config lang:'ar') ---------- */
+const AR_UI={"drill due":"تَدَرَّبْ عَلَيْهِ","No errors logged yet.":"لا أَخْطاءَ بَعْدُ.","Do Now": "اِبْدَأْ", "Objectives": "الْأَهْدافُ", "Key Words": "الْمُصْطَلَحاتُ", "Words": "الْمُفْرَداتُ", "Explore": "اسْتَكْشِفْ", "Practice": "تَدَرَّبْ", "Exit Ticket": "بِطاقَةُ الْخُرُوجِ", "Review": "الْمُراجَعَةُ", "Writing": "الْكِتابَةُ", "L.O.": "الْهَدَفُ ", "Settings": "الْإِعْداداتُ", "Strict vowels ": "تَشْكِيلٌ دَقِيقٌ ", "On: an answer only counts if every vowel is right. Off: correct letters are accepted, with a note.": "عِنْدَ التَّشْغِيلِ: يَجِبُ أَنْ تَكُونَ كُلُّ الْحَرَكاتِ صَحِيحَةً.", "Arabic keyboard on screen ": "لَوْحَةُ الْمَفاتِيحِ عَلَى الشّاشَةِ ", "Larger text ": "خَطٌّ أَكْبَرُ ", "Reset this lesson's progress": "امْسَحْ تَقَدُّمَكَ فِي هٰذا الدَّرْسِ", "Press again to reset": "اِضْغَطْ مَرَّةً أُخْرَى لِلْمَسْحِ", "Match the definitions": "صِلْ كُلَّ مُصْطَلَحٍ بِمَعْناهُ", "Tap an Arabic term, then its English meaning. When all are paired, they are checked.": "اِضْغَطْ عَلَى مُصْطَلَحٍ، ثُمَّ عَلَى مَعْناهُ.", "Try again": "حاوِلْ مَرَّةً أُخْرَى", "Try again.": "حاوِلْ مَرَّةً أُخْرَى.", "Correct!": "صَحِيحٌ!", "Prerequisite knowledge": "ما تَحْتاجُ إِلَيْهِ قَبْلَ الدَّرْسِ", "Wrong attempts": "الْمُحاوَلاتُ الْخاطِئَةُ", "Your answer in Arabic": "إِجابَتُكَ بِالْعَرَبِيَّةِ", "Check": "تَحَقَّقْ", "Practise again with new words": "تَدَرَّبْ مَرَّةً أُخْرَى بِكَلِماتٍ جَدِيدَةٍ", "Try a similar question": "جَرِّبْ سُؤالًا مُشابِهًا", "Type your answer first.": "اُكْتُبْ إِجابَتَكَ أَوَّلًا.", "<b>Letters correct.</b> Your vowels differ from the full answer: ": "<b>الْحُرُوفُ صَحِيحَةٌ.</b> حَرَكاتُكَ تَخْتَلِفُ عَنِ الْإِجابَةِ الْكامِلَةِ: ", "<b>Correct.</b> ": "<b>صَحِيحٌ.</b> ", "<b>Not quite.</b> ": "<b>لَيْسَ تَمامًا.</b> ", "<b>The answer:</b> ": "<b>الْإِجابَةُ:</b> ", "<b>Letters right, vowels wrong.</b> Check every vowel, including the حَرَكَةُ الْإِعْرابِ (case ending) at the end.": "<b>الْحُرُوفُ صَحِيحَةٌ، وَالْحَرَكاتُ خَطَأٌ.</b> راجِعْ كُلَّ حَرَكَةٍ، وَحَرَكَةَ الْإِعْرابِ فِي آخِرِ الْكَلِمَةِ.", "<b>Not yet.</b> ": "<b>لَيْسَ بَعْدُ.</b> ", "<b>Hint:</b> ": "<b>تَلْمِيحٌ:</b> ", "Worked example": "مِثالٌ مَحْلُولٌ", "Next step": "الْخُطْوَةُ التّالِيَةُ", "Your turn": "دَوْرُكَ", "Correct version: ": "الصَّوابُ: ", "That word is fine. Look again.": "هٰذِهِ الْكَلِمَةُ صَحِيحَةٌ. اُنْظُرْ مَرَّةً أُخْرَى.", "Today's learning objectives": "أَهْدافُ الدَّرْسِ", "By the end of this lesson you should be able to answer the exit ticket question under each objective.": "فِي نِهايَةِ الدَّرْسِ سَتَسْتَطِيعُ أَنْ تُجِيبَ عَنْ سُؤالِ الْخُرُوجِ تَحْتَ كُلِّ هَدَفٍ.", "By the end of the lesson you should be able to answer this": "سَتَسْتَطِيعُ أَنْ تُجِيبَ عَنْ هٰذا فِي نِهايَةِ الدَّرْسِ", "Key words": "الْمُصْطَلَحاتُ", "Tap a card to flip it. These are the grammar terms Arabic teachers and grammar books use.": "اِضْغَطْ عَلَى الْبِطاقَةِ لِتَقْلِبَها.", "e.g. ": "مِثالٌ: ", "Today's vocabulary": "كَلِماتُ الدَّرْسِ", "Word": "الْكَلِمَةُ", "Plural": "الْجَمْعُ", "Meaning": "الْمَعْنَى", "Root": "الْجَذْرُ", "Plural / present": "الْجَمْعُ / الْمُضارِعُ", "Source: ": "الْمَصْدَرُ: ", "Word list": "قائِمَةُ الْكَلِماتِ", "Test yourself": "اِخْتَبِرْ نَفْسَكَ", "Explore: build it yourself": "اسْتَكْشِفْ", "Method": "الطَّرِيقَةُ", "Worked example, then your turn": "مِثالٌ مَحْلُولٌ، ثُمَّ دَوْرُكَ", "Spot the mistake": "اكْتَشِفِ الْخَطَأَ", "Concept check": "تَحَقَّقْ مِنَ الْفَهْمِ", "Multiple choice": "اخْتِيارٌ مِنْ مُتَعَدِّدٍ", "MC ": "سُؤالٌ ", "Green builds up step by step, yellow is the standard, red makes you think. Two wrong tries unlock a hint; a third shows the answer and gives you a similar question. After a correct answer you can practise the same type again with new words.": "الْأَخْضَرُ يَبْنِي الْمَهارَةَ خُطْوَةً خُطْوَةً، وَالْأَصْفَرُ هُوَ الْمُسْتَوَى الْعادِيُّ، وَالْأَحْمَرُ لِلتَّفْكِيرِ. بَعْدَ مُحاوَلَتَيْنِ خاطِئَتَيْنِ يَظْهَرُ تَلْمِيحٌ، وَبَعْدَ الثّالِثَةِ تَظْهَرُ الْإِجابَةُ.", "Green": "أَخْضَرُ", "Yellow": "أَصْفَرُ", "Red": "أَحْمَرُ", "Extension: endless practice": "تَدْرِيبٌ إِضافِيٌّ بِلا نِهايَةٍ", "Level:": "الْمُسْتَوَى:", "Easy": "سَهْلٌ", "Medium": "مُتَوَسِّطٌ", "Hard": "صَعْبٌ", "Endless · ": "بِلا نِهايَةٍ · ", "Exit ticket": "بِطاقَةُ الْخُرُوجِ", "One question per objective, one try each. If you miss one, a second version appears. Rate your confidence for each question.": "سُؤالٌ واحِدٌ لِكُلِّ هَدَفٍ، وَمُحاوَلَةٌ واحِدَةٌ. إِذا أَخْطَأْتَ ظَهَرَ سُؤالٌ ثانٍ. قَيِّمْ ثِقَتَكَ بِكُلِّ إِجابَةٍ.", "Confidence:": "الثِّقَةُ:", "secure": "مُتْقَنٌ", "secure on second try": "مُتْقَنٌ فِي الْمُحاوَلَةِ الثّانِيَةِ", "not yet secure, repeat this objective": "لَمْ يُتْقَنْ بَعْدُ: أَعِدْ هٰذا الْهَدَفَ", "try the second question": "أَجِبْ عَنِ السُّؤالِ الثّانِي", " · confidence ": " · الثِّقَةُ ", "Course home": "الصَّفْحَةُ الرَّئِيسِيَّةُ", "Deck:": "الْبِطاقاتُ:", "All lessons opened so far": "كُلُّ الدُّرُوسِ الَّتِي فَتَحْتَها", "This lesson only": "هٰذا الدَّرْسُ فَقَطْ", "Your spaced-review deck, your error log, and the Anki export. Everything is saved in this browser. The deck holds the words from every lesson you have opened.": "بِطاقاتُ الْمُراجَعَةِ وَسِجِلُّ الْأَخْطاءِ. كُلُّ شَيْءٍ مَحْفُوظٌ فِي هٰذا الْمُتَصَفِّحِ.", "Download this lesson for Anki (.txt)": "نَزِّلْ هٰذا الدَّرْسَ لِـ Anki (.txt)", "Error log": "سِجِلُّ الْأَخْطاءِ", "Every wrong answer is logged with its type. A type that keeps coming up gets a targeted drill.": "تُسَجَّلُ كُلُّ إِجابَةٍ خاطِئَةٍ مَعَ نَوْعِها.", "Download error log (.csv)": "نَزِّلْ سِجِلَّ الْأَخْطاءِ (.csv)", "Clear error log": "امْسَحْ سِجِلَّ الْأَخْطاءِ", "Press again to clear": "اِضْغَطْ مَرَّةً أُخْرَى لِلْمَسْحِ", "What does this mean?": "ما مَعْنَى هٰذا؟", "Say or write it in Arabic, then reveal": "قُلْها أَوِ اكْتُبْها بِالْعَرَبِيَّةِ، ثُمَّ اكْشِفِ الْإِجابَةَ", "Show answer": "اكْشِفِ الْإِجابَةَ", "Again": "مَرَّةً أُخْرَى", "Good": "جَيِّدٌ", "Hide keyboard": "أَخْفِ لَوْحَةَ الْمَفاتِيحِ", "space": "مَسافَةٌ", "Back to this unit": "الْعَوْدَةُ إِلَى الْوَحْدَةِ", "When": "الْوَقْتُ", "Lesson": "الدَّرْسُ", "Question": "السُّؤالُ", "You wrote": "إِجابَتُكَ", "Answer": "الصَّوابُ", "Type": "النَّوْعُ"};
+const tx=x=>(C&&C.lang==='ar'&&AR_UI[x])||x;
+JW.t=tx;
+
 /* ---------- page skeleton ---------- */
 let C,LESSON,KB,panels,tabsEl,doneTabs;
 const CATS={vowels:'Vowels wrong, letters right',pronoun:'Stand-alone vs attached pronoun',al:'الـ with an ending',taa:'ة not changed to ت',agree:'Agreement (gender/number)',vocab:'Vocabulary',other:'Other',
@@ -70,19 +75,19 @@ function skeleton(){
   document.title=`JW Arabic · Unit ${C.unit} Lesson ${C.n} · ${C.short||C.title}`;
   const body=document.body;body.innerHTML='';
   const set=h('div',{class:'settings',id:'settings'},
-    h('label',{},'Strict vowels ',h('input',{type:'checkbox',id:'optStrict'})),
-    h('div',{class:'muted',style:'font-size:.8rem;margin-top:-6px'},'On: an answer only counts if every vowel is right. Off: correct letters are accepted, with a note.'),
-    h('label',{},'Arabic keyboard on screen ',h('input',{type:'checkbox',id:'optKb'})),
-    h('label',{},'Larger text ',h('input',{type:'checkbox',id:'optBig'})),
+    h('label',{},tx('Strict vowels '),h('input',{type:'checkbox',id:'optStrict'})),
+    h('div',{class:'muted',style:'font-size:.8rem;margin-top:-6px'},tx('On: an answer only counts if every vowel is right. Off: correct letters are accepted, with a note.')),
+    h('label',{},tx('Arabic keyboard on screen '),h('input',{type:'checkbox',id:'optKb'})),
+    h('label',{},tx('Larger text '),h('input',{type:'checkbox',id:'optBig'})),
     h('hr',{style:'border:0;border-top:1px solid var(--line)'}),
-    h('button',{class:'btn3',id:'resetBtn',style:'width:100%'},"Reset this lesson's progress"));
+    h('button',{class:'btn3',id:'resetBtn',style:'width:100%'},tx("Reset this lesson's progress")));
   body.append(
-    h('header',{class:'top'},h('a',{class:'home',href:C.home||'../index.html#/p'+(C.unit<=6?1:C.unit<=12?2:C.unit<=17?3:4)+'/u'+C.unit,title:'Back to this unit'},'JW Arabic'),h('h1',{},`Unit ${C.unit} · Lesson ${C.n} · ${C.title}`),h('button',{class:'btn',id:'setBtn','aria-haspopup':'true'},'Settings'),set),
+    h('header',{class:'top'},h('a',{class:'home',href:C.home||'../index.html#/p'+(C.unit<=6?1:C.unit<=12?2:C.unit<=17?3:4)+'/u'+C.unit,title:tx('Back to this unit')},'JW Arabic'),h('h1',{},C.lang==='ar'?`الْوَحْدَةُ ${C.unit} · الدَّرْسُ ${C.n} · ${C.title}`:`Unit ${C.unit} · Lesson ${C.n} · ${C.title}`),h('button',{class:'btn',id:'setBtn','aria-haspopup':'true'},tx('Settings')),set),
     h('nav',{class:'tabs',id:'tabs'}),
     h('main',{id:'main'}),
     h('footer',{},h('span',{class:'stamp'},'JW'),h('span',{class:'lotag',id:'lotag'}),h('span',{},'© J. Wilkinson 2026 · All rights reserved')),
-    h('div',{class:'modal',id:'matchModal'},h('div',{class:'box'},h('button',{class:'close','data-close':''},'×'),h('h2',{},'Match the definitions'),h('p',{class:'muted'},'Tap an Arabic term, then its English meaning. When all are paired, they are checked.'),h('div',{class:'match',id:'matchArea'}),h('div',{class:'row',style:'margin-top:14px'},h('button',{class:'btn3',id:'matchRetry'},'Try again')),h('div',{class:'fb ok',id:'matchFb'},'Correct!'))),
-    h('div',{class:'modal',id:'prereqModal'},h('div',{class:'box',id:'prereqBox'},h('button',{class:'close','data-close':''},'×'),h('h2',{},'Prerequisite knowledge'))),
+    h('div',{class:'modal',id:'matchModal'},h('div',{class:'box'},h('button',{class:'close','data-close':''},'×'),h('h2',{},tx('Match the definitions')),h('p',{class:'muted'},tx('Tap an Arabic term, then its English meaning. When all are paired, they are checked.')),h('div',{class:'match',id:'matchArea'}),h('div',{class:'row',style:'margin-top:14px'},h('button',{class:'btn3',id:'matchRetry'},tx('Try again'))),h('div',{class:'fb ok',id:'matchFb'},tx('Correct!')))),
+    h('div',{class:'modal',id:'prereqModal'},h('div',{class:'box',id:'prereqBox'},h('button',{class:'close','data-close':''},'×'),h('h2',{},tx('Prerequisite knowledge')))),
     h('div',{class:'kb',id:'kb'}));
 }
 function panel(id,tab,lo){const s=h('section',{class:'panel',id,'data-tab':tab});if(lo)s.dataset.lo=lo;$('#main').append(s);return s}
@@ -105,7 +110,7 @@ function Question(spec,host){
   function load(nq){q=nq;tries=0;done=false;render()}
   function render(){
     wrap.innerHTML='';
-    const head=h('div',{class:'qhead'},h('span',{class:'muted',style:'font-size:.85rem;font-weight:600'},spec.label||''),h('div',{class:'attempts',title:'Wrong attempts'},[0,1,2].map(()=>h('span'))));
+    const head=h('div',{class:'qhead'},h('span',{class:'muted',style:'font-size:.85rem;font-weight:600'},spec.label||''),h('div',{class:'attempts',title:tx('Wrong attempts')},[0,1,2].map(()=>h('span'))));
     wrap.append(head,h('div',{class:'prompt',html:q.prompt}));
     if(q.scaffold)wrap.append(h('div',{class:'scaffold',html:q.scaffold}));
     const fb=h('div',{class:'fb'});
@@ -114,8 +119,8 @@ function Question(spec,host){
       shuffle(q.options).forEach(o=>{const b=h('button',{class:'opt',html:q.arOpts===false?o:ar(o)});b.onclick=()=>submit(o,b,fb,box);box.append(b)});
       wrap.append(box,fb);
     }else{
-      input=h('input',{class:'arin',dir:'rtl',lang:'ar',autocomplete:'off',spellcheck:'false','aria-label':'Your answer in Arabic'});
-      const go=h('button',{class:'btn2'},'Check');
+      input=h('input',{class:'arin',dir:'rtl',lang:'ar',autocomplete:'off',spellcheck:'false','aria-label':tx('Your answer in Arabic')});
+      const go=h('button',{class:'btn2'},tx('Check'));
       input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go.click()}});
       input.addEventListener('focus',()=>KB.attach(input));
       go.onclick=()=>submit(input.value,null,fb);
@@ -125,7 +130,7 @@ function Question(spec,host){
   function marks(){wrap.querySelectorAll('.attempts span').forEach((s,i)=>s.classList.toggle('x',i<tries))}
   function finish(fb,cls,html){fb.className='fb show '+cls;fb.innerHTML=html;done=true;
     const again=h('div',{class:'row again'});
-    if(spec.gen&&!spec.single)again.append(h('button',{class:'btn3',onclick:()=>load(spec.gen())},cls==='ok'?'Practise again with new words':'Try a similar question'));
+    if(spec.gen&&!spec.single)again.append(h('button',{class:'btn3',onclick:()=>load(spec.gen())},cls==='ok'?tx('Practise again with new words'):tx('Try a similar question')));
     fb.append(again);
     if(spec.onDone)spec.onDone(cls==='ok',tries);
   }
@@ -136,25 +141,25 @@ function Question(spec,host){
     let res;
     if(q.type==='mc')res={state:val===q.answer?'right':'wrong'};
     else{res=check(val,q.answers);if(res.state==='right'&&q.rejectIf){const m=q.rejectIf(val);if(m)res={state:'wrong',msg:m}}}
-    if(res.state==='empty'){fb.className='fb show warn';fb.textContent='Type your answer first.';return}
+    if(res.state==='empty'){fb.className='fb show warn';fb.textContent=tx('Type your answer first.');return}
     if(res.state==='right'){
       if(btn){btn.classList.add('right');box.querySelectorAll('button').forEach(b=>b.disabled=true)}
       if(input)input.disabled=true;
       if(res.loose&&!q.answers.some(a=>norm(a)===norm(val))){const ex=q.explain||'';const hasAns=skel(ex.replace(/<[^>]+>/g,'')).includes(skel(q.answers[0]));
-        finish(fb,'ok','<b>Letters correct.</b> Your vowels differ from the full answer: '+(hasAns?ex:ar(q.answers[0],'sm')+' '+ex));return}
-      finish(fb,'ok','<b>Correct.</b> '+(q.explain||''));return}
+        finish(fb,'ok',tx('<b>Letters correct.</b> Your vowels differ from the full answer: ')+(hasAns?ex:ar(q.answers[0],'sm')+' '+ex));return}
+      finish(fb,'ok',tx('<b>Correct.</b> ')+(q.explain||''));return}
     tries++;marks();
     if(btn){btn.classList.add('wrong');btn.disabled=true}
     const cat=res.state==='vowels'?'vowels':(q.type==='mc'?(q.cat||'other'):guessCat(val,q.answers[0],q.cat));
     logErr(q.prompt,val,q.type==='mc'?q.answer:q.answers[0],cat);
     if(spec.single){
       if(input)input.disabled=true;if(box)box.querySelectorAll('button').forEach(b=>b.disabled=true);
-      finish(fb,'no','<b>Not quite.</b> '+withAns());return}
+      finish(fb,'no',tx('<b>Not quite.</b> ')+withAns());return}
     if(tries>=3){
       if(input)input.disabled=true;if(box)box.querySelectorAll('button').forEach(b=>b.disabled=true);
-      finish(fb,'no','<b>The answer:</b> '+withAns());return}
+      finish(fb,'no',tx('<b>The answer:</b> ')+withAns());return}
     fb.className='fb show '+(res.state==='vowels'?'warn':'no');
-    fb.innerHTML=(res.state==='vowels'?'<b>Letters right, vowels wrong.</b> Check every vowel, including the حَرَكَةُ الْإِعْرابِ (case ending) at the end.':'<b>Not yet.</b> '+(res.msg||'Try again.'))+(tries>=2&&q.hint?'<div style="margin-top:6px"><b>Hint:</b> '+q.hint+'</div>':'');
+    fb.innerHTML=(res.state==='vowels'?tx('<b>Letters right, vowels wrong.</b> Check every vowel, including the حَرَكَةُ الْإِعْرابِ (case ending) at the end.'):tx('<b>Not yet.</b> ')+(res.msg||tx('Try again.')))+(tries>=2&&q.hint?'<div style="margin-top:6px"><b>Hint:</b> '+q.hint+'</div>':'');
   }
   load(spec.first||spec.gen());
   return{reload:()=>load(spec.gen())};
@@ -163,22 +168,22 @@ JW.Question=Question;
 
 /* ---------- worked example + your turn ---------- */
 function pair(host,ex,yt){
-  const c1=h('div',{class:'card'},h('span',{class:'pill'},'Worked example'),h('div',{class:'prompt',style:'margin-top:8px',html:ex.prompt}));
+  const c1=h('div',{class:'card'},h('span',{class:'pill'},tx('Worked example')),h('div',{class:'prompt',style:'margin-top:8px',html:ex.prompt}));
   const ol=h('ol',{class:'steps'});ex.steps.forEach((s,i)=>ol.append(h('li',{class:i?'hidden':'',html:s})));
-  const nb=h('button',{class:'btn3'},'Next step');nb.onclick=()=>{const hid=ol.querySelector('li.hidden');if(hid)hid.classList.remove('hidden');if(!ol.querySelector('li.hidden'))nb.disabled=true};
+  const nb=h('button',{class:'btn3'},tx('Next step'));nb.onclick=()=>{const hid=ol.querySelector('li.hidden');if(hid)hid.classList.remove('hidden');if(!ol.querySelector('li.hidden'))nb.disabled=true};
   c1.append(ol,nb);
-  const c2=h('div',{class:'card'},h('span',{class:'pill yellow'},'Your turn'));
+  const c2=h('div',{class:'card'},h('span',{class:'pill yellow'},tx('Your turn')));
   host.append(c1,c2);
   Question({label:'',first:yt,gen:yt.gen},c2);
 }
 /* ---------- misconception ---------- */
 function misconception(host,m){
   const c=h('div',{class:'card'});
-  c.append(h('div',{html:m.intro||`A learner translated <b>${m.en}</b> and wrote this. Tap the word with the mistake.`}));
+  c.append(h('div',{html:m.intro||(C.lang==='ar'?`تَرْجَمَ طالِبٌ <b>${m.en}</b> فَكَتَبَ هٰذا. اِضْغَطْ عَلَى الْكَلِمَةِ الَّتِي فِيها الْخَطَأُ.`:`A learner translated <b>${m.en}</b> and wrote this. Tap the word with the mistake.`)}));
   const toks=h('div',{class:'tokens'});const fb=h('div',{class:'fb'});
   m.tokens.forEach((t,i)=>{const b=h('button',{class:'tok ar'},t);b.onclick=()=>{
     if(i===m.bad){b.classList.add('hit');fb.className='fb show ok';fb.innerHTML=m.why+'<div style="margin-top:6px">Correct version: '+ar(m.right,'sm')+'</div>';toks.querySelectorAll('button').forEach(x=>x.disabled=true)}
-    else{b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');fb.className='fb show warn';fb.textContent='That word is fine. Look again.'}};toks.append(b)});
+    else{b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');fb.className='fb show warn';fb.textContent=tx('That word is fine. Look again.')}};toks.append(b)});
   c.append(toks,fb);host.append(c);
 }
 /* ---------- concept check ---------- */
@@ -188,8 +193,8 @@ function cloze(host,parts,chips){
   const cb=h('div',{class:'chips'});
   shuffle(chips).forEach(t=>{const ch=h('button',{class:'chip',html:/[؀-ۿ]/.test(t)?ar(t,'sm'):t});ch.onclick=()=>{const g=sel&&sel._val==null?sel:gaps.find(z=>z._val==null);if(!g)return;g._val=t;g._chip=ch;g.innerHTML=ch.innerHTML;g.classList.remove('sel');ch.classList.add('used');sel=null};cb.append(ch)});
   const fb=h('div',{class:'fb'});
-  const chk=h('button',{class:'btn2'},'Check');chk.onclick=()=>{let ok=0;gaps.forEach(g=>{g.classList.remove('good','bad');if(g._val==null)return;const r=g._val===g._ans;g.classList.add(r?'good':'bad');if(r)ok++});
-    if(ok===gaps.length){fb.className='fb show ok';fb.textContent='Correct!'}else{fb.className='fb show no';fb.textContent=`${ok} of ${gaps.length} right. Tap a wrong word to take it out.`;logErr('Concept check','','','other')}};
+  const chk=h('button',{class:'btn2'},tx('Check'));chk.onclick=()=>{let ok=0;gaps.forEach(g=>{g.classList.remove('good','bad');if(g._val==null)return;const r=g._val===g._ans;g.classList.add(r?'good':'bad');if(r)ok++});
+    if(ok===gaps.length){fb.className='fb show ok';fb.textContent=tx('Correct!')}else{fb.className='fb show no';fb.textContent=C.lang==='ar'?`الصَّحِيحُ: ${ok} / ${gaps.length}. اِضْغَطْ عَلَى أَيِّ كَلِمَةٍ لِتُخْرِجَها.`:`${ok} of ${gaps.length} right. Tap a wrong word to take it out.`;logErr(tx('Concept check'),'','','other')}};
   c.append(p,cb,h('div',{class:'row'},chk),fb);host.append(c);
 }
 Object.assign(JW,{pair,misconception,cloze});
@@ -248,33 +253,33 @@ function renderTabs(){if(!tabsEl||!panels)return;tabsEl.innerHTML='';panels.forE
 function show(id){panels.forEach(p=>p.classList.toggle('on',p.id===id));const p=$('#'+id);$('#lotag').textContent=p.dataset.lo||'';renderTabs();history.replaceState(null,'','#'+id);window.scrollTo({top:0});KB.hide();if(id==='review')renderSrs();if(p._onShow)p._onShow()}
 
 /* ---------- sections ---------- */
-function buildDoNow(){const s=panel('donow','Do Now');
-  s.append(h('h2',{},'Do Now'),h('p',{class:'lead',html:C.donowLead||'Five minutes. These questions come from earlier lessons, so they check what you should still know.'}));
+function buildDoNow(){const s=panel('donow',tx('Do Now'));
+  s.append(h('h2',{},tx('Do Now')),h('p',{class:'lead',html:C.donowLead||'Five minutes. These questions come from earlier lessons, so they check what you should still know.'}));
   const host=h('div');s.append(host);let count=0;
   C.donow.forEach(q=>Question({label:q.label,first:q.q,onDone:()=>{if(++count===C.donow.length)markDone('donow')}},host));
 }
-function buildObjectives(){const s=panel('objectives','Objectives');
-  s.append(h('div',{class:'row',style:'justify-content:space-between'},h('h2',{},"Today's learning objectives"),C.prereq?h('button',{class:'btn3',id:'prereqBtn'},'Prerequisite knowledge'):null),
-    h('p',{class:'lead'},'By the end of this lesson you should be able to answer the exit ticket question under each objective.'));
-  C.los.forEach((lo,i)=>s.append(h('div',{class:'lo'},h('span',{class:'num'},'L.O.'+(i+1)),h('b',{html:lo.objective}),h('div',{class:'exitq'},h('small',{},'By the end of the lesson you should be able to answer this'),h('span',{html:lo.exitText})))));
+function buildObjectives(){const s=panel('objectives',tx('Objectives'));
+  s.append(h('div',{class:'row',style:'justify-content:space-between'},h('h2',{},tx("Today's learning objectives")),C.prereq?h('button',{class:'btn3',id:'prereqBtn'},tx('Prerequisite knowledge')):null),
+    h('p',{class:'lead'},tx('By the end of this lesson you should be able to answer the exit ticket question under each objective.')));
+  C.los.forEach((lo,i)=>s.append(h('div',{class:'lo'},h('span',{class:'num'},tx('L.O.')+(i+1)),h('b',{html:lo.objective}),h('div',{class:'exitq'},h('small',{},tx('By the end of the lesson you should be able to answer this')),h('span',{html:lo.exitText})))));
   if(C.why)s.append(h('div',{class:'note',html:C.why}));
   if(C.prereq){const box=$('#prereqBox');C.prereq.forEach(p=>box.append(h('div',{class:'card',html:p})));$('#prereqBtn').onclick=()=>$('#prereqModal').classList.add('on')}
 }
-function buildKeywords(){const s=panel('keywords','Key Words');
-  s.append(h('div',{class:'row',style:'justify-content:space-between'},h('h2',{},'Key words'),h('button',{class:'btn3',id:'matchBtn'},'Match the definitions')),
-    h('p',{class:'lead'},'Tap a card to flip it. These are the grammar terms Arabic teachers and grammar books use.'));
+function buildKeywords(){const s=panel('keywords',tx('Key Words'));
+  s.append(h('div',{class:'row',style:'justify-content:space-between'},h('h2',{},tx('Key words')),h('button',{class:'btn3',id:'matchBtn'},tx('Match the definitions'))),
+    h('p',{class:'lead'},tx('Tap a card to flip it. These are the grammar terms Arabic teachers and grammar books use.')));
   const cards=h('div',{class:'cards'});s.append(cards);
   C.keywords.forEach(k=>{const f=h('div',{class:'flip',tabindex:0,role:'button'},h('div',{class:'inner'},
      h('div',{class:'face'},h('div',{html:ar(k.ar,'lg')}),h('div',{class:'en'},k.en)),
-     h('div',{class:'face back'},h('div',{class:'en'},k.en),h('div',{},k.def),h('div',{html:'e.g. '+ar(k.ex)}))));
+     h('div',{class:'face back'},h('div',{class:'en'},k.en),h('div',{},k.def),h('div',{html:tx('e.g. ')+ar(k.ex)}))));
    f.onclick=()=>{f.classList.toggle('on');markDone('keywords')};f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}};cards.append(f)});
   if(C.vocab&&C.vocab.length){
-    s.append(h('h3',{},"Today's vocabulary"));
+    s.append(h('h3',{},tx("Today's vocabulary")));
     if(C.vocabLead)s.append(h('p',{class:'muted',style:'margin-top:-4px',html:C.vocabLead}));
     const t=h('table',{class:'pron'});s.append(t);
-    t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Plural'),h('th',{},'Meaning'),h('th',{},'Root')));
+    t.append(h('tr',{},h('th',{},tx('Word')),h('th',{},tx('Plural')),h('th',{},tx('Meaning')),h('th',{},tx('Root'))));
     C.vocab.forEach(v=>t.append(h('tr',{},h('td',{class:'ar'},v.ar),h('td',{class:'ar'},v.pl||'—'),h('td',{},v.en),h('td',{class:'ar sm'},v.root||'—'))));
-    if(C.vocabSource)s.append(h('p',{class:'muted',style:'font-size:.8rem',html:'Source: '+C.vocabSource}));
+    if(C.vocabSource)s.append(h('p',{class:'muted',style:'font-size:.8rem',html:tx('Source: ')+C.vocabSource}));
   }
   // match
   const area=$('#matchArea'),fb=$('#matchFb');let pairs,selL;
@@ -297,65 +302,147 @@ function buildKeywords(){const s=panel('keywords','Key Words');
 const KIND={n:'noun',a:'adjective',v:'verb',p:'preposition / adverb',x:'expression'};
 const form2=r=>r[1]?(r[4]==='v'?'present '+r[1]:/انِ$/.test(r[1])?'dual '+r[1]:'pl. '+r[1]):'';
 function wordCards(){return(C.wordlist||[]).map(r=>({id:'w:'+r[0],front:r[0],back:r[2],extra:[form2(r),r[3]?'root '+r[3]:''].filter(Boolean).join(' · ')}))}
-function buildWords(){const s=panel('words','Words');const W=C.wordlist;
-  s.append(h('h2',{},'Word list'),h('p',{class:'lead',html:C.wordLead||`${W.length} words from the frequency list, the most common words of written Arabic, in order. They are in your review deck now: learn them there, a few minutes a day.`}));
+function buildWords(){const s=panel('words',tx('Words'));const W=C.wordlist;
+  s.append(h('h2',{},tx('Word list')),h('p',{class:'lead',html:C.wordLead||(C.lang==='ar'?`فِي هٰذِهِ الْقائِمَةِ ${W.length} كَلِمَةً مِنْ أَكْثَرِ الْكَلِماتِ شُيُوعًا فِي الْعَرَبِيَّةِ الْمَكْتُوبَةِ. تَجِدُها الْآنَ فِي بِطاقاتِ الْمُراجَعَةِ.`:`${W.length} words from the frequency list, the most common words of written Arabic, in order. They are in your review deck now: learn them there, a few minutes a day.`)}));
   const t=h('table',{class:'pron'});s.append(h('div',{style:'overflow-x:auto'},t));
-  t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Plural / present'),h('th',{},'Meaning'),h('th',{},'Root')));
+  t.append(h('tr',{},h('th',{},tx('Word')),h('th',{},tx('Plural / present')),h('th',{},tx('Meaning')),h('th',{},tx('Root'))));
   W.forEach(r=>t.append(h('tr',{},h('td',{class:'ar'},r[0]),h('td',{class:'ar'},r[1]||'—'),h('td',{},r[2]),h('td',{class:'ar sm'},r[3]||'—'))));
   s.append(h('p',{class:'muted',style:'font-size:.8rem'},'Source: KELLY Arabic frequency list (Kilgarriff et al., CC BY-NC-SA). Every singular, plural and present form checked by morphological analysis (CAMeL Tools, MSA database) before publishing.'));
   const meanings=[...new Set(W.map(r=>r[2]))];
-  const G={toEn(){const r=pick(W);return{type:'mc',arOpts:false,prompt:`What does ${ar(r[0],'sm')} mean?`,answer:r[2],options:[r[2],...shuffle(meanings.filter(m=>m!==r[2])).slice(0,3)],explain:`${ar(r[0],'sm')}: ${r[2]}${r[1]?' ('+form2(r)+')':''}.`,cat:'vocab'}},
-    toAr(){const r=pick(W);const others=shuffle(W.filter(x=>x[0]!==r[0]&&x[2]!==r[2])).slice(0,3).map(x=>x[0]);return{type:'mc',prompt:`Which word means <b>${r[2]}</b>?`,answer:r[0],options:[r[0],...others],explain:`${ar(r[0],'sm')}: ${r[2]}.`,cat:'vocab'}},
-    pl(){const r=pick(W.filter(x=>x[1]&&x[4]!=='v'&&!/انِ$/.test(x[1])));return{type:'type',prompt:`Write the plural of ${ar(r[0],'sm')} (${r[2]}).`,answers:[r[1]],explain:`${ar(r[0],'sm')} → ${ar(r[1],'sm')}.`,cat:'vocab'}}};
-  s.append(h('h3',{},'Test yourself'));const host=h('div');s.append(host);let n=0;
+  const G={toEn(){const r=pick(W);return{type:'mc',arOpts:false,prompt:C.lang==='ar'?`ما مَعْنَى ${ar(r[0],'sm')}؟`:`What does ${ar(r[0],'sm')} mean?`,answer:r[2],options:[r[2],...shuffle(meanings.filter(m=>m!==r[2])).slice(0,3)],explain:`${ar(r[0],'sm')}: ${r[2]}${r[1]?' ('+form2(r)+')':''}.`,cat:'vocab'}},
+    toAr(){const r=pick(W);const others=shuffle(W.filter(x=>x[0]!==r[0]&&x[2]!==r[2])).slice(0,3).map(x=>x[0]);return{type:'mc',prompt:C.lang==='ar'?`أَيُّ كَلِمَةٍ مَعْناها <b>${r[2]}</b>؟`:`Which word means <b>${r[2]}</b>?`,answer:r[0],options:[r[0],...others],explain:`${ar(r[0],'sm')}: ${r[2]}.`,cat:'vocab'}},
+    pl(){const r=pick(W.filter(x=>x[1]&&x[4]!=='v'&&!/انِ$/.test(x[1])));return{type:'type',prompt:C.lang==='ar'?`اُكْتُبْ جَمْعَ ${ar(r[0],'sm')} (${r[2]}).`:`Write the plural of ${ar(r[0],'sm')} (${r[2]}).`,answers:[r[1]],explain:`${ar(r[0],'sm')} → ${ar(r[1],'sm')}.`,cat:'vocab'}}};
+  s.append(h('h3',{},tx('Test yourself')));const host=h('div');s.append(host);let n=0;
   [['W1',G.toEn],['W2',G.toAr],['W3',W.some(x=>x[1]&&x[4]!=='v')?G.pl:G.toEn]].forEach(([lab,gen])=>Question({label:lab,gen,level:'yellow',onDone:ok=>{if(ok&&++n===3)markDone('words')}},host));
   (window.__jw=window.__jw||{}).WG=G;
 }
-function buildExplore(){const s=panel('explore','Explore');
-  s.append(h('h2',{},C.explore.title||'Explore: build it yourself'),h('p',{class:'lead',html:C.explore.lead||''}));
+function buildExplore(){const s=panel('explore',tx('Explore'));
+  s.append(h('h2',{},C.explore.title||tx('Explore: build it yourself')),h('p',{class:'lead',html:C.explore.lead||''}));
   const host=h('div');s.append(host);let first=true;C.explore.init(host,()=>{if(first){first=false;return}markDone('explore')});
 }
-function buildLO(lo,i){const id='lo'+(i+1);const s=panel(id,'L.O.'+(i+1),'L.O.'+(i+1)+' · '+lo.objective.replace(/<[^>]+>/g,''));
-  s.append(h('h2',{html:'L.O.'+(i+1)+' · '+lo.title}));
+function buildLO(lo,i){const id='lo'+(i+1);const s=panel(id,tx('L.O.')+(i+1),tx('L.O.')+(i+1)+' · '+lo.objective.replace(/<[^>]+>/g,''));
+  s.append(h('h2',{html:tx('L.O.')+(i+1)+' · '+lo.title}));
   if(lo.lead)s.append(h('p',{class:'lead',html:lo.lead}));
   if(lo.table){const t=h('div');s.append(t);lo.table(t)}
   (lo.notes||[]).forEach(n=>s.append(h('div',{class:'note',html:n})));
   if(lo.small)s.append(h('p',{class:'muted',style:'font-size:.9rem',html:lo.small}));
-  if(lo.steps){s.append(h('h3',{},'Method'));const ol=h('ol',{class:'steps'});lo.steps.forEach(x=>ol.append(h('li',{html:x})));s.append(ol)}
-  if(lo.pairs){s.append(h('h3',{},'Worked example, then your turn'));const g=h('div',{class:'grid2'});s.append(g);lo.pairs.forEach(p=>pair(g,p.ex,p.yt))}
-  if(lo.mis){s.append(h('h3',{},'Spot the mistake'));lo.mis.forEach(m=>misconception(s,m))}
-  if(lo.cloze){s.append(h('h3',{},'Concept check'));cloze(s,lo.cloze.parts,lo.cloze.chips)}
-  if(lo.mc){s.append(h('h3',{},'Multiple choice'));const host=h('div');s.append(host);let n=0;
-    lo.mc.forEach((q,k)=>Question({label:'MC '+(k+1),first:q,onDone:()=>{if(++n===lo.mc.length)markDone(id)}},host))}
+  if(lo.steps){s.append(h('h3',{},tx('Method')));const ol=h('ol',{class:'steps'});lo.steps.forEach(x=>ol.append(h('li',{html:x})));s.append(ol)}
+  if(lo.pairs){s.append(h('h3',{},tx('Worked example, then your turn')));const g=h('div',{class:'grid2'});s.append(g);lo.pairs.forEach(p=>pair(g,p.ex,p.yt))}
+  if(lo.mis){s.append(h('h3',{},tx('Spot the mistake')));lo.mis.forEach(m=>misconception(s,m))}
+  if(lo.cloze){s.append(h('h3',{},tx('Concept check')));cloze(s,lo.cloze.parts,lo.cloze.chips)}
+  if(lo.mc){s.append(h('h3',{},tx('Multiple choice')));const host=h('div');s.append(host);let n=0;
+    lo.mc.forEach((q,k)=>Question({label:tx('MC ')+(k+1),first:q,onDone:()=>{if(++n===lo.mc.length)markDone(id)}},host))}
 }
-function buildPractice(){const s=panel('practice','Practice');const Pc=C.practice;
-  s.append(h('h2',{},'Practice'),h('p',{class:'lead'},'Green builds up step by step, yellow is the standard, red makes you think. Two wrong tries unlock a hint; a third shows the answer and gives you a similar question. After a correct answer you can practise the same type again with new words.'));
+function buildPractice(){const s=panel('practice',tx('Practice'));const Pc=C.practice;
+  s.append(h('h2',{},tx('Practice')),h('p',{class:'lead'},tx('Green builds up step by step, yellow is the standard, red makes you think. Two wrong tries unlock a hint; a third shows the answer and gives you a similar question. After a correct answer you can practise the same type again with new words.')));
   const prog=store.get(LESSON+':prac',{});const total=Pc.green.length+Pc.yellow.length+Pc.red.length;
   const d=lab=>ok=>{if(ok){prog[lab]=1;store.set(LESSON+':prac',prog)}if(Object.keys(prog).length>=total)markDone('practice')};
-  [['green','Green'],['yellow','Yellow'],['red','Red']].forEach(([lvl,name])=>{s.append(h('h3',{},h('span',{class:'pill '+lvl},name)));const host=h('div');s.append(host);
+  [['green',tx('Green')],['yellow',tx('Yellow')],['red',tx('Red')]].forEach(([lvl,name])=>{s.append(h('h3',{},h('span',{class:'pill '+lvl},name)));const host=h('div');s.append(host);
     Pc[lvl].forEach(([lab,gen])=>Question({level:lvl,label:lab,gen,onDone:d(lab)},host))});
-  if(Pc.ext){s.append(h('h3',{},'Extension: endless practice'));
-    const card=h('div',{class:'card tint'});s.append(card);const row=h('div',{class:'row'},h('b',{},'Level:'));card.append(row);
+  if(Pc.ext){s.append(h('h3',{},tx('Extension: endless practice')));
+    const card=h('div',{class:'card tint'});s.append(card);const row=h('div',{class:'row'},h('b',{},tx('Level:')));card.append(row);
     const box=h('div');
-    const btns=['easy','medium','hard'].map(L=>{const b=h('button',{class:'btn3'},cap(L));b.onclick=()=>{btns.forEach(x=>x.classList.toggle('btn2',x===b));box.innerHTML='';const pool=Pc.ext[L];
-      Question({level:L==='easy'?'green':L==='medium'?'yellow':'red',label:'Endless · '+cap(L),gen:()=>pick(pool)()},box)};row.append(b);return b});
+    const btns=['easy','medium','hard'].map(L=>{const b=h('button',{class:'btn3'},tx(cap(L)));b.onclick=()=>{btns.forEach(x=>x.classList.toggle('btn2',x===b));box.innerHTML='';const pool=Pc.ext[L];
+      Question({level:L==='easy'?'green':L==='medium'?'yellow':'red',label:tx('Endless · ')+tx(cap(L)),gen:()=>pick(pool)()},box)};row.append(b);return b});
     card.append(h('p',{class:'muted',style:'margin:8px 0 0',html:Pc.extDesc||''}),box)}
 }
-function buildExit(){const s=panel('exit','Exit Ticket');
-  s.append(h('h2',{},'Exit ticket'),h('p',{class:'lead'},'One question per objective, one try each. If you miss one, a second version appears. Rate your confidence for each question.'));
+
+/* ---------- writing: task, marking criteria, word count, and the mark code from your tutor ----------
+   config.writing = {task:'html', words:[min,max], scheme:'short'|'long', checks:['…']}
+   short (10 marks): TC /5 task completion, RA /5 range and accuracy.
+   long (25 marks): TC /9, R /9 range, A /7 accuracy. Same headings as Cambridge IGCSE 0544 Paper 4; band descriptors are this course's own.
+   Mark code from the tutor, pasted back:  U7L57 TC4 RA3 | case2 agr1 sp1 */
+const WCRIT={
+ short:[['TC',5,{en:'Task completion',ar:'إِنْجازُ الْمَهَمَّةِ'},[
+   ['5',{en:'Every point of the task covered, clearly and with detail.',ar:'غَطَّيْتَ كُلَّ نِقاطِ الْمَهَمَّةِ بِوُضُوحٍ وَبِتَفاصِيلَ.'}],
+   ['3–4',{en:'Most points covered, or all covered with little detail.',ar:'غَطَّيْتَ أَكْثَرَ النِّقاطِ، أَوْ كُلَّها بِتَفاصِيلَ قَلِيلَةٍ.'}],
+   ['1–2',{en:'One or two points covered.',ar:'غَطَّيْتَ نُقْطَةً أَوْ نُقْطَتَيْنِ فَقَطْ.'}],
+   ['0',{en:'Nothing that answers the task.',ar:'لا شَيْءَ يُجِيبُ عَنِ الْمَهَمَّةِ.'}]]],
+  ['RA',5,{en:'Range and accuracy',ar:'التَّنَوُّعُ وَالدِّقَّةُ'},[
+   ['5',{en:'The unit\'s structures used with variety; few errors, none that block meaning.',ar:'تَراكِيبُ الْوَحْدَةِ مُتَنَوِّعَةٌ، وَالْأَخْطاءُ قَلِيلَةٌ وَلا تَمْنَعُ الْفَهْمَ.'}],
+   ['3–4',{en:'Some variety; errors in case endings or verb forms from time to time.',ar:'بَعْضُ التَّنَوُّعِ، وَأَخْطاءٌ فِي الْإِعْرابِ أَوِ الْأَفْعالِ أَحْيانًا.'}],
+   ['1–2',{en:'Simple, repeated sentences; frequent errors, some that block meaning.',ar:'جُمَلٌ بَسِيطَةٌ مُكَرَّرَةٌ، وَأَخْطاءٌ كَثِيرَةٌ يَمْنَعُ بَعْضُها الْفَهْمَ.'}],
+   ['0',{en:'No language that can be credited.',ar:'لا لُغَةَ تَسْتَحِقُّ الدَّرَجَةَ.'}]]]],
+ long:[['TC',9,{en:'Task completion',ar:'إِنْجازُ الْمَهَمَّةِ'},[
+   ['8–9',{en:'Every point developed, with opinions and reasons; right register and format throughout.',ar:'طَوَّرْتَ كُلَّ النِّقاطِ بِآراءٍ وَأَسْبابٍ، وَالْأُسْلُوبُ وَالشَّكْلُ مُناسِبانِ مِنَ الْبِدايَةِ إِلَى النِّهايَةِ.'}],
+   ['6–7',{en:'Every point covered, most developed; register and format mostly right.',ar:'غَطَّيْتَ كُلَّ النِّقاطِ وَطَوَّرْتَ أَكْثَرَها، وَالْأُسْلُوبُ مُناسِبٌ فِي الْغالِبِ.'}],
+   ['4–5',{en:'Most points covered, little development.',ar:'غَطَّيْتَ أَكْثَرَ النِّقاطِ بِتَطْوِيرٍ قَلِيلٍ.'}],
+   ['1–3',{en:'Some points covered, briefly.',ar:'غَطَّيْتَ بَعْضَ النِّقاطِ بِاخْتِصارٍ.'}],
+   ['0',{en:'Nothing that answers the task.',ar:'لا شَيْءَ يُجِيبُ عَنِ الْمَهَمَّةِ.'}]]],
+  ['R',9,{en:'Range',ar:'التَّنَوُّعُ'},[
+   ['8–9',{en:'Wide range of vocabulary and structures, including the complex ones taught so far; linked with connectors.',ar:'مُفْرَداتٌ وَتَراكِيبُ مُتَنَوِّعَةٌ، مِنْها الْمُعَقَّدُ، مَرْبُوطَةٌ بِأَدَواتِ الرَّبْطِ.'}],
+   ['6–7',{en:'Good range; some complex structures; some linking.',ar:'تَنَوُّعٌ جَيِّدٌ، وَبَعْضُ التَّراكِيبِ الْمُعَقَّدَةِ، وَبَعْضُ الرَّبْطِ.'}],
+   ['4–5',{en:'Adequate range; mostly simple sentences.',ar:'تَنَوُّعٌ كافٍ، وَأَكْثَرُ الْجُمَلِ بَسِيطَةٌ.'}],
+   ['1–3',{en:'Narrow range; repeated words and patterns.',ar:'تَنَوُّعٌ قَلِيلٌ، وَكَلِماتٌ وَتَراكِيبُ مُكَرَّرَةٌ.'}],
+   ['0',{en:'No language that can be credited.',ar:'لا لُغَةَ تَسْتَحِقُّ الدَّرَجَةَ.'}]]],
+  ['A',7,{en:'Accuracy',ar:'الدِّقَّةُ'},[
+   ['6–7',{en:'Highly accurate: case endings, verb forms, agreement and spelling; slips only.',ar:'دِقَّةٌ عالِيَةٌ فِي الْإِعْرابِ وَالْأَفْعالِ وَالْمُطابَقَةِ وَالْإِمْلاءِ، مَعَ هَفَواتٍ قَلِيلَةٍ.'}],
+   ['4–5',{en:'Generally accurate; errors in more complex structures.',ar:'دِقَّةٌ جَيِّدَةٌ، وَأَخْطاءٌ فِي التَّراكِيبِ الْمُعَقَّدَةِ.'}],
+   ['2–3',{en:'Frequent errors; meaning still clear.',ar:'أَخْطاءٌ كَثِيرَةٌ، وَالْمَعْنَى واضِحٌ.'}],
+   ['1',{en:'Errors often block meaning.',ar:'الْأَخْطاءُ تَمْنَعُ الْفَهْمَ كَثِيرًا.'}],
+   ['0',{en:'No language that can be credited.',ar:'لا لُغَةَ تَسْتَحِقُّ الدَّرَجَةَ.'}]]]]};
+const WERR={case:{en:'Case ending (iʿrāb)',ar:'الْإِعْرابُ'},verb:{en:'Verb form',ar:'صِيغَةُ الْفِعْلِ'},agr:{en:'Agreement',ar:'الْمُطابَقَةُ'},sp:{en:'Spelling (imlāʾ)',ar:'الْإِمْلاءُ'},wc:{en:'Word choice',ar:'اخْتِيارُ الْكَلِمَةِ'},wo:{en:'Word order',ar:'تَرْتِيبُ الْكَلِماتِ'},link:{en:'Linking',ar:'الرَّبْطُ'}};
+Object.keys(WERR).forEach(k=>{CATS['w_'+k]=WERR[k].en+' (writing)'});
+const L2=o=>C.lang==='ar'?o.ar:o.en;
+function parseCode(code){const c=String(code||'').trim();const id=(c.match(/U\d+L\d+/i)||[''])[0].toUpperCase();const sc={},er={};
+  for(const m of c.matchAll(/\b(TC|RA|R|A)\s*(\d+)\b/gi))sc[m[1].toUpperCase()]=+m[2];
+  for(const m of c.matchAll(/\b(case|verb|agr|sp|wc|wo|link)\s*(\d+)\b/gi))er[m[1].toLowerCase()]=+m[2];return{id,sc,er}}
+function buildWriting(){const W=C.writing,crit=WCRIT[W.scheme||'short'],total=crit.reduce((a,c)=>a+c[1],0);const AR=C.lang==='ar';
+  const s=panel('writing',tx('Writing'),AR?'الْكِتابَةُ · '+total+' دَرَجاتٍ':'Writing · '+total+' marks');
+  s.append(h('h2',{},AR?'الْكِتابَةُ':'Writing'),h('div',{class:'card tint',html:W.task}));
+  const ta=h('textarea',{class:'arin',dir:'rtl',lang:'ar',spellcheck:'false','aria-label':AR?'نَصُّكَ':'Your text'});ta.value=store.get(LESSON+':wtext','');
+  const [lo,hi]=W.words||[40,60];const wc=h('div',{class:'wc'});
+  const count=()=>(ta.value.match(/[ء-ي]+/g)||[]).length;
+  const upd=()=>{const n=count();wc.textContent=(AR?`عَدَدُ الْكَلِماتِ: ${n} (الْمَطْلُوبُ ${lo}–${hi})`:`${n} words (aim for ${lo}–${hi})`)+(n>=lo&&n<=hi?' ✓':'')};
+  ta.addEventListener('input',()=>{store.set(LESSON+':wtext',ta.value);upd()});ta.addEventListener('focus',()=>KB.attach(ta));upd();
+  s.append(ta,wc);
+  if(W.checks&&W.checks.length){const ticks=store.get(LESSON+':wticks',{});const cl=h('div',{class:'checklist card'},h('b',{},AR?'قَبْلَ أَنْ تُرْسِلَ:':'Before you send it:'));
+    W.checks.forEach((c,i)=>{const cb=h('input',{type:'checkbox',id:'wck'+i});cb.checked=!!ticks[i];cb.onchange=()=>{ticks[i]=cb.checked;store.set(LESSON+':wticks',ticks)};cl.append(h('label',{for:'wck'+i,style:'display:block'},cb,' ',h('span',{html:c})))});s.append(cl)}
+  // marking criteria
+  s.append(h('h3',{},AR?`مَعايِيرُ التَّصْحِيحِ (${total} دَرَجاتٍ)`:`Marking criteria (${total} marks)`));
+  crit.forEach(([code,max,name,bands])=>{const tb=h('table',{class:'rubric'});tb.append(h('tr',{},h('th',{colspan:2},`${L2(name)} · ${code} · /${max}`)));bands.forEach(([b,d])=>tb.append(h('tr',{},h('td',{class:'b'},b),h('td',{},L2(d)))));s.append(h('div',{style:'overflow-x:auto'},tb))});
+  s.append(h('p',{class:'muted',style:'font-size:.85rem',html:AR?'الْعَناوِينُ وَتَوْزِيعُ الدَّرَجاتِ مِثْلُ الْوَرَقَةِ الرّابِعَةِ فِي Cambridge IGCSE Arabic 0544، وَالْأَوْصافُ مِنْ هٰذا الْبَرْنامَجِ.':'Headings and mark split as in Cambridge IGCSE Arabic 0544 Paper 4; the band descriptors are this course\'s own.'}));
+  // send for marking
+  const msg=h('span',{class:'muted',style:'font-size:.85rem'});const copy=h('button',{class:'btn2'},AR?'انْسَخْ نَصِّي لِلتَّصْحِيحِ':'Copy my text for marking');
+  copy.onclick=()=>{const txt=`WRITING ${LESSON} · ${W.scheme||'short'} (${total} marks) · ${count()} words\nTask: ${W.task.replace(/<[^>]+>/g,'')}\n---\n${ta.value.trim()}`;
+    const sel=()=>{ta.focus();ta.select();msg.textContent=AR?'اِنْسَخْ بِـ Ctrl+C ثُمَّ أَلْصِقْ فِي الْمُحادَثَةِ.':'Selected: press Ctrl+C (⌘C), then paste it into our chat.'};
+    try{navigator.clipboard.writeText(txt).then(()=>msg.textContent=AR?'نُسِخَ. أَلْصِقْهُ فِي الْمُحادَثَةِ.':'Copied. Paste it into our chat.',sel)}catch(e){sel()}};
+  s.append(h('div',{class:'row'},copy,msg));
+  // mark code
+  s.append(h('h3',{},AR?'رَمْزُ الدَّرَجَةِ':'Your mark code'),h('p',{class:'muted',html:AR?'بَعْدَ التَّصْحِيحِ أُعْطِيكَ سَطْرًا مِثْلَ <code>U7L57 TC4 RA3 | case2 agr1</code>. أَلْصِقْهُ هُنا لِيُحْفَظَ.':'After marking I give you one line, such as <code>U7L57 TC4 RA3 | case2 agr1</code>. Paste it here to record it.'}));
+  const inp=h('input',{class:'codein',placeholder:LESSON+' TC4 RA3 | case2 agr1'});const save=h('button',{class:'btn2'},AR?'احْفَظْ':'Save');const fb=h('div',{class:'fb'});
+  save.onclick=()=>{const r=parseCode(inp.value);const need=crit.map(c=>c[0]);
+    if(r.id!==LESSON){fb.className='fb show no';fb.textContent=AR?`الرَّمْزُ لِدَرْسٍ آخَرَ (${r.id||'—'}).`:`That code is for another lesson (${r.id||'none'}).`;return}
+    const bad=need.find(k=>r.sc[k]==null||r.sc[k]>crit.find(c=>c[0]===k)[1]);if(bad){fb.className='fb show no';fb.textContent=AR?`تَحَقَّقْ مِنْ ${bad}.`:`Check the ${bad} score.`;return}
+    const score=need.reduce((a,k)=>a+r.sc[k],0);const log=store.get('writelog',[]);const d=new Date().toISOString().slice(0,10);
+    log.push({d,l:LESSON,scheme:W.scheme||'short',sc:r.sc,er:r.er,total:score,max:total});store.set('writelog',log);
+    Object.entries(r.er).forEach(([k,n])=>{for(let i=0;i<n;i++)logErr((AR?'الْكِتابَةُ ':'Writing ')+LESSON,'','','w_'+k)});
+    fb.className='fb show ok';fb.innerHTML=(AR?`<b>حُفِظَ: ${score} / ${total}</b>`:`<b>Recorded: ${score} / ${total}</b>`);inp.value='';drawLog();markDone('writing')};
+  s.append(h('div',{class:'row'},inp,save),fb);
+  const logBox=h('div');s.append(logBox);
+  function drawLog(){const log=store.get('writelog',[]);logBox.innerHTML='';if(!log.length)return;
+    logBox.append(h('h3',{},AR?'دَرَجاتُكَ فِي الْكِتابَةِ':'Your writing marks'));const t2=h('table',{class:'wlog'});
+    t2.append(h('tr',{},...(AR?['التّارِيخُ','الدَّرْسُ','الدَّرَجاتُ','الْمَجْمُوعُ','الْأَخْطاءُ']:['Date','Lesson','Scores','Total','Errors']).map(x=>h('th',{},x))));
+    log.slice().reverse().slice(0,20).forEach(e=>t2.append(h('tr',{},h('td',{},e.d),h('td',{},e.l),h('td',{},Object.entries(e.sc).map(([k,v])=>k+' '+v).join(' · ')),h('td',{},`${e.total}/${e.max} (${Math.round(100*e.total/e.max)}%)`),h('td',{},Object.entries(e.er).map(([k,v])=>L2(WERR[k])+' ×'+v).join(' · ')||'—'))));
+    logBox.append(h('div',{style:'overflow-x:auto'},t2))}
+  drawLog();
+}
+JW.WCRIT=WCRIT;JW.parseCode=parseCode;
+function buildExit(){const s=panel('exit',tx('Exit Ticket'));
+  s.append(h('h2',{},tx('Exit ticket')),h('p',{class:'lead'},tx('One question per objective, one try each. If you miss one, a second version appears. Rate your confidence for each question.')));
   const host=h('div');const sum=h('div',{class:'card',style:'display:none'});s.append(host,sum);
   const res=store.get(LESSON+':exit',{});
-  C.los.forEach((lo,i)=>{const c=h('div',{class:'card'},h('span',{class:'pill'},'L.O.'+(i+1)));host.append(c);
-    const conf=h('div',{class:'conf'},h('span',{class:'muted',style:'font-size:.85rem;align-self:center'},'Confidence:'),...[1,2,3].map(v=>{const b=h('button',{},String(v));b.onclick=()=>{conf.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));res['c'+i]=v;store.set(LESSON+':exit',res);summary()};return b}));
+  C.los.forEach((lo,i)=>{const c=h('div',{class:'card'},h('span',{class:'pill'},tx('L.O.')+(i+1)));host.append(c);
+    const conf=h('div',{class:'conf'},h('span',{class:'muted',style:'font-size:.85rem;align-self:center'},tx('Confidence:')),...[1,2,3].map(v=>{const b=h('button',{},String(v));b.onclick=()=>{conf.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));res['c'+i]=v;store.set(LESSON+':exit',res);summary()};return b}));
     const qa=h('div');c.append(qa,conf);
     Question({single:true,first:lo.exitA,onDone:ok=>{res['a'+i]=ok;store.set(LESSON+':exit',res);if(!ok){const qb=h('div');c.insertBefore(qb,conf);Question({single:true,first:lo.exitB,onDone:ok2=>{res['b'+i]=ok2;store.set(LESSON+':exit',res);summary()}},qb)}summary()}},qa)});
-  function summary(){const parts=[];C.los.forEach((lo,i)=>{if(res['a'+i]===undefined)return;parts.push(`<b>L.O.${i+1}</b>: ${res['a'+i]?'secure':res['b'+i]?'secure on second try':res['b'+i]===false?'not yet secure, repeat this objective':'try the second question'}${res['c'+i]?' · confidence '+res['c'+i]+'/3':''}`)});
+  function summary(){const parts=[];C.los.forEach((lo,i)=>{if(res['a'+i]===undefined)return;parts.push(`<b>${tx('L.O.')}${i+1}</b>: ${res['a'+i]?tx('secure'):res['b'+i]?tx('secure on second try'):res['b'+i]===false?tx('not yet secure, repeat this objective'):tx('try the second question')}${res['c'+i]?tx(' · confidence ')+res['c'+i]+'/3':''}`)});
     if(parts.length){sum.style.display='block';sum.innerHTML=parts.join('<br>')}if(C.los.every((_,i)=>res['a'+i]!==undefined))markDone('exit')}
   s.append(navLinks());
 }
 function navLinks(){const n=h('div',{class:'navnext'});
   n.append(C.prev?h('a',{href:C.prev.href},'← '+C.prev.title):h('span'));
-  n.append(C.next?h('a',{href:C.next.href},C.next.title+' →'):h('a',{href:C.home||'../index.html'},'Course home'));return n}
+  n.append(C.next?h('a',{href:C.next.href},C.next.title+' →'):h('a',{href:C.home||'../index.html'},tx('Course home')));return n}
 JW.navLinks=()=>navLinks();
 
 /* ---------- review: one deck across every lesson opened in this browser ---------- */
@@ -375,37 +462,37 @@ function grade(g){const s=srs[cur.id]||{iv:0,ease:2.5,reps:0,isNew:true};const n
   s.reps++;s.isNew=false;srs[cur.id]=s;store.set('srs',srs);nextCard()}
 function nextCard(){cur=queue.shift()||null;revealed=false;drawCard();drawStats()}
 function drawStats(){const now=Date.now();const due=CARDS.filter(c=>srs[c.id]&&srs[c.id].due<=now).length;const mature=CARDS.filter(c=>srs[c.id]&&srs[c.id].iv>=21).length;const seen=CARDS.filter(c=>srs[c.id]).length;
-  $('#srsStats').innerHTML=`<div class="stat"><b>${queue.length+(cur?1:0)}</b> to review now</div><div class="stat"><b>${seen}</b> of ${CARDS.length} cards started</div><div class="stat"><b>${mature}</b> mature (21+ days)</div><div class="stat"><b>${due}</b> due</div>`}
+  $('#srsStats').innerHTML=C.lang==='ar'?`<div class="stat">لِلْمُراجَعَةِ الْآنَ: <b>${queue.length+(cur?1:0)}</b></div><div class="stat">بَدَأْتَ: <b>${seen}</b> / ${CARDS.length}</div><div class="stat">ناضِجَةٌ: <b>${mature}</b></div><div class="stat">مُسْتَحَقَّةٌ: <b>${due}</b></div>`:`<div class="stat"><b>${queue.length+(cur?1:0)}</b> to review now</div><div class="stat"><b>${seen}</b> of ${CARDS.length} cards started</div><div class="stat"><b>${mature}</b> mature (21+ days)</div><div class="stat"><b>${due}</b> due</div>`}
 function drawCard(){const box=$('#srsBox');box.innerHTML='';
-  if(!cur){box.append(h('div',{html:'<b>All done for now.</b><div class="muted">Come back tomorrow; cards return when they are due.</div>'}));return}
+  if(!cur){box.append(h('div',{html:C.lang==='ar'?'<b>انْتَهَيْتَ الْآنَ.</b><div class="muted">عُدْ غَدًا.</div>':'<b>All done for now.</b><div class="muted">Come back tomorrow; cards return when they are due.</div>'}));return}
   const r=cur.dir==='r';
-  box.append(h('div',{class:'muted',style:'font-size:.85rem'},r?'What does this mean?':'Say or write it in Arabic, then reveal'));
+  box.append(h('div',{class:'muted',style:'font-size:.85rem'},r?tx('What does this mean?'):tx('Say or write it in Arabic, then reveal')));
   box.append(h('div',{html:r?ar(cur.d.front,'xl'):'<div style="font-size:1.6rem;font-weight:600">'+cur.d.back+'</div>'}));
-  if(!revealed){box.append(h('div',{},h('button',{class:'btn2',onclick:()=>{revealed=true;drawCard()}},'Show answer')));return}
+  if(!revealed){box.append(h('div',{},h('button',{class:'btn2',onclick:()=>{revealed=true;drawCard()}},tx('Show answer'))));return}
   box.append(h('div',{html:r?'<div style="font-size:1.3rem;font-weight:600">'+cur.d.back+'</div>':ar(cur.d.front,'xl')}),h('div',{class:'muted ar sm',style:'direction:ltr'},cur.d.extra||''));
-  const gr=h('div',{class:'gr'});[['Again',0],['Hard',1],['Good',2],['Easy',3]].forEach(([l,g])=>gr.append(h('button',{class:g===2?'btn2':'btn3',onclick:()=>grade(g)},l)));box.append(gr)}
+  const gr=h('div',{class:'gr'});[[tx('Again'),0],[tx('Hard'),1],[tx('Good'),2],[tx('Easy'),3]].forEach(([l,g])=>gr.append(h('button',{class:g===2?'btn2':'btn3',onclick:()=>grade(g)},l)));box.append(gr)}
 function renderSrs(){buildQueue();nextCard()}
 function download(name,text,type){const a=h('a',{href:URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'})),download:name});document.body.append(a);a.click();a.remove()}
-function buildReview(){const s=panel('review','Review');
-  const sc=h('div',{class:'row',style:'margin-bottom:8px'},h('b',{},'Deck:'));
-  const bA=h('button',{class:'btn2'},'All lessons opened so far'),bL=h('button',{class:'btn3'},'This lesson only');
+function buildReview(){const s=panel('review',tx('Review'));
+  const sc=h('div',{class:'row',style:'margin-bottom:8px'},h('b',{},tx('Deck:')));
+  const bA=h('button',{class:'btn2'},tx('All lessons opened so far')),bL=h('button',{class:'btn3'},tx('This lesson only'));
   bA.onclick=()=>{scope='all';bA.className='btn2';bL.className='btn3';renderSrs()};bL.onclick=()=>{scope='lesson';bL.className='btn2';bA.className='btn3';renderSrs()};sc.append(bA,bL);
-  s.append(h('h2',{},'Review'),h('p',{class:'lead'},'Your spaced-review deck, your error log, and the Anki export. Everything is saved in this browser. The deck holds the words from every lesson you have opened.'),sc,
+  s.append(h('h2',{},tx('Review')),h('p',{class:'lead'},tx('Your spaced-review deck, your error log, and the Anki export. Everything is saved in this browser. The deck holds the words from every lesson you have opened.')),sc,
     h('div',{class:'stats',id:'srsStats'}),h('div',{class:'srs',id:'srsBox'}),
-    h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn3',id:'ankiBtn'},'Download this lesson for Anki (.txt)'),h('span',{class:'muted',style:'font-size:.85rem'},'In Anki: File → Import, choose this file.')),
-    h('h3',{},'Error log'),h('p',{class:'muted',style:'margin-top:-6px'},'Every wrong answer is logged with its type. A type that keeps coming up gets a targeted drill.'),
+    h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn3',id:'ankiBtn'},tx('Download this lesson for Anki (.txt)')),h('span',{class:'muted',style:'font-size:.85rem'},'In Anki: File → Import, choose this file.')),
+    h('h3',{},tx('Error log')),h('p',{class:'muted',style:'margin-top:-6px'},tx('Every wrong answer is logged with its type. A type that keeps coming up gets a targeted drill.')),
     h('div',{id:'errSummary'}),h('div',{style:'overflow-x:auto'},h('table',{class:'log',id:'errTable'})),
-    h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn3',id:'errCsv'},'Download error log (.csv)'),h('button',{class:'btn3',id:'errClear'},'Clear error log')));
+    h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn3',id:'errCsv'},tx('Download error log (.csv)')),h('button',{class:'btn3',id:'errClear'},tx('Clear error log'))));
   $('#ankiBtn').onclick=()=>{const lines=['#separator:tab','#html:true','#tags column:3'];
     C.deck.forEach(d=>lines.push(`<span style="font-size:2em">${d.front}</span>\t${d.back}<br><small>${d.extra||''}</small>\tJW_Arabic ${LESSON}`));
     download(`JW-Arabic-${LESSON}-anki.txt`,lines.join('\n'),'text/plain')};
   $('#errCsv').onclick=()=>{const log=store.get('errlog',[]);const esc=s=>'"'+String(s??'').replace(/"/g,'""')+'"';download('JW-Arabic-error-log.csv','﻿'+['date,lesson,question,given,expected,type',...log.map(e=>[e.d,e.l,e.q,e.g,e.e,CATS[e.c]||e.c].map(esc).join(','))].join('\n'),'text/csv')};
-  let armed=false;$('#errClear').onclick=e=>{if(!armed){armed=true;e.target.textContent='Press again to clear';setTimeout(()=>{armed=false;e.target.textContent='Clear error log'},3000);return}store.set('errlog',[]);armed=false;e.target.textContent='Clear error log';renderErr()};
+  let armed=false;$('#errClear').onclick=e=>{if(!armed){armed=true;e.target.textContent=tx('Press again to clear');setTimeout(()=>{armed=false;e.target.textContent=tx('Clear error log')},3000);return}store.set('errlog',[]);armed=false;e.target.textContent=tx('Clear error log');renderErr()};
 }
 function renderErr(){const log=store.get('errlog',[]);const t=$('#errTable');if(!t)return;t.innerHTML='';
   const counts={};log.forEach(e=>counts[e.c]=(counts[e.c]||0)+1);
-  $('#errSummary').innerHTML=log.length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span class="stat" style="display:inline-block;margin:0 6px 6px 0"><b>${n}</b> ${CATS[c]||c}${n>=3?' · <span style="color:var(--bad)">drill due</span>':''}</span>`).join(''):'<p class="muted">No errors logged yet.</p>';
-  if(!log.length)return;t.append(h('tr',{},h('th',{},'When'),h('th',{},'Lesson'),h('th',{},'Question'),h('th',{},'You wrote'),h('th',{},'Answer'),h('th',{},'Type')));
+  $('#errSummary').innerHTML=log.length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span class="stat" style="display:inline-block;margin:0 6px 6px 0"><b>${n}</b> ${CATS[c]||c}${n>=3?' · <span style="color:var(--bad)">'+tx('drill due')+'</span>':''}</span>`).join(''):'<p class="muted">'+tx('No errors logged yet.')+'</p>';
+  if(!log.length)return;t.append(h('tr',{},h('th',{},tx('When')),h('th',{},tx('Lesson')),h('th',{},tx('Question')),h('th',{},tx('You wrote')),h('th',{},tx('Answer')),h('th',{},tx('Type'))));
   log.slice().reverse().slice(0,50).forEach(e=>t.append(h('tr',{},h('td',{},e.d),h('td',{},e.l||''),h('td',{},e.q.slice(0,90)),h('td',{class:'ar sm'},e.g||'—'),h('td',{class:'ar sm'},e.e||'—'),h('td',{},CATS[e.c]||e.c))))}
 
 /* ---------- on-screen Arabic keyboard ---------- */
@@ -418,8 +505,8 @@ function makeKB(){const kb=$('#kb');let target=null;
     else{target.value=target.value.slice(0,s)+v+target.value.slice(e);target.setSelectionRange(s+v.length,s+v.length)}target.focus()}
   rows.forEach(r=>{const d=h('div',{class:'r'});r.forEach(k=>d.append(key(k==='ٰ'?'◌ٰ':k,k,k==='ٰ'?'dia':'')));kb.append(d)});
   const dr=h('div',{class:'r'});dia.forEach(([c,n])=>{const b=key('◌'+c,c);b.classList.add('dia');b.title=n;dr.append(b)});kb.append(dr);
-  const last=h('div',{class:'r'});last.append(key('space',' ','wide'),key('⌫','BS','wide'));kb.append(last);
-  kb.append(h('button',{class:'hide',onmousedown:e=>e.preventDefault(),onclick:()=>kb.classList.remove('on')},'Hide keyboard'));
+  const last=h('div',{class:'r'});last.append(key(tx('space'),' ','wide'),key('⌫','BS','wide'));kb.append(last);
+  kb.append(h('button',{class:'hide',onmousedown:e=>e.preventDefault(),onclick:()=>kb.classList.remove('on')},tx('Hide keyboard')));
   return{attach(inp){target=inp;if(settings.kb)kb.classList.add('on')},hide(){kb.classList.remove('on')}}}
 JW.attachKB=inp=>KB.attach(inp);
 
@@ -431,7 +518,7 @@ function wireSettings(){
   $('#optStrict').onchange=e=>{settings.strict=e.target.checked;store.set('settings',settings)};
   $('#optKb').onchange=e=>{settings.kb=e.target.checked;store.set('settings',settings);if(!settings.kb)KB.hide()};
   $('#optBig').onchange=e=>{settings.big=e.target.checked;document.body.classList.toggle('big',settings.big);store.set('settings',settings)};
-  let armed=false;$('#resetBtn').onclick=e=>{if(!armed){armed=true;e.target.textContent='Press again to reset';setTimeout(()=>{armed=false;e.target.textContent="Reset this lesson's progress"},3000);return}
+  let armed=false;$('#resetBtn').onclick=e=>{if(!armed){armed=true;e.target.textContent=tx('Press again to reset');setTimeout(()=>{armed=false;e.target.textContent=tx("Reset this lesson's progress")},3000);return}
     ['done','prac','exit','test'].forEach(k=>store.set(LESSON+':'+k,k==='done'?[]:{}));location.reload()};
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
   document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
@@ -441,7 +528,7 @@ function wireSettings(){
 JW.build=function(config){
   C=config;LESSON=C.id;Object.assign(CATS,C.cats||{});
   C.deck=[...(C.deck||[]),...wordCards()];store.set('deck:'+LESSON,C.deck);
-  skeleton();KB=makeKB();tabsEl=$('#tabs');panels=null;
+  skeleton();if(C.lang==='ar')document.body.classList.add('armed');KB=makeKB();tabsEl=$('#tabs');panels=null;
   doneTabs=new Set(store.get(LESSON+':done',[]));
   buildDoNow();buildObjectives();
   if(C.keywords)buildKeywords();
@@ -450,6 +537,7 @@ JW.build=function(config){
   (C.los||[]).forEach((lo,i)=>{if(!lo.noPanel)buildLO(lo,i)});
   (C.custom||[]).forEach(cp=>{const s=panel(cp.id,cp.tab,cp.lo);cp.init(s,()=>markDone(cp.id));if(cp.onShow)s._onShow=cp.onShow});
   if(C.practice)buildPractice();
+  if(C.writing)buildWriting();
   if(C.los&&C.los.length&&!C.noExit)buildExit();
   buildReview();renderErr();
   panels=[...document.querySelectorAll('section.panel')];tabsEl=$('#tabs');

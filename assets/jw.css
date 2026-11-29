@@ -179,3 +179,22 @@ textarea.arin{font-family:'Noto Naskh Arabic',serif;font-size:var(--ar-size);dir
 
 .irab{display:block;font-family:'Noto Naskh Arabic',serif;font-size:calc(var(--ar-size)*.72);line-height:1.9;direction:rtl;text-align:right;background:var(--grey);border-right:3px solid var(--petrol);border-radius:8px;padding:2px 12px;margin:6px 0 0}
 .irab b{color:var(--petrol-dk)}
+
+/* ---------- Arabic-medium lessons (Phase 2 on: config lang:'ar') ---------- */
+body.armed main,body.armed .tabs{direction:rtl}
+body.armed main{font-family:'IBM Plex Sans','Noto Naskh Arabic',serif;font-size:1.08rem;line-height:1.95}
+body.armed header.top h1{font-family:'IBM Plex Sans','Noto Naskh Arabic',serif}
+body.armed .tabs button{font-family:'Noto Naskh Arabic','IBM Plex Sans',serif}
+body.armed .opt,body.armed .chip,body.armed .btn2,body.armed .btn3{font-family:'IBM Plex Sans','Noto Naskh Arabic',serif}
+body.armed .prompt b,body.armed .prompt .en{direction:ltr;unicode-bidi:isolate}
+body.armed table th{text-align:right}
+
+/* ---------- writing: task, criteria, mark code ---------- */
+.rubric{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.rubric th,.rubric td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.rubric th{background:var(--petrol-lt,#E3F0F1)}
+.rubric td.b{white-space:nowrap;font-weight:600}
+textarea.arin{width:100%;min-height:200px;font-family:'Noto Naskh Arabic',serif;font-size:var(--ar-size);direction:rtl;padding:8px 12px;border:2px solid var(--line);border-radius:10px;line-height:2;box-sizing:border-box}
+.wc{font-size:.85rem;color:var(--muted);margin:4px 0 10px}
+.codein{font-family:ui-monospace,Menlo,monospace;font-size:1rem;padding:6px 10px;border:2px solid var(--line);border-radius:8px;min-width:260px;flex:1;direction:ltr}
+.wlog td,.wlog th{padding:4px 8px;border-bottom:1px solid var(--line);font-size:.9rem;text-align:start}
