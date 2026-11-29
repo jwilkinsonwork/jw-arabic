@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 7 Lesson 49 · Form II: past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const II=FM.of(2);
+const K=['ana','nahnu','anta','anti','huwa','hiya','hum','hunna','antum'];
+// objects that make sense with each Form II verb
+const OBJ={درس:[['الطُّلّابَ','the students'],['الدَّرْسَ','the lesson']],علم:[['الطُّلّابَ','the students'],['الْأَوْلادَ','the children']],نظف:[['الْغُرْفَةَ','the room'],['الْمَكْتَبَ','the office']],
+  رتب:[['الْكُتُبَ','the books'],['الْغُرْفَةَ','the room']],جهز:[['الطَّعامَ','the food'],['الْغُرْفَةَ','the room']],سجل:[['الدَّرْسَ','the lesson'],['الِاجْتِماعَ','the meeting']],
+  قدم:[['الْمَشْرُوعَ','the project'],['الدَّرْسَ','the lesson']],نظم:[['الِاجْتِماعَ','the meeting'],['الْمُؤْتَمَرَ','the conference']],شجع:[['الطُّلّابَ','the students'],['الْأَوْلادَ','the children']],
+  كلم:[['الْمُدِيرَ','the manager'],['الْمُعَلِّمَ','the teacher']],ذكر:[['الْمُدِيرَ','the manager'],['الطُّلّابَ','the students']]};
+const T=II.filter(v=>OBJ[v.r]);
+// Form I → Form II: the meaning changes
+const PAIRS=[['عَلِمَ','to know','عَلَّمَ','to teach (make someone know)'],['دَرَسَ','to study','دَرَّسَ','to teach (a subject)'],['فَهِمَ','to understand','فَهَّمَ','to make someone understand'],
+  ['كَسَرَ','to break','كَسَّرَ','to smash (break many times)'],['ذَكَرَ','to mention','ذَكَّرَ','to remind'],['قَدِمَ','to arrive','قَدَّمَ','to present'],['نَظُفَ','to be clean','نَظَّفَ','to clean'],['حَسُنَ','to be good','حَسَّنَ','to improve']];
+const en=(v,k,o)=>`${cap(V.P[k].en)} ${v.en[1]}${o?' '+o[1]:''}.`;
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const ir=(v,k)=>JW.irab(FM.past(v,k),'madi',{k});
+const G={
+  conj(){const v=pick(II),k=pick(K);const f=FM.past(v,k);return{type:'type',prompt:`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(V.P[k].ar,'sm')} فِي الْماضِي.`,answers:ans(f,k),hint:'نِهاياتُ الْماضِي هِيَ نِهاياتُ فَعَلَ نَفْسُها.',explain:`${ar(f,'sm')}.`+ir(v,k),cat:'past2'}},
+  tr(){const v=pick(T),k=pick(K),o=pick(OBJ[v.r]);const f=fix(FM.past(v,k)+' '+o[0]);return{type:'type',prompt:`تَرْجِمْ: <b>${en(v,k,o)}</b>`,answers:ans(f,k),hint:`${ar(v.p,'sm')}: ${v.en[0]}.`,explain:`${ar(f,'sm')}.`+ir(v,k)+JW.irab(o[0],'maf',{amil:FM.past(v,k)}),cat:'past2'}},
+  make(){const p=pick(PAIRS);return{type:'type',prompt:`اُكْتُبْ ${ar(p[0],'sm')} عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}.`,answers:[p[2]],hint:'شَدِّدِ الْحَرْفَ الثّانِيَ، وَافْتَحْهُ.',explain:`${ar(p[0],'sm')} (${p[1]}) ← ${ar(p[2],'sm')} (${p[3]}).`,cat:'wazn2'}},
+  mean(){const p=pick(PAIRS);return{type:'mc',arOpts:false,prompt:`${ar(p[0],'sm')}: ${p[1]}. ما مَعْنَى ${ar(p[2],'sm')}؟`,answer:p[3],options:[p[3],...shuffle(PAIRS.filter(x=>x!==p).map(x=>x[3])).slice(0,2),p[1]],explain:`${ar(p[2],'sm')}: ${p[3]}.`,cat:'wazn2'}},
+  spot(){const v=pick(II),k=pick(['huwa','hiya','hum','ana']);const right=FM.past(v,k);const [a,b,c]=[...v.r];const wrong=fix(a+'َ'+b+'َ'+c+V.PAST_END[k]);
+    return{type:'mc',prompt:`أَيُّ فِعْلٍ عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}؟`,answer:right,options:[right,wrong,FM.pres(v,k)],explain:`${ar(right,'sm')}: الْحَرْفُ الثّانِي مُشَدَّدٌ.`,cat:'wazn2'}}
+};
+
+JW.build({
+  lang:'ar',id:'U7L49',unit:7,n:49,title:'الْوَزْنُ الثّانِي: فَعَّلَ فِي الْماضِي',short:'Form II: past',
+  prev:{href:'l48.html',title:'الدَّرْسُ ٤٨ · الْجَذْرُ وَالْوَزْنُ'},next:{href:'l50.html',title:'الدَّرْسُ ٥٠ · فَعَّلَ: الْمُضارِعُ'},
+  cats:{past2:'ماضِي فَعَّلَ',wazn2:'وَزْنُ فَعَّلَ وَمَعْناهُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٤٨ وَ٤٥ وَ٣٥ وَ٢٤.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٤٨',q:{type:'mc',prompt:`ما وَزْنُ ${ar('اِجْتَمَعَ','sm')}؟`,answer:'اِفْتَعَلَ',options:['اِفْتَعَلَ','اِسْتَفْعَلَ','تَفاعَلَ','فاعَلَ'],explain:'الْجَذْرُ ج م ع، وَالزّائِدُ ا وَت.',cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٤٥',q:{type:'type',prompt:'تَرْجِمْ: <b>I saw the two engineers.</b>',answers:['رَأَيْتُ الْمُهَنْدِسَيْنِ'],explain:ar('رَأَيْتُ الْمُهَنْدِسَيْنِ','sm')+JW.irab('الْمُهَنْدِسَيْنِ','maf',{num:'d',amil:'رَأَيْتُ'}),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٣٥',q:{type:'type',prompt:'تَرْجِمْ: <b>The library is bigger than the office.</b>',answers:['الْمَكْتَبَةُ أَكْبَرُ مِنَ الْمَكْتَبِ'],explain:ar('الْمَكْتَبَةُ أَكْبَرُ مِنَ الْمَكْتَبِ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٢٤',q:{type:'type',prompt:'تَرْجِمْ: <b>I saw your (m.) father.</b>',answers:['رَأَيْتُ أَباكَ'],explain:ar('رَأَيْتُ أَباكَ','sm')+JW.irab('أَباكَ','maf',{num:'five',mudaf:true,amil:'رَأَيْتُ'}),cat:'other'}}],
+  why:`${ar('فَعَّلَ','sm')} أَكْثَرُ الْأَوْزانِ الْمَزِيدَةِ اسْتِعْمالًا. تُضِيفُ الشَّدَّةُ عَلَى الْحَرْفِ الثّانِي مَعْنًى جَدِيدًا: ${ar('عَلِمَ','sm')} "عَرَفَ"، وَ${ar('عَلَّمَ','sm')} "جَعَلَ غَيْرَهُ يَعْرِفُ". وَالْماضِي سَهْلٌ: نِهاياتُهُ هِيَ نِهاياتُ ${ar('فَعَلَ','sm')} الَّتِي تَعْرِفُها.`,
+  prereq:[`<b>١. الْماضِي مَعَ كُلِّ الضَّمائِرِ</b> (الدَّرْسُ ١١): ${ar('كَتَبْتُ، كَتَبْتُمْ، كَتَبْنَ','sm')}.`,`<b>٢. الْجَذْرُ وَالْوَزْنُ</b> (الدَّرْسُ ٤٨).`],
+  keywords:[
+   {ar:'فَعَّلَ',en:'Form II',def:'وَزْنٌ مَزِيدٌ بِتَضْعِيفِ الْعَيْنِ، أَيْ بِتَشْدِيدِ الْحَرْفِ الثّانِي.',ex:'دَرَّسَ'},
+   {ar:'التَّضْعِيفُ',en:'Doubling',def:'تَكْرارُ الْحَرْفِ، وَيُكْتَبُ بِالشَّدَّةِ.',ex:'عَلَّمَ'},
+   {ar:'التَّعْدِيَةُ',en:'Making transitive',def:'جَعْلُ الْفِعْلِ يَأْخُذُ مَفْعُولًا بِهِ، أَوْ مَفْعُولًا ثانِيًا.',ex:'نَظُفَ ← نَظَّفَ الْغُرْفَةَ'},
+   {ar:'التَّكْثِيرُ',en:'Intensifying',def:'فِعْلُ الشَّيْءِ كَثِيرًا أَوْ بِقُوَّةٍ.',ex:'كَسَرَ ← كَسَّرَ'},
+   {ar:'عَيْنُ الْفِعْلِ',en:'Second root letter',def:'الْحَرْفُ الثّانِي مِنَ الْجَذْرِ، مَكانَ الْعَيْنِ فِي فَعَلَ.',ex:'ر فِي دَرَّسَ'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ عَلَى وَزْنِ فَعَّلَ.',
+  vocab:II.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[49],
+  explore:{lead:'اِخْتَرْ فِعْلًا وَضَمِيرًا: الْماضِي مِنْ فَعَلَ وَمِنْ فَعَّلَ جَنْبًا إِلَى جَنْبٍ.',init(host,done){
+    const pairs=PAIRS.filter(p=>II.some(v=>v.p===p[2]));let i=0,k='huwa';const r1=h('div',{class:'nouns'}),r2=h('div',{class:'pgrid',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    pairs.forEach((p,j)=>{const b=h('button',{html:ar(p[2],'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    K.forEach(x=>{const b=h('button',{html:ar(V.P[x].ar,'sm')+'<span class="e">'+V.P[x].en+'</span>'});b._x=x;b.onclick=()=>{k=x;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===k));const p=pairs[i];const v=II.find(x=>x.p===p[2]);
+      const I1=V.VERBS.find(x=>x.p===p[0]);out.innerHTML=`<div>${ar(p[0],'sm')} (${p[1]})${I1?' → '+ar(V.past(I1,k),'sm'):''}</div><div style="margin-top:6px">${ar(p[2],'sm')} (${p[3]}) → ${ar(FM.past(v,k),'sm')}</div>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ وَزْنَ فَعَّلَ وَمَعْناهُ.',title:'الشَّدَّةُ تُغَيِّرُ الْمَعْنَى',
+    exitText:`اُكْتُبْ ${ar('ذَكَرَ','sm')} عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}، وَما مَعْناهُ؟`,
+    exitA:{type:'mc',arOpts:false,prompt:`${ar('ذَكَرَ','sm')}: to mention. ما مَعْنَى ${ar('ذَكَّرَ','sm')}؟`,answer:'to remind',options:['to remind','to remember','to mention many times','to be mentioned'],explain:`${ar('ذَكَّرَ','sm')}: جَعَلَ غَيْرَهُ يَذْكُرُ، أَيْ to remind. وَ"to remember" ${ar('تَذَكَّرَ','sm')} (الدَّرْسُ ٥٨).`,cat:'wazn2'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْ ${ar('نَظُفَ','sm')} عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}.`,answers:['نَظَّفَ'],explain:`${ar('نَظَّفَ','sm')}: to clean (جَعَلَهُ نَظِيفًا).`,cat:'wazn2'},
+    lead:`نُشَدِّدُ الْحَرْفَ الثّانِيَ مِنَ الْجَذْرِ وَنَفْتَحُهُ: ${ar('عَلِمَ','sm')} ← ${ar('عَلَّمَ','sm')}. أَكْثَرُ مَعانِي ${ar('فَعَّلَ','sm')} اثْنانِ:`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'فَعَلَ'),h('th',{},''),h('th',{},'فَعَّلَ'),h('th',{},'')));PAIRS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p[0]),h('td',{},p[1]),h('td',{class:'ar sm'},p[2]),h('td',{},p[3]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>التَّعْدِيَةُ:</b> الْفِعْلُ اللّازِمُ يَصِيرُ مُتَعَدِّيًا: ${ar('نَظُفَ الْبَيْتُ','sm')} ← ${ar('نَظَّفْتُ الْبَيْتَ','sm')}. وَالْمُتَعَدِّي يَأْخُذُ مَفْعُولًا ثانِيًا: ${ar('عَلِمَ الطّالِبُ الْقاعِدَةَ','sm')} ← ${ar('عَلَّمْتُ الطّالِبَ الْقاعِدَةَ','sm')}.`,
+           `<b>التَّكْثِيرُ:</b> ${ar('كَسَرَ الْبابَ','sm')}: مَرَّةً؛ ${ar('كَسَّرَ الْأَبْوابَ','sm')}: كَثِيرًا أَوْ بِقُوَّةٍ.`,
+           `<b>لَيْسَ لِكُلِّ فِعْلٍ عَلَى وَزْنِ فَعَّلَ فِعْلٌ مُجَرَّدٌ مَعْرُوفٌ.</b> ${ar('فَكَّرَ','sm')} "to think" لا يَأْتِي مِنْ فِعْلٍ مُجَرَّدٍ مُسْتَعْمَلٍ. اِحْفَظِ الْمَعْنَى مِنَ الْمُعْجَمِ.`],
+    steps:['اُكْتُبِ الْجَذْرَ.','شَدِّدِ الْحَرْفَ الثّانِيَ.','اِفْتَحِ الْحُرُوفَ الثَّلاثَةَ: فَعَّلَ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ ${ar('فَهِمَ','sm')} عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}.`,steps:[`${ar('ف ه م','sm')}`,`${ar('فَهَّمَ','sm')}: to make someone understand`]},yt:{...G.make(),gen:G.make}},
+           {ex:{prompt:`${ar('حَسُنَ','sm')}: to be good. ما مَعْنَى ${ar('حَسَّنَ','sm')}؟`,steps:['التَّعْدِيَةُ: جَعَلَهُ حَسَنًا.','الْإِجابَةُ: to improve']},yt:{...G.mean(),gen:G.mean}}],
+    mis:[{intro:`أَرادَ طالِبٌ أَنْ يَقُولَ "I taught the students" فَكَتَبَ:`,tokens:['دَرَسْتُ','الطُّلّابَ'],bad:0,right:'دَرَّسْتُ',why:`${ar('دَرَسْتُ','sm')}: I studied. "I taught" ${ar('دَرَّسْتُ','sm')} بِالشَّدَّةِ.`}],
+    cloze:{parts:['فِي ',ar('عَلَّمَ','sm'),' الشَّدَّةُ عَلَى ',{a:'عَيْنِ الْفِعْلِ'},'، وَالْمَعْنَى ',{a:'التَّعْدِيَةُ'},'. فِي ',ar('كَسَّرَ','sm'),' الْمَعْنَى ',{a:'التَّكْثِيرُ'},'.'],chips:['عَيْنِ الْفِعْلِ','التَّعْدِيَةُ','التَّكْثِيرُ','فاءِ الْفِعْلِ','الْمُشارَكَةُ']},
+    mc:[{type:'mc',prompt:'أَيُّ فِعْلٍ مَعْناهُ <b>to teach</b>؟',answer:'عَلَّمَ',options:['عَلَّمَ','عَلِمَ','تَعَلَّمَ','اِسْتَعْلَمَ'],explain:'عَلَّمَ: جَعَلَ غَيْرَهُ يَعْلَمُ.',cat:'wazn2'},
+        {type:'mc',prompt:`ما جَذْرُ ${ar('رَتَّبَ','sm')}؟`,answer:'ر ت ب',options:['ر ت ب','ر ت ت ب','ت ر ب','ر ب ت'],explain:'الْحَرْفُ الْمُشَدَّدُ يُكْتَبُ فِي الْجَذْرِ مَرَّةً واحِدَةً.',cat:'wazn2'}]},
+   {objective:'أُصَرِّفُ فَعَّلَ فِي الْماضِي مَعَ كُلِّ الضَّمائِرِ.',title:'ماضِي فَعَّلَ',
+    exitText:'تَرْجِمْ: <b>We organised the meeting.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ مَعَ التَّشْكِيلِ: <b>We organised the meeting.</b>',answers:['نَظَّمْنا الِاجْتِماعَ','نَحْنُ نَظَّمْنا الِاجْتِماعَ'],explain:ar('نَظَّمْنا الِاجْتِماعَ','sm')+JW.irab('نَظَّمْنا','madi',{k:'nahnu'})+JW.irab('الِاجْتِماعَ','maf',{amil:'نَظَّمْنا'}),cat:'past2'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>She cleaned the room.</b>',answers:['نَظَّفَتِ الْغُرْفَةَ','هِيَ نَظَّفَتِ الْغُرْفَةَ'],explain:ar('نَظَّفَتِ الْغُرْفَةَ','sm')+`: ${ar('نَظَّفَتْ','sm')}، وَالسُّكُونُ يَصِيرُ كَسْرَةً قَبْلَ ${ar('الـ','sm')}.`,cat:'past2'},
+    lead:`الْماضِي مِنْ ${ar('فَعَّلَ','sm')} لَهُ نِهاياتُ ${ar('فَعَلَ','sm')} نَفْسُها: ${ar('كَتَبْتُ','sm')} ← ${ar('دَرَّسْتُ','sm')}، ${ar('كَتَبُوا','sm')} ← ${ar('دَرَّسُوا','sm')}. الشَّدَّةُ تَبْقَى فِي كُلِّ الصِّيَغِ.`,
+    table:host=>{const v=II[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'فَعَلَ'),h('th',{},'فَعَّلَ')));V.PERS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},V.past(V.VERBS[5],p.k)),h('td',{class:'ar sm'},FM.past(v,p.k)))));host.append(t)},
+    notes:[`<b>الْإِعْرابُ لا يَتَغَيَّرُ:</b> ${ar('دَرَّسْتُ','sm')}: فِعْلٌ ماضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ، كَما فِي ${ar('كَتَبْتُ','sm')}.`,
+           `<b>بِالْمُعْجَمِ:</b> فِي مُعْجَمِ هانْز فِير تَجِدُ ${ar('فَعَّلَ','sm')} تَحْتَ الْجَذْرِ، بِالرَّقْمِ II.`],
+    steps:['اُكْتُبْ فَعَّلَ مِنَ الْجَذْرِ.','أَضِفْ نِهايَةَ الضَّمِيرِ: ـْتُ، ـْنا، ـْتَ، ـَتْ، ـُوا …','قَبْلَ الـ يَصِيرُ السُّكُونُ كَسْرَةً، وَتُضَمُّ مِيمُ الْجَمْعِ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('رَتَّبَ','sm')} مَعَ ${ar('هُمْ','sm')}.`,steps:[`${ar('رَتَّبَ','sm')} + ${ar('ـُوا','sm')}`,`الْإِجابَةُ: ${ar('رَتَّبُوا','sm')}`]},yt:{...G.conj(),gen:G.conj}},
+           {ex:{prompt:'تَرْجِمْ: <b>You (m. pl.) encouraged the students.</b>',steps:[`${ar('شَجَّعْتُمْ','sm')}`,`${ar('شَجَّعْتُمُ الطُّلّابَ','sm')}: مِيمُ الْجَمْعِ تُضَمُّ قَبْلَ الـ.`]},yt:{...G.tr(),gen:G.tr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "They (m.) prepared the food":',tokens:['جَهَّزُونَ','الطَّعامَ'],bad:0,right:'جَهَّزُوا',why:'الْماضِي مَعَ هُمْ: ـُوا، وَلَيْسَ ـُونَ.'}],
+    cloze:{parts:[ar('قَدَّمْتُ','sm'),': فِعْلٌ ',{a:'ماضٍ'},' مَبْنِيٌّ عَلَى ',{a:'السُّكُونِ'},' لِاتِّصالِهِ بِتاءِ الْفاعِلِ.'],chips:['ماضٍ','السُّكُونِ','الْفَتْحِ','مُضارِعٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ صَحِيحَةٌ لِـ <b>I spoke to the manager</b>؟',answer:'كَلَّمْتُ الْمُدِيرَ',options:['كَلَّمْتُ الْمُدِيرَ','كَلَمْتُ الْمُدِيرَ','كَلَّمَتُ الْمُدِيرَ','أُكَلِّمُ الْمُدِيرَ'],explain:'كَلَّمَ + ـْتُ.',cat:'past2'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>they (f.) recorded</b>؟',answer:'سَجَّلْنَ',options:['سَجَّلْنَ','سَجَّلْنا','سَجَّلُوا','سَجَّلَتْ'],explain:'هُنَّ: ـْنَ.',cat:'past2'}]}],
+  practice:{
+    green:[['أ١',G.spot],['أ٢',G.mean],['أ٣',G.conj]],
+    yellow:[['ب١',G.conj],['ب٢',G.make],['ب٣',G.tr]],
+    red:[['ج١',G.tr],['ج٢',G.tr],['ج٣',G.make]],
+    ext:{easy:[G.spot,G.mean],medium:[G.conj,G.make],hard:[G.tr]},
+    extDesc:'سَهْلٌ: اِعْرِفِ الْوَزْنَ وَالْمَعْنَى. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمِ الْجُمَلَ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمٍ مَشْغُولٍ فِي الْماضِي: ماذا نَظَّمْتَ؟ ماذا رَتَّبْتَ أَوْ نَظَّفْتَ؟ مَنْ كَلَّمْتَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ عَلَى وَزْنِ فَعَّلَ فِي الْماضِي','ضَمِيرانِ مُخْتَلِفانِ عَلَى الْأَقَلِّ (أَنا، نَحْنُ، هُوَ …)','مَفْعُولٌ بِهِ مَنْصُوبٌ بَعْدَ كُلِّ فِعْلٍ مُتَعَدٍّ','التَّشْكِيلُ كامِلًا']},
+  deck:[...II.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'فَعَّلَ · '+v.root})),{id:'g:فعّل',front:'فَعَّلَ',back:'Form II: makes transitive, or intensifies',extra:'عَلِمَ ← عَلَّمَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

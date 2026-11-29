@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 7 Lesson 48 · Root and pattern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;
+// lesson language: the instruction words used from now on
+const INS=[['تَرْجِمْ','translate'],['اُكْتُبْ','write'],['اِخْتَرْ','choose'],['أَكْمِلْ','complete'],['صَرِّفْ','conjugate'],['حَوِّلْ','change (into)'],['صَحِّحْ','correct'],['اِقْرَأْ','read'],
+  ['السُّؤالُ','the question'],['الْإِجابَةُ','the answer'],['الْجُمْلَةُ','the sentence'],['الْمِثالُ','the example'],['صَحِيحٌ','right'],['خَطَأٌ','wrong; a mistake'],['الْهَدَفُ','the objective'],['الطَّرِيقَةُ','the method']];
+// Form I verbs that share a root with a derived verb in forms.js
+const I={};V.VERBS.forEach(v=>{I[v.r.join('')]=v});
+const ROOTS=[...new Set(FM.VERBS.map(v=>v.r))].filter(r=>FM.VERBS.filter(v=>v.r===r).length+(I[r]?1:0)>=2);
+const fam=r=>[...(I[r]?[{f:1,p:I[r].p,en:I[r].en[0]}]:[]),...FM.VERBS.filter(v=>v.r===r).map(v=>({f:v.f,p:v.p,en:v.en[0]}))];
+const PAT={1:'فَعَلَ',...Object.fromEntries(Object.entries(FM.SPEC).map(([k,s])=>[k,s.pat]))};
+const NUMAR={1:'الْمُجَرَّدُ',2:'الثّانِي',3:'الثّالِثُ',4:'الرّابِعُ',5:'الْخامِسُ',6:'السّادِسُ',7:'السّابِعُ',8:'الثّامِنُ',10:'الْعاشِرُ'};
+const DER=FM.VERBS;
+const G={
+  ins(){const x=pick(INS);return{type:'mc',arOpts:false,prompt:`ما مَعْنَى ${ar(x[0],'sm')}؟`,answer:x[1],options:[x[1],...shuffle(INS.filter(y=>y!==x).map(y=>y[1])).slice(0,3)],explain:`${ar(x[0],'sm')}: ${x[1]}.`,cat:'ins'}},
+  ins2(){const x=pick(INS);return{type:'mc',prompt:`أَيُّ كَلِمَةٍ مَعْناها <b>${x[1]}</b>؟`,answer:x[0],options:[x[0],...shuffle(INS.filter(y=>y!==x).map(y=>y[0])).slice(0,3)],explain:`${ar(x[0],'sm')}: ${x[1]}.`,cat:'ins'}},
+  root(){const v=pick(DER);const r=[...v.r];return{type:'type',prompt:`ما جَذْرُ ${ar(v.p,'sm')}؟ اُكْتُبِ الْحُرُوفَ الثَّلاثَةَ.`,answers:[r.join(' '),r.join('')],hint:'اِحْذِفْ حُرُوفَ الزِّيادَةِ.',explain:`${ar(v.p,'sm')} ← ${ar(r.join(' '),'sm')}.`,cat:'root'}},
+  wazn(){const v=pick(DER);const right=FM.SPEC[v.f].pat;return{type:'mc',prompt:`ما وَزْنُ ${ar(v.p,'sm')}؟`,answer:right,options:[right,...shuffle(Object.values(PAT).filter(p=>p!==right)).slice(0,3)],explain:`${ar(v.p,'sm')} عَلَى وَزْنِ ${ar(right,'sm')}: الْوَزْنُ ${ar(NUMAR[v.f],'sm')}.`,cat:'wazn'}},
+  mm(){const pool=[...V.VERBS.map(v=>({p:v.p,f:1})),...DER.map(v=>({p:v.p,f:v.f}))];const x=pick(pool);const a=x.f===1?'مُجَرَّدٌ':'مَزِيدٌ';
+    return{type:'mc',prompt:`${ar(x.p,'sm')}: فِعْلٌ مُجَرَّدٌ أَمْ مَزِيدٌ؟`,answer:a,options:['مُجَرَّدٌ','مَزِيدٌ'],explain:x.f===1?'كُلُّ حُرُوفِهِ أَصْلِيَّةٌ.':`فِيهِ حَرْفٌ زائِدٌ أَوْ أَكْثَرُ: وَزْنُهُ ${ar(PAT[x.f],'sm')}.`,cat:'wazn'}}
+};
+
+JW.build({
+  lang:'ar',id:'U7L48',unit:7,n:48,title:'الْجَذْرُ وَالْوَزْنُ: الْمُجَرَّدُ وَالْمَزِيدُ',short:'Root and pattern',
+  prev:{href:'../u6/l47.html',title:'الدَّرْسُ ٤٧'},next:{href:'l49.html',title:'الدَّرْسُ ٤٩ · الْوَزْنُ الثّانِي: فَعَّلَ'},
+  cats:{ins:'لُغَةُ الدَّرْسِ',root:'الْجَذْرُ',wazn:'الْوَزْنُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٤٦ وَ٤٤ وَ٣٤ وَ٢٣.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٤٦',q:{type:'type',prompt:'تَرْجِمْ: <b>I want to study Arabic.</b>',answers:['أُرِيدُ أَنْ أَدْرُسَ اللُّغَةَ الْعَرَبِيَّةَ','أُرِيدُ أَنْ أَدْرُسَ الْعَرَبِيَّةَ'],explain:ar('أُرِيدُ أَنْ أَدْرُسَ اللُّغَةَ الْعَرَبِيَّةَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٤٤',q:{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar('الْمُدِيرُ','sm')}: ${ar('رَأَيْتُ ____','sm')}`,answers:['الْمُدِيرَ'],explain:ar('رَأَيْتُ الْمُدِيرَ','sm')+JW.irab('الْمُدِيرَ','maf',{amil:'رَأَيْتُ'}),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٣٤',q:{type:'type',prompt:'تَرْجِمْ: <b>an Egyptian teacher (f.)</b>',answers:['مُعَلِّمَةٌ مِصْرِيَّةٌ'],explain:ar('مُعَلِّمَةٌ مِصْرِيَّةٌ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٢٣',q:{type:'type',prompt:'تَرْجِمْ: <b>the manager\'s office</b>',answers:['مَكْتَبُ الْمُدِيرِ'],explain:ar('مَكْتَبُ الْمُدِيرِ','sm'),cat:'other'}}],
+  why:`مِنْ هٰذا الدَّرْسِ تَكُونُ الْإِرْشاداتُ وَالشَّرْحُ بِالْعَرَبِيَّةِ. الْكَلِماتُ الْإِنْجِلِيزِيَّةُ تَبْقَى فِي أَسْئِلَةِ التَّرْجَمَةِ فَقَطْ. اِبْدَأْ بِكَلِماتِ الدَّرْسِ فِي الْهَدَفِ الْأَوَّلِ، ثُمَّ تَعَلَّمْ كَيْفَ تَقْرَأُ الْجَذْرَ وَالْوَزْنَ فِي كُلِّ فِعْلٍ.`,
+  prereq:[`<b>١. الْماضِي وَالْمُضارِعُ</b> (الدَّرْسانِ ١١ وَ١٤).`,`<b>٢. فِعْلُ الْأَمْرِ</b> (الدَّرْسُ ٤٢): ${ar('اُكْتُبْ','sm')}.`],
+  keywords:[
+   {ar:'الْجَذْرُ',en:'Root',def:'الْحُرُوفُ الْأَصْلِيَّةُ فِي الْكَلِمَةِ، وَأَكْثَرُها ثَلاثَةٌ.',ex:'د ر س'},
+   {ar:'الْوَزْنُ',en:'Pattern',def:'شَكْلُ الْكَلِمَةِ عَلَى حُرُوفِ «ف ع ل».',ex:'فَعَّلَ'},
+   {ar:'الْفِعْلُ الْمُجَرَّدُ',en:'Bare verb (Form I)',def:'فِعْلٌ كُلُّ حُرُوفِهِ أَصْلِيَّةٌ.',ex:'دَرَسَ'},
+   {ar:'الْفِعْلُ الْمَزِيدُ',en:'Augmented verb',def:'فِعْلٌ فِيهِ حَرْفٌ زائِدٌ أَوْ أَكْثَرُ عَلَى الْجَذْرِ.',ex:'دَرَّسَ'},
+   {ar:'حُرُوفُ الزِّيادَةِ',en:'Added letters',def:'الْحُرُوفُ الَّتِي تُزادُ عَلَى الْجَذْرِ، وَيَجْمَعُها قَوْلُهُمْ: «سَأَلْتُمُونِيها».',ex:'اِسْتَـ'},
+   {ar:'الْمِيزانُ الصَّرْفِيُّ',en:'Morphological scale',def:'نَضَعُ «ف ع ل» مَكانَ حُرُوفِ الْجَذْرِ لِنَعْرِفَ الْوَزْنَ.',ex:'تَعَلَّمَ = تَفَعَّلَ'}],
+  vocabLead:'لُغَةُ الدَّرْسِ: كَلِماتٌ سَتَراها فِي كُلِّ دَرْسٍ مِنَ الْآنَ.',
+  vocab:INS.map(x=>({ar:x[0],pl:null,en:x[1],root:'—'})),
+  wordlist:LEX[48],
+  explore:{lead:'اِخْتَرْ جَذْرًا، وَانْظُرْ إِلَى الْأَفْعالِ الَّتِي تُبْنَى مِنْهُ.',init(host,done){
+    let r=ROOTS[0];const row=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(row,out);
+    ROOTS.forEach(x=>{const b=h('button',{html:ar([...x].join(' '),'sm')});b._x=x;b.onclick=()=>{r=x;draw()};row.append(b)});
+    function draw(){row.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===r));out.innerHTML='';const t=h('table',{class:'pron'});
+      t.append(h('tr',{},h('th',{},'الْفِعْلُ'),h('th',{},'الْوَزْنُ'),h('th',{},'رَقْمُهُ'),h('th',{},'الْمَعْنَى')));
+      fam(r).forEach(x=>t.append(h('tr',{},h('td',{class:'ar sm'},x.p),h('td',{class:'ar sm'},PAT[x.f]),h('td',{},x.f===1?'I':FM.ROMAN[x.f]),h('td',{},x.en))));out.append(t);done()}
+    draw()}},
+  los:[
+   {objective:'أَفْهَمُ لُغَةَ الدَّرْسِ.',title:'لُغَةُ الدَّرْسِ',
+    exitText:`ما مَعْنَى ${ar('صَرِّفْ','sm')}؟`,
+    exitA:{type:'mc',arOpts:false,prompt:`ما مَعْنَى ${ar('صَرِّفْ','sm')}؟`,answer:'conjugate',options:['conjugate','correct','choose','complete'],explain:`${ar('صَرِّفْ','sm')}: conjugate. ${ar('صَرِّفِ الْفِعْلَ','sm')}: اُكْتُبْهُ مَعَ كُلِّ الضَّمائِرِ.`,cat:'ins'},
+    exitB:{type:'mc',arOpts:false,prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما مَعْنَى ${ar('أَكْمِلْ','sm')}؟`,answer:'complete',options:['complete','correct','change (into)','write'],explain:`${ar('أَكْمِلْ','sm')}: complete.`,cat:'ins'},
+    lead:`هٰذِهِ الْكَلِماتُ فِي كُلِّ سُؤالٍ مِنَ الْآنَ. أَكْثَرُها فِعْلُ أَمْرٍ، وَأَنْتَ تَعْرِفُ الْأَمْرَ مِنَ الدَّرْسِ ٤٢.`,
+    table:host=>{const t=h('table',{class:'pron'});INS.forEach(x=>t.append(h('tr',{},h('td',{class:'ar sm'},x[0]),h('td',{},x[1]))));host.append(t)},
+    notes:[`<b>${ar('صَرِّفْ','sm')} وَ${ar('صَحِّحْ','sm')} وَ${ar('حَوِّلْ','sm')}</b> أَمْرٌ مِنْ أَفْعالٍ عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}، وَهُوَ مَوْضُوعُ الدَّرْسِ الْقادِمِ.`,
+           `<b>${ar('أَكْمِلْ','sm')}</b> أَمْرٌ مِنْ ${ar('أَكْمَلَ','sm')} عَلَى وَزْنِ ${ar('أَفْعَلَ','sm')}: الْهَمْزَةُ فِي أَوَّلِهِ تُكْتَبُ وَتُقْرَأُ دائِمًا.`],
+    steps:['اِقْرَأْ كُلَّ السُّؤالِ.','اِبْحَثْ عَنْ فِعْلِ الْأَمْرِ فِي أَوَّلِهِ: هُوَ ما يَجِبُ أَنْ تَفْعَلَهُ.','أَجِبْ.'],
+    pairs:[{ex:{prompt:`ما مَعْنَى ${ar('حَوِّلْ إِلَى الْمُضارِعِ','sm')}؟`,steps:[`${ar('حَوِّلْ','sm')}: change (into).`,'الْإِجابَةُ: change into the present.']},yt:{...G.ins(),gen:G.ins}},
+           {ex:{prompt:'أَيُّ كَلِمَةٍ مَعْناها <b>choose</b>؟',steps:[`الْإِجابَةُ: ${ar('اِخْتَرْ','sm')}`]},yt:{...G.ins2(),gen:G.ins2}}],
+    mis:[{intro:`فِي السُّؤالِ «${ar('اُكْتُبِ الْجُمْلَةَ فِي الْماضِي','sm')}» فَهِمَ طالِبٌ كَلِمَةً فَهْمًا خاطِئًا. اِضْغَطْ عَلَيْها.`,tokens:['اُكْتُبْ: translate','الْجُمْلَةَ: the sentence','الْماضِي: the past'],bad:0,right:'اُكْتُبْ: write',why:`${ar('اُكْتُبْ','sm')} مَعْناها write؛ وَ«translate» ${ar('تَرْجِمْ','sm')}.`}],
+    cloze:{parts:['الْكَلِمَةُ ',ar('صَرِّفْ','sm'),' فِعْلُ ',{a:'أَمْرٍ'},'، وَ',ar('السُّؤالُ','sm'),' اِسْمٌ ',{a:'مَرْفُوعٌ'},' هُنا.'],chips:['أَمْرٍ','مَرْفُوعٌ','ماضٍ','مَجْرُورٌ']},
+    mc:[{type:'mc',arOpts:false,prompt:`ما مَعْنَى ${ar('صَحِّحِ الْخَطَأَ','sm')}؟`,answer:'correct the mistake',options:['correct the mistake','choose the answer','translate the sentence','complete the example'],explain:`${ar('صَحِّحْ','sm')}: correct؛ ${ar('الْخَطَأَ','sm')}: the mistake.`,cat:'ins'},
+        {type:'mc',prompt:'أَيُّ كَلِمَةٍ مَعْناها <b>the answer</b>؟',answer:'الْإِجابَةُ',options:['الْإِجابَةُ','السُّؤالُ','الْمِثالُ','الطَّرِيقَةُ'],explain:'الْإِجابَةُ: the answer.',cat:'ins'}]},
+   {objective:'أَعْرِفُ جَذْرَ الْفِعْلِ وَوَزْنَهُ، وَأُمَيِّزُ الْمُجَرَّدَ مِنَ الْمَزِيدِ.',title:'الْجَذْرُ وَالْوَزْنُ',
+    exitText:`ما جَذْرُ ${ar('اِسْتَخْدَمَ','sm')}، وَما وَزْنُهُ؟`,
+    exitA:{type:'mc',prompt:`ما جَذْرُ ${ar('اِسْتَخْدَمَ','sm')} وَما وَزْنُهُ؟`,answer:'خ د م · اِسْتَفْعَلَ',options:['خ د م · اِسْتَفْعَلَ','س ت خ · فَعَلَ','خ د م · اِفْتَعَلَ','س خ د · اِسْتَفْعَلَ'],explain:`${ar('اِسْتَخْدَمَ','sm')}: الْجَذْرُ ${ar('خ د م','sm')}، وَالْحُرُوفُ الزّائِدَةُ ${ar('ا س ت','sm')}، فَالْوَزْنُ ${ar('اِسْتَفْعَلَ','sm')} (الْعاشِرُ).`,cat:'wazn'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما وَزْنُ ${ar('تَكَلَّمَ','sm')}؟`,answer:'تَفَعَّلَ',options:['تَفَعَّلَ','فَعَّلَ','تَفاعَلَ','فاعَلَ'],explain:`${ar('تَكَلَّمَ','sm')}: ${ar('ت','sm')} زائِدَةٌ، وَالْعَيْنُ مُشَدَّدَةٌ: ${ar('تَفَعَّلَ','sm')}.`,cat:'wazn'},
+    lead:`أَكْثَرُ الْكَلِماتِ الْعَرَبِيَّةِ جَذْرٌ وَوَزْنٌ. نَكْتُبُ الْوَزْنَ بِحُرُوفِ ${ar('ف ع ل','sm')}: الْفاءُ مَكانَ الْحَرْفِ الْأَوَّلِ، وَالْعَيْنُ مَكانَ الثّانِي، وَاللّامُ مَكانَ الثّالِثِ. ما زادَ عَلَى الْجَذْرِ نَكْتُبُهُ كَما هُوَ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الرَّقْمُ'),h('th',{},'الْوَزْنُ'),h('th',{},'الْمُضارِعُ'),h('th',{},'مِثالٌ'),h('th',{},'الْمَعْنَى الْغالِبُ')));
+      t.append(h('tr',{},h('td',{},'I'),h('td',{class:'ar sm'},'فَعَلَ'),h('td',{class:'ar sm'},'يَفْعُلُ / يَفْعِلُ / يَفْعَلُ'),h('td',{class:'ar sm'},'دَرَسَ'),h('td',{},'—')));
+      Object.keys(FM.SPEC).forEach(f=>{const v=FM.of(+f)[0];t.append(h('tr',{},h('td',{},FM.ROMAN[f]),h('td',{class:'ar sm'},FM.SPEC[f].pat),h('td',{class:'ar sm'},FM.SPEC[f].pres),h('td',{class:'ar sm'},v.p),h('td',{class:'ar sm'},FM.MEANING[f].ar)))});
+      host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْأَرْقامُ</b> (II، III …) تَسْتَعْمِلُها الْكُتُبُ الْغَرْبِيَّةُ وَمُعْجَمُ هانْز فِير. النُّحاةُ الْعَرَبُ يَقُولُونَ «وَزْنُ ${ar('فَعَّلَ','sm')}» وَلا يَسْتَعْمِلُونَ الْأَرْقامَ. سَنَسْتَعْمِلُ الطَّرِيقَتَيْنِ.`,
+           `<b>الْمَعْنَى يَتْبَعُ الْوَزْنَ.</b> ${ar('عَلِمَ','sm')}: عَرَفَ؛ ${ar('عَلَّمَ','sm')}: جَعَلَ غَيْرَهُ يَعْلَمُ؛ ${ar('تَعَلَّمَ','sm')}: عَلَّمَ نَفْسَهُ؛ ${ar('اِسْتَعْلَمَ','sm')}: طَلَبَ أَنْ يَعْلَمَ.`,
+           `<b>الْوَزْنُ التّاسِعُ</b> ${ar('اِفْعَلَّ','sm')} قَلِيلٌ، وَهُوَ لِلْأَلْوانِ: ${ar('اِحْمَرَّ','sm')}. سَتَراهُ فِي الْوَحْدَةِ الثّامِنَةِ.`],
+    steps:['اِحْذِفِ الْحُرُوفَ الزّائِدَةَ، مِثْلَ: أَ، ا، ت، س، ن، م.','الْحَرْفُ الْمُشَدَّدُ يُكْتَبُ فِي الْجَذْرِ مَرَّةً واحِدَةً.','الْباقِي هُوَ الْجَذْرُ.','ضَعْ ف ع ل مَكانَ الْجَذْرِ: هٰذا هُوَ الْوَزْنُ.'],
+    pairs:[{ex:{prompt:`ما جَذْرُ ${ar('اِجْتَمَعَ','sm')}؟`,steps:[`الزّائِدُ: ${ar('ا','sm')} فِي أَوَّلِهِ، وَ${ar('ت','sm')} بَعْدَ الْحَرْفِ الْأَوَّلِ.`,`الْجَذْرُ: ${ar('ج م ع','sm')}`,`الْوَزْنُ: ${ar('اِفْتَعَلَ','sm')}`]},yt:{...G.root(),gen:G.root}},
+           {ex:{prompt:`ما وَزْنُ ${ar('قابَلَ','sm')}؟`,steps:[`${ar('ق ا ب ل','sm')}: الْأَلِفُ زائِدَةٌ بَعْدَ الْحَرْفِ الْأَوَّلِ.`,`الْوَزْنُ: ${ar('فاعَلَ','sm')}`]},yt:{...G.wazn(),gen:G.wazn}}],
+    mis:[{intro:`قالَ طالِبٌ: جَذْرُ ${ar('اِسْتَقْبَلَ','sm')} هُوَ:`,tokens:['س','ق','ب'],bad:0,right:'ق ب ل',why:`${ar('اِسْتَـ','sm')} زائِدَةٌ كُلُّها، فَالْجَذْرُ ${ar('ق ب ل','sm')}.`}],
+    cloze:{parts:[ar('دَرَسَ','sm'),' فِعْلٌ ',{a:'مُجَرَّدٌ'},'، وَ',ar('دَرَّسَ','sm'),' فِعْلٌ ',{a:'مَزِيدٌ'},' عَلَى ',{a:'وَزْنِ'},' ',ar('فَعَّلَ','sm'),'.'],chips:['مُجَرَّدٌ','مَزِيدٌ','وَزْنِ','جَذْرِ']},
+    mc:[{type:'mc',prompt:`أَيُّ فِعْلٍ مُجَرَّدٌ؟`,answer:'فَتَحَ',options:['فَتَحَ','اِنْفَتَحَ','أَرْسَلَ','ساعَدَ'],explain:'فَتَحَ: ثَلاثَةُ حُرُوفٍ أَصْلِيَّةٍ فَقَطْ.',cat:'wazn'},
+        {type:'mc',prompt:`ما وَزْنُ ${ar('أَرْسَلَ','sm')}؟`,answer:'أَفْعَلَ',options:['أَفْعَلَ','فاعَلَ','فَعَّلَ','اِفْتَعَلَ'],explain:'أَرْسَلَ: الْهَمْزَةُ زائِدَةٌ.',cat:'wazn'}]}],
+  practice:{
+    green:[['أ١',G.ins],['أ٢',G.mm],['أ٣',G.ins2]],
+    yellow:[['ب١',G.root],['ب٢',G.wazn],['ب٣',G.mm]],
+    red:[['ج١',G.root],['ج٢',G.wazn],['ج٣',G.root]],
+    ext:{easy:[G.ins,G.ins2,G.mm],medium:[G.wazn],hard:[G.root]},
+    extDesc:'سَهْلٌ: لُغَةُ الدَّرْسِ. مُتَوَسِّطٌ: الْوَزْنُ. صَعْبٌ: الْجَذْرُ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً): لِماذا تَدْرُسُ الْعَرَبِيَّةَ؟ ماذا تَعَلَّمْتَ فِي الْمَرْحَلَةِ الْأُولَى؟ ماذا تُرِيدُ أَنْ تَتَعَلَّمَ الْآنَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['فِعْلانِ فِي الْماضِي عَلَى الْأَقَلِّ','فِعْلٌ فِي الْمُسْتَقْبَلِ (سَـ / سَوْفَ)','«أُرِيدُ أَنْ» + الْمُضارِعِ الْمَنْصُوبِ','نَفْيٌ بِـ «لَمْ» أَوْ «لا»','التَّشْكِيلُ كامِلًا']},
+  deck:[...INS.map(x=>({id:'w:'+x[0],front:x[0],back:x[1],extra:'لُغَةُ الدَّرْسِ'})),{id:'g:وزن',front:'الْجَذْرُ · الْوَزْنُ',back:'root · pattern',extra:'تَعَلَّمَ: ع ل م · تَفَعَّلَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
