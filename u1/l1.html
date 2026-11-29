@@ -581,7 +581,7 @@ KW.forEach(k=>{const f=h('div',{class:'flip',tabindex:0,role:'button'},h('div',{
 // match
 (function(){const area=$('#matchArea'),fb=$('#matchFb');let pairs,selL,n;
   function build(){area.innerHTML='';fb.className='fb ok';pairs={};selL=null;n=0;
-    const L=KW.map((k,i)=>h('button',{'data-i':i,html:ar(k.ar,'sm')}));
+    const L=KW.map((k,i)=>h('button',{'data-i':i,style:'text-align:right',html:ar(k.ar,'sm')}));
     const R=shuffle(KW.map((k,i)=>h('button',{'data-i':i,html:'<b>'+k.en+'</b>: '+k.def})));
     for(let i=0;i<KW.length;i++){area.append(L[i],R[i])}
     L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.classList.remove('sel'));selL=b;b.classList.add('sel')});
