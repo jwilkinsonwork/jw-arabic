@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 4 Lesson 30 · Telling the time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/numbers.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const nfc=s=>s.normalize('NFC');
+// nouns for ordinals: [definite nominative, gender, english]
+const ON=[['الدَّرْسُ','m','lesson'],['الْبابُ','m','door'],['الْيَوْمُ','m','day'],['الشَّهْرُ','m','month'],['الْبَيْتُ','m','house'],['الْمَرَّةُ','f','time (occasion)'],['الصَّفْحَةُ','f','page'],['السَّنَةُ','f','year'],['الْغُرْفَةُ','f','room'],['السَّيّارَةُ','f','car']];
+const ord=(n,g)=>NUM.ORD[n][g==='m'?0:1];
+const jarr=w=>/عَشَرَ|عَشْرَةَ/.test(w)?w:nfc(w.replace(/ُ$/,'ِ').replace(/(الثّانِي)$/,'$1'));
+// time phrase: hour h (1–12), minutes m (0, 15, 30, 45). c: 'raf' (it is …) or 'jarr' (at …)
+function clock(hh,m,c='raf'){let H=hh,tail='';if(m===45){H=hh%12+1;tail=' إِلّا رُبْعًا'}else if(m===30)tail=c==='raf'?' وَالنِّصْفُ':' وَالنِّصْفِ';else if(m===15)tail=c==='raf'?' وَالرُّبْعُ':' وَالرُّبْعِ';
+  const o=NUM.hour(H);return nfc((c==='raf'?'السّاعَةُ ':'فِي السّاعَةِ ')+(c==='raf'?o:jarr(o))+tail)}
+const dig=(hh,m)=>`${hh}:${String(m).padStart(2,'0')}`;
+const G={
+  ordMC(){const n=ri(1,10);return{type:'mc',prompt:`Which ordinal means <b>${NUM.ORD_EN[n]}</b> (masculine)?`,answer:NUM.ORD[n][0],options:[NUM.ORD[n][0],...shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3).map(x=>NUM.ORD[x][0])],explain:`${ar(NUM.ORD[n][0],'sm')} / ${ar(NUM.ORD[n][1],'sm')}: ${NUM.ORD_EN[n]}.`,cat:'ord'}},
+  ordN(){const n=ri(1,10);const [w,g,en]=pick(ON);const s=`${w} ${ord(n,g)}`;return{type:'type',prompt:`Translate: <b>the ${NUM.ORD_EN[n]} ${en}</b>`,answers:[s],hint:`The ordinal follows the noun, like an adjective, and agrees with it (${g==='m'?'masculine':'feminine'}).`,explain:`${ar(s,'sm')}.`+JW.irab(ord(n,g),'naat',{cas:'raf'}),cat:'ord'}},
+  clock(){const hh=ri(1,12),m=pick([0,15,30,45]);const s=clock(hh,m);return{type:'type',prompt:`Write the time in words: <b>${dig(hh,m)}</b>`,answers:[s],hint:m===45?`Next hour ${ar('إِلّا رُبْعًا','sm')}.`:`${ar('السّاعَةُ','sm')} + the feminine ordinal${m?'':''}.`,explain:`${ar(s,'sm')}.`,cat:'time'}},
+  clockMC(){const hh=ri(1,12),m=pick([0,15,30,45]);const s=clock(hh,m);const w1=clock(hh,m===15?45:m===45?15:m===30?0:30),w2=nfc(s.replace(NUM.hour(m===45?hh%12+1:hh),ord(m===45?hh%12+1:hh,'m').replace(/^ال/,'ال')));
+    return{type:'mc',prompt:`Which is <b>${dig(hh,m)}</b>?`,answer:s,options:[...new Set([s,w1,w2])],explain:`${ar(s,'sm')}: ${ar('السّاعَةُ','sm')} is feminine, so the ordinal is feminine.`,cat:'time'}},
+  at(){const hh=ri(2,12),m=pick([0,15,30]);const s=clock(hh,m,'jarr');return{type:'type',prompt:`Translate: <b>at ${dig(hh,m)}</b>`,answers:[s],hint:`${ar('فِي','sm')} makes the whole phrase ${ar('مَجْرُورٌ','sm')}: ${ar('السّاعَةِ','sm')}, the ordinal, and ${ar('النِّصْفِ','sm')} / ${ar('الرُّبْعِ','sm')}.`,explain:`${ar(s,'sm')}.`+JW.irab('السّاعَةِ','majrur',{amil:'فِي'}),cat:'time'}},
+  sent(){const hh=ri(2,11),m=pick([0,30]);const v=pick([['أَذْهَبُ إِلَى الْعَمَلِ','I go to work'],['يَبْدَأُ الدَّرْسُ','The lesson begins'],['رَجَعْتُ إِلَى الْبَيْتِ','I returned home'],['يَنْتَهِي الِاجْتِماعُ','The meeting ends']]);const t=clock(hh,m,'jarr');
+    const s=`${v[0]} ${t}`;return{type:'type',prompt:`Translate: <b>${v[1]} at ${dig(hh,m)}.</b>`,answers:[s,`${t} ${v[0]}`],explain:`${ar(s,'sm')}.`,cat:'time'}},
+  ask(){return{type:'type',prompt:'Translate: <b>What time is it?</b>',answers:['كَمِ السّاعَةُ؟'],hint:`${ar('كَمْ','sm')} + ${ar('السّاعَةُ','sm')}, with the joining kasra.`,explain:`${ar('كَمِ السّاعَةُ؟','sm')}: ${ar('كَمْ','sm')} takes a kasra before الـ.`,cat:'time'}}
+};
+
+JW.build({
+  id:'U4L30',unit:4,n:30,title:'الْعَدَدُ التَّرْتِيبِيُّ وَالسّاعَةُ: telling the time',short:'Telling the time',
+  prev:{href:'l29.html',title:'Lesson 29 · Numbers 11–100'},next:{href:'l31.html',title:'Lesson 31 · Days and dates'},
+  cats:{ord:'الْعَدَدُ التَّرْتِيبِيُّ (ordinals)',time:'السّاعَةُ (telling the time)'},
+  donowLead:'Five minutes, four questions: from Lesson 29, Lesson 26 (four lessons back), Lesson 16 (fourteen back) and Lesson 6.',
+  donow:[
+   {label:'Q1 · Lesson 29',q:{type:'type',prompt:'Translate: <b>twenty books</b>',answers:['عِشْرُونَ كِتابًا'],explain:ar('عِشْرُونَ كِتابًا','sm'),cat:'num'}},
+   {label:'Q2 · Lesson 26',q:{type:'type',prompt:'Translate: <b>Where is the office?</b>',answers:['أَيْنَ الْمَكْتَبُ؟'],explain:ar('أَيْنَ الْمَكْتَبُ؟','sm'),cat:'q'}},
+   {label:'Q3 · Lesson 16',q:{type:'type',prompt:'Translate: <b>We know him.</b>',answers:['نَعْرِفُهُ','نَحْنُ نَعْرِفُهُ'],explain:ar('نَعْرِفُهُ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 6',q:{type:'type',prompt:'Translate: <b>a big house</b>',answers:['بَيْتٌ كَبِيرٌ'],explain:ar('بَيْتٌ كَبِيرٌ','sm'),cat:'other'}}],
+  why:`"First, second, third" are adjectives in Arabic, on the pattern ${ar('فاعِلٌ','sm')}: ${ar('ثالِثٌ، رابِعٌ، خامِسٌ','sm')}. They agree with their noun, and that is how Arabic tells the time: ${ar('السّاعَةُ الْخامِسَةُ','sm')}, "the fifth hour".`,
+  prereq:[`<b>1. Numbers 1–12</b> (Lessons 28, 29).`,`<b>2. The adjective after its noun</b> (Lesson 6): ${ar('الْبَيْتُ الْكَبِيرُ','sm')}.`,`<b>3. Root and pattern</b> (Lesson 13): ${ar('فاعِلٌ','sm')}.`],
+  keywords:[
+   {ar:'الْعَدَدُ التَّرْتِيبِيُّ',en:'Ordinal number',def:'First, second, third…: on the pattern فاعِلٌ from 2 to 10.',ex:'الثّالِثُ'},
+   {ar:'فاعِلٌ',en:'The pattern fāʿil',def:'The shape of the ordinals 2–10: ثالِثٌ، رابِعٌ.',ex:'خامِسٌ'},
+   {ar:'نَعْتٌ',en:'Adjective (descriptive)',def:'A word describing the noun before it, agreeing with it.',ex:'الدَّرْسُ الثّالِثُ'},
+   {ar:'النِّصْفُ',en:'Half',def:'Half past: وَالنِّصْفُ.',ex:'السّاعَةُ الْخامِسَةُ وَالنِّصْفُ'},
+   {ar:'الرُّبْعُ',en:'Quarter',def:'Quarter past: وَالرُّبْعُ; quarter to: إِلّا رُبْعًا.',ex:'السّاعَةُ الثّامِنَةُ إِلّا رُبْعًا'},
+   {ar:'إِلّا',en:'Except; to (in time)',def:'"Less": إِلّا رُبْعًا = a quarter to.',ex:'إِلّا رُبْعًا'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'نِصْفٌ',pl:'أَنْصافٌ',en:'half',root:'ن ص ف'},{ar:'رُبْعٌ',pl:'أَرْباعٌ',en:'quarter',root:'ر ب ع'},{ar:'ثُلْثٌ',pl:'أَثْلاثٌ',en:'third',root:'ث ل ث'},{ar:'إِلّا',pl:null,en:'except; to (in clock times)',root:'—'},{ar:'صَباحًا',pl:null,en:'in the morning; a.m.',root:'ص ب ح'},{ar:'مَساءً',pl:null,en:'in the evening; p.m.',root:'م س و'}],
+  wordlist:LEX[30],
+  explore:{lead:'Set the clock.',init(host,done){
+    let hh=5,m=30;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    for(let i=1;i<=12;i++){const b=h('button',{},String(i));b._x=i;b.onclick=()=>{hh=i;draw()};r1.append(b)}
+    [0,15,30,45].forEach(x=>{const b=h('button',{},':'+String(x).padStart(2,'0'));b._x=x;b.onclick=()=>{m=x;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===hh));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===m));
+      out.innerHTML=`<div class="muted">${dig(hh,m)}</div><div class="ar xl">${clock(hh,m)}</div><div class="ar">${clock(hh,m,'jarr')}</div><div class="muted">it is … · at …</div>`;done()}
+    draw()}},
+  los:[
+   {objective:'Use the ordinals first to tenth.',title:'First to tenth',
+    exitText:'Translate, with full vowels: <b>the third lesson</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>the third lesson</b>',answers:['الدَّرْسُ الثّالِثُ'],explain:ar('الدَّرْسُ الثّالِثُ','sm')+JW.irab('الثّالِثُ','naat',{cas:'raf'}),cat:'ord'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>the first time</b> (مَرَّةٌ)',answers:['الْمَرَّةُ الْأُولَى'],explain:ar('الْمَرَّةُ الْأُولَى','sm'),cat:'ord'},
+    lead:`Ordinals are adjectives: they follow the noun and agree in gender, case and الـ. From 2 to 10 they are on the pattern ${ar('فاعِلٌ','sm')} made from the root of the number.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Masculine'),h('th',{},'Feminine')));for(let i=1;i<=10;i++)t.append(h('tr',{},h('td',{},NUM.ORD_EN[i]),h('td',{class:'ar sm'},NUM.ORD[i][0]),h('td',{class:'ar sm'},NUM.ORD[i][1])));host.append(t)},
+    notes:[`<b>Two irregular ones.</b> "First" is ${ar('أَوَّلُ','sm')} / ${ar('أُولَى','sm')}, from a different root. "Second" is ${ar('ثانٍ','sm')}: with الـ, ${ar('الثّانِي','sm')}; its last letter is weak, like ${ar('النّادِي','sm')}.`,
+           `<b>From the number's root.</b> ${ar('ثَلاثَةٌ','sm')} → ${ar('ثالِثٌ','sm')}; ${ar('أَرْبَعَةٌ','sm')} → ${ar('رابِعٌ','sm')}; ${ar('سِتَّةٌ','sm')} → ${ar('سادِسٌ','sm')} (an old ${ar('د','sm')} in the root).`],
+    steps:['Put the noun first, with الـ.','Add the ordinal with الـ.','Make it feminine if the noun is: الْمَرَّةُ الثّالِثَةُ.'],
+    pairs:[{ex:{prompt:'Translate: <b>the second page</b>',steps:[`${ar('الصَّفْحَةُ','sm')}: feminine.`,`Answer: ${ar('الصَّفْحَةُ الثّانِيَةُ','sm')}`]},yt:{...G.ordN(),gen:G.ordN}},
+           {ex:{prompt:'Which ordinal means <b>seventh</b>?',steps:[`Root ${ar('س ب ع','sm')} on ${ar('فاعِلٌ','sm')}.`,`Answer: ${ar('السّابِعُ','sm')}`]},yt:{...G.ordMC(),gen:G.ordMC}}],
+    mis:[{en:'the fourth year',tokens:['السَّنَةُ','الرّابِعُ'],bad:1,right:'السَّنَةُ الرّابِعَةُ',why:`${ar('سَنَةٌ','sm')} is feminine.`}],
+    cloze:{parts:[ar('الثّالِثُ','sm'),' is ',{a:'الْعَدَدُ التَّرْتِيبِيُّ'},' on the pattern ',{a:'فاعِلٌ'},'. In ',ar('الدَّرْسُ الثّالِثُ','sm'),' it is a ',{a:'نَعْتٌ'},'.'],chips:['الْعَدَدُ التَّرْتِيبِيُّ','فاعِلٌ','نَعْتٌ','إِلّا']},
+    mc:[{type:'mc',prompt:'Which means <b>the first day</b>?',answer:'الْيَوْمُ الْأَوَّلُ',options:['الْيَوْمُ الْأَوَّلُ','الْيَوْمُ الْأُولَى','الْيَوْمُ الْواحِدُ'],explain:'يَوْمٌ is masculine: الْأَوَّلُ.',cat:'ord'},
+        {type:'mc',prompt:'Which means <b>the tenth room</b>?',answer:'الْغُرْفَةُ الْعاشِرَةُ',options:['الْغُرْفَةُ الْعاشِرَةُ','الْغُرْفَةُ الْعاشِرُ','الْغُرْفَةُ الْعَشَرَةُ'],explain:'Feminine ordinal on فاعِلَةٌ.',cat:'ord'}]},
+   {objective:'Tell the time with ordinals, half and quarter.',title:'What time is it?',
+    exitText:'Write 5:30 and 7:45 in words, separated by a comma.',
+    exitA:{type:'type',prompt:'Write <b>5:30</b> and <b>7:45</b> in words, separated by a comma.',answers:[clock(5,30)+'، '+clock(7,45)],explain:ar(clock(5,30)+'، '+clock(7,45),'sm'),cat:'time'},
+    exitB:{type:'type',prompt:'Second chance. Write <b>9:15</b> and <b>3:00</b> in words, separated by a comma.',answers:[clock(9,15)+'، '+clock(3,0)],explain:ar(clock(9,15)+'، '+clock(3,0),'sm'),cat:'time'},
+    lead:`${ar('السّاعَةُ','sm')} is feminine, so the hour is a feminine ordinal: ${ar('السّاعَةُ الْخامِسَةُ','sm')} "five o'clock". One o'clock uses the cardinal: ${ar('السّاعَةُ الْواحِدَةُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'It is …'),h('th',{},'At …')));
+      [[5,0],[5,15],[5,30],[5,45],[1,0],[11,30],[12,0]].forEach(([a,b])=>t.append(h('tr',{},h('td',{},dig(a,b)),h('td',{class:'ar sm'},clock(a,b)),h('td',{class:'ar sm'},clock(a,b,'jarr')))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Minutes.</b> Past the hour: ${ar('وَخَمْسُ دَقائِقَ','sm')}, ${ar('وَعَشْرُ دَقائِقَ','sm')}, ${ar('وَالثُّلْثُ','sm')} (20 past). To the hour: ${ar('إِلّا خَمْسَ دَقائِقَ','sm')}, ${ar('إِلّا ثُلْثًا','sm')}. ${ar('دَقِيقَةٌ','sm')} is feminine: ${ar('خَمْسُ دَقائِقَ','sm')}.`,
+           `<b>a.m. and p.m.</b> ${ar('صَباحًا','sm')} (morning), ${ar('ظُهْرًا','sm')} (midday), ${ar('مَساءً','sm')} (evening), ${ar('لَيْلًا','sm')} (night): ${ar('السّاعَةُ الثّامِنَةُ مَساءً','sm')}.`,
+           `<b>11 and 12</b> keep their fathas in every case: ${ar('السّاعَةُ الْحادِيَةَ عَشْرَةَ','sm')}, ${ar('فِي السّاعَةِ الثّانِيَةَ عَشْرَةَ','sm')}.`],
+    steps:['السّاعَةُ + the feminine ordinal of the hour (one o\'clock: الْواحِدَةُ).',':15 وَالرُّبْعُ · :30 وَالنِّصْفُ · :45 next hour + إِلّا رُبْعًا.','"At": فِي السّاعَةِ … with kasras.'],
+    pairs:[{ex:{prompt:'Write <b>4:15</b> in words.',steps:[`${ar('السّاعَةُ الرّابِعَةُ','sm')}`,`+ ${ar('وَالرُّبْعُ','sm')}`,`Answer: ${ar(clock(4,15),'sm')}`]},yt:{...G.clock(),gen:G.clock}},
+           {ex:{prompt:'Translate: <b>at 6:30</b>',steps:[`${ar('فِي السّاعَةِ','sm')}`,`${ar('السّادِسَةِ وَالنِّصْفِ','sm')}`,`Answer: ${ar(clock(6,30,'jarr'),'sm')}`]},yt:{...G.at(),gen:G.at}}],
+    mis:[{en:'It is three o\'clock.',tokens:['السّاعَةُ','الثّالِثُ'],bad:1,right:'السّاعَةُ الثّالِثَةُ',why:`${ar('السّاعَةُ','sm')} is feminine.`},
+         {en:'quarter to eight',tokens:['السّاعَةُ','السّابِعَةُ','إِلّا','رُبْعًا'],bad:1,right:'السّاعَةُ الثّامِنَةُ إِلّا رُبْعًا',why:'"Quarter to eight" is "eight less a quarter".'}],
+    cloze:{parts:[ar('السّاعَةُ الْخامِسَةُ','sm'),' ',{a:'وَالنِّصْفُ'},' = 5:30. ',ar('السّاعَةُ الثّامِنَةُ','sm'),' ',{a:'إِلّا'},' رُبْعًا = 7:45. ',ar('السّاعَةُ الرّابِعَةُ','sm'),' ',{a:'وَالرُّبْعُ'},' = 4:15.'],chips:['وَالنِّصْفُ','إِلّا','وَالرُّبْعُ','وَالثُّلْثُ']},
+    mc:[{type:'mc',prompt:'Which means <b>What time is it?</b>',answer:'كَمِ السّاعَةُ؟',options:['كَمِ السّاعَةُ؟','كَمْ ساعَةً؟','مَتَى السّاعَةُ؟'],explain:'كَمِ السّاعَةُ؟',cat:'time'},
+        {type:'mc',prompt:'Which is <b>1:00</b>?',answer:'السّاعَةُ الْواحِدَةُ',options:['السّاعَةُ الْواحِدَةُ','السّاعَةُ الْأُولَى','السّاعَةُ الْأَوَّلُ'],explain:'One o\'clock uses the cardinal.',cat:'time'}]}],
+  practice:{
+    green:[['G1',G.ordMC],['G2',G.ask],['G3',G.clockMC]],
+    yellow:[['Y1',G.ordN],['Y2',G.clock],['Y3',G.clockMC]],
+    red:[['R1',G.at],['R2',G.sent],['R3',G.clock]],
+    ext:{easy:[G.ordMC,G.ask,G.clockMC],medium:[G.ordN,G.clock],hard:[G.at,G.sent]},
+    extDesc:'Easy: recognise ordinals and times. Medium: write them. Hard: "at" a time, in a sentence.'},
+  deck:[{id:'w:نِصْفٌ',front:'نِصْفٌ',back:'half',extra:'وَالنِّصْفُ = half past'},{id:'w:رُبْعٌ',front:'رُبْعٌ',back:'quarter',extra:'إِلّا رُبْعًا = quarter to'},{id:'w:ثُلْثٌ',front:'ثُلْثٌ',back:'third',extra:'وَالثُّلْثُ = twenty past'},{id:'w:صَباحًا',front:'صَباحًا · مَساءً',back:'a.m. · p.m.',extra:''},
+        {id:'f:كَمِ السّاعَةُ',front:'كَمِ السّاعَةُ؟',back:'What time is it?',extra:''},{id:'g:الْعَدَدُ التَّرْتِيبِيُّ',front:'الْأَوَّلُ، الثّانِي، الثّالِثُ',back:'first, second, third (فاعِلٌ)',extra:'f. الْأُولَى، الثّانِيَةُ، الثّالِثَةُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

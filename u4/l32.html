@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 4 Lesson 32 · Review and test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,h,store,Question}=JW;
+const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:explain||ar(answers[0],'sm'),cat:cat||'other'});
+const M=(prompt,answer,options,explain,arOpts)=>({type:'mc',prompt,answer,options,explain,arOpts,cat:'other'});
+const TEST=[
+ {l:26,A:T('Translate: <b>Where is the university?</b>',['أَيْنَ الْجامِعَةُ؟']),B:T('Translate: <b>Where is the company?</b>',['أَيْنَ الشَّرِكَةُ؟'])},
+ {l:26,A:T('Translate: <b>What are you (m.) studying?</b>',['ماذا تَدْرُسُ؟','ماذا أَنْتَ تَدْرُسُ؟']),B:T('Translate: <b>What is that?</b> (a feminine thing)',['ما تِلْكَ؟'])},
+ {l:26,A:M(`In ${ar('ماذا تَكْتُبُ؟','sm')}, ${ar('ماذا','sm')} is …`,'فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ',['فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ','فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ','مَجْرُورٌ']),B:M(`In ${ar('أَيْنَ الْمَكْتَبُ؟','sm')}, ${ar('الْمَكْتَبُ','sm')} is …`,'مُبْتَدَأٌ مُؤَخَّرٌ',['مُبْتَدَأٌ مُؤَخَّرٌ','خَبَرٌ','مَفْعُولٌ بِهِ'])},
+ {l:27,A:T('Translate: <b>from the house to the university</b>',['مِنَ الْبَيْتِ إِلَى الْجامِعَةِ']),B:T('Translate: <b>from the office to the library</b>',['مِنَ الْمَكْتَبِ إِلَى الْمَكْتَبَةِ'])},
+ {l:27,A:T('Translate: <b>after the lesson</b>',['بَعْدَ الدَّرْسِ']),B:T('Translate: <b>before work</b>',['قَبْلَ الْعَمَلِ'])},
+ {l:27,A:T('Translate, separated by a comma: <b>from us; about me</b>',['مِنّا، عَنِّي']),B:T('Translate, separated by a comma: <b>about us; from me</b>',['عَنّا، مِنِّي'])},
+ {l:27,A:M(`In ${ar('ذَهَبْتُ إِلَى الْمَكْتَبِ','sm')}, ${ar('إِلَى','sm')} means …`,'الِانْتِهاءُ',['الِانْتِهاءُ','الِابْتِداءُ','الْمُجاوَزَةُ']),B:M(`In ${ar('خَرَجْتُ مِنَ الْبَيْتِ','sm')}, ${ar('مِنْ','sm')} means …`,'الِابْتِداءُ',['الِابْتِداءُ','الِانْتِهاءُ','الظَّرْفِيَّةُ'])},
+ {l:28,A:T('Write <b>3, 8 and 10</b> in words (counting forms), separated by commas.',['ثَلاثَةٌ، ثَمانِيَةٌ، عَشَرَةٌ']),B:T('Write <b>5, 6 and 9</b> in words, separated by commas.',['خَمْسَةٌ، سِتَّةٌ، تِسْعَةٌ'])},
+ {l:28,A:T('Translate: <b>four books</b>',['أَرْبَعَةُ كُتُبٍ']),B:T('Translate: <b>seven cars</b>',['سَبْعُ سَيّاراتٍ'])},
+ {l:28,A:M('Which means <b>three schools</b>?','ثَلاثُ مَدارِسَ',['ثَلاثُ مَدارِسَ','ثَلاثَةُ مَدارِسَ','ثَلاثُ مَدارِسٍ']),B:M('Which means <b>five days</b>?','خَمْسَةُ أَيّامٍ',['خَمْسَةُ أَيّامٍ','خَمْسُ أَيّامٍ','خَمْسَةُ يَوْمًا'])},
+ {l:28,A:T('Translate: <b>one car</b> (stress "one")',['سَيّارَةٌ واحِدَةٌ']),B:T('Translate: <b>one book</b> (stress "one")',['كِتابٌ واحِدٌ'])},
+ {l:29,A:T('Translate: <b>twenty workers</b>',['عِشْرُونَ عامِلًا']),B:T('Translate: <b>thirty students (m.)</b>',['ثَلاثُونَ طالِبًا'])},
+ {l:29,A:T('Translate: <b>fifteen books</b>',['خَمْسَةَ عَشَرَ كِتابًا']),B:T('Translate: <b>thirteen cars</b>',['ثَلاثَ عَشْرَةَ سَيّارَةً'])},
+ {l:29,A:T('Translate: <b>How many books do you (m.) have?</b>',['كَمْ كِتابًا عِنْدَكَ؟','كَمْ كِتابًا لَكَ؟']),B:T('Translate: <b>How many cars does she have?</b>',['كَمْ سَيّارَةً عِنْدَها؟','كَمْ سَيّارَةً لَها؟'])},
+ {l:30,A:T('Translate: <b>the third lesson</b>',['الدَّرْسُ الثّالِثُ']),B:T('Translate: <b>the second page</b> (صَفْحَةٌ)',['الصَّفْحَةُ الثّانِيَةُ'])},
+ {l:30,A:T('Write <b>5:30</b> in words.',['السّاعَةُ الْخامِسَةُ وَالنِّصْفُ']),B:T('Write <b>9:15</b> in words.',['السّاعَةُ التّاسِعَةُ وَالرُّبْعُ'])},
+ {l:30,A:T('Write <b>7:45</b> in words.',['السّاعَةُ الثّامِنَةُ إِلّا رُبْعًا']),B:T('Write <b>2:45</b> in words.',['السّاعَةُ الثّالِثَةُ إِلّا رُبْعًا'])},
+ {l:31,A:M('Which is <b>Thursday</b>?','الْخَمِيسُ',['الْخَمِيسُ','الْأَرْبِعاءُ','الْجُمُعَةُ','الْأَحَدُ']),B:M('Which is <b>Tuesday</b>?','الثُّلاثاءُ',['الثُّلاثاءُ','الِاثْنَيْنِ','الْأَرْبِعاءُ','السَّبْتُ'])},
+ {l:31,A:M('Which is the Levantine name for <b>April</b>?','نِيسانُ',['نِيسانُ','آذارُ','أَيّارُ','شُباطُ']),B:M('Which is the international name for <b>آب</b>?','أَغُسْطُسُ',['أَغُسْطُسُ','يُولِيُو','سِبْتَمْبِرُ','يُونِيُو'])},
+ {l:31,A:T('Translate: <b>on Tuesday, the fourth of March</b>',['يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ','يَوْمَ الثُّلاثاءِ، الرّابِعِ مِنْ مارِسَ','فِي يَوْمِ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ','يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ آذارَ']),B:T('Translate: <b>on Sunday, the first of June</b>',['يَوْمَ الْأَحَدِ الْأَوَّلِ مِنْ يُونِيُو','يَوْمَ الْأَحَدِ، الْأَوَّلِ مِنْ يُونِيُو','فِي يَوْمِ الْأَحَدِ الْأَوَّلِ مِنْ يُونِيُو','يَوْمَ الْأَحَدِ الْأَوَّلِ مِنْ حَزِيرانَ'])}];
+const MODEL=[
+ {en:'When is the meeting?',ar:'مَتَى الِاجْتِماعُ؟',uses:'Lesson 26'},
+ {en:'The meeting is on Monday, the fifth of May.',ar:'الِاجْتِماعُ يَوْمَ الِاثْنَيْنِ الْخامِسِ مِنْ مايُو',alt:['الِاجْتِماعُ يَوْمَ الِاثْنَيْنِ الْخامِسِ مِنْ أَيّارَ'],uses:'Lesson 31'},
+ {en:'At ten o\'clock.',ar:'فِي السّاعَةِ الْعاشِرَةِ',uses:'Lesson 30'},
+ {en:'Where is the meeting?',ar:'أَيْنَ الِاجْتِماعُ؟',uses:'Lesson 26'},
+ {en:'In the manager\'s office.',ar:'فِي مَكْتَبِ الْمُدِيرِ',uses:'Lesson 23'},
+ {en:'How many engineers are in the meeting?',ar:'كَمْ مُهَنْدِسًا فِي الِاجْتِماعِ؟',uses:'Lesson 29'},
+ {en:'Seven engineers and two managers.',ar:'سَبْعَةُ مُهَنْدِسِينَ وَمُدِيرانِ',uses:'Lessons 22, 28'}];
+const CHECKS=['at least three question words (مَتَى، أَيْنَ، كَمْ …)','a day and a full date','a clock time with فِي السّاعَةِ …','a number from 3–10 with the right gender','a number from 11–99 with a singular مَنْصُوبٌ noun','مِنْ … إِلَى, قَبْلَ or بَعْدَ','full vowels'];
+const REVISE=[[26,'Question words; ما / ماذا; الْمَحَلُّ','أَيْنَ · مَتَى · ماذا تَكْتُبُ؟'],[27,'مِنْ … إِلَى; قَبْلَ / بَعْدَ; مِنِّي; meanings','مِنَ الْبَيْتِ إِلَى الْمَكْتَبِ · مِنِّي'],[28,'Numbers 1–10; opposite gender','ثَلاثَةُ كُتُبٍ · ثَلاثُ سَيّاراتٍ'],
+ [29,'11–100; كَمْ','عِشْرُونَ كِتابًا · كَمْ كِتابًا؟'],[30,'Ordinals; the time','الدَّرْسُ الثّالِثُ · السّاعَةُ الْخامِسَةُ وَالنِّصْفُ'],[31,'Days, months, dates','يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ']];
+JW.build({
+  id:'U4L32',unit:4,n:32,title:'Unit 4 review and test',short:'Review and test',
+  prev:{href:'l31.html',title:'Lesson 31 · Days and dates'},next:{href:'../u5/l33.html',title:'Lesson 33 · Adjectives (2)'},
+  donowLead:'Five minutes, four questions: from Lesson 31, Lesson 28 (four lessons back), Lesson 18 (fourteen back) and Lesson 7.',
+  donow:[
+   {label:'Q1 · Lesson 31',q:T('Translate: <b>on Friday</b>',['يَوْمَ الْجُمُعَةِ','فِي يَوْمِ الْجُمُعَةِ'])},
+   {label:'Q2 · Lesson 28',q:T('Translate: <b>six books</b>',['سِتَّةُ كُتُبٍ'])},
+   {label:'Q3 · Lesson 18',q:M(`Which sign proves ${ar('الْكِتابُ','sm')} is an ${ar('اسْمٌ','sm')}?`,'أَلْ',['أَلْ','قَدْ','سَوْفَ'],'Only nouns take الـ.')},
+   {label:'Q4 · Lesson 7',q:T('Translate: <b>The book is under the table.</b>',['الْكِتابُ تَحْتَ الطّاوِلَةِ'])}],
+  why:'No new grammar. Revise, prepare the meeting role play, then take the unit test. Pass at 80% (16 of 20) to open Unit 5.',
+  wordlist:LEX[32],
+  los:[{noPanel:true,objective:'Arrange a meeting: day, date, time, place and number of people.',exitText:'Unit 4 test: 20 questions, pass at 80%; role play marked by your tutor.'}],
+  noExit:true,
+  custom:[
+   {id:'revise',tab:'Revision',init(s){s.append(h('h2',{},'Unit 4 at a glance'),h('p',{class:'lead'},'One line per lesson. If a line looks unfamiliar, redo that lesson\'s exit ticket before the test.'));
+     const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Lesson'),h('th',{},'Structure'),h('th',{},'Example'),h('th',{},'')));
+     REVISE.forEach(([n,what,ex])=>{const done1=store.get('U4L'+n+':exit',{})['a0']!==undefined;t.append(h('tr',{},h('td',{},String(n)),h('td',{},what),h('td',{class:'ar sm'},ex),h('td',{},h('a',{href:'l'+n+'.html#exit'},done1?'exit ticket done ✓':'exit ticket'))))});
+     s.append(h('div',{style:'overflow-x:auto'},t))},onShow:()=>JW.markDone('revise')},
+   {id:'writing',tab:'Writing',lo:'L.O.1 · Arrange a meeting',init(s,done){
+     s.append(h('h2',{},'Guided writing'),h('p',{class:'lead'},'Translate the model dialogue, then write your own and act it out with your tutor: day, date, time, place and how many people.'));
+     const host=h('div');s.append(host);let n=0;
+     MODEL.forEach((m,i)=>Question({label:`Sentence ${i+1} · ${m.uses}`,first:{type:'type',prompt:`Translate: <b>${m.en}</b>`,answers:[m.ar,...(m.alt||[])],explain:ar(m.ar,'sm'),hint:'Use a comma (،) between two halves and join وَ to the next word.',cat:'other'},onDone:()=>{if(++n===MODEL.length)done()}},host));
+     s.append(h('h3',{},'Your sentences'),h('p',{class:'muted',style:'margin-top:-6px'},'Write both parts of the conversation. Tick each item when you have done it.'));
+     const ta=h('textarea',{class:'arin',id:'myPara',dir:'rtl',lang:'ar',spellcheck:'false','aria-label':'Your sentences in Arabic'});ta.value=store.get('U4L32:para','');ta.addEventListener('input',()=>store.set('U4L32:para',ta.value));ta.addEventListener('focus',()=>JW.attachKB(ta));
+     const ticks=store.get('U4L32:ticks',{});const cl=h('div',{class:'checklist card'});
+     CHECKS.forEach((c,i)=>{const cb=h('input',{type:'checkbox',id:'ck'+i});cb.checked=!!ticks[i];cb.onchange=()=>{ticks[i]=cb.checked;store.set('U4L32:ticks',ticks)};cl.append(h('label',{for:'ck'+i},cb,h('span',{html:c.replace(/\(([^)]*[؀-ۿ][^)]*)\)/,(m,x)=>'('+ar(x,'sm')+')')})))});
+     const msg=h('span',{class:'muted',style:'font-size:.85rem'});const copy=h('button',{class:'btn2'},'Copy my sentences for marking');
+     copy.onclick=()=>{const txt='Unit 4 meeting dialogue:\n'+ta.value.trim();const sel=()=>{ta.focus();ta.select();msg.textContent='Selected: press Ctrl+C (⌘C) to copy, then paste it into our chat.'};
+       try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied. Paste it into our chat and I will mark it.',sel)}catch(e){sel()}};
+     const model=h('div',{class:'card tint',style:'display:none'},h('b',{},'Model sentences'),h('div',{class:'ar',style:'margin-top:6px'},MODEL.map(m=>m.ar).join('. ')+'.'),h('div',{class:'muted',style:'margin-top:6px'},MODEL.map(m=>m.en).join(' ')));
+     const show=h('button',{class:'btn3'},'Show the model');show.onclick=()=>{model.style.display=model.style.display==='none'?'block':'none'};
+     s.append(ta,cl,h('div',{class:'row'},copy,show,msg),model,h('p',{class:'muted',style:'font-size:.85rem;margin-top:12px'},'Your own writing cannot be checked automatically. Paste it into our chat: I will mark every vowel and explain each correction.'))}},
+   {id:'test',tab:'Unit test',lo:'Unit 4 test · 20 questions · pass at 80%',init(s,done){
+     const rec=store.get('U4L32:test',{best:null,tries:0});
+     s.append(h('h2',{},'Unit 4 test'),h('p',{class:'lead'},'20 questions, one try each, covering Lessons 26–31. Strict vowels apply whatever your setting. Pass mark: 16 of 20.'));
+     const status=h('div',{class:'card'});const host=h('div');const result=h('div',{class:'card',style:'display:none'});s.append(status,host,result);
+     function drawStatus(){status.innerHTML=rec.best==null?'<b>Not taken yet.</b>':`<b>Best score:</b> <span class="score">${rec.best}/20</span> ${rec.best>=16?'· <b style="color:var(--ok)">passed</b>':'· not passed yet'} · attempts: ${rec.tries}`}
+     drawStatus();
+     function start(){host.innerHTML='';result.style.display='none';const ver=rec.tries%2===0?'A':'B';const prev=JW.settings.strict;JW.settings.strict=true;let answered=0,right=0;const missed=[];
+       TEST.forEach((it,i)=>{const box=h('div');host.append(box);Question({single:true,label:`Q${i+1} · Lesson ${it.l} · version ${ver}`,first:it[ver],onDone:ok=>{answered++;if(ok)right++;else missed.push(it.l);if(answered===TEST.length)finish()}},box)});
+       function finish(){JW.settings.strict=prev;rec.tries++;rec.best=Math.max(rec.best||0,right);store.set('U4L32:test',rec);drawStatus();const pass=right>=16;const lessons=[...new Set(missed)].sort((a,b)=>a-b);
+         result.style.display='block';result.innerHTML=`<div class="score">${right}/20 · ${pass?'Pass':'Not yet'}</div>`+(pass?'<p>Unit 4 is secure. Unit 5 opens next.</p>':'<p>You need 16. Revise the lessons below, then take the test again: you will get version '+(ver==='A'?'B':'A')+'.</p>')+(lessons.length?'<p>Questions missed came from: '+lessons.map(n=>`<a href="l${n}.html">Lesson ${n}</a>`).join(', ')+'.</p>':'');
+         const again=h('button',{class:'btn3'},'Take the test again');again.onclick=start;result.append(again);if(pass)done();window.scrollTo({top:result.offsetTop-120})}}
+     const go=h('button',{class:'btn2'},rec.tries?'Retake the test':'Start the test');go.onclick=()=>{go.remove();start()};status.after(go);s.append(JW.navLinks())}}],
+  deck:[]
+});
+window.__jw={G:{},TEST,MODEL};
+})();
+</script>
+</body>
+</html>

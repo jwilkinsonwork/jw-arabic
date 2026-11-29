@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 4 Lesson 28 · Numbers 1–10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/numbers.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;
+const NN=NUM.NOUNS;const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const irN=(n,N,c,role)=>JW.irab(NUM.head(n,N.g,c),role,{mudaf:true,sign:n===8&&N.g==='f'&&c!=='nasb'?(c==='raf'?'الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْياءِ لِلثِّقَلِ':'الْكَسْرَةُ الْمُقَدَّرَةُ عَلَى الْياءِ لِلثِّقَلِ'):undefined})+JW.irab(N.p,'mudafIlayh',{num:/ِينَ$/.test(N.p)?'pm':/^مَ.ا.ِ.َ$|َ$/.test(N.p)?'mf':''});
+const why=(n,N)=>`${ar(N.s,'sm')} is ${N.g==='m'?'masculine':'feminine'}, so the number is ${N.g==='m'?'feminine in form (with ة)':'masculine in form (no ة)'}: ${ar(NUM.head(n,N.g,'raf'),'sm')}.`;
+const G={
+  word(){const n=ri(1,10);return{type:'type',prompt:`Write <b>${n}</b> in words (counting form).`,answers:[NUM.COUNT[n]],explain:`${n} = ${ar(NUM.COUNT[n],'sm')}.`,cat:'num'}},
+  digit(){const n=ri(1,10);return{type:'mc',arOpts:false,prompt:`Which number is ${ar(NUM.COUNT[n],'sm')}?`,answer:String(n),options:[String(n),...shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3).map(String)],explain:`${ar(NUM.COUNT[n],'sm')} = ${n}.`,cat:'num'}},
+  phrase(){const n=ri(3,10),N=pick(NN);const s=NUM.phrase(n,N);return{type:'type',prompt:`Translate: <b>${NUM.EN[n]} ${N.en[1]}</b>`,answers:[s],hint:`Opposite gender to ${ar(N.s,'sm')}, then the plural, ${ar('مَجْرُورٌ','sm')}.`,explain:`${ar(s,'sm')}. ${why(n,N)}`+irN(n,N,'raf','mubtada'),cat:'num'}},
+  polarity(){const n=ri(3,10),N=pick(NN);const r=NUM.head(n,N.g,'raf'),w=NUM.head(n,N.g==='m'?'f':'m','raf');
+    return{type:'mc',prompt:`___ ${ar(N.p,'sm')} (${NUM.EN[n]} ${N.en[1]})`,answer:r,options:[r,w,NUM.COUNT[n]===r?NUM.COUNT[n].replace(/ٌ$/,'ُ'):NUM.COUNT[n]].filter((x,i,a)=>a.indexOf(x)===i),explain:why(n,N),cat:'num'}},
+  oneTwo(){const n=pick([1,2]),N=pick(NN);const s=NUM.oneTwo(n,N);const alt=n===2?[NUM.duInd(N.s,'raf')]:[N.s];
+    return{type:'type',prompt:`Translate: <b>${n===1?'one '+N.en[0]:'two '+N.en[1]}</b>${n===1?' (stress "one")':''}`,answers:[s,...alt],hint:'1 and 2 follow the noun, like adjectives, and agree with it.',explain:`${ar(s,'sm')}: the number comes after the noun and agrees with it. ${n===2?`${ar(NUM.duInd(N.s,'raf'),'sm')} alone already means "two".`:''}`,cat:'num'}},
+  have(){const n=ri(3,10),N=pick(NN.filter(x=>['أُخْتٌ','بِنْتٌ','طِفْلٌ','وَلَدٌ','كِتابٌ','سَيّارَةٌ','قَلَمٌ','بَيْتٌ'].includes(x.s)));const p=pick([['عِنْدِي','I have'],['عِنْدَنا','We have'],['عِنْدَهُ','He has'],['لَها','She has']]);const s=`${p[0]} ${NUM.phrase(n,N)}`;
+    return{type:'type',prompt:`Translate: <b>${p[1]} ${NUM.EN[n]} ${N.en[1]}.</b>`,answers:[s,...(p[0].startsWith('عِنْدَ')?[]:[])],explain:`${ar(s,'sm')}. ${why(n,N)}`+irN(n,N,'raf','mubtada'),cat:'num'}},
+  cases(){const n=ri(3,10),N=pick(NN.filter(x=>['كِتابٌ','رِسالَةٌ','يَوْمٌ','ساعَةٌ','سَنَةٌ','شَهْرٌ'].includes(x.s)));const ctx=['كِتابٌ','رِسالَةٌ'].includes(N.s)?['nasb',N.s==='كِتابٌ'?'قَرَأْتُ':'كَتَبْتُ',N.s==='كِتابٌ'?'I read':'I wrote']:['jarr','فِي','in'];
+    const s=`${ctx[1]} ${NUM.phrase(n,N,ctx[0])}`;return{type:'type',prompt:`Translate: <b>${ctx[2]} ${NUM.EN[n]} ${N.en[1]}</b>`,answers:[s],hint:`The number takes the case of its position: ${ctx[0]==='nasb'?ar('مَنْصُوبٌ','sm')+' as the object':ar('مَجْرُورٌ','sm')+' after '+ar('فِي','sm')}.`,explain:`${ar(s,'sm')}.`+irN(n,N,ctx[0],ctx[0]==='nasb'?'maf':'majrur'),cat:'num'}}
+};
+
+JW.build({
+  id:'U4L28',unit:4,n:28,title:'الْعَدَدُ ١–١٠: numbers 1–10',short:'Numbers 1–10',
+  prev:{href:'l27.html',title:'Lesson 27 · Prepositions (2)'},next:{href:'l29.html',title:'Lesson 29 · Numbers 11–100'},
+  cats:{num:'الْعَدَدُ وَالْمَعْدُودُ (numbers)'},
+  donowLead:'Five minutes, four questions: from Lesson 27, Lesson 24 (four lessons back), Lesson 14 (fourteen back) and Lesson 5.',
+  donow:[
+   {label:'Q1 · Lesson 27',q:{type:'type',prompt:'Translate: <b>after the meeting</b>',answers:['بَعْدَ الِاجْتِماعِ'],explain:ar('بَعْدَ الِاجْتِماعِ','sm')+JW.irab('الِاجْتِماعِ','mudafIlayh',{amil:'بَعْدَ'}),cat:'prep'}},
+   {label:'Q2 · Lesson 24',q:{type:'type',prompt:'Translate: <b>with her father</b>',answers:['مَعَ أَبِيها'],explain:ar('مَعَ أَبِيها','sm')+JW.irab('أَبِيها','mudafIlayh',{num:'five',mudaf:true}),cat:'five'}},
+   {label:'Q3 · Lesson 14',q:{type:'type',prompt:'Write: <b>they (m.) understand</b>',answers:['يَفْهَمُونَ','هُمْ يَفْهَمُونَ'],explain:ar('يَفْهَمُونَ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 5',q:{type:'type',prompt:'Translate: <b>Those (people) are students.</b>',answers:['أُولٰئِكَ طُلّابٌ'],explain:ar('أُولٰئِكَ طُلّابٌ','sm'),cat:'other'}}],
+  why:`Numbers 3 to 10 work backwards: a masculine noun takes a number that looks feminine (${ar('ثَلاثَةُ كُتُبٍ','sm')}), and a feminine noun takes one that looks masculine (${ar('ثَلاثُ سَيّاراتٍ','sm')}). Grammarians call this ${ar('مُخالَفَةُ الْعَدَدِ لِلْمَعْدُودِ','sm')}. It trips up native speakers too; learn it now and it will be automatic by Unit 12.`,
+  prereq:[`<b>1. Gender</b> (Lessons 4, 19).`,`<b>2. Broken and sound plurals</b> (Lessons 20, 21).`,`<b>3. The idafa</b> (Lesson 23): the number is the ${ar('مُضافٌ','sm')}.`],
+  keywords:[
+   {ar:'الْعَدَدُ',en:'The number',def:'The number word: ثَلاثَةٌ، خَمْسٌ.',ex:'ثَلاثَةُ'},
+   {ar:'الْمَعْدُودُ',en:'The counted noun',def:'The thing counted; after 3–10 it is plural and مَجْرُورٌ.',ex:'كُتُبٍ'},
+   {ar:'الْمُخالَفَةُ',en:'Opposite gender',def:'3–10 take the opposite gender to the singular of the counted noun.',ex:'ثَلاثُ سَيّاراتٍ'},
+   {ar:'الْمُطابَقَةُ',en:'Agreement',def:'1 and 2 agree with their noun, like adjectives.',ex:'سَيّارَةٌ واحِدَةٌ'},
+   {ar:'الْمُفْرَدُ',en:'Singular',def:'Decide the gender from the singular, not the plural.',ex:'كِتابٌ → ثَلاثَةُ'}],
+  vocabLead:'Lesson words: counting 1–10.',
+  vocab:NUM.COUNT.slice(1).map((w,i)=>({ar:w,pl:null,en:String(i+1)+' · '+NUM.EN[i+1],root:'—'})),
+  wordlist:LEX[28],
+  explore:{lead:'Pick a number and a noun. The phrase builds itself.',init(host,done){
+    let n=3,N=NN[0];const rn=h('div',{class:'nouns'}),rx=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(rn,rx,out);
+    for(let i=1;i<=10;i++){const b=h('button',{},String(i));b._x=i;b.onclick=()=>{n=i;draw()};rn.append(b)}
+    NN.forEach(x=>{const b=h('button',{html:ar(x.s,'sm')});b._x=x;b.onclick=()=>{N=x;draw()};rx.append(b)});
+    function draw(){rn.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===n));rx.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===N));
+      const s=n<=2?NUM.oneTwo(n,N):NUM.phrase(n,N);out.innerHTML=`<div class="ar xl">${s}</div><div class="muted">${NUM.EN[n]} ${n===1?N.en[0]:N.en[1]}</div><p>${n<=2?'1 and 2 follow the noun and agree with it.':why(n,N)}</p>`;done()}
+    draw()}},
+  los:[
+   {objective:'Count from 1 to 10.',title:'Counting 1–10',
+    exitText:'Write 3, 7 and 10 in words, separated by commas.',
+    exitA:{type:'type',prompt:'Write <b>3, 7 and 10</b> in words (counting forms), separated by commas.',answers:['ثَلاثَةٌ، سَبْعَةٌ، عَشَرَةٌ'],explain:ar('ثَلاثَةٌ، سَبْعَةٌ، عَشَرَةٌ','sm'),cat:'num'},
+    exitB:{type:'type',prompt:'Second chance. Write <b>4, 6 and 9</b> in words, separated by commas.',answers:['أَرْبَعَةٌ، سِتَّةٌ، تِسْعَةٌ'],explain:ar('أَرْبَعَةٌ، سِتَّةٌ، تِسْعَةٌ','sm'),cat:'num'},
+    lead:'When you count aloud, with no noun, use these forms. From 3 to 10 they end in ة.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Counting'),h('th',{},'')));
+      for(let i=1;i<=10;i++)t.append(h('tr',{},h('td',{},String(i)),h('td',{class:'ar'},NUM.COUNT[i]),h('td',{class:'muted'},NUM.EN[i])));host.append(t)},
+    notes:[`<b>Arabic digits.</b> In the Gulf and the Middle East numbers are written ${ar('١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠','sm')}; in North Africa, 1 2 3. Both are "Arabic numerals". Digits run left to right even inside Arabic text: ${ar('٢٠٢٦','sm')}.`],
+    steps:['Learn 1–10 as a list, aloud.','Notice ة on 3–10 in the counting forms.','Watch the vowels: سِتَّةٌ، ثَمانِيَةٌ، عَشَرَةٌ.'],
+    pairs:[{ex:{prompt:'Write <b>5</b> in words.',steps:[`Answer: ${ar('خَمْسَةٌ','sm')}`]},yt:{...G.word(),gen:G.word}},
+           {ex:{prompt:`Which number is ${ar('ثَمانِيَةٌ','sm')}?`,steps:['Answer: 8']},yt:{...G.digit(),gen:G.digit}}],
+    mis:[{en:'ten',tokens:['عَشْرَةٌ'],bad:0,right:'عَشَرَةٌ',why:`The counting form has a fatha on ${ar('ش','sm')}: ${ar('عَشَرَةٌ','sm')}.`}],
+    cloze:{parts:['In ',ar('ثَلاثَةُ كُتُبٍ','sm'),', ',ar('ثَلاثَةُ','sm'),' is ',{a:'الْعَدَدُ'},' and ',ar('كُتُبٍ','sm'),' is ',{a:'الْمَعْدُودُ'},'.'],chips:['الْعَدَدُ','الْمَعْدُودُ','الْمُطابَقَةُ']},
+    mc:[{type:'mc',arOpts:false,prompt:`Which number is ${ar('سِتَّةٌ','sm')}?`,answer:'6',options:['6','7','3','9'],explain:'سِتَّةٌ = 6.',cat:'num'},
+        {type:'mc',prompt:'Which is <b>9</b>?',answer:'تِسْعَةٌ',options:['تِسْعَةٌ','سَبْعَةٌ','سِتَّةٌ'],explain:'تِسْعَةٌ = 9.',cat:'num'}]},
+   {objective:'Use 3–10 with the opposite gender and a plural مَجْرُور noun; put 1 and 2 after the noun.',title:'Counting things',
+    exitText:'Translate, separated by a comma: <b>three books; five libraries</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels, separated by a comma: <b>three books; five libraries</b>',answers:['ثَلاثَةُ كُتُبٍ، خَمْسُ مَكْتَباتٍ'],explain:ar('ثَلاثَةُ كُتُبٍ، خَمْسُ مَكْتَباتٍ','sm')+JW.irab('كُتُبٍ','mudafIlayh'),cat:'num'},
+    exitB:{type:'type',prompt:'Second chance. Translate, separated by a comma: <b>four cars; seven days</b>',answers:['أَرْبَعُ سَيّاراتٍ، سَبْعَةُ أَيّامٍ'],explain:ar('أَرْبَعُ سَيّاراتٍ، سَبْعَةُ أَيّامٍ','sm'),cat:'num'},
+    lead:`Three rules. (1) 3–10 take the opposite gender to the <b>singular</b> of the noun. (2) The noun after 3–10 is plural and ${ar('مَجْرُورٌ','sm')}: the number is ${ar('مُضافٌ','sm')}, the noun ${ar('مُضافٌ إِلَيْهِ','sm')}. (3) 1 and 2 follow the noun and agree with it.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Masculine noun (كِتابٌ)'),h('th',{},'Feminine noun (سَيّارَةٌ)')));const K=NN[0],S=NN[10];
+      t.append(h('tr',{},h('td',{},'1'),h('td',{class:'ar sm'},NUM.oneTwo(1,K)),h('td',{class:'ar sm'},NUM.oneTwo(1,S))),h('tr',{},h('td',{},'2'),h('td',{class:'ar sm'},NUM.oneTwo(2,K)),h('td',{class:'ar sm'},NUM.oneTwo(2,S))));
+      for(let i=3;i<=10;i++)t.append(h('tr',{},h('td',{},String(i)),h('td',{class:'ar sm'},NUM.phrase(i,K)),h('td',{class:'ar sm'},NUM.phrase(i,S))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Gender from the singular.</b> ${ar('مَدارِسُ','sm')} looks masculine, but its singular ${ar('مَدْرَسَةٌ','sm')} is feminine: ${ar('ثَلاثُ مَدارِسَ','sm')}. ${ar('أَيّامٌ','sm')} comes from ${ar('يَوْمٌ','sm')} (masculine): ${ar('ثَلاثَةُ أَيّامٍ','sm')}.`,
+           `<b>Eight with a feminine noun.</b> ${ar('ثَمانِي سَيّاراتٍ','sm')}: the final ${ar('ي','sm')} keeps no visible vowel except in the ${ar('مَنْصُوبٌ','sm')} (${ar('ثَمانِيَ سَيّاراتٍ','sm')}).`,
+           `<b>The number takes the case of its position.</b> ${ar('عِنْدِي ثَلاثَةُ كُتُبٍ','sm')} (${ar('مَرْفُوعٌ','sm')}); ${ar('قَرَأْتُ ثَلاثَةَ كُتُبٍ','sm')} (${ar('مَنْصُوبٌ','sm')}); ${ar('فِي ثَلاثَةِ أَيّامٍ','sm')} (${ar('مَجْرُورٌ','sm')}). The counted noun stays ${ar('مَجْرُورٌ','sm')}.`],
+    small:`Grammar books call the noun after a number its ${ar('تَمْيِيزٌ','sm')}. You will meet that term in Unit 14; for now, ${ar('الْمَعْدُودُ','sm')}.`,
+    steps:['Find the singular of the noun and its gender.','3–10: give the number the opposite gender, then the plural noun with a kasra (or a fatha if it is a diptote).','1 or 2: noun first, then واحِدٌ / اثْنانِ agreeing.'],
+    pairs:[{ex:{prompt:'Translate: <b>six cars</b>',steps:[`${ar('سَيّارَةٌ','sm')}: feminine → number without ة: ${ar('سِتُّ','sm')}`,`${ar('سَيّاراتٍ','sm')}`,`Answer: ${ar('سِتُّ سَيّاراتٍ','sm')}`]},yt:{...G.phrase(),gen:G.phrase}},
+           {ex:{prompt:'Translate: <b>two girls</b>',steps:[`Dual: ${ar('بِنْتانِ','sm')}`,`Agreeing two (f.): ${ar('اثْنَتانِ','sm')}`,`Answer: ${ar('بِنْتانِ اثْنَتانِ','sm')} (or just ${ar('بِنْتانِ','sm')})`]},yt:{...G.oneTwo(),gen:G.oneTwo}}],
+    mis:[{en:'three cars',tokens:['ثَلاثَةُ','سَيّاراتٍ'],bad:0,right:'ثَلاثُ سَيّاراتٍ',why:`${ar('سَيّارَةٌ','sm')} is feminine, so the number has no ${ar('ة','sm')}.`},
+         {en:'five books',tokens:['خَمْسُ','كُتُبٍ'],bad:0,right:'خَمْسَةُ كُتُبٍ',why:`${ar('كِتابٌ','sm')} is masculine, so the number takes ${ar('ة','sm')}.`}],
+    cloze:{parts:['In ',ar('ثَلاثُ سَيّاراتٍ','sm'),' the number has no ة because of ',{a:'الْمُخالَفَةُ'},'. In ',ar('سَيّارَةٌ واحِدَةٌ','sm'),' the number follows ',{a:'الْمُطابَقَةُ'},'. Check the gender of ',{a:'الْمُفْرَدُ'},'.'],chips:['الْمُخالَفَةُ','الْمُطابَقَةُ','الْمُفْرَدُ','الْمَعْدُودُ']},
+    mc:[{type:'mc',prompt:'Which means <b>four schools</b>?',answer:'أَرْبَعُ مَدارِسَ',options:['أَرْبَعُ مَدارِسَ','أَرْبَعَةُ مَدارِسَ','أَرْبَعُ مَدارِسٍ'],explain:'مَدْرَسَةٌ is feminine; مَدارِسُ takes no tanwīn.',cat:'num'},
+        {type:'mc',prompt:'Which means <b>one hour</b>?',answer:'ساعَةٌ واحِدَةٌ',options:['ساعَةٌ واحِدَةٌ','واحِدَةُ ساعَةٍ','ساعَةٌ واحِدٌ'],explain:'1 follows the noun and agrees.',cat:'num'}]}],
+  practice:{
+    green:[['G1',G.word],['G2',G.digit],['G3',G.polarity]],
+    yellow:[['Y1',G.phrase],['Y2',G.oneTwo],['Y3',G.have]],
+    red:[['R1',G.cases],['R2',G.phrase],['R3',G.cases]],
+    ext:{easy:[G.word,G.digit,G.polarity],medium:[G.phrase,G.oneTwo,G.have],hard:[G.cases]},
+    extDesc:'Easy: counting words and choosing the gender. Medium: counted phrases. Hard: numbers as object and after prepositions.'},
+  deck:[...NUM.COUNT.slice(1).map((w,i)=>({id:'w:'+w,front:w,back:String(i+1),extra:''})),
+        {id:'g:الْمُخالَفَةُ',front:'ثَلاثَةُ كُتُبٍ · ثَلاثُ سَيّاراتٍ',back:'3–10: opposite gender to the singular; plural مَجْرُورٌ',extra:'الْعَدَدُ يُخالِفُ الْمَعْدُودَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

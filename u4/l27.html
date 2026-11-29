@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 4 Lesson 27 · Prepositions (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>VB.wasl(s.normalize('NFC'));
+const PL=['بَيْتٌ','مَكْتَبٌ','مَكْتَبَةٌ','جامِعَةٌ','شَرِكَةٌ','مَدْرَسَةٌ','مَدِينَةٌ'].map(NB.by);
+const EVENT=[['الدَّرْسِ','the lesson'],['الْعَمَلِ','work'],['الِاجْتِماعِ','the meeting'],['الرِّحْلَةِ','the trip'],['الظُّهْرِ','noon']];
+const PRON=[['مِنِّي','from me'],['مِنّا','from us'],['مِنْكَ','from you (m.)'],['مِنْهُ','from him'],['مِنْها','from her'],['مِنْهُمْ','from them (m.)'],
+            ['عَنِّي','about me'],['عَنّا','about us'],['عَنْكَ','about you (m.)'],['عَنْهُ','about him'],['عَنْها','about her'],['عَنْهُمْ','about them (m.)']];
+const MEAN=[['خَرَجْتُ مِنَ الْبَيْتِ','مِنْ','الِابْتِداءُ','starting point'],['ذَهَبْتُ إِلَى الْمَكْتَبِ','إِلَى','الِانْتِهاءُ','end point'],['سَأَلْتُ عَنِ الدَّرْسِ','عَنْ','الْمُجاوَزَةُ','"about, away from"'],
+ ['الْكِتابُ عَلَى الطّاوِلَةِ','عَلَى','الِاسْتِعْلاءُ','"on top of"'],['الطّالِبُ فِي الْمَكْتَبَةِ','فِي','الظَّرْفِيَّةُ','"inside, within"'],['كَتَبْتُ بِالْقَلَمِ','بِـ','الِاسْتِعانَةُ','the tool used'],['الْكِتابُ لِلطّالِبِ','لِـ','الْمِلْكُ','ownership']];
+const MEANS=MEAN.map(m=>m[2]);
+const G={
+  fromTo(){const [a,b]=shuffle(PL).slice(0,2);const s=fix(`مِنْ ${NB.sg(a,'jarr','def')} إِلَى ${NB.sg(b,'jarr','def')}`);
+    return{type:'type',prompt:`Translate: <b>from the ${a.en[0]} to the ${b.en[0]}</b>`,answers:[s],hint:`${ar('مِنْ','sm')} becomes ${ar('مِنَ','sm')} before الـ.`,explain:`${ar(s,'sm')}.`+JW.irab(NB.sg(b,'jarr','def'),'majrur',{amil:'إِلَى'}),cat:'prep'}},
+  beforeAfter(){const p=pick([['قَبْلَ','before'],['بَعْدَ','after']]),e=pick(EVENT);const s=`${p[0]} ${e[0]}`;
+    return{type:'type',prompt:`Translate: <b>${p[1]} ${e[1]}</b>`,answers:[s],hint:`${ar(p[0],'sm')} is a noun (${ar('ظَرْفٌ','sm')}): the next noun is ${ar('مُضافٌ إِلَيْهِ','sm')}.`,explain:`${ar(s,'sm')}.`+JW.irab(p[0],'ظَرْفُ زَمانٍ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضافٌ')+JW.irab(e[0],'mudafIlayh'),cat:'prep'}},
+  sent(){const v=pick(V.VERBS.filter(x=>x.prep==='إِلى')),k=pick(['ana','nahnu','huwa','hiya','hum']);const c=pick(V.PLACE['إِلى']);const p=pick([['قَبْلَ','before'],['بَعْدَ','after']]),e=pick(EVENT);
+    const f=V.past(v,k);const s=fix(`${f} ${c[0]} ${p[0]} ${e[0]}`);
+    return{type:'type',prompt:`Translate: <b>${V.cap(V.P[k].en)} ${v.en[2]} ${c[1]} ${p[1]} ${e[1]}.</b>`,answers:[s,fix(`${V.P[k].ar} ${s}`),fix(`${p[0]} ${e[0]} ${f} ${c[0]}`)],explain:`${ar(s,'sm')}.`,cat:'prep'}},
+  pron(){const x=pick(PRON);return{type:'type',prompt:`Write: <b>${x[1]}</b>`,answers:[x[0]],hint:/me|us/.test(x[1])?`The ${ar('ن','sm')} doubles: write a shadda.`:'No shadda here.',explain:`${ar(x[0],'sm')}.`+(/me|us/.test(x[1])?` ${ar('مِنْ','sm')} / ${ar('عَنْ','sm')} + ${ar('نِي','sm')} / ${ar('نا','sm')}: two ${ar('ن','sm')}s merge into one with a shadda.`:''),cat:'pron'}},
+  pronMC(){const x=pick([['مِنِّي','from me','مِنْنِي','مِنِي','عَنِّي'],['مِنّا','from us','مِنْنا','مِنا','عَنّا'],['عَنِّي','about me','عَنْنِي','عَنِي','مِنِّي'],['عَنّا','about us','عَنْنا','عَنا','مِنّا']]);
+    return{type:'mc',prompt:`Which means <b>${x[1]}</b>?`,answer:x[0],options:[x[0],x[2],x[3],x[4]],explain:`${ar(x[0],'sm')}: the two ${ar('ن','sm')}s merge.`,cat:'pron'}},
+  meaning(){const m=pick(MEAN);return{type:'mc',prompt:`In ${ar(m[0],'sm')}, what meaning does ${ar(m[1],'sm')} carry?`,answer:m[2],options:[m[2],...shuffle(MEANS.filter(x=>x!==m[2])).slice(0,3)],explain:`${ar(m[1],'sm')} here marks ${ar(m[2],'sm')} (${m[3]}).`,cat:'mean'}},
+  bi(){const it=pick([['بِالْقَلَمِ','with the pen'],['بِالسَّيّارَةِ','by car'],['بِالْعَرَبِيَّةِ','in Arabic'],['بِالْبَرِيدِ','by post']]);
+    if(it[0]==='بِالسَّيّارَةِ'){return{type:'type',prompt:`Translate: <b>I went ${it[1]}.</b>`,answers:['ذَهَبْتُ بِالسَّيّارَةِ'],explain:`${ar('ذَهَبْتُ بِالسَّيّارَةِ','sm')}: ${ar('الْباءُ','sm')} for the means (${ar('الِاسْتِعانَةُ','sm')}).`,cat:'mean'}}
+    const s=`كَتَبْتُ ${it[0]}`;return{type:'type',prompt:`Translate: <b>I wrote ${it[1]}.</b>`,answers:[s],explain:`${ar(s,'sm')}: ${ar('الْباءُ','sm')} for the tool (${ar('الِاسْتِعانَةُ','sm')}).`,cat:'mean'}}
+};
+
+JW.build({
+  id:'U4L27',unit:4,n:27,title:'حُرُوفُ الْجَرِّ وَمَعانِيها: prepositions (2)',short:'Prepositions (2)',
+  prev:{href:'l26.html',title:'Lesson 26 · Question words'},next:{href:'l28.html',title:'Lesson 28 · Numbers 1–10'},
+  cats:{prep:'حُرُوفُ الْجَرِّ وَالظُّرُوفُ (prepositions)',pron:'النُّونُ الْمُشَدَّدَةُ (مِنِّي، عَنّا)',mean:'مَعانِي حُرُوفِ الْجَرِّ (meanings)'},
+  donowLead:'Five minutes, four questions: from Lesson 26, Lesson 23 (four lessons back), Lesson 13 (fourteen back) and Lesson 4.',
+  donow:[
+   {label:'Q1 · Lesson 26',q:{type:'type',prompt:'Translate: <b>What are you (m.) writing?</b>',answers:['ماذا تَكْتُبُ؟','ماذا أَنْتَ تَكْتُبُ؟'],explain:ar('ماذا تَكْتُبُ؟','sm'),cat:'q'}},
+   {label:'Q2 · Lesson 23',q:{type:'type',prompt:'Translate: <b>She has a car.</b>',answers:['عِنْدَها سَيّارَةٌ','لَها سَيّارَةٌ'],explain:ar('عِنْدَها سَيّارَةٌ','sm'),cat:'have'}},
+   {label:'Q3 · Lesson 13',q:{type:'type',prompt:'Write: <b>he goes</b>',answers:['يَذْهَبُ','هُوَ يَذْهَبُ'],explain:ar('يَذْهَبُ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 4',q:{type:'type',prompt:'Translate: <b>These are students (m.).</b>',answers:['هٰؤُلاءِ طُلّابٌ'],explain:ar('هٰؤُلاءِ طُلّابٌ','sm'),cat:'other'}}],
+  why:`You know the common prepositions. This lesson adds the ones for movement and time (${ar('مِنْ … إِلَى','sm')}, ${ar('قَبْلَ','sm')}, ${ar('بَعْدَ','sm')}), the doubled ${ar('ن','sm')} in ${ar('مِنِّي','sm')}, and the classical names for what each preposition means. Grammar books explain a preposition by naming its meaning: ${ar('مِنْ','sm')} ${ar('لِلِابْتِداءِ','sm')}, ${ar('إِلَى','sm')} ${ar('لِلِانْتِهاءِ','sm')}.`,
+  prereq:[`<b>1. Prepositions and the kasra</b> (Lessons 2, 7).`,`<b>2. Pronoun endings on prepositions</b> (Lesson 2): ${ar('فِيهِ، عَلَيْها','sm')}.`,`<b>3. The idafa</b> (Lesson 23).`],
+  keywords:[
+   {ar:'حَرْفُ جَرٍّ',en:'Preposition',def:'A particle that makes the next noun مَجْرُورٌ.',ex:'مِنْ'},
+   {ar:'الْجارُّ وَالْمَجْرُورُ',en:'Prepositional phrase',def:'A preposition and its noun, read as one unit.',ex:'فِي الْبَيْتِ'},
+   {ar:'مُتَعَلِّقٌ',en:'Attached to',def:'Every prepositional phrase is attached to a verb or a word like it: ذَهَبْتُ إِلَى الْمَكْتَبِ.',ex:'ذَهَبْتُ'},
+   {ar:'ظَرْفُ زَمانٍ',en:'Adverb of time',def:'A noun of time, مَنْصُوبٌ: قَبْلَ، بَعْدَ. The next noun is مُضافٌ إِلَيْهِ.',ex:'قَبْلَ الدَّرْسِ'},
+   {ar:'الِابْتِداءُ',en:'Starting point',def:'The meaning of مِنْ: "from".',ex:'مِنَ الْبَيْتِ'},
+   {ar:'الِانْتِهاءُ',en:'End point',def:'The meaning of إِلَى: "to, up to".',ex:'إِلَى الْمَكْتَبِ'},
+   {ar:'الْمُجاوَزَةُ',en:'Passing away from',def:'The meaning of عَنْ: "away from; about".',ex:'عَنِ الدَّرْسِ'},
+   {ar:'الِاسْتِعانَةُ',en:'Means; tool',def:'A meaning of بِـ: "with, by means of".',ex:'بِالْقَلَمِ'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'اجْتِماعٌ',pl:'اجْتِماعاتٌ',en:'meeting',root:'ج م ع'},{ar:'رِحْلَةٌ',pl:'رِحْلاتٌ',en:'trip; journey',root:'ر ح ل'},{ar:'قَبْلَ',pl:null,en:'before',root:'ق ب ل'},{ar:'بَعْدَ',pl:null,en:'after',root:'ب ع د'},{ar:'أَرْسَلَ',pl:'يُرْسِلُ',en:'to send',root:'ر س ل'},{ar:'صَباحٌ',pl:null,en:'morning',root:'ص ب ح'}],
+  wordlist:LEX[27],
+  explore:{lead:'Tap a preposition to see its meaning (مَعْنَى) and an example.',init(host,done){
+    const row=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(row,out);
+    [...MEAN,['قَبْلَ الدَّرْسِ','قَبْلَ','ظَرْفُ زَمانٍ','"before": a noun, not a preposition'],['بَعْدَ الْعَمَلِ','بَعْدَ','ظَرْفُ زَمانٍ','"after": a noun, not a preposition']].forEach(m=>{const b=h('button',{html:ar(m[1],'sm')});b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      out.innerHTML=`<div class="ar lg">${m[0]}</div><div><b>${ar(m[2],'sm')}</b>: ${m[3]}</div>`;done()};row.append(b)});out.textContent='Pick a word.'}},
+  los:[
+   {objective:'Use مِنْ … إِلَى, قَبْلَ and بَعْدَ for movement and time.',title:'From, to, before, after',
+    exitText:'Translate, separated by a comma: <b>from the house to the office; before the lesson</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels, separated by a comma: <b>from the house to the office; before the lesson</b>',answers:['مِنَ الْبَيْتِ إِلَى الْمَكْتَبِ، قَبْلَ الدَّرْسِ'],explain:ar('مِنَ الْبَيْتِ إِلَى الْمَكْتَبِ، قَبْلَ الدَّرْسِ','sm')+JW.irab('الدَّرْسِ','mudafIlayh',{amil:'قَبْلَ'}),cat:'prep'},
+    exitB:{type:'type',prompt:'Second chance. Translate, separated by a comma: <b>from the city to the university; after work</b>',answers:['مِنَ الْمَدِينَةِ إِلَى الْجامِعَةِ، بَعْدَ الْعَمَلِ'],explain:ar('مِنَ الْمَدِينَةِ إِلَى الْجامِعَةِ، بَعْدَ الْعَمَلِ','sm'),cat:'prep'},
+    lead:`${ar('مِنْ … إِلَى','sm')} works for places and for time: ${ar('مِنَ الْبَيْتِ إِلَى الْمَكْتَبِ','sm')}, ${ar('مِنَ الصَّباحِ إِلَى الْمَساءِ','sm')}. ${ar('قَبْلَ','sm')} and ${ar('بَعْدَ','sm')} look like prepositions but are nouns of time (${ar('ظَرْفُ زَمانٍ','sm')}); the noun after them is ${ar('مُضافٌ إِلَيْهِ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Kind'),h('th',{},'Meaning'),h('th',{},'Example')));
+      MEAN.forEach(m=>t.append(h('tr',{},h('td',{class:'ar sm'},m[1]),h('td',{class:'ar sm'},'حَرْفُ جَرٍّ'),h('td',{class:'ar sm'},m[2]),h('td',{class:'ar sm'},m[0]))));
+      [['قَبْلَ','before','قَبْلَ الدَّرْسِ'],['بَعْدَ','after','بَعْدَ الْعَمَلِ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},'ظَرْفُ زَمانٍ'),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Every prepositional phrase is ${ar('مُتَعَلِّقٌ','sm')}.</b> In ${ar('ذَهَبْتُ إِلَى الْمَكْتَبِ','sm')}, ${ar('إِلَى الْمَكْتَبِ','sm')} is attached to ${ar('ذَهَبْتُ','sm')}: it completes the verb's meaning. In ${ar('الطّالِبُ فِي الْمَكْتَبَةِ','sm')} there is no verb, so grammarians say it is attached to a word left out, meaning "is (found)": ${ar('مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ','sm')}.`,
+           `<b>${ar('عَنْ','sm')} "about".</b> ${ar('سَأَلْتُ عَنِ الدَّرْسِ','sm')} "I asked about the lesson"; ${ar('تَحَدَّثَ عَنِ الْعَمَلِ','sm')} "he talked about work". It takes the joining kasra before الـ.`],
+    steps:['Movement or time span: مِنْ … إِلَى.','Before / after: قَبْلَ / بَعْدَ + a noun in the مَجْرُورٌ case (مُضافٌ إِلَيْهِ).','Before الـ: مِنَ, عَنِ.'],
+    pairs:[{ex:{prompt:'Translate: <b>from the school to the library</b>',steps:[`${ar('مِنَ الْمَدْرَسَةِ','sm')}`,`${ar('إِلَى الْمَكْتَبَةِ','sm')}`,`Answer: ${ar('مِنَ الْمَدْرَسَةِ إِلَى الْمَكْتَبَةِ','sm')}`]},yt:{...G.fromTo(),gen:G.fromTo}},
+           {ex:{prompt:'Translate: <b>after the meeting</b>',steps:[`${ar('بَعْدَ','sm')} (a noun)`,`${ar('الِاجْتِماعِ','sm')} (${ar('مُضافٌ إِلَيْهِ','sm')})`,`Answer: ${ar('بَعْدَ الِاجْتِماعِ','sm')}`]},yt:{...G.beforeAfter(),gen:G.beforeAfter}}],
+    mis:[{en:'before the lesson',tokens:['قَبْلَ','الدَّرْسُ'],bad:1,right:'قَبْلَ الدَّرْسِ',why:`After ${ar('قَبْلَ','sm')}: ${ar('مُضافٌ إِلَيْهِ','sm')}, so ${ar('مَجْرُورٌ','sm')}.`}],
+    cloze:{parts:['In ',ar('خَرَجْتُ مِنَ الْبَيْتِ','sm'),', ',ar('مِنْ','sm'),' means ',{a:'الِابْتِداءُ'},'. In ',ar('ذَهَبْتُ إِلَى الْمَكْتَبِ','sm'),', ',ar('إِلَى','sm'),' means ',{a:'الِانْتِهاءُ'},'. ',ar('قَبْلَ','sm'),' is a ',{a:'ظَرْفُ زَمانٍ'},'.'],
+           chips:['الِابْتِداءُ','الِانْتِهاءُ','ظَرْفُ زَمانٍ','الْمُجاوَزَةُ','حَرْفُ جَرٍّ']},
+    mc:[{type:'mc',prompt:'Which means <b>from the morning to the evening</b>?',answer:'مِنَ الصَّباحِ إِلَى الْمَساءِ',options:['مِنَ الصَّباحِ إِلَى الْمَساءِ','مِنْ الصَّباحِ إِلَى الْمَساءِ','مِنَ الصَّباحُ إِلَى الْمَساءُ'],explain:'مِنَ before الـ; both nouns مَجْرُورٌ.',cat:'prep'},
+        {type:'mc',prompt:`In ${ar('كَتَبْتُ بِالْقَلَمِ','sm')}, ${ar('بِـ','sm')} means …`,answer:'الِاسْتِعانَةُ',options:['الِاسْتِعانَةُ','الظَّرْفِيَّةُ','الْمِلْكُ'],explain:'The tool used.',cat:'mean'}]},
+   {objective:'Double the ن of مِنْ and عَنْ before "me" and "us".',title:'مِنِّي، عَنّا',
+    exitText:'Translate, separated by a comma: <b>from me; about us</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels, separated by a comma: <b>from me; about us</b>',answers:['مِنِّي، عَنّا'],explain:ar('مِنِّي، عَنّا','sm'),cat:'pron'},
+    exitB:{type:'type',prompt:'Second chance. Translate, separated by a comma: <b>about me; from us</b>',answers:['عَنِّي، مِنّا'],explain:ar('عَنِّي، مِنّا','sm'),cat:'pron'},
+    lead:`${ar('مِنْ','sm')} and ${ar('عَنْ','sm')} end in ${ar('ن','sm')}. "Me" (${ar('ـنِي','sm')}) and "us" (${ar('ـنا','sm')}) start with ${ar('ن','sm')}. The two merge into one ${ar('ن','sm')} with a shadda.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مِنْ'),h('th',{},'عَنْ')));
+      [['me','مِنِّي','عَنِّي'],['us','مِنّا','عَنّا'],['you (m.)','مِنْكَ','عَنْكَ'],['him','مِنْهُ','عَنْهُ'],['her','مِنْها','عَنْها'],['them (m.)','مِنْهُمْ','عَنْهُمْ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>The same thing happens elsewhere.</b> ${ar('إِنَّ','sm')} + ${ar('نِي','sm')} → ${ar('إِنِّي','sm')} (Unit 10). Two identical letters next to each other, the first without a vowel, merge: ${ar('الْإِدْغامُ','sm')}, which you will study in Unit 9.`],
+    steps:['Is the ending ـنِي (me) or ـنا (us)?','If so, write one ن with a shadda: مِنِّي، عَنّا.','Other endings attach normally: مِنْكَ، عَنْهُ.'],
+    pairs:[{ex:{prompt:'Write: <b>from us</b>',steps:[`${ar('مِنْ','sm')} + ${ar('نا','sm')}`,'The two ن merge.',`Answer: ${ar('مِنّا','sm')}`]},yt:{...G.pron(),gen:G.pron}},
+           {ex:{prompt:'Which means <b>about me</b>?',steps:[`${ar('عَنْ','sm')} + ${ar('نِي','sm')}`,`Answer: ${ar('عَنِّي','sm')}`]},yt:{...G.pronMC(),gen:G.pronMC}}],
+    mis:[{en:'He asked about me.',tokens:['سَأَلَ','عَنْنِي'],bad:1,right:'سَأَلَ عَنِّي',why:`The two ${ar('ن','sm')}s merge: ${ar('عَنِّي','sm')}.`}],
+    cloze:{parts:[ar('مِنْ','sm'),' + ',ar('نِي','sm'),' = ',{a:'مِنِّي'},'. ',ar('عَنْ','sm'),' + ',ar('نا','sm'),' = ',{a:'عَنّا'},'.'],chips:['مِنِّي','عَنّا','مِنْنِي','عَنْنا']},
+    mc:[{type:'mc',prompt:'Which means <b>from them (m.)</b>?',answer:'مِنْهُمْ',options:['مِنْهُمْ','مِنُّهُمْ','مِنّاهُمْ'],explain:'No merging: هُمْ does not start with ن.',cat:'pron'},
+        {type:'mc',prompt:'Which means <b>about us</b>?',answer:'عَنّا',options:['عَنّا','عَنْنا','عَنا'],explain:'One ن with a shadda.',cat:'pron'}]}],
+  practice:{
+    green:[['G1',G.pron],['G2',G.pronMC],['G3',G.beforeAfter]],
+    yellow:[['Y1',G.fromTo],['Y2',G.meaning],['Y3',G.bi]],
+    red:[['R1',G.sent],['R2',G.meaning],['R3',G.sent]],
+    ext:{easy:[G.pron,G.pronMC,G.beforeAfter],medium:[G.fromTo,G.meaning,G.bi],hard:[G.sent,G.meaning]},
+    extDesc:'Easy: مِنِّي، عَنّا, before and after. Medium: from … to, the meanings of the prepositions. Hard: whole sentences.'},
+  deck:[{id:'w:اجْتِماعٌ',front:'اجْتِماعٌ',back:'meeting',extra:'pl. اجْتِماعاتٌ'},{id:'w:رِحْلَةٌ',front:'رِحْلَةٌ',back:'trip; journey',extra:'pl. رِحْلاتٌ'},{id:'w:قَبْلَ',front:'قَبْلَ',back:'before',extra:'ظَرْفُ زَمانٍ + مُضافٌ إِلَيْهِ'},{id:'w:بَعْدَ',front:'بَعْدَ',back:'after',extra:'ظَرْفُ زَمانٍ + مُضافٌ إِلَيْهِ'},{id:'w:أَرْسَلَ',front:'أَرْسَلَ',back:'to send',extra:'present يُرْسِلُ'},{id:'w:صَباحٌ',front:'صَباحٌ',back:'morning',extra:''},
+        {id:'f:مِنِّي',front:'مِنِّي · عَنّا',back:'from me · about us',extra:'ن + ن → نّ'},{id:'g:مَعانِي',front:'مِنْ · إِلَى · عَنْ',back:'الِابْتِداءُ · الِانْتِهاءُ · الْمُجاوَزَةُ',extra:'meanings of the prepositions'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

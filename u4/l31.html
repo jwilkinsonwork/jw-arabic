@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 4 Lesson 31 · Days and dates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/numbers.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const nfc=s=>s.normalize('NFC');
+// days: [nominative, genitive, english]
+const DAYS=[['الْأَحَدُ','الْأَحَدِ','Sunday'],['الِاثْنَيْنِ','الِاثْنَيْنِ','Monday'],['الثُّلاثاءُ','الثُّلاثاءِ','Tuesday'],['الْأَرْبِعاءُ','الْأَرْبِعاءِ','Wednesday'],['الْخَمِيسُ','الْخَمِيسِ','Thursday'],['الْجُمُعَةُ','الْجُمُعَةِ','Friday'],['السَّبْتُ','السَّبْتِ','Saturday']];
+// months: [international nom, international gen, Levantine nom, Levantine gen, english]
+const MON=[['يَنايِرُ','يَنايِرَ','كانُونُ الثّانِي','كانُونَ الثّانِي','January'],['فِبْرايِرُ','فِبْرايِرَ','شُباطُ','شُباطَ','February'],['مارِسُ','مارِسَ','آذارُ','آذارَ','March'],['أَبْرِيلُ','أَبْرِيلَ','نِيسانُ','نِيسانَ','April'],
+ ['مايُو','مايُو','أَيّارُ','أَيّارَ','May'],['يُونِيُو','يُونِيُو','حَزِيرانُ','حَزِيرانَ','June'],['يُولِيُو','يُولِيُو','تَمُّوزُ','تَمُّوزَ','July'],['أَغُسْطُسُ','أَغُسْطُسَ','آبُ','آبَ','August'],
+ ['سِبْتَمْبِرُ','سِبْتَمْبِرَ','أَيْلُولُ','أَيْلُولَ','September'],['أُكْتُوبِرُ','أُكْتُوبِرَ','تِشْرِينُ الْأَوَّلُ','تِشْرِينَ الْأَوَّلِ','October'],['نُوفِمْبِرُ','نُوفِمْبِرَ','تِشْرِينُ الثّانِي','تِشْرِينَ الثّانِي','November'],['دِيسَمْبِرُ','دِيسَمْبِرَ','كانُونُ الْأَوَّلُ','كانُونَ الْأَوَّلِ','December']];
+const ordG=n=>nfc(NUM.ORD[n][0].replace(/ُ$/,'ِ'));   // masculine ordinal, genitive (الْيَوْمُ is understood)
+const dateG=(n,m,lev)=>nfc(`${ordG(n)} مِنْ ${lev?MON[m][3]:MON[m][1]}`);
+const G={
+  dayMC(){const d=pick(DAYS);return{type:'mc',prompt:`Which day is <b>${d[2]}</b>?`,answer:d[0],options:[d[0],...shuffle(DAYS.filter(x=>x!==d)).slice(0,3).map(x=>x[0])],explain:`${ar(d[0],'sm')}: ${d[2]}.`,cat:'day'}},
+  dayEn(){const i=ri(0,6),d=DAYS[i];return{type:'mc',arOpts:false,prompt:`What is ${ar(d[0],'sm')}?`,answer:d[2],options:[d[2],...shuffle(DAYS.filter(x=>x!==d)).slice(0,3).map(x=>x[2])],explain:`${ar(d[0],'sm')}: ${d[2]}. ${i<5&&i>0?'Its name comes from the number: day '+(i+1)+' of the week.':''}`,cat:'day'}},
+  onDay(){const d=pick(DAYS);const s=`يَوْمَ ${d[1]}`;return{type:'type',prompt:`Translate: <b>on ${d[2]}</b>`,answers:[s,`فِي يَوْمِ ${d[1]}`.normalize('NFC')],hint:`${ar('يَوْمَ','sm')} (${ar('ظَرْفُ زَمانٍ','sm')}, ${ar('مَنْصُوبٌ','sm')}) + the day, ${ar('مُضافٌ إِلَيْهِ','sm')}.`,explain:`${ar(s,'sm')}.`+JW.irab('يَوْمَ','ظَرْفُ زَمانٍ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضافٌ')+JW.irab(d[1],'mudafIlayh'),cat:'day'}},
+  month(){const m=pick(MON),lev=Math.random()<.5;return{type:'mc',prompt:`Which is the ${lev?'Levantine':'international'} name for <b>${m[4]}</b>?`,answer:lev?m[2]:m[0],options:[lev?m[2]:m[0],...shuffle(MON.filter(x=>x!==m)).slice(0,3).map(x=>lev?x[2]:x[0])],explain:`${m[4]}: ${ar(m[0],'sm')} · ${ar(m[2],'sm')}.`,cat:'month'}},
+  pair(){const m=pick(MON);return{type:'mc',prompt:`${ar(m[2],'sm')} is the same month as …`,answer:m[0],options:[m[0],...shuffle(MON.filter(x=>x!==m)).slice(0,3).map(x=>x[0])],explain:`${ar(m[2],'sm')} = ${ar(m[0],'sm')} = ${m[4]}.`,cat:'month'}},
+  date(){const n=ri(1,10),m=ri(0,11),lev=Math.random()<.3;const s=`فِي ${dateG(n,m,lev)}`;return{type:'type',prompt:`Translate: <b>on the ${NUM.ORD_EN[n]} of ${MON[m][4]}</b>${lev?' (Levantine month name)':''}`,answers:[s,`فِي ${dateG(n,m,!lev)}`.normalize('NFC')],hint:`${ar('فِي','sm')} + the masculine ordinal (the "day" is understood), ${ar('مَجْرُورٌ','sm')} + ${ar('مِنْ','sm')} + the month.`,explain:`${ar(s,'sm')}.`+JW.irab(ordG(n),'majrur',{amil:'فِي'}),cat:'date'}},
+  full(){const d=pick(DAYS),n=ri(1,10),m=ri(0,11);const a=`يَوْمَ ${d[1]} ${dateG(n,m)}`.normalize('NFC');const b=`يَوْمَ ${d[1]}، ${dateG(n,m)}`.normalize('NFC');
+    return{type:'type',prompt:`Translate: <b>on ${d[2]}, the ${NUM.ORD_EN[n]} of ${MON[m][4]}</b>`,answers:[a,b,`فِي يَوْمِ ${d[1]} ${dateG(n,m)}`.normalize('NFC'),`يَوْمَ ${d[1]} ${dateG(n,m,true)}`.normalize('NFC')],hint:`${ar('يَوْمَ','sm')} + the day + the ordinal (${ar('مَجْرُورٌ','sm')}, following the day) + ${ar('مِنْ','sm')} + the month.`,explain:`${ar(a,'sm')}.`+JW.irab(ordG(n),'بَدَلٌ مَجْرُورٌ وَعَلامَةُ جَرِّهِ الْكَسْرَةُ'),cat:'date'}}
+};
+
+JW.build({
+  id:'U4L31',unit:4,n:31,title:'الْأَيّامُ وَالشُّهُورُ: days and dates',short:'Days and dates',
+  prev:{href:'l30.html',title:'Lesson 30 · Telling the time'},next:{href:'l32.html',title:'Lesson 32 · Unit 4 review and test'},
+  cats:{day:'الْأَيّامُ (days)',month:'الشُّهُورُ (months)',date:'التّارِيخُ (dates)'},
+  donowLead:'Five minutes, four questions: from Lesson 30, Lesson 27 (four lessons back), Lesson 17 (fourteen back) and Lesson 6.',
+  donow:[
+   {label:'Q1 · Lesson 30',q:{type:'type',prompt:'Write <b>6:30</b> in words.',answers:['السّاعَةُ السّادِسَةُ وَالنِّصْفُ'],explain:ar('السّاعَةُ السّادِسَةُ وَالنِّصْفُ','sm'),cat:'time'}},
+   {label:'Q2 · Lesson 27',q:{type:'type',prompt:'Translate: <b>from me</b>',answers:['مِنِّي'],explain:ar('مِنِّي','sm'),cat:'pron'}},
+   {label:'Q3 · Lesson 17',q:{type:'type',prompt:'Translate: <b>Today I am working at home.</b>',answers:['الْيَوْمَ أَعْمَلُ فِي الْبَيْتِ','أَعْمَلُ فِي الْبَيْتِ الْيَوْمَ'],explain:ar('الْيَوْمَ أَعْمَلُ فِي الْبَيْتِ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 6',q:{type:'type',prompt:'Translate: <b>The car is new.</b>',answers:['السَّيّارَةُ جَدِيدَةٌ'],explain:ar('السَّيّارَةُ جَدِيدَةٌ','sm'),cat:'other'}}],
+  why:`The Arab world uses two sets of month names: the international ones (${ar('يَنايِرُ، فِبْرايِرُ','sm')}) in Egypt, the Gulf and North Africa, and the old Syriac ones (${ar('كانُونُ الثّانِي، شُباطُ','sm')}) in the Levant and Iraq. Newspapers often print both. Most weekday names are numbers: ${ar('الْأَحَدُ','sm')} "the first", ${ar('الِاثْنَيْنِ','sm')} "the second".`,
+  prereq:[`<b>1. Ordinals</b> (Lesson 30).`,`<b>2. Numbers 1–5</b> (Lesson 28): see them inside the day names.`,`<b>3. Diptotes</b> (Lesson 21): no tanwīn, fatha for جَرٌّ.`],
+  keywords:[
+   {ar:'التّارِيخُ',en:'The date',def:'Day, month (and year).',ex:'الرّابِعُ مِنْ مارِسَ'},
+   {ar:'ظَرْفُ زَمانٍ',en:'Adverb of time',def:'يَوْمَ "on (the day of)": مَنْصُوبٌ.',ex:'يَوْمَ الْخَمِيسِ'},
+   {ar:'بَدَلٌ',en:'Apposition',def:'A second noun naming the same thing, in the same case: يَوْمَ الثُّلاثاءِ الرّابِعِ.',ex:'الرّابِعِ'},
+   {ar:'مَمْنُوعٌ مِنَ الصَّرْفِ',en:'Diptote',def:'Foreign month names take no tanwīn and a fatha for جَرٌّ.',ex:'مِنْ مارِسَ'}],
+  vocabLead:'Lesson words: the week and the year.',
+  vocab:[...DAYS.map(d=>({ar:d[0],pl:null,en:d[2],root:'—'})),{ar:'أُسْبُوعٌ',pl:'أَسابِيعُ',en:'week',root:'س ب ع'},{ar:'غَدًا',pl:null,en:'tomorrow',root:'غ د و'}],
+  wordlist:LEX[31],
+  explore:{lead:'Pick a day and a month: see the date both ways.',init(host,done){
+    let d=2,n=4,m=2;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),r3=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,r3,out);
+    DAYS.forEach((x,i)=>{const b=h('button',{html:ar(x[0],'sm')});b._x=i;b.onclick=()=>{d=i;draw()};r1.append(b)});
+    for(let i=1;i<=10;i++){const b=h('button',{},String(i));b._x=i;b.onclick=()=>{n=i;draw()};r2.append(b)}
+    MON.forEach((x,i)=>{const b=h('button',{},x[4].slice(0,3));b._x=i;b.onclick=()=>{m=i;draw()};r3.append(b)});
+    function draw(){[[r1,d],[r2,n],[r3,m]].forEach(([r,v])=>r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v)));
+      out.innerHTML=`<div class="ar lg">يَوْمَ ${DAYS[d][1]} ${dateG(n,m)}</div><div class="ar">يَوْمَ ${DAYS[d][1]} ${dateG(n,m,true)}</div><div class="muted">on ${DAYS[d][2]}, the ${NUM.ORD_EN[n]} of ${MON[m][4]}</div>`;done()}
+    draw()}},
+  los:[
+   {objective:'Name the days and both sets of month names.',title:'Days and months',
+    exitText:'Write <b>Monday</b>, and <b>March</b> in both systems, separated by commas.',
+    exitA:{type:'type',prompt:'Write <b>Monday</b>, then <b>March</b> in both systems (international, Levantine), separated by commas.',answers:['الِاثْنَيْنِ، مارِسُ، آذارُ','يَوْمُ الِاثْنَيْنِ، مارِسُ، آذارُ'],explain:ar('الِاثْنَيْنِ، مارِسُ، آذارُ','sm'),cat:'month'},
+    exitB:{type:'type',prompt:'Second chance. Write <b>Friday</b>, then <b>May</b> in both systems, separated by commas.',answers:['الْجُمُعَةُ، مايُو، أَيّارُ','يَوْمُ الْجُمُعَةِ، مايُو، أَيّارُ'],explain:ar('الْجُمُعَةُ، مايُو، أَيّارُ','sm'),cat:'month'},
+    lead:'The week starts on Sunday. Five day names are built on numbers.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Day'),h('th',{},'From')));
+      DAYS.forEach((d,i)=>t.append(h('tr',{},h('td',{},d[2]),h('td',{class:'ar sm'},d[0]),h('td',{class:'ar sm'},['أَحَدٌ "one"','اثْنانِ "two"','ثَلاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','جُمُعَةٌ "gathering"','سَبْتٌ "rest"'][i]))));host.append(t);
+      const t2=h('table',{class:'pron',style:'margin-top:12px'});t2.append(h('tr',{},h('th',{},''),h('th',{},'International'),h('th',{},'Levantine')));MON.forEach(m=>t2.append(h('tr',{},h('td',{},m[4]),h('td',{class:'ar sm'},m[0]),h('td',{class:'ar sm'},m[2]))));host.append(h('div',{style:'overflow-x:auto'},t2))},
+    notes:[`<b>Gulf usage.</b> In the UAE and Saudi Arabia, the international names are standard (${ar('يَنايِرُ','sm')}…). Iraq, Syria, Lebanon, Jordan and Palestine use ${ar('كانُونُ الثّانِي','sm')}…. Learn both: you will meet both in print.`,
+           `<b>${ar('الِاثْنَيْنِ','sm')}</b> keeps this form in modern use, even as the subject.`],
+    steps:['Learn the days in order, starting from Sunday.','Learn each month as a pair: international and Levantine.','Notice two pairs of twins: كانُونُ الْأَوَّلُ / الثّانِي and تِشْرِينُ الْأَوَّلُ / الثّانِي.'],
+    pairs:[{ex:{prompt:'Which day is <b>Thursday</b>?',steps:[`"The fifth": ${ar('خَمْسَةٌ','sm')}.`,`Answer: ${ar('الْخَمِيسُ','sm')}`]},yt:{...G.dayMC(),gen:G.dayMC}},
+           {ex:{prompt:`${ar('حَزِيرانُ','sm')} is the same month as …`,steps:[`${ar('حَزِيرانُ','sm')} = June`,`Answer: ${ar('يُونِيُو','sm')}`]},yt:{...G.pair(),gen:G.pair}}],
+    mis:[{en:'Saturday',tokens:['الْأَحَدُ'],bad:0,right:'السَّبْتُ',why:`${ar('الْأَحَدُ','sm')} is Sunday; Saturday is ${ar('السَّبْتُ','sm')}.`}],
+    cloze:{parts:['A full date is ',{a:'التّارِيخُ'},'. Foreign month names are ',{a:'مَمْنُوعٌ مِنَ الصَّرْفِ'},': ',ar('مِنْ مارِسَ','sm'),'.'],chips:['التّارِيخُ','مَمْنُوعٌ مِنَ الصَّرْفِ','بَدَلٌ','ظَرْفُ زَمانٍ']},
+    mc:[{type:'mc',prompt:'Which is <b>Wednesday</b>?',answer:'الْأَرْبِعاءُ',options:['الْأَرْبِعاءُ','الثُّلاثاءُ','الْخَمِيسُ','الْأَحَدُ'],explain:'From أَرْبَعَةٌ: day four.',cat:'day'},
+        {type:'mc',prompt:'Which is the Levantine name for <b>September</b>?',answer:'أَيْلُولُ',options:['أَيْلُولُ','آبُ','تَمُّوزُ','أَيّارُ'],explain:'أَيْلُولُ = سِبْتَمْبِرُ.',cat:'month'}]},
+   {objective:'Say a full date.',title:'A full date',
+    exitText:'Translate, with full vowels: <b>on Tuesday, the fourth of March</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>on Tuesday, the fourth of March</b>',answers:['يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ','يَوْمَ الثُّلاثاءِ، الرّابِعِ مِنْ مارِسَ','فِي يَوْمِ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ','يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ آذارَ'],explain:ar('يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ','sm')+JW.irab('الرّابِعِ','بَدَلٌ مَجْرُورٌ وَعَلامَةُ جَرِّهِ الْكَسْرَةُ'),cat:'date'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>on the first of January</b>',answers:['فِي الْأَوَّلِ مِنْ يَنايِرَ','فِي الْأَوَّلِ مِنْ كانُونَ الثّانِي'],explain:ar('فِي الْأَوَّلِ مِنْ يَنايِرَ','sm'),cat:'date'},
+    lead:`"On a day": ${ar('يَوْمَ','sm')} + the day (${ar('يَوْمَ الْخَمِيسِ','sm')}). "On the fourth of March": ${ar('فِي الرّابِعِ مِنْ مارِسَ','sm')}, literally "on the fourth (day) of March". Together: ${ar('يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic')));
+      [['on Thursday','يَوْمَ الْخَمِيسِ'],['on the 1st of January','فِي الْأَوَّلِ مِنْ يَنايِرَ'],['on the 4th of March','فِي الرّابِعِ مِنْ مارِسَ'],['on Tuesday, the 4th of March','يَوْمَ الثُّلاثاءِ الرّابِعِ مِنْ مارِسَ'],['in March','فِي مارِسَ / فِي شَهْرِ مارِسَ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>The parts of the date.</b> ${ar('يَوْمَ','sm')} is a ${ar('ظَرْفُ زَمانٍ','sm')}, ${ar('مَنْصُوبٌ','sm')}; the day is ${ar('مُضافٌ إِلَيْهِ','sm')}; the ordinal that follows names the same day, so it is a ${ar('بَدَلٌ','sm')} in the same case (${ar('مَجْرُورٌ','sm')}). The ordinal is masculine because ${ar('الْيَوْمُ','sm')} is understood.`,
+           `<b>Days of the month after 10</b> use the compound ordinals (${ar('الْحادِيَ عَشَرَ','sm')}, ${ar('الْعِشْرُونَ','sm')}…), which you will learn with numbers in Unit 12. In everyday writing, digits are normal: ${ar('٤ مارِسَ ٢٠٢٦','sm')}.`],
+    steps:['يَوْمَ + the day, with a kasra.','The ordinal, masculine, with a kasra.','مِنْ + the month (international: a fatha, no tanwīn).'],
+    pairs:[{ex:{prompt:'Translate: <b>on the tenth of June</b>',steps:[`${ar('فِي الْعاشِرِ','sm')}`,`${ar('مِنْ يُونِيُو','sm')}`,`Answer: ${ar('فِي الْعاشِرِ مِنْ يُونِيُو','sm')}`]},yt:{...G.date(),gen:G.date}},
+           {ex:{prompt:'Translate: <b>on Sunday, the second of May</b>',steps:[`${ar('يَوْمَ الْأَحَدِ','sm')}`,`${ar('الثّانِي مِنْ مايُو','sm')}`,`Answer: ${ar('يَوْمَ الْأَحَدِ الثّانِي مِنْ مايُو','sm')}`]},yt:{...G.full(),gen:G.full}}],
+    mis:[{en:'on the fourth of March',tokens:['فِي','الرّابِعَةِ','مِنْ','مارِسَ'],bad:1,right:'فِي الرّابِعِ مِنْ مارِسَ',why:`The understood noun is ${ar('الْيَوْمُ','sm')} (masculine): ${ar('الرّابِعِ','sm')}.`}],
+    cloze:{parts:['In ',ar('يَوْمَ الثُّلاثاءِ الرّابِعِ','sm'),', ',ar('يَوْمَ','sm'),' is a ',{a:'ظَرْفُ زَمانٍ'},' and ',ar('الرّابِعِ','sm'),' is a ',{a:'بَدَلٌ'},'.'],chips:['ظَرْفُ زَمانٍ','بَدَلٌ','التّارِيخُ','مَمْنُوعٌ مِنَ الصَّرْفِ']},
+    mc:[{type:'mc',prompt:'Which means <b>on Friday</b>?',answer:'يَوْمَ الْجُمُعَةِ',options:['يَوْمَ الْجُمُعَةِ','يَوْمُ الْجُمُعَةُ','الْيَوْمَ الْجُمُعَةَ'],explain:'يَوْمَ (ظَرْفٌ) + مُضافٌ إِلَيْهِ.',cat:'day'},
+        {type:'mc',prompt:'Which means <b>on the third of April</b>?',answer:'فِي الثّالِثِ مِنْ أَبْرِيلَ',options:['فِي الثّالِثِ مِنْ أَبْرِيلَ','فِي الثّالِثَةِ مِنْ أَبْرِيلَ','فِي الثّالِثِ مِنْ أَبْرِيلٍ'],explain:'Masculine ordinal; أَبْرِيلُ takes no tanwīn.',cat:'date'}]}],
+  practice:{
+    green:[['G1',G.dayMC],['G2',G.dayEn],['G3',G.month]],
+    yellow:[['Y1',G.onDay],['Y2',G.pair],['Y3',G.date]],
+    red:[['R1',G.full],['R2',G.date],['R3',G.full]],
+    ext:{easy:[G.dayMC,G.dayEn,G.month,G.pair],medium:[G.onDay,G.date],hard:[G.full]},
+    extDesc:'Easy: days and months. Medium: "on Thursday", "on the 4th of March". Hard: the full date.'},
+  deck:[...DAYS.map(d=>({id:'w:'+d[0],front:d[0],back:d[2],extra:''})),...MON.map(m=>({id:'w:'+m[0],front:m[0]+' · '+m[2],back:m[4],extra:''})),{id:'w:أُسْبُوعٌ',front:'أُسْبُوعٌ',back:'week',extra:'pl. أَسابِيعُ'},{id:'w:غَدًا',front:'غَدًا',back:'tomorrow',extra:''}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

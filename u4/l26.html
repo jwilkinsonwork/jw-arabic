@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 4 Lesson 26 · Question words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>VB.wasl(s.normalize('NFC'));const cap=V.cap;
+const Q={man:['مَنْ','who'],ma:['ما','what (+ noun)'],madha:['ماذا','what (+ verb)'],ayna:['أَيْنَ','where'],mata:['مَتَى','when'],kayfa:['كَيْفَ','how'],limadha:['لِماذا','why'],hal:['هَلْ','yes/no question']};
+// iʿrab of each question word in its typical sentence
+const IR={
+ ayna:'اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ عَلَى الظَّرْفِيَّةِ الْمَكانِيَّةِ، مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ مُقَدَّمٌ',
+ mata:'اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ عَلَى الظَّرْفِيَّةِ الزَّمانِيَّةِ',
+ man:'اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ',
+ ma:'اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ',
+ madha:'اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ',
+ kayfa:'اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ خَبَرٌ مُقَدَّمٌ',
+ limadha:'اللّامُ حَرْفُ جَرٍّ، وَماذا اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ',
+ hal:'حَرْفُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ'};
+const irQ=k=>JW.irab(Q[k][0],IR[k]);
+const PLACES=['مَكْتَبَةٌ','مَكْتَبٌ','جامِعَةٌ','شَرِكَةٌ','مَدْرَسَةٌ','بَيْتٌ','غُرْفَةٌ','سَيّارَةٌ','مُدِيرٌ','مُعَلِّمَةٌ','قَلَمٌ','كِتابٌ'].map(NB.by);
+const OBJV=V.VERBS.filter(v=>v.obj&&V.OBJN[v.p]);const MOVEV=V.VERBS.filter(v=>v.prep==='إِلى'||v.prep==='مِنْ');
+const YOU=['anta','anti','huwa','hiya','antum'];
+const G={
+  pickWord(){const k=pick(['man','ayna','mata','kayfa','limadha','ma','madha']);const en={man:'Who …?',ayna:'Where …?',mata:'When …?',kayfa:'How …?',limadha:'Why …?',ma:'What is this?',madha:'What are you doing?'}[k];
+    return{type:'mc',prompt:`Which question word starts <b>${en}</b>`,answer:Q[k][0],options:[Q[k][0],...shuffle(Object.keys(Q).filter(x=>x!==k&&x!=='hal'&&!(k==='ma'&&x==='madha')&&!(k==='madha'&&x==='ma'))).slice(0,3).map(x=>Q[x][0])],explain:`${ar(Q[k][0],'sm')}: ${Q[k][1]}.`,cat:'q'}},
+  where(){const n=pick(PLACES);const w=NB.sg(n,'raf','def');const s=`أَيْنَ ${w}؟`;return{type:'type',prompt:`Translate: <b>Where is the ${n.en[0].replace(' (f.)','')}?</b>`,answers:[s],hint:`${ar('أَيْنَ','sm')} + the noun, ${ar('مَرْفُوعٌ','sm')}.`,explain:`${ar(s,'sm')}.`+irQ('ayna')+JW.irab(w,'mubtada',{label:'مُبْتَدَأٌ مُؤَخَّرٌ'}),cat:'q'}},
+  what(){const d=pick([['هٰذا','this','m'],['هٰذِهِ','this','f'],['ذٰلِكَ','that','m'],['تِلْكَ','that','f']]);const s=`ما ${d[0]}؟`;
+    return{type:'type',prompt:`Translate: <b>What is ${d[1]}?</b> (pointing at something ${d[2]==='m'?'masculine':'feminine'})`,answers:[s],hint:`${ar('ما','sm')} before a noun.`,explain:`${ar(s,'sm')}.`+irQ('ma'),cat:'q'}},
+  whatV(){const v=pick(OBJV),k=pick(YOU);const f=V.pres(v,k);const s=`ماذا ${f}؟`;
+    return{type:'type',prompt:`Translate: <b>What ${['huwa','hiya'].includes(k)?'does':'do'} ${V.P[k].en} ${v.en[0]}?</b>`,answers:[s,fix(`ماذا ${V.P[k].ar} ${f}؟`)],hint:`${ar('ماذا','sm')} before a verb.`,explain:`${ar(s,'sm')}.`+irQ('madha')+JW.irab(f,'mudari',{k}),cat:'q'}},
+  when(){const v=pick(MOVEV),k=pick(['anta','anti','huwa','hiya','antum']);const past=Math.random()<.5;const f=past?V.past(v,k):V.pres(v,k);const c=pick(V.PLACE[v.prep]);const s=fix(`مَتَى ${f} ${c[0]}؟`);
+    const en=past?`When did ${V.P[k].en} ${v.en[0]} ${c[1]}?`:`When ${['huwa','hiya'].includes(k)?'does':'do'} ${V.P[k].en} ${v.en[0]} ${c[1]}?`;
+    return{type:'type',prompt:`Translate: <b>${en}</b>`,answers:[s,fix(`مَتَى ${V.P[k].ar} ${f} ${c[0]}؟`)],hint:`${ar('مَتَى','sm')} + the verb. English needs "do/did"; Arabic does not.`,explain:`${ar(s,'sm')}.`+irQ('mata'),cat:'q'}},
+  why(){const v=pick(MOVEV),k=pick(['anta','anti','huwa','hiya','hum']);const f=V.past(v,k);const s=`لِماذا ${f}؟`;
+    return{type:'type',prompt:`Translate: <b>Why did ${V.P[k].en} ${v.en[0]}?</b>`,answers:[s,fix(`لِماذا ${V.P[k].ar} ${f}؟`)],explain:`${ar(s,'sm')}.`+irQ('limadha'),cat:'q'}},
+  who(){const v=pick(OBJV);const c=pick(V.OBJN[v.p]);const s=fix(`مَنْ ${v.p} ${c[0]}؟`);
+    return{type:'type',prompt:`Translate: <b>Who ${v.en[2]} ${c[1]}?</b>`,answers:[s],hint:`${ar('مَنْ','sm')} + the "he" form of the verb.`,explain:`${ar(s,'sm')}. ${ar('مَنْ','sm')}: ${ar('اسْمُ اسْتِفْهامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ','sm')}; the verb after it is singular masculine.`,cat:'q'}},
+  howAre(){const p=pick([['كَ','you (m.)'],['كِ','you (f.)'],['كُمْ','you (pl.)'],['هُ','he'],['ها','she']]);const s=`كَيْفَ حالُ${p[0]}؟`;
+    return{type:'type',prompt:`Translate: <b>How ${['he','she'].includes(p[1])?'is '+p[1]:'are '+p[1]}?</b> (literally "how is ${p[1]==='he'?'his':p[1]==='she'?'her':'your'} state?")`,answers:[s],explain:`${ar(s,'sm')}.`+irQ('kayfa')+JW.irab('حالُ'+p[0],'mubtada',{label:'مُبْتَدَأٌ مُؤَخَّرٌ',mudaf:true}),cat:'q'}},
+  maOrMadha(){const it=pick([['___ هٰذا؟','ma','What is this?'],['___ تَكْتُبُ؟','madha','What are you writing?'],['___ تِلْكَ؟','ma','What is that?'],['___ تَدْرُسِينَ؟','madha','What are you studying?'],['___ فَهِمْتَ؟','madha','What did you understand?'],['___ ذٰلِكَ؟','ma','What is that?']]);
+    return{type:'mc',prompt:`Fill the gap: ${ar(it[0],'sm')} (${it[2]})`,answer:Q[it[1]][0],options:['ما','ماذا','مَنْ'],explain:it[1]==='ma'?`A noun follows: ${ar('ما','sm')}.`:`A verb follows: ${ar('ماذا','sm')}.`,cat:'q'}},
+  mahall(){const k=pick(['ayna','mata','man','madha','kayfa']);const right={ayna:'فِي مَحَلِّ نَصْبٍ (ظَرْفٌ)',mata:'فِي مَحَلِّ نَصْبٍ (ظَرْفٌ)',man:'فِي مَحَلِّ رَفْعٍ (مُبْتَدَأٌ)',madha:'فِي مَحَلِّ نَصْبٍ (مَفْعُولٌ بِهِ)',kayfa:'فِي مَحَلِّ رَفْعٍ (خَبَرٌ)'}[k];
+    const ex={ayna:'أَيْنَ الْمَكْتَبُ؟',mata:'مَتَى رَجَعْتَ؟',man:'مَنْ كَتَبَ الرِّسالَةَ؟',madha:'ماذا تَكْتُبُ؟',kayfa:'كَيْفَ حالُكَ؟'}[k];
+    return{type:'mc',prompt:`In ${ar(ex,'sm')}, what is the ${ar('مَحَلٌّ','sm')} of ${ar(Q[k][0],'sm')}?`,answer:right,options:[...new Set([right,'فِي مَحَلِّ رَفْعٍ (مُبْتَدَأٌ)','فِي مَحَلِّ نَصْبٍ (مَفْعُولٌ بِهِ)','فِي مَحَلِّ نَصْبٍ (ظَرْفٌ)','فِي مَحَلِّ رَفْعٍ (خَبَرٌ)'])].slice(0,4),explain:irQ(k),cat:'mahall'}}
+};
+
+JW.build({
+  id:'U4L26',unit:4,n:26,title:'أَسْماءُ الِاسْتِفْهامِ: question words',short:'Question words',
+  prev:{href:'../u3/l25.html',title:'Lesson 25 · Unit 3 review and test'},next:{href:'l27.html',title:'Lesson 27 · Prepositions (2)'},
+  cats:{q:'الِاسْتِفْهامُ (questions)',mahall:'الْمَحَلُّ الْإِعْرابِيُّ (position case)'},
+  donowLead:'Five minutes, four questions: from Lesson 25, Lesson 22 (four lessons back), Lesson 12 (fourteen back) and Lesson 3.',
+  donow:[
+   {label:'Q1 · Lesson 25',q:{type:'type',prompt:'Translate: <b>My brother\'s car is new.</b>',answers:['سَيّارَةُ أَخِي جَدِيدَةٌ'],explain:ar('سَيّارَةُ أَخِي جَدِيدَةٌ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 22',q:{type:'type',prompt:'Translate: <b>You two are engineers.</b>',answers:['أَنْتُما مُهَنْدِسانِ'],explain:ar('أَنْتُما مُهَنْدِسانِ','sm')+JW.irab('مُهَنْدِسانِ','khabar',{num:'d'}),cat:'other'}},
+   {label:'Q3 · Lesson 12',q:{type:'type',prompt:'Translate: <b>I was a student.</b>',answers:['كُنْتُ طالِبًا','أَنا كُنْتُ طالِبًا'],explain:ar('كُنْتُ طالِبًا','sm')+JW.irab('طالِبًا','khabarK'),cat:'other'}},
+   {label:'Q4 · Lesson 3',q:{type:'type',prompt:'Write, fully vowelled: <b>the house</b>',answers:['الْبَيْتُ'],explain:`${ar('الْبَيْتُ','sm')}: a moon letter, so الْ keeps its sukūn.`,cat:'other'}}],
+  why:`You have asked yes/no questions with ${ar('هَلْ','sm')} since Lesson 11. Now the open questions: who, what, where, when, how, why. They are all nouns (${ar('أَسْماءُ الِاسْتِفْهامِ','sm')}) that never change their ending, which brings in a new idea for your grammar: the case a word holds by its position, ${ar('الْمَحَلُّ الْإِعْرابِيُّ','sm')}.`,
+  prereq:[`<b>1. ${ar('هَلْ','sm')} questions</b> (Lesson 11): ${ar('هَلْ فَهِمْتَ الدَّرْسَ؟','sm')}.`,`<b>2. ${ar('مَبْنِيٌّ','sm')} vs ${ar('مُعْرَبٌ','sm')}</b> (Lesson 12).`,`<b>3. Fronted predicate</b> (Lesson 7): ${ar('فِي الْبَيْتِ رَجُلٌ','sm')}.`],
+  keywords:[
+   {ar:'اسْمُ اسْتِفْهامٍ',en:'Question noun',def:'A noun that asks: مَنْ، ما، ماذا، أَيْنَ، مَتَى، كَيْفَ.',ex:'أَيْنَ'},
+   {ar:'حَرْفُ اسْتِفْهامٍ',en:'Question particle',def:'A particle that turns a statement into a yes/no question: هَلْ، أَ.',ex:'هَلْ'},
+   {ar:'الْمَحَلُّ الْإِعْرابِيُّ',en:'Position case',def:'The case a مَبْنِيٌّ word holds by its job, though its ending never changes.',ex:'فِي مَحَلِّ رَفْعٍ'},
+   {ar:'الْإِعْرابُ الْمَحَلِّيُّ',en:'Case by position',def:'Parsing a مَبْنِيٌّ word by its position: "مَبْنِيٌّ … فِي مَحَلِّ نَصْبٍ".',ex:'ماذا تَكْتُبُ؟'},
+   {ar:'مُقَدَّمٌ',en:'Fronted',def:'Placed before where it would normally stand.',ex:'ماذا تَكْتُبُ؟'},
+   {ar:'ظَرْفٌ',en:'Adverb of place or time',def:'A noun telling where or when; it is مَنْصُوبٌ.',ex:'أَيْنَ؟ مَتَى؟'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'حالٌ',pl:'أَحْوالٌ',en:'state; condition',root:'ح و ل'},{ar:'لِماذا',pl:null,en:'why',root:'—'},{ar:'كَيْفَ',pl:null,en:'how',root:'—'},{ar:'مَتَى',pl:null,en:'when',root:'—'},{ar:'أَيْنَ',pl:null,en:'where',root:'—'},{ar:'ماذا',pl:null,en:'what (+ verb)',root:'—'}],
+  wordlist:LEX[26],
+  explore:{lead:'Tap a question word to see a question, its answer, and its iʿrāb.',init(host,done){
+    const EX={man:['مَنْ هٰذا؟','هٰذا الْمُدِيرُ.','Who is this? This is the manager.'],ma:['ما هٰذا؟','هٰذا كِتابٌ.','What is this? This is a book.'],madha:['ماذا تَكْتُبُ؟','أَكْتُبُ رِسالَةً.','What are you writing? I am writing a letter.'],
+      ayna:['أَيْنَ الْمَكْتَبَةُ؟','الْمَكْتَبَةُ فِي الْجامِعَةِ.','Where is the library? The library is in the university.'],mata:['مَتَى رَجَعْتَ؟','رَجَعْتُ أَمْسِ.','When did you return? I returned yesterday.'],
+      kayfa:['كَيْفَ حالُكَ؟','بِخَيْرٍ.','How are you? Well.'],limadha:['لِماذا خَرَجْتَ؟','خَرَجْتُ إِلَى الْمَكْتَبِ.','Why did you go out? I went out to the office.'],hal:['هَلْ فَهِمْتَ؟','نَعَمْ، فَهِمْتُ.','Did you understand? Yes, I understood.']};
+    const row=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(row,out);
+    Object.keys(Q).forEach(k=>{const b=h('button',{html:ar(Q[k][0],'sm')+'<span class="e">'+Q[k][1]+'</span>'});b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      out.innerHTML=`<div class="ar lg">${EX[k][0]}</div><div class="ar">${EX[k][1]}</div><div class="muted">${EX[k][2]}</div>`+irQ(k);done()};row.append(b)});out.textContent='Pick a question word.'}},
+  los:[
+   {objective:'Ask questions with مَنْ، أَيْنَ، مَتَى، كَيْفَ، لِماذا.',title:'Who, where, when, how, why',
+    exitText:'Translate, with full vowels: <b>Where is the library?</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>Where is the library?</b>',answers:['أَيْنَ الْمَكْتَبَةُ؟'],explain:ar('أَيْنَ الْمَكْتَبَةُ؟','sm')+irQ('ayna'),cat:'q'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>When did you (m.) return home?</b>',answers:['مَتَى رَجَعْتَ إِلَى الْبَيْتِ؟','مَتَى أَنْتَ رَجَعْتَ إِلَى الْبَيْتِ؟'],explain:ar('مَتَى رَجَعْتَ إِلَى الْبَيْتِ؟','sm'),cat:'q'},
+    lead:'The question word comes first; the rest of the sentence keeps its normal order. Arabic has no "do / does / did".',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Meaning'),h('th',{},'Example')));
+      [['مَنْ','who','مَنْ هٰذا؟ · مَنْ كَتَبَ الرِّسالَةَ؟'],['أَيْنَ','where','أَيْنَ الْمَكْتَبُ؟'],['مَتَى','when','مَتَى رَجَعْتَ؟'],['كَيْفَ','how','كَيْفَ حالُكَ؟'],['لِماذا','why','لِماذا خَرَجْتَ؟'],['هَلْ / أَ','yes or no','هَلْ فَهِمْتَ؟ · أَفَهِمْتَ؟']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('مَبْنِيٌّ','sm')}, with a ${ar('مَحَلٌّ','sm')}.</b> Question nouns never change their ending, but each still has a job. In ${ar('أَيْنَ الْمَكْتَبُ؟','sm')}, ${ar('أَيْنَ','sm')} is the fronted predicate; in ${ar('ماذا تَكْتُبُ؟','sm')}, ${ar('ماذا','sm')} is the object. So we say: ${ar('مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ','sm')} — "built on sukūn, in the position of a ${ar('مَنْصُوبٌ','sm')}".`,
+           `<b>${ar('أَ','sm')} = ${ar('هَلْ','sm')}.</b> ${ar('أَ','sm')} is a one-letter question particle joined to the next word: ${ar('أَفَهِمْتَ؟','sm')} "Did you understand?". ${ar('هَلْ','sm')} is commoner in modern prose; ${ar('أَ','sm')} is everywhere in the Qur'an.`],
+    small:`${ar('مَنْ','sm')} + a verb: the verb is "he" (masculine singular) unless you already know the answer is a woman or a group: ${ar('مَنْ كَتَبَ الرِّسالَةَ؟','sm')}.`,
+    steps:['Choose the question word.','Put it first.','Add the sentence in its normal order, with ؟ at the end.'],
+    pairs:[{ex:{prompt:'Translate: <b>Where is the office?</b>',steps:[`${ar('أَيْنَ','sm')}`,`${ar('الْمَكْتَبُ','sm')} (${ar('مَرْفُوعٌ','sm')})`,`Answer: ${ar('أَيْنَ الْمَكْتَبُ؟','sm')}`]},yt:{...G.where(),gen:G.where}},
+           {ex:{prompt:'Translate: <b>When does she go to the library?</b>',steps:[`${ar('مَتَى','sm')}`,`"she goes": ${ar('تَذْهَبُ','sm')}`,`Answer: ${ar('مَتَى تَذْهَبُ إِلَى الْمَكْتَبَةِ؟','sm')}`]},yt:{...G.when(),gen:G.when}}],
+    mis:[{en:'Where is the university?',tokens:['أَيْنَ','الْجامِعَةَ؟'],bad:1,right:'أَيْنَ الْجامِعَةُ؟',why:`${ar('الْجامِعَةُ','sm')} is the ${ar('مُبْتَدَأٌ مُؤَخَّرٌ','sm')}: ${ar('مَرْفُوعٌ','sm')}.`}],
+    cloze:{parts:[ar('أَيْنَ','sm'),' is an ',{a:'اسْمُ اسْتِفْهامٍ'},'; ',ar('هَلْ','sm'),' is a ',{a:'حَرْفُ اسْتِفْهامٍ'},'. ',ar('أَيْنَ','sm'),' never changes, so we give its ',{a:'الْمَحَلُّ الْإِعْرابِيُّ'},'.'],
+           chips:['اسْمُ اسْتِفْهامٍ','حَرْفُ اسْتِفْهامٍ','الْمَحَلُّ الْإِعْرابِيُّ','ظَرْفٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>Why did she go out?</b>',answer:'لِماذا خَرَجَتْ؟',options:['لِماذا خَرَجَتْ؟','لِماذا خَرَجَ؟','كَيْفَ خَرَجَتْ؟','مَتَى خَرَجَتْ؟'],explain:'لِماذا = why.',cat:'q'},
+        {type:'mc',prompt:`What kind of word is ${ar('أَيْنَ','sm')}?`,answer:'اسْمُ اسْتِفْهامٍ',options:['اسْمُ اسْتِفْهامٍ','حَرْفُ اسْتِفْهامٍ','فِعْلٌ'],explain:'It is a noun: it stands in the position of a ظَرْفٌ.',cat:'q'}]},
+   {objective:'Choose ما before a noun and ماذا before a verb.',title:'What: ما or ماذا?',
+    exitText:'Translate, with full vowels, separated by a space: <b>What is this? What are you (m.) writing?</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels, separated by a space: <b>What is this? What are you (m.) writing?</b>',answers:['ما هٰذا؟ ماذا تَكْتُبُ؟'],explain:ar('ما هٰذا؟ ماذا تَكْتُبُ؟','sm')+irQ('madha'),cat:'q'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>What are you (f.) studying?</b>',answers:['ماذا تَدْرُسِينَ؟','ماذا أَنْتِ تَدْرُسِينَ؟'],explain:ar('ماذا تَدْرُسِينَ؟','sm'),cat:'q'},
+    lead:`"What" has two forms. Before a noun or demonstrative: ${ar('ما','sm')}. Before a verb: ${ar('ماذا','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Arabic'),h('th',{},'Its مَحَلٌّ')));
+      [['What is this?','ما هٰذا؟','رَفْعٌ: مُبْتَدَأٌ'],['What is your name?','ما اسْمُكَ؟','رَفْعٌ: مُبْتَدَأٌ'],['What are you writing?','ماذا تَكْتُبُ؟','نَصْبٌ: مَفْعُولٌ بِهِ مُقَدَّمٌ'],['What did you understand?','ماذا فَهِمْتَ؟','نَصْبٌ: مَفْعُولٌ بِهِ مُقَدَّمٌ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>Why two forms?</b> In ${ar('ماذا تَكْتُبُ؟','sm')} the question word is the thing being written: the ${ar('مَفْعُولٌ بِهِ','sm')}, moved to the front (${ar('مُقَدَّمٌ','sm')}). In ${ar('ما هٰذا؟','sm')} there is no verb; ${ar('ما','sm')} is the ${ar('مُبْتَدَأٌ','sm')}.`,
+           `<b>Grammarians differ</b> on ${ar('ما هٰذا؟','sm')}: some parse ${ar('ما','sm')} as ${ar('مُبْتَدَأٌ','sm')} and ${ar('هٰذا','sm')} as ${ar('خَبَرٌ','sm')}; others the reverse. Both are accepted. This is your first glimpse of ${ar('الْخِلافُ النَّحْوِيُّ','sm')}, which you will study properly in the expert stage.`],
+    steps:['Is the next word a verb? → ماذا.','A noun or this/that? → ما.','Keep the verb\'s person: ماذا تَكْتُبِينَ؟ for a woman.'],
+    pairs:[{ex:{prompt:'Fill the gap: ___ تِلْكَ؟',steps:['A demonstrative follows.',`Answer: ${ar('ما','sm')}`]},yt:{...G.maOrMadha(),gen:G.maOrMadha}},
+           {ex:{prompt:'Translate: <b>What do they (m.) drink?</b>',steps:[`${ar('ماذا','sm')}`,`"they drink": ${ar('يَشْرَبُونَ','sm')}`,`Answer: ${ar('ماذا يَشْرَبُونَ؟','sm')}`]},yt:{...G.whatV(),gen:G.whatV}}],
+    mis:[{en:'What are you writing?',tokens:['ما','تَكْتُبُ؟'],bad:0,right:'ماذا تَكْتُبُ؟',why:`A verb follows: ${ar('ماذا','sm')}.`}],
+    cloze:{parts:['In ',ar('ماذا تَكْتُبُ؟','sm'),', ',ar('ماذا','sm'),' is the ',{a:'مَفْعُولٌ بِهِ'},', placed first: ',{a:'مُقَدَّمٌ'},'. It is ',{a:'مَبْنِيٌّ'},', so it is parsed by position.'],
+           chips:['مَفْعُولٌ بِهِ','مُقَدَّمٌ','مَبْنِيٌّ','مُبْتَدَأٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>What is your name?</b>',answer:'ما اسْمُكَ؟',options:['ما اسْمُكَ؟','ماذا اسْمُكَ؟','مَنْ اسْمُكَ؟'],explain:'A noun follows: ما.',cat:'q'},
+        {type:'mc',prompt:`In ${ar('ماذا تَشْرَبُ؟','sm')}, ${ar('ماذا','sm')} is …`,answer:'فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ',options:['فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ','فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ','مَجْرُورٌ'],explain:irQ('madha'),cat:'mahall'}]}],
+  practice:{
+    green:[['G1',G.pickWord],['G2',G.maOrMadha],['G3',G.what]],
+    yellow:[['Y1',G.where],['Y2',G.whatV],['Y3',G.when]],
+    red:[['R1',G.why],['R2',G.who],['R3',G.mahall]],
+    ext:{easy:[G.pickWord,G.maOrMadha,G.what],medium:[G.where,G.whatV,G.when,G.howAre],hard:[G.why,G.who,G.mahall]},
+    extDesc:'Easy: choose the question word. Medium: full questions. Hard: who / why questions and the مَحَلّ of each question word.'},
+  deck:[{id:'w:حالٌ',front:'حالٌ',back:'state; condition',extra:'كَيْفَ حالُكَ؟'},{id:'w:لِماذا',front:'لِماذا',back:'why',extra:''},{id:'w:كَيْفَ',front:'كَيْفَ',back:'how',extra:''},{id:'w:مَتَى',front:'مَتَى',back:'when',extra:''},{id:'w:أَيْنَ',front:'أَيْنَ',back:'where',extra:''},{id:'w:ماذا',front:'ماذا',back:'what (+ verb)',extra:'ما + noun'},
+        {id:'g:الْمَحَلُّ الْإِعْرابِيُّ',front:'الْمَحَلُّ الْإِعْرابِيُّ',back:'the case a مَبْنِيٌّ word holds by its job',extra:'مَبْنِيٌّ … فِي مَحَلِّ نَصْبٍ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

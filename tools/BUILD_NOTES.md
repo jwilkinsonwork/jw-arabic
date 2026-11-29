@@ -1,0 +1,28 @@
+# Build notes (for whoever builds the next lessons)
+
+## Lesson numbering (after Unit 3 grew to 8 lessons)
+- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built)
+- Unit 4 (questions, prepositions, numbers, time, dates): L26–32 (programme L24–30 + 2)
+- Unit 5 (adjectives, nisba, comparative, superlative, future): L33–38
+- Unit 6 (negation, moods, commands, case endings, Phase 1 review, checkpoint): L39–47
+- Units 7–12: lesson tables still to be written in the Programme of study tab before building.
+
+## Conventions
+- One file per lesson: `uN/lNN.html`, config passed to `JW.build`. Scripts: jw.js, then verbs.js / nouns.js / lexicon.js as needed.
+- Do Now: previous lesson, 4 back, 14 back, 180 back (or earliest lesson when it does not exist).
+- `wordlist: LEX[n]` adds the 25 frequency words (Words tab + deck). Lesson-specific words use `vocab` and deck ids `w:<word>`.
+- Feedback: Arabic grammatical terms; every explanation of a case ends with `JW.irab(word, role, {amil, num, mudaf, label})`.
+  roles: maf fail mubtada khabar ism khabarK shibh majrur mudafIlayh naat mudari madi objpron
+  num: d (dual) · pm (sound m. pl) · pf (sound f. pl) · mf (diptote genitive) · five (the five nouns)
+- `window.__jw=Object.assign(window.__jw||{},{G})` at the end so the checker sees the generators.
+- Quote classical texts only from a fetched source (OpenITI on raw.githubusercontent.com mirrors Shamela), with citation; add vowels and say so.
+
+## Checks before publishing (scratchpad v/)
+- `node collect.js <lesson> out.json` then `python3 -I verify.py out.json` (CAMeL; unmatched words must be deliberate distractors or known analyser gaps).
+- `node static.js <lessons…>`: every hand-written question's own answer passes, MC answers listed, cloze answers in chips.
+- `python3 -I /home/claude/data/lex/vlex.py`: lexicon forms (singular/plural/present) share one lemma.
+- `python3 tools/build_standalone.py OUTDIR` for the phone copies.
+
+## Vocabulary
+- assets/lexicon.js: keys 18–25 done (KELLY A1 in frequency order, skipping known words, numbers, months, grammar words).
+- Next batches continue down `/home/claude/data/lex/a1.txt` from about item 228, then the A2 band.
