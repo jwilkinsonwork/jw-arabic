@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 7 Lesson 54 · Form IV: past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const IV=FM.of(4);
+const K=['ana','nahnu','anta','anti','huwa','hiya','hum','hunna','antum'];
+const OBJ={رسل:[['الرِّسالَةَ','the letter'],['الْمِلَفَّ','the file']],كمل:[['الْمَشْرُوعَ','the project'],['الدَّرْسَ','the lesson']],خبر:[['الْمُدِيرَ','the manager']],علن:[['الْقَرارَ','the decision']],
+  نتج:[['الْفِيلْمَ','the film']],صلح:[['السَّيّارَةَ','the car'],['الْبابَ','the door']],غلق:[['الْبابَ','the door'],['الْمَكْتَبَ','the office']],حضر:[['الطَّعامَ','the food'],['الْكُتُبَ','the books']],
+  خرج:[['الْفِيلْمَ','the film']],دخل:[['الْكُتُبَ','the books']]};
+const T=IV.filter(v=>OBJ[v.r]);
+const PAIRS=[['جَلَسَ','to sit','أَجْلَسَ','to seat (make sit)'],['دَخَلَ','to enter','أَدْخَلَ','to bring in'],['خَرَجَ','to go out','أَخْرَجَ','to take out; to direct (a film)'],['سَمِعَ','to hear','أَسْمَعَ','to make hear'],
+  ['فَهِمَ','to understand','أَفْهَمَ','to make understand'],['كَمَلَ','to be complete','أَكْمَلَ','to complete'],['حَضَرَ','to attend; to come','أَحْضَرَ','to bring']];
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const ir=(v,k)=>JW.irab(FM.past(v,k),'madi',{k});
+const WASL=[...FM.of(8),...FM.of(10),...FM.of(7)].map(v=>v.p);
+const G={
+  conj(){const v=pick(IV),k=pick(K);const f=FM.past(v,k);return{type:'type',prompt:`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(V.P[k].ar,'sm')} فِي الْماضِي.`,answers:ans(f,k),hint:'الْهَمْزَةُ وَالسُّكُونُ يَبْقَيانِ: أَفْعَلْتُ.',explain:`${ar(f,'sm')}.`+ir(v,k),cat:'past4'}},
+  tr(){const v=pick(T),k=pick(K),o=pick(OBJ[v.r]);const f=fix(FM.past(v,k)+' '+o[0]);return{type:'type',prompt:`تَرْجِمْ: <b>${cap(V.P[k].en)} ${v.en[1].split(';')[0]} ${o[1]}.</b>`,answers:ans(f,k),hint:`${ar(v.p,'sm')}`,explain:`${ar(f,'sm')}.`+ir(v,k),cat:'past4'}},
+  make(){const p=pick(PAIRS);return{type:'type',prompt:`اُكْتُبْ ${ar(p[0],'sm')} عَلَى وَزْنِ ${ar('أَفْعَلَ','sm')}.`,answers:[p[2]],hint:'هَمْزَةٌ مَفْتُوحَةٌ فِي الْأَوَّلِ، وَسُكُونٌ عَلَى الْحَرْفِ الْأَوَّلِ مِنَ الْجَذْرِ.',explain:`${ar(p[0],'sm')} (${p[1]}) ← ${ar(p[2],'sm')} (${p[3]}).`,cat:'wazn4'}},
+  mean(){const p=pick(PAIRS);return{type:'mc',arOpts:false,prompt:`${ar(p[0],'sm')}: ${p[1]}. ما مَعْنَى ${ar(p[2],'sm')}؟`,answer:p[3],options:[p[3],...shuffle(PAIRS.filter(x=>x!==p).map(x=>x[3])).slice(0,2),p[1]],explain:`${ar(p[2],'sm')}: ${p[3]}.`,cat:'wazn4'}},
+  hamza(){const q=Math.random()<.5;const w=q?pick(IV).p:pick(WASL);return{type:'mc',prompt:`الْأَلِفُ فِي أَوَّلِ ${ar(w,'sm')}:`,answer:q?'هَمْزَةُ قَطْعٍ':'هَمْزَةُ وَصْلٍ',options:['هَمْزَةُ قَطْعٍ','هَمْزَةُ وَصْلٍ'],explain:q?'أَفْعَلَ: هَمْزَةُ قَطْعٍ تُكْتَبُ (أَ) وَتُنْطَقُ دائِمًا.':'هٰذا الْوَزْنُ يَبْدَأُ بِهَمْزَةِ وَصْلٍ (ا): تُنْطَقُ فِي أَوَّلِ الْكَلامِ فَقَطْ.',cat:'hamza'}}
+};
+
+JW.build({
+  lang:'ar',id:'U7L54',unit:7,n:54,title:'الْوَزْنُ الرّابِعُ: أَفْعَلَ فِي الْماضِي',short:'Form IV: past',
+  prev:{href:'l53.html',title:'الدَّرْسُ ٥٣ · يُفاعِلُ'},next:{href:'l55.html',title:'الدَّرْسُ ٥٥ · يُفْعِلُ وَالْإِفْعالُ'},
+  cats:{past4:'ماضِي أَفْعَلَ',wazn4:'وَزْنُ أَفْعَلَ وَمَعْناهُ',hamza:'هَمْزَةُ الْقَطْعِ وَالْوَصْلِ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٥٣ وَ٥٠ وَ٤٠ وَ٢٩.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٥٣',q:{type:'type',prompt:`ما مَصْدَرُ ${ar('شاهَدَ','sm')}؟`,answers:['مُشاهَدَةٌ','مُشاهَدَة'],explain:ar('مُشاهَدَةٌ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٥٠',q:{type:'type',prompt:'تَرْجِمْ: <b>We will not present the project.</b>',answers:['لَنْ نُقَدِّمَ الْمَشْرُوعَ','نَحْنُ لَنْ نُقَدِّمَ الْمَشْرُوعَ'],explain:ar('لَنْ نُقَدِّمَ الْمَشْرُوعَ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٤٠',q:{type:'type',prompt:'تَرْجِمْ مَعَ «لَمْ»: <b>She did not go out.</b>',answers:['لَمْ تَخْرُجْ','هِيَ لَمْ تَخْرُجْ'],explain:ar('لَمْ تَخْرُجْ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٢٩',q:{type:'type',prompt:'تَرْجِمْ: <b>twenty students (m.)</b>',answers:['عِشْرُونَ طالِبًا'],explain:ar('عِشْرُونَ طالِبًا','sm'),cat:'other'}}],
+  why:`${ar('أَفْعَلَ','sm')} يَجْعَلُ غَيْرَكَ يَفْعَلُ الشَّيْءَ: ${ar('دَخَلَ','sm')} "enter"، ${ar('أَدْخَلَ','sm')} "bring in". وَفِي أَوَّلِهِ هَمْزَةٌ تُكْتَبُ دائِمًا وَتُنْطَقُ دائِمًا: هَمْزَةُ الْقَطْعِ. هٰذا يُمَيِّزُهُ مِنَ الْأَوْزانِ الَّتِي تَبْدَأُ بِهَمْزَةِ وَصْلٍ.`,
+  prereq:[`<b>١. فَعَّلَ وَمَعْنَى التَّعْدِيَةِ</b> (الدَّرْسُ ٤٩).`,`<b>٢. هَمْزَةُ الْوَصْلِ فِي الْأَمْرِ</b> (الدَّرْسُ ٤٢): ${ar('اُكْتُبْ','sm')}.`],
+  keywords:[
+   {ar:'أَفْعَلَ',en:'Form IV',def:'وَزْنٌ مَزِيدٌ بِهَمْزَةٍ فِي أَوَّلِهِ، وَسُكُونٍ عَلَى الْفاءِ.',ex:'أَرْسَلَ'},
+   {ar:'هَمْزَةُ الْقَطْعِ',en:'Cutting hamza',def:'هَمْزَةٌ تُكْتَبُ (أ، إ) وَتُنْطَقُ فِي كُلِّ مَكانٍ.',ex:'أَرْسَلَ · وَأَرْسَلَ'},
+   {ar:'هَمْزَةُ الْوَصْلِ',en:'Connecting hamza',def:'أَلِفٌ تُنْطَقُ فِي أَوَّلِ الْكَلامِ فَقَطْ، وَتَسْقُطُ فِي وَسَطِهِ.',ex:'اِجْتَمَعَ · وَاجْتَمَعَ'},
+   {ar:'اللّازِمُ',en:'Intransitive',def:'فِعْلٌ لا يَأْخُذُ مَفْعُولًا بِهِ.',ex:'دَخَلَ الطّالِبُ'},
+   {ar:'الْمُتَعَدِّي',en:'Transitive',def:'فِعْلٌ يَأْخُذُ مَفْعُولًا بِهِ.',ex:'أَدْخَلْتُ الطّالِبَ'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ عَلَى وَزْنِ أَفْعَلَ.',
+  vocab:IV.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[54],
+  explore:{lead:'اِخْتَرْ فِعْلًا لازِمًا، وَانْظُرْ كَيْفَ يَصِيرُ مُتَعَدِّيًا بِأَفْعَلَ.',init(host,done){
+    let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    const S=[['دَخَلَ الطّالِبُ الْغُرْفَةَ','The student entered the room.','أَدْخَلَ الْمُعَلِّمُ الطّالِبَ الْغُرْفَةَ','The teacher brought the student into the room.'],
+      ['خَرَجَ الْوَلَدُ مِنَ الْبَيْتِ','The boy went out of the house.','أَخْرَجَتِ الْأُمُّ الْوَلَدَ مِنَ الْبَيْتِ','The mother took the boy out of the house.'],
+      ['جَلَسَ الضَّيْفُ','The guest sat down.','أَجْلَسْتُ الضَّيْفَ','I seated the guest.'],
+      ['فَهِمَ الطّالِبُ الدَّرْسَ','The student understood the lesson.','أَفْهَمَ الْمُعَلِّمُ الطّالِبَ الدَّرْسَ','The teacher made the student understand the lesson.']];
+    S.forEach((s,j)=>{const b=h('button',{html:ar(s[0].split(' ')[0],'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const s=S[i];
+      out.innerHTML=`<div>${ar(s[0],'sm')}<div class="muted" style="direction:ltr;text-align:left">${s[1]}</div></div><div style="margin-top:8px">${ar(s[2],'sm')}<div class="muted" style="direction:ltr;text-align:left">${s[3]}</div></div><p class="muted">فاعِلُ الْفِعْلِ الْأَوَّلِ يَصِيرُ مَفْعُولًا بِهِ مَعَ أَفْعَلَ.</p>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ وَزْنَ أَفْعَلَ وَمَعْناهُ وَهَمْزَتَهُ.',title:'أَفْعَلَ: هَمْزَةُ الْقَطْعِ',
+    exitText:`${ar('دَخَلَ','sm')}: to enter. ما مَعْنَى ${ar('أَدْخَلَ','sm')}؟`,
+    exitA:{type:'mc',arOpts:false,prompt:`${ar('دَخَلَ','sm')}: to enter. ما مَعْنَى ${ar('أَدْخَلَ','sm')}؟`,answer:'to bring in',options:['to bring in','to enter often','to enter with someone','to be entered'],explain:`${ar('أَدْخَلَ','sm')}: جَعَلَهُ يَدْخُلُ.`,cat:'wazn4'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. الْأَلِفُ فِي أَوَّلِ ${ar('أَغْلَقَ','sm')}:`,answer:'هَمْزَةُ قَطْعٍ',options:['هَمْزَةُ قَطْعٍ','هَمْزَةُ وَصْلٍ'],explain:'أَفْعَلَ: هَمْزَةُ قَطْعٍ.',cat:'hamza'},
+    lead:`نَضَعُ هَمْزَةً مَفْتُوحَةً فِي الْأَوَّلِ، وَسُكُونًا عَلَى الْحَرْفِ الْأَوَّلِ مِنَ الْجَذْرِ: ${ar('دَخَلَ','sm')} ← ${ar('أَدْخَلَ','sm')}. الْمَعْنَى الْغالِبُ: التَّعْدِيَةُ، أَيْ: جَعَلَ غَيْرَهُ يَفْعَلُ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'فَعَلَ'),h('th',{},''),h('th',{},'أَفْعَلَ'),h('th',{},'')));PAIRS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p[0]),h('td',{},p[1]),h('td',{class:'ar sm'},p[2]),h('td',{},p[3]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>فَعَّلَ وَأَفْعَلَ</b> كِلاهُما لِلتَّعْدِيَةِ أَحْيانًا: ${ar('فَهَّمَ','sm')} وَ${ar('أَفْهَمَ','sm')} بِمَعْنًى واحِدٍ تَقْرِيبًا. الْمُعْجَمُ يُخْبِرُكَ أَيُّهُما مُسْتَعْمَلٌ.`,
+           `<b>اُكْتُبِ الْهَمْزَةَ:</b> ${ar('أَرْسَلَ','sm')} لا ${ar('ارسل','sm')}. وَبَعْدَ ${ar('وَ','sm')} تُنْطَقُ أَيْضًا: ${ar('وَأَرْسَلَ','sm')} "wa-arsala". قارِنْ: ${ar('وَاجْتَمَعَ','sm')} "wa-jtamaʿa".`],
+    steps:['اُكْتُبِ الْجَذْرَ.','ضَعْ أَ فِي الْأَوَّلِ، وَسُكُونًا عَلَى الْحَرْفِ الْأَوَّلِ.','اِفْتَحِ الثّانِيَ وَالثّالِثَ: أَفْعَلَ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ ${ar('خَرَجَ','sm')} عَلَى وَزْنِ ${ar('أَفْعَلَ','sm')}.`,steps:[`${ar('أَ + خْ + رَ + جَ','sm')}`,`${ar('أَخْرَجَ','sm')}: to take out`]},yt:{...G.make(),gen:G.make}},
+           {ex:{prompt:`الْأَلِفُ فِي أَوَّلِ ${ar('اِسْتَخْدَمَ','sm')}:`,steps:['اِسْتَفْعَلَ يَبْدَأُ بِهَمْزَةِ وَصْلٍ.','الْإِجابَةُ: هَمْزَةُ وَصْلٍ.']},yt:{...G.hamza(),gen:G.hamza}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "and he sent the letter":',tokens:['وَارْسَلَ','الرِّسالَةَ'],bad:0,right:'وَأَرْسَلَ',why:'هَمْزَةُ أَفْعَلَ هَمْزَةُ قَطْعٍ: تُكْتَبُ دائِمًا.'}],
+    cloze:{parts:['الْهَمْزَةُ فِي ',ar('أَكْمَلَ','sm'),' هَمْزَةُ ',{a:'قَطْعٍ'},'، وَالْأَلِفُ فِي ',ar('اِجْتَمَعَ','sm'),' هَمْزَةُ ',{a:'وَصْلٍ'},'. ',ar('أَدْخَلَ','sm'),' فِعْلٌ ',{a:'مُتَعَدٍّ'},'.'],chips:['قَطْعٍ','وَصْلٍ','مُتَعَدٍّ','لازِمٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ فِعْلٍ مَعْناهُ <b>to bring</b>؟',answer:'أَحْضَرَ',options:['أَحْضَرَ','حَضَرَ','حاضَرَ','حَضَّرَ'],explain:'أَحْضَرَ: جَعَلَهُ يَحْضُرُ.',cat:'wazn4'},
+        {type:'mc',prompt:`ما وَزْنُ ${ar('أَعْلَنَ','sm')}؟`,answer:'أَفْعَلَ',options:['أَفْعَلَ','فاعَلَ','اِفْتَعَلَ','فَعَّلَ'],explain:'الْهَمْزَةُ زائِدَةٌ.',cat:'wazn4'}]},
+   {objective:'أُصَرِّفُ أَفْعَلَ فِي الْماضِي.',title:'ماضِي أَفْعَلَ',
+    exitText:'تَرْجِمْ: <b>I completed the project.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ مَعَ التَّشْكِيلِ: <b>I completed the project.</b>',answers:['أَكْمَلْتُ الْمَشْرُوعَ','أَنا أَكْمَلْتُ الْمَشْرُوعَ'],explain:ar('أَكْمَلْتُ الْمَشْرُوعَ','sm')+JW.irab('أَكْمَلْتُ','madi',{k:'ana'}),cat:'past4'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>They (m.) closed the door.</b>',answers:['أَغْلَقُوا الْبابَ','هُمْ أَغْلَقُوا الْبابَ'],explain:ar('أَغْلَقُوا الْبابَ','sm'),cat:'past4'},
+    lead:`النِّهاياتُ هِيَ نِهاياتُ ${ar('فَعَلَ','sm')}، وَالْهَمْزَةُ تَبْقَى: ${ar('أَرْسَلْتُ، أَرْسَلُوا، أَرْسَلَتْ','sm')}.`,
+    table:host=>{const v=IV[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},v.p)));V.PERS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},FM.past(v,p.k)))));host.append(t)},
+    notes:[`<b>${ar('أَعْلَنَّ','sm')} وَ${ar('أَعْلَنّا','sm')}:</b> إِذا كانَ آخِرُ الْجَذْرِ نُونًا فَالنُّونانِ تُكْتَبانِ نُونًا واحِدَةً مُشَدَّدَةً: ${ar('أَعْلَنَ','sm')} + ${ar('نا','sm')} ← ${ar('أَعْلَنّا','sm')}.`,
+           `<b>${ar('أَخْبَرَ','sm')}</b> يَأْخُذُ الشَّخْصَ مَفْعُولًا بِهِ، وَالْخَبَرَ بِـ${ar('بِـ','sm')}: ${ar('أَخْبَرْتُ الْمُدِيرَ بِالْقَرارِ','sm')}.`],
+    steps:['أَفْعَلَ + نِهايَةُ الضَّمِيرِ.','قَبْلَ التّاءِ وَالنُّونِ: سُكُونٌ عَلَى الْحَرْفِ الْأَخِيرِ.','نُونٌ + نُونٌ ← نّ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('أَعْلَنَ','sm')} مَعَ ${ar('نَحْنُ','sm')}.`,steps:[`${ar('أَعْلَنْ + نا','sm')}`,`${ar('أَعْلَنّا','sm')}`]},yt:{...G.conj(),gen:G.conj}},
+           {ex:{prompt:'تَرْجِمْ: <b>She brought the books.</b>',steps:[`${ar('أَحْضَرَتِ الْكُتُبَ','sm')}`]},yt:{...G.tr(),gen:G.tr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "We announced the decision":',tokens:['أَعْلَنْنا','الْقَرارَ'],bad:0,right:'أَعْلَنّا',why:'النُّونُ الْأَصْلِيَّةُ وَنُونُ «نا» تُدْغَمانِ: أَعْلَنّا.'}],
+    cloze:{parts:[ar('أَرْسَلَتْ','sm'),': فِعْلٌ ماضٍ مَبْنِيٌّ عَلَى ',{a:'الْفَتْحِ'},'، وَالتّاءُ لِـ',{a:'التَّأْنِيثِ'},'.'],chips:['الْفَتْحِ','التَّأْنِيثِ','السُّكُونِ','الْفاعِلِ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>you (m. pl.) repaired</b>؟',answer:'أَصْلَحْتُمْ',options:['أَصْلَحْتُمْ','أَصْلَحْتُنَّ','صَلَحْتُمْ','أَصْلَحُوا'],explain:'أَنْتُمْ: ـْتُمْ.',cat:'past4'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'أَخْبَرْتُ الْمُدِيرَ بِالْقَرارِ',options:['أَخْبَرْتُ الْمُدِيرَ بِالْقَرارِ','أَخْبَرْتُ إِلَى الْمُدِيرِ الْقَرارَ','خَبَرْتُ الْمُدِيرَ بِالْقَرارِ'],explain:'أَخْبَرَ + الشَّخْصُ + بِـ.',cat:'past4'}]}],
+  practice:{
+    green:[['أ١',G.hamza],['أ٢',G.mean],['أ٣',G.conj]],
+    yellow:[['ب١',G.conj],['ب٢',G.make],['ب٣',G.tr]],
+    red:[['ج١',G.tr],['ج٢',G.tr],['ج٣',G.make]],
+    ext:{easy:[G.hamza,G.mean],medium:[G.conj,G.make],hard:[G.tr]},
+    extDesc:'سَهْلٌ: الْهَمْزَةُ وَالْمَعْنَى. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمِ عَمَلٍ: ماذا أَرْسَلْتَ؟ ماذا أَكْمَلْتَ أَوْ أَصْلَحْتَ؟ مَنْ أَخْبَرْتَ، وَبِماذا؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ عَلَى وَزْنِ أَفْعَلَ فِي الْماضِي','الْهَمْزَةُ مَكْتُوبَةٌ فِي كُلِّ فِعْلٍ','فِعْلٌ مِنْ فَعَّلَ أَوْ فاعَلَ','التَّشْكِيلُ كامِلًا']},
+  deck:[...IV.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'أَفْعَلَ · '+v.root})),{id:'g:أفعل',front:'أَفْعَلَ',back:'Form IV: makes someone do it; hamzat al-qaṭʿ',extra:'دَخَلَ ← أَدْخَلَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
