@@ -27,6 +27,7 @@ function norm(s){
   s=s.replace(/ٰ/g,'َ').replace(/ََ/g,'َ'); // dagger alif: هٰذا = هَذا                       // alif wasla typed as ٱ = ا
   s=s.replace(/اً/g,'ًا');                          // tanwin fath before or after the alif
   s=s.replace(/[.،؟!:؛"'()]/g,' ');
+  s=s.replace(/(^| )ا([ُِ])/g,'$1ا');              // the vowel of hamzat al-waṣl (اِجْتَمَعَ = اجْتَمَعَ) is optional
   s=s.replace(/ْ/g,'');                        // sukun optional
   s=s.replace(/َ(?=ّ?(ا|ى))/g,'');                 // fatha before alif optional
   s=s.replace(/ِ(?=ّ?ي)/g,'');                   // kasra before ya optional

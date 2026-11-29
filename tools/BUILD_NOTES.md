@@ -47,3 +47,17 @@
 - The page is built from `const COURSE=[…]` in index.html: phases → units → lessons `{n, href, t, ex}`. Add each new lesson there; a unit with no lessons shows as "not built yet".
 - Views: `#/` phases, `#/p2` units of a phase, `#/p2/u7` lessons of a unit, `#/all` everything. Lesson status (open / in progress / done) is read from each lesson's saved `:done`, `:exit` and `:test` records.
 - Each lesson's "JW Arabic" header link returns to its unit view (jw.js maps unit → phase: 1–6 → 1, 7–12 → 2, 13–17 → 3, 18 → 4).
+
+## Phase 2 (Units 7–12, weeks 14–30, L48–105) — Arabic-medium
+- Every lesson has `lang:'ar'`: interface, instructions, explanations, feedback and keyword definitions in vowelled Arabic. English stays only inside translation prompts (<b>…</b>) and the English gloss columns.
+- Prompt formulas: تَرْجِمْ: … · اُكْتُبْ … · اِخْتَرْ … · أَكْمِلْ … · صَرِّفْ … · حَوِّلْ … إِلَى … · ما جَذْرُ …؟ · ما وَزْنُ …؟ · ما مَصْدَرُ …؟
+- Writing strand: config `writing:{task, words:[40,60], scheme:'short', checks:[…]}` on every lesson; unit reviews 80–90 words (short, /10); gates 130–140 (long, /25). Tutor returns a mark code `UxLy TC4 RA3 | case2 agr1` that the page records.
+- assets/forms.js (FM): Forms II–X for sound roots; FM.past/pres/juss/subj/imp/masdar/ap/pp; FM.OK = verbal nouns and participles the analyser confirms (drills use only these). All finite forms verified (scratch vforms.py); imperatives are rule-derived from verified jussives.
+- Lexicon: keys 48–57 written (A2 band of KELLY, hand-checked plurals). Continue from next2.txt (scratch list, frequency order).
+- Lesson plan:
+  - Unit 7 (Forms II–IV, weeks 14–16): L48 lesson language; root and pattern · L49 Form II past · L50 Form II present and moods · L51 Form II maṣdar, imperative · L52 Form III · L53 Form III present, maṣdar · L54 Form IV past, hamzat al-qaṭʿ · L55 Form IV present, imperative, maṣdar · L56 telling II/III/IV apart; using Hans Wehr · L57 review, test, 80–90-word writing
+  - Unit 8 (V–X, participles, weeks 17–19): L58 V · L59 VI · L60 VII · L61 VIII (assimilation) · L62 X (and IX) · L63 maṣdars V–X · L64 active participle · L65 passive participle · L66 the full form table; finding the root · L67 review, test, summary writing
+  - Unit 9 (weak verbs, al-imlāʾ, weeks 20–22): L68 assimilated · L69 hollow past · L70 hollow present, moods, imperative · L71 defective past · L72 defective present, moods · L73 doubled and hamzated · L74 يَرَى، جاءَ، doubly weak · L75 quadriliteral · L76 imlāʾ (1) hamza seats · L77 imlāʾ (2) ى/ي، ة/ه، hamzat al-waṣl, alif fāriqa · L78 review, test
+  - Unit 10 (kāna and inna, relatives, letters, weeks 23–25): L79 sisters of kāna · L80 their iʿrāb · L81 إِنَّ، أَنَّ · L82 لٰكِنَّ، كَأَنَّ، لَيْتَ، لَعَلَّ · L83 إِنَّ vs أَنَّ; after قالَ · L84 relative pronouns and الْعائِدُ · L85 relative clause after an indefinite noun; ما and مَنْ · L86 informal letter · L87 formal letter · L88 review, test, letter (130–140)
+  - Unit 11 (moods in context, conditionals, weeks 26–28): L89 لِـ، كَيْ، حَتَّى · L90 أَنْ vs أَنَّ · L91 إِنْ + jussive, الْفاءُ · L92 إِذا · L93 لَوْ … لَـ · L94 مَنْ، ما، مَهْما، أَيْنَما · L95 مُنْذُ; يَجِبُ، يَنْبَغِي، يُمْكِنُ أَنْ · L96 connectors for formal writing · L97 review, test, formal writing
+  - Unit 12 (weeks 29–30, Gate 1): L98 passive past · L99 passive present and derived forms · L100 diptotes in full · L101 manqūṣ, maqṣūr, mamdūd · L102 complex iḍāfa · L103 number agreement in full · L104 Phase 2 review · L105 Gate 1
