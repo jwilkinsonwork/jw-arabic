@@ -81,7 +81,9 @@ JW.build({
    {ar:'اسْمُ كانَ',en:'Subject of kāna of kāna',def:'The اسْمُ كانَ; it stays مَرْفُوعٌ.',ex:'الْبَيْتُ'},
    {ar:'خَبَرُ كانَ',en:'Predicate of kāna of kāna',def:'The خَبَرُ كانَ; it becomes مَنْصُوبٌ.',ex:'كَبِيرًا'},
    {ar:'مَرْفُوعٌ',en:'Nominative',def:'The case of subjects: ـُ or ـٌ.',ex:'الْبَيْتُ'},
-   {ar:'مَنْصُوبٌ',en:'Accusative',def:'The case after كانَ and لَيْسَ: ـَ or ـًا.',ex:'مُدِيرًا'}],
+   {ar:'مَنْصُوبٌ',en:'Accusative',def:'The case after كانَ and لَيْسَ: ـَ or ـًا.',ex:'مُدِيرًا'},
+   {ar:'مُعْرَبٌ',en:'Declinable',def:'A word whose ending changes with its عامل.',ex:'الْبَيْتُ / الْبَيْتَ'},
+   {ar:'مَبْنِيٌّ',en:'Fixed (built)',def:'A word whose ending never changes for case.',ex:'كانَ'}],
   vocabLead:`One verb, thirteen forms. The middle letter of ${ar('كانَ','sm')} is weak, so it drops before consonant endings: ${ar('كُنْتُ','sm')}, not "kāntu".`,
   vocab:V.PERS.map(p=>({ar:K[p.k],en:V.P[p.k].en+' '+was(p.k),pl:null,root:p.k==='huwa'?'ك و ن':null})),
   vocabSource:'standard paradigm of كانَ; every form checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
@@ -125,7 +127,8 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Now'),h('th',{},'Not now'),h('th',{},'Then')));
       [['هُوَ مُدِيرٌ','لَيْسَ مُدِيرًا','كانَ مُدِيرًا'],['هِيَ مُدِيرَةٌ','لَيْسَتْ مُدِيرَةً','كانَتْ مُدِيرَةً'],['هُمْ مُدِيرُونَ','لَيْسُوا مُدِيرِينَ','كانُوا مُدِيرِينَ'],['هُنَّ طالِباتٌ','لَسْنَ طالِباتٍ','كُنَّ طالِباتٍ'],['الْبَيْتُ كَبِيرٌ','الْبَيْتُ لَيْسَ كَبِيرًا','الْبَيْتُ كانَ كَبِيرًا']]
         .forEach(r=>t.append(h('tr',{},...r.map(x=>h('td',{class:'ar sm'},x)))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>Word order.</b> ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')} and ${ar('الْبَيْتُ كانَ كَبِيرًا','sm')} both mean "The house was big". ${ar('كانَتْ','sm')} before ${ar('الـ','sm')} takes the joining kasra: ${ar('كانَتِ السَّيّارَةُ جَدِيدَةً','sm')}.`],
+    notes:[`<b>مُعْرَبٌ or مَبْنِيٌّ?</b> ${ar('كانَ','sm')} is a past verb, so it is ${ar('مَبْنِيٌّ','sm')}: its ending never changes for case. Its اسم and خبر are ${ar('مُعْرَبٌ','sm')}: their endings change because ${ar('كانَ','sm')} is their عامل. In ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')}, compare ${ar('الْبَيْتُ كَبِيرٌ','sm')}: same words, a new عامل, a new ending.`,
+           `<b>Word order.</b> ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')} and ${ar('الْبَيْتُ كانَ كَبِيرًا','sm')} both mean "The house was big". ${ar('كانَتْ','sm')} before ${ar('الـ','sm')} takes the joining kasra: ${ar('كانَتِ السَّيّارَةُ جَدِيدَةً','sm')}.`],
     steps:['Choose the form of كانَ for the <span class="ar sm">اسْمُ كانَ</span>.','Keep the <span class="ar sm">اسْمُ كانَ</span> <span class="ar sm">مَرْفُوعٌ</span>.','Put the <span class="ar sm">خَبَرُ كانَ</span> in <span class="ar sm">النَّصْبِ</span>: ـًا, ـَةً, ـِينَ or ـاتٍ. A place phrase does not change.'],
     pairs:[{ex:{prompt:'Translate: <b>You (f. sing.) were a student.</b>',steps:[`${ar('كُنْتِ','sm')}`,`${ar('طالِبَةٌ','sm')} → ${ar('طالِبَةً','sm')}`,`Answer: ${ar('كُنْتِ طالِبَةً','sm')}`]},
             yt:{...G.job(),gen:G.job}},

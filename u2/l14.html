@@ -24,7 +24,7 @@ const PLUR=['hum','hunna'],YOU=['anta','anti','antum','antunna'],DUAL=['antuma',
 const ALL=V.PERS.map(p=>p.k);
 const END={hum:'ـُونَ',hunna:'ـْنَ',anta:'ـُ',anti:'ـِينَ',antum:'ـُونَ',antunna:'ـْنَ',antuma:'ـانِ',humam:'ـانِ',humaf:'ـانِ',huwa:'ـُ',hiya:'ـُ',ana:'ـُ',nahnu:'ـُ'};
 const PRE={hum:'يَـ',hunna:'يَـ',anta:'تَـ',anti:'تَـ',antum:'تَـ',antunna:'تَـ',antuma:'تَـ',humam:'يَـ',humaf:'تَـ',huwa:'يَـ',hiya:'تَـ',ana:'أَـ',nahnu:'نَـ'};
-const why=(v,k)=>`${ar(PRE[k],'sm')} … ${ar(END[k],'sm')}: ${ar(V.pres(v,k),'sm')}.`+JW.irab(V.pres(v,k),'mudari');
+const why=(v,k)=>`${ar(PRE[k],'sm')} … ${ar(END[k],'sm')}: ${ar(V.pres(v,k),'sm')}.`+JW.irab(V.pres(v,k),'mudari',{k});
 const enS=(v,k,cont)=>{const p=V.P[k];return `${cap(p.en)} ${cont?(V.isThird(k)?'is ':'are ')+v.en[3]:(V.isThird(k)?v.en[1]:v.en[0])}`};
 function sent(v,k,withComp=true,cont=false){const c=withComp?V.comp(v):null;const a=fix(V.pres(v,k)+(c?' '+c[0]:''));return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${enS(v,k,cont)}${c?' '+c[1]:''}.`,why:why(v,k)}}
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${why2(it)}`,cat,...extra});
@@ -69,7 +69,9 @@ JW.build({
    {ar:'ياءُ الْمُخاطَبَةِ',en:'The yā\' of "you (f.)"',def:'The ي of ـِينَ, for one woman.',ex:'تَكْتُبِينَ'},
    {ar:'أَلِفُ الِاثْنَيْنِ',en:'The dual alif',def:'The ا of ـانِ, for two.',ex:'يَكْتُبانِ'},
    {ar:'الْأَفْعالُ الْخَمْسَةُ',en:'The five verbs',def:'The present forms ending in ـانِ، ـُونَ، ـِينَ, which keep a nūn.',ex:'تَكْتُبُونَ'},
-   {ar:'فِعْلٌ مُضارِعٌ',en:'Present verb',def:'A verb for now, or for what usually happens.',ex:'يَكْتُبُ'}],
+   {ar:'فِعْلٌ مُضارِعٌ',en:'Present verb',def:'A verb for now, or for what usually happens.',ex:'يَكْتُبُ'},
+   {ar:'عَلامَةٌ أَصْلِيَّةٌ',en:'Original sign',def:'The basic sign of a case: ضمة for رفع, فتحة for نصب, كسرة for جر.',ex:'يَكْتُبُ'},
+   {ar:'عَلامَةٌ فَرْعِيَّةٌ',en:'Secondary sign',def:'A sign that stands in for the original one.',ex:'يَكْتُبُونَ'}],
   vocabLead:'No new words today: the whole lesson uses the thirteen verbs you know. Review their present vowels in the deck.',
   vocab:[],
   explore:{lead:'The full present table for any verb. Pick one and read down the column.',init(host,done){
@@ -86,7 +88,8 @@ JW.build({
     lead:`"They" keeps the prefix ${ar('يَـ','sm')} and swaps the final ${ar('ـُ','sm')} for an ending: ${ar('ـُونَ','sm')} for men (${ar('واوُ الْجَماعَةِ','sm')}), ${ar('ـْنَ','sm')} for women (${ar('نُونُ النِّسْوَةِ','sm')}).`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...VERBS.slice(0,4).map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
       ['huwa','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},END[k]),...VERBS.slice(0,4).map(v=>h('td',{class:'ar c'},V.pres(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>Past and present plurals compared.</b> ${ar('كَتَبُوا','sm')} → ${ar('يَكْتُبُونَ','sm')} (the alif becomes ${ar('نَ','sm')}); ${ar('كَتَبْنَ','sm')} → ${ar('يَكْتُبْنَ','sm')} (same ending).`,
+    notes:[`<b>Two kinds of sign.</b> In ${ar('يَكْتُبُ','sm')} the رفع shows as ${ar('الضَّمَّةُ','sm')}, the ${ar('عَلامَةٌ أَصْلِيَّةٌ','sm')}. In ${ar('يَكْتُبُونَ','sm')} it shows as ${ar('ثُبُوتُ النُّونِ','sm')}, a ${ar('عَلامَةٌ فَرْعِيَّةٌ','sm')} standing in for the ضمة. ${ar('يَكْتُبْنَ','sm')} has no إعراب at all: with ${ar('نُونُ النِّسْوَةِ','sm')} the verb is ${ar('مَبْنِيٌّ','sm')}.`,
+           `<b>Past and present plurals compared.</b> ${ar('كَتَبُوا','sm')} → ${ar('يَكْتُبُونَ','sm')} (the alif becomes ${ar('نَ','sm')}); ${ar('كَتَبْنَ','sm')} → ${ar('يَكْتُبْنَ','sm')} (same ending).`,
            `<b>Verb first, still singular:</b> ${ar('يَكْتُبُ الطُّلّابُ','sm')}. <b><span class="ar sm">مُبْتَدَأٌ</span> first, full agreement:</b> ${ar('الطُّلّابُ يَكْتُبُونَ','sm')}.`],
     steps:['Prefix يَـ.','Middle vowel as for the verb.','Men: ـُونَ. Women: sukūn, then ـنَ.'],
     pairs:[{ex:{prompt:'Write: <b>they (m.) study</b>',steps:[`${ar('يَدْرُسُ','sm')}`,`${ar('ـُ','sm')} → ${ar('ـُونَ','sm')}`,`Answer: ${ar('يَدْرُسُونَ','sm')}`]},

@@ -19,6 +19,8 @@
 (function(){
 const {ar,pick,shuffle,h}=JW;const V=VB;const cap=V.cap;
 const fix=s=>VB.wasl(s.normalize('NFC'));
+const BAB=[['فَعَلَ يَفْعُلُ','a – u','\u064E','\u064F'],['فَعَلَ يَفْعِلُ','a – i','\u064E','\u0650'],['فَعَلَ يَفْعَلُ','a – a','\u064E','\u064E'],['فَعِلَ يَفْعَلُ','i – a','\u0650','\u064E'],['فَعِلَ يَفْعِلُ','i – i','\u0650','\u0650'],['فَعُلَ يَفْعُلُ','u – u','\u064F','\u064F']];
+const babOf=v=>BAB.find(b=>b[2]===v.pv&&b[3]===v.iv)[0];
 const VERBS=V.VERBS;const FOUR=['huwa','hiya','ana','nahnu'];
 const PREF={huwa:'يَـ',hiya:'تَـ',ana:'أَـ',nahnu:'نَـ'};
 const VN={'ُ':'u','ِ':'i','َ':'a'};
@@ -26,7 +28,7 @@ const vowelOf=v=>VN[v.iv];
 const midAr={'ُ':'ـُـ','ِ':'ـِـ','َ':'ـَـ'};
 const enP=k=>({huwa:'He',hiya:'She',ana:'I',nahnu:'We'})[k];
 const enV=(v,k)=>V.isThird(k)?v.en[1]:v.en[0];
-const why=(v,k)=>`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1],'sm')} + the present vowel <b>${vowelOf(v)}</b> + ${ar(v.r[2]+'ُ','sm')} = ${ar(V.pres(v,k),'sm')}.`+JW.irab(V.pres(v,k),'mudari');
+const why=(v,k)=>`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1],'sm')} + the present vowel <b>${vowelOf(v)}</b> + ${ar(v.r[2]+'ُ','sm')} = ${ar(V.pres(v,k),'sm')}.`+JW.irab(V.pres(v,k),'mudari',{k});
 function sent(v,k){const c=V.comp(v);const f=V.pres(v,k);const a=fix(f+(c?' '+c[0]:''));return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${enP(k)} ${enV(v,k)}${c?' '+c[1]:''}.`,why:why(v,k)}}
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
 const wrongVowel=(v,k)=>Object.keys(VN).filter(x=>x!==v.iv).map(x=>{const [a,b,c]=v.r;return fix(V.PRE[k]+a+'ْ'+b+x+c+'ُ')});
@@ -35,7 +37,8 @@ const G={
   prefix(){const k=pick(FOUR);return{type:'mc',prompt:`Which prefix makes the present for <b>${enP(k).toLowerCase()}</b>?`,answer:PREF[k],options:['يَـ','تَـ','أَـ','نَـ'],explain:`${enP(k)}: ${ar(PREF[k],'sm')}. The four prefixes spell ${ar('أَنَيْتُ','sm')} as a memory aid.`,cat:'pref'}},
   given(){const v=pick(VERBS),k=pick(FOUR);return{type:'type',prompt:`The present vowel of ${ar(v.p,'sm')} is <b>${vowelOf(v)}</b>. Write <b>${enP(k).toLowerCase()} ${enV(v,k)}</b>.`,scaffold:`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1]+midAr[v.iv].slice(1,2)+v.r[2]+'ُ','sm')}`,answers:V.pronAns(V.pres(v,k),k),hint:`Prefix, sukūn on the first root letter, ${vowelOf(v)} on the second, ḍamma at the end.`,explain:why(v,k),cat:'pres'}},
   form(){const v=pick(VERBS),k=pick(FOUR);return{type:'type',prompt:`Write <b>${enP(k).toLowerCase()} ${enV(v,k)}</b>. The verb is ${ar(v.p,'sm')}, present ${ar(v.i,'sm')}.`,answers:V.pronAns(V.pres(v,k),k),hint:`Change only the prefix of ${ar(v.i,'sm')}.`,explain:why(v,k),cat:'pres'}},
-  vowelMC(){const v=pick(VERBS);const right=v.i;const opts=[right,...wrongVowel(v,'huwa')];return{type:'mc',prompt:`What is the present ("he does") of ${ar(v.p,'sm')} (${v.en[0]})?`,answer:right,options:opts,explain:`${ar(v.i,'sm')}: present vowel <b>${vowelOf(v)}</b>. It cannot be worked out from the past; learn the pair ${ar(v.p+' – '+v.i,'sm')}.`,cat:'vowel'}},
+  vowelMC(){const v=pick(VERBS);const right=v.i;const opts=[right,...wrongVowel(v,'huwa')];return{type:'mc',prompt:`What is the present ("he does") of ${ar(v.p,'sm')} (${v.en[0]})?`,answer:right,options:opts,explain:`${ar(v.i,'sm')}: present vowel <b>${vowelOf(v)}</b>, ${ar('بابُ '+babOf(v),'sm')}. It cannot be worked out from the past; learn the pair ${ar(v.p+' – '+v.i,'sm')}.`,cat:'vowel'}},
+  bab(){const v=pick(VERBS);const right=babOf(v);return{type:'mc',prompt:`Which ${ar('بابٌ','sm')} is ${ar(v.p+' – '+v.i,'sm')}?`,answer:right,options:[right,...shuffle(BAB.map(b=>b[0]).filter(b=>b!==right)).slice(0,3)],explain:`Past vowel on the عين: ${({'\u064E':'a','\u0650':'i','\u064F':'u'})[v.pv]}; present: ${vowelOf(v)}. So ${ar(right,'sm')}.`,cat:'vowel'}},
   sent:()=>tq(sent(pick(VERBS.filter(v=>v.obj||v.prep)),pick(FOUR)),'pres'),
   switchT(){const v=pick(VERBS.filter(v=>v.obj||v.prep)),k=pick(FOUR);const c=V.comp(v);const past=fix(V.past(v,k)+' '+c[0]),pres=fix(V.pres(v,k)+' '+c[0]);
     return{type:'type',prompt:`Change to the present: ${ar(past,'sm')}`,answers:[pres,fix(V.P[k].ar+' '+pres)],hint:`Same person. ${ar(v.p,'sm')} → ${ar(v.i,'sm')}.`,explain:`${ar(pres,'sm')}. ${why(v,k)}`,cat:'pres'}},
@@ -67,7 +70,11 @@ JW.build({
    {ar:'عَيْنُ الْفِعْلِ',en:'Middle root letter',def:'The second root letter; its vowel changes between past and present.',ex:'يَكْتُبُ'},
    {ar:'فِعْلٌ ماضٍ',en:'Past verb',def:'A verb for a finished action.',ex:'كَتَبَ'},
    {ar:'ضَمَّةٌ',en:'Ḍamma',def:'The short vowel u; the ending of these present forms.',ex:'يَكْتُبُ'},
-   {ar:'جَذْرٌ',en:'Root',def:'The three letters that carry a word\'s meaning.',ex:'ك ت ب'}],
+   {ar:'جَذْرٌ',en:'Root',def:'The three letters that carry a word\'s meaning.',ex:'ك ت ب'},
+   {ar:'الْمِيزانُ الصَّرْفِيُّ',en:'Morphological scale',def:'Measuring a word against ف ع ل to name its pattern.',ex:'كَتَبَ عَلَى وَزْنِ فَعَلَ'},
+   {ar:'فاءُ الْكَلِمَةِ',en:'First root letter',def:'The root letter that stands where ف stands in فَعَلَ.',ex:'ك in كَتَبَ'},
+   {ar:'لامُ الْكَلِمَةِ',en:'Third root letter',def:'The root letter that stands where ل stands in فَعَلَ.',ex:'ب in كَتَبَ'},
+   {ar:'بابُ الْفِعْلِ',en:'Verb class',def:'The pair of past and present vowels: فَعَلَ يَفْعُلُ and so on.',ex:'فَعَلَ يَفْعُلُ'}],
   vocabLead:'Every verb you know, now with its present. Learn each as a pair: the present vowel cannot be predicted from the past.',
   vocab:VERBS.map(v=>({ar:v.p+' · '+v.i,en:v.en[0]+' · present vowel '+vowelOf(v),root:v.root})),
   vocabSource:'every form checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
@@ -107,9 +114,10 @@ JW.build({
     exitA:{type:'type',prompt:'Write, fully vowelled, separated by commas: <b>he sits, he opens, he writes</b>',answers:['يَجْلِسُ، يَفْتَحُ، يَكْتُبُ'],explain:ar('يَجْلِسُ، يَفْتَحُ، يَكْتُبُ','sm')+': i, a, u.',cat:'vowel'},
     exitB:{type:'type',prompt:'Second chance. Write: <b>he studies, he understands, he returns</b>',answers:['يَدْرُسُ، يَفْهَمُ، يَرْجِعُ'],explain:ar('يَدْرُسُ، يَفْهَمُ، يَرْجِعُ','sm')+': u, a, i.',cat:'vowel'},
     lead:`The vowel on the middle root letter (${ar('عَيْنُ الْفِعْلِ','sm')}) in the present is u, i or a, and it belongs to each verb. Dictionaries list it with the past: Hans Wehr gives ${ar('كَتَبَ','sm')} with (u).`,
-    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Present vowel'),h('th',{},'Verbs you know')));
-      [['u','ُ'],['i','ِ'],['a','َ']].forEach(([n,c])=>t.append(h('tr',{},h('td',{},n),h('td',{class:'ar sm'},VERBS.filter(v=>v.iv===c).map(v=>v.p+' – '+v.i).join('  ·  ')))));host.append(t)},
-    notes:[`<b>Two patterns help, not rules.</b> Past ${ar('فَعِلَ','sm')} (i in the middle, like ${ar('فَهِمَ','sm')}) almost always has a in the present: ${ar('يَفْهَمُ','sm')}. Verbs with a throat letter (${ar('ع ح ه','sm')}) in the middle or at the end often take a: ${ar('يَفْتَحُ','sm')}, ${ar('يَذْهَبُ','sm')}. But ${ar('رَجَعَ – يَرْجِعُ','sm')} breaks the second pattern, so learn each pair.`],
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'بابٌ'),h('th',{},'Vowels'),h('th',{},'Verbs you know')));
+      BAB.forEach(([b,vv,p,q])=>{const vs=VERBS.filter(v=>v.pv===p&&v.iv===q);t.append(h('tr',{},h('td',{class:'ar sm'},b),h('td',{},vv),h('td',{class:'ar sm'},vs.length?vs.map(v=>v.p+' – '+v.i).join('  ·  '):(b==='فَعِلَ يَفْعِلُ'?'حَسِبَ – يَحْسِبُ (later)':'كَرُمَ – يَكْرُمُ (later)'))))});host.append(t)},
+    notes:[`<b>The أَبْوابُ of the verb.</b> Grammarians measure every word against ${ar('ف ع ل','sm')}: the ${ar('الْمِيزانُ الصَّرْفِيُّ','sm')}. ${ar('كَتَبَ','sm')} is on the وزن ${ar('فَعَلَ','sm')}: ${ar('ك','sm')} is the ${ar('فاءُ الْكَلِمَةِ','sm')}, ${ar('ت','sm')} the ${ar('عَيْنُ الْكَلِمَةِ','sm')}, ${ar('ب','sm')} the ${ar('لامُ الْكَلِمَةِ','sm')}. The past and present vowels together give the verb's ${ar('بابٌ','sm')}: ${ar('كَتَبَ يَكْتُبُ','sm')} is from ${ar('بابُ فَعَلَ يَفْعُلُ','sm')}. There are six أبواب; you already know verbs from four.`,
+           `<b>Two patterns help, not rules.</b> Past ${ar('فَعِلَ','sm')} (i in the middle, like ${ar('فَهِمَ','sm')}) almost always has a in the present: ${ar('يَفْهَمُ','sm')}. Verbs with a throat letter (${ar('ع ح ه','sm')}) in the middle or at the end often take a: ${ar('يَفْتَحُ','sm')}, ${ar('يَذْهَبُ','sm')}. But ${ar('رَجَعَ – يَرْجِعُ','sm')} breaks the second pattern, so learn each pair.`],
     steps:['Learn every verb as a pair: كَتَبَ – يَكْتُبُ.','When you add a new verb to your deck, add its present vowel too.'],
     pairs:[{ex:{prompt:`What is the present of ${ar('عَرَفَ','sm')}?`,steps:[`Look it up: ${ar('عَرَفَ','sm')} (i)`,`So: ${ar('يَعْرِفُ','sm')}`]},
             yt:{...G.vowelMC(),gen:G.vowelMC}},
@@ -118,12 +126,12 @@ JW.build({
     mis:[{en:'He sits on the chair.',tokens:['يَجْلُسُ','عَلَى','الْكُرْسِيِّ'],bad:0,right:'يَجْلِسُ عَلَى الْكُرْسِيِّ',why:`${ar('جَلَسَ','sm')} takes i: ${ar('يَجْلِسُ','sm')}.`}],
     cloze:{parts:['In ',ar('يَكْتُبُ','sm'),', the ',ar('ت','sm'),' is the ',{a:'عَيْنُ الْفِعْلِ'},' and carries a ',{a:'ضَمَّةٌ'},'. In ',ar('يَفْتَحُ','sm'),' the same letter of the ',{a:'جَذْرٌ'},' carries a fatḥa.'],
            chips:['عَيْنُ الْفِعْلِ','ضَمَّةٌ','جَذْرٌ','فِعْلٌ ماضٍ']},
-    mc:[{...G.vowelMC()},{type:'mc',prompt:`Which verb has the present vowel <b>a</b>?`,answer:'يَسْمَعُ',options:['يَسْمَعُ','يَدْخُلُ','يَجْلِسُ','يَعْرِفُ'],explain:'سَمِعَ (i in the past) → يَسْمَعُ (a).',cat:'vowel'}]}],
+    mc:[{...G.vowelMC()},{...G.bab()},{type:'mc',prompt:`Which verb has the present vowel <b>a</b>?`,answer:'يَسْمَعُ',options:['يَسْمَعُ','يَدْخُلُ','يَجْلِسُ','يَعْرِفُ'],explain:'سَمِعَ (i in the past) → يَسْمَعُ (a).',cat:'vowel'}]}],
   practice:{
     green:[['G1',G.prefix],['G2',G.given],['G3',G.form]],
     yellow:[['Y1',G.vowelMC],['Y2',G.sent],['Y3',G.switchT]],
     red:[['R1',G.noun],['R2',G.question],['R3',G.fix]],
-    ext:{easy:[G.prefix,G.given,G.form],medium:[G.vowelMC,G.sent,G.switchT],hard:[G.noun,G.question,G.fix]},
+    ext:{easy:[G.prefix,G.given,G.form],medium:[G.vowelMC,G.bab,G.sent,G.switchT],hard:[G.noun,G.question,G.fix]},
     extDesc:'Easy: prefixes, with the vowel given. Medium: recall the vowel, sentences, past → present. Hard: noun <span class="ar sm">فاعِلٌ</span>, questions, corrections.'},
   deck:VERBS.map(v=>({id:'p:'+v.i,front:v.i,back:'he '+v.en[1],extra:'past '+v.p+' · vowel '+vowelOf(v)}))
 });

@@ -23,7 +23,7 @@ const VERBS=V.VERBS;
 // every person that shares a form: "present · she, or you (m. sing.)"
 function label(v,tense,k){const f=tense==='past'?V.past(v,k):V.pres(v,k);const who=V.PERS.filter(p=>(tense==='past'?V.past(v,p.k):V.pres(v,p.k))===f).map(p=>p.en);return `${tense} · ${who.join(', or ')}`}
 function parse(v,tense,k){const f=tense==='past'?V.past(v,k):V.pres(v,k);
-  return (tense==='past'?`No prefix, so past. The ending ${ar(V.PAST_END[k]==='َ'?'ـَ':'ـ'+V.PAST_END[k],'sm')} shows the person.`:`The prefix ${ar(V.PRE[k]+'ـ','sm')} shows present; with the ending ${ar('ـ'+V.PRES_END[k],'sm')} it points to the person.`)+(tense==='past'?JW.irab(f,'madi',{k}):JW.irab(f,'mudari'))}
+  return (tense==='past'?`No prefix, so past. The ending ${ar(V.PAST_END[k]==='َ'?'ـَ':'ـ'+V.PAST_END[k],'sm')} shows the person.`:`The prefix ${ar(V.PRE[k]+'ـ','sm')} shows present; with the ending ${ar('ـ'+V.PRES_END[k],'sm')} it points to the person.`)+(tense==='past'?JW.irab(f,'madi',{k}):JW.irab(f,'mudari',{k}))}
 const TIME=[['أَمْسِ','Yesterday','past'],['الْيَوْمَ','Today','pres'],['الْآنَ','Now','pres'],['كُلَّ يَوْمٍ','Every day','pres'],['فِي الصَّباحِ','In the morning','pres']];
 // fixed reading paragraphs: Arabic, correct English, three wrong English versions
 const PARA=[

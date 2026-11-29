@@ -73,9 +73,11 @@ JW.build({
    {ar:'إِعْرابٌ',en:'Iʿrāb (case analysis)',def:'Saying a word\'s role, its case, its sign, and what causes it.',ex:'الْبابَ: مَفْعُولٌ بِهِ مَنْصُوبٌ'},
    {ar:'عامِلٌ',en:'Governor (ʿāmil)',def:'The word that causes a case ending: a verb, a preposition, كانَ.',ex:'فَتَحَ'},
    {ar:'عَلامَةُ الْإِعْرابِ',en:'Case sign',def:'What shows the case: usually a vowel, sometimes a letter.',ex:'الْفَتْحَةُ'},
-   {ar:'مَبْنِيٌّ',en:'Fixed (built)',def:'A word whose ending never changes for case, like every past verb.',ex:'كَتَبَ'}],
+   {ar:'مَبْنِيٌّ',en:'Fixed (built)',def:'A word whose ending never changes for case, like every past verb.',ex:'كَتَبَ'},
+   {ar:'فِعْلٌ مُتَعَدٍّ',en:'Transitive verb',def:'A verb that takes its مفعول به directly.',ex:'فَتَحَ الْبابَ'},
+   {ar:'فِعْلٌ لازِمٌ',en:'Intransitive verb',def:'A verb with no مفعول به of its own; it reaches a noun through a حرف جر.',ex:'ذَهَبَ إِلَى الْبَيْتِ'}],
   vocabLead:'Eight verbs, given as "he did". Learn each with its root. Present tenses come in Lesson 13.',
-  vocab:[...VERBS.map(v=>({ar:v.p,en:v.en[2].replace(/^/,'he ')+' ('+v.en[0]+')',root:v.root})),
+  vocab:[...VERBS.map(v=>({ar:v.p,en:'he '+v.en[2]+' ('+v.en[0]+') · '+(v.obj?'مُتَعَدٍّ':'لازِمٌ + '+v.prep),root:v.root})),
          {ar:'بابٌ',pl:'أَبْوابٌ',en:'door',root:'ب و ب'},{ar:'رِسالَةٌ',pl:'رَسائِلُ',en:'letter',root:'ر س ل'},{ar:'كُرْسِيٌّ',pl:'كَراسِيُّ',en:'chair',root:'ك ر س'}],
   vocabSource:'every verb form and noun on this page checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
   explore:{lead:'Pick a verb and a person. Watch the ending change and the root stay put.',init(host,done){
@@ -118,7 +120,7 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic'),h('th',{},'مَفْعُولٌ بِهِ')));
       [['He wrote a book.','كَتَبَ كِتابًا','ـًا'],['She wrote a letter.','كَتَبَتْ رِسالَةً','ـَةً, no extra alif'],['They (m.) opened the door.','فَتَحُوا الْبابَ','ـَ with الـ'],['They (f.) entered the house.','دَخَلْنَ الْبَيْتَ','ـَ with الـ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{},r[2]))));host.append(t)},
     notes:[`<b>How feedback reads from now on.</b> Every explanation ends with an إعراب line in Arabic: the word, its role, its case, its sign (${ar('عَلامَةُ الْإِعْرابِ','sm')}) and its ${ar('عامِلٌ','sm')}. For example: ${JW.irab('الْبابَ','maf',{amil:'فَتَحَ'})} Past verbs have no case: they are ${ar('مَبْنِيٌّ','sm')}, and the line says why the ending is fixed.`,
-           `<b><span class="ar sm">مَفْعُولٌ بِهِ</span> or place?</b> Some verbs take a <span class="ar sm">مَفْعُولٌ بِهِ</span> directly (${ar('دَخَلَ الْبَيْتَ','sm')}, entered the house). Others need a preposition, and then the noun is <span class="ar sm">مَجْرُورٌ</span>: ${ar('ذَهَبَ إِلَى الْبَيْتِ','sm')} (went to the house), ${ar('خَرَجَ مِنَ الْبَيْتِ','sm')} (went out of the house). The vocabulary list tells you which.`,
+           `<b><span class="ar sm">مَفْعُولٌ بِهِ</span> or place?</b> Some verbs take a <span class="ar sm">مَفْعُولٌ بِهِ</span> directly (${ar('دَخَلَ الْبَيْتَ','sm')}, entered the house). Others need a preposition, and then the noun is <span class="ar sm">مَجْرُورٌ</span>: ${ar('ذَهَبَ إِلَى الْبَيْتِ','sm')} (went to the house), ${ar('خَرَجَ مِنَ الْبَيْتِ','sm')} (went out of the house). The vocabulary list tells you which: a verb that takes its object directly is ${ar('فِعْلٌ مُتَعَدٍّ','sm')}; one that needs a preposition is ${ar('فِعْلٌ لازِمٌ','sm')}.`,
            `<b>Joining vowel.</b> A final sukūn cannot run into ${ar('الـ','sm')}, so it takes a vowel: ${ar('فَتَحَتْ','sm')} + ${ar('الْبابَ','sm')} → ${ar('فَتَحَتِ الْبابَ','sm')}. You have seen this already in ${ar('مِنَ الْبَيْتِ','sm')} and ${ar('لَيْسَتِ','sm')}.`],
     steps:['Verb.','<span class="ar sm">مَفْعُولٌ بِهِ</span> straight after it, <span class="ar sm">مَنْصُوبٌ</span>: ـًا, ـَةً, or ـَ with الـ.','If the verb needs a preposition, use it, and put the noun in <span class="ar sm">الْجَرُّ</span> instead.'],
     pairs:[{ex:{prompt:'Translate: <b>They (m.) studied the lesson.</b>',steps:[`"They (m.) studied": ${ar('دَرَسُوا','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span> with ${ar('الـ','sm')}: ${ar('الدَّرْسَ','sm')}`,`Answer: ${ar('دَرَسُوا الدَّرْسَ','sm')}`]},
