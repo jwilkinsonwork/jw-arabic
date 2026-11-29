@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 44 · Case endings (1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));
+const JOBS=['مُهَنْدِسٌ','مُهَنْدِسَةٌ','مُعَلِّمٌ','مُعَلِّمَةٌ','مُدِيرٌ','مُدِيرَةٌ','مُحاسِبٌ','مُتَرْجِمٌ','لاعِبٌ','طالِبٌ','طالِبَةٌ'];
+const ALL=NB.NOUNS,HUM=ALL.filter(n=>n.h),JOB=ALL.filter(n=>JOBS.includes(n.s));
+const F=(n,c,st)=>NB.form(n,'s',c,st);
+const the=(n,st)=>(st==='def'?'the ':/^[aeiou]/.test(n.en[0])?'an ':'a ')+n.en[0];
+const CASE={raf:'مَرْفُوعٌ',nasb:'مَنْصُوبٌ',jarr:'مَجْرُورٌ'};
+// sentence frames: one noun in a known job
+const FR={
+  mubtada:{c:'raf',pool:ALL,st:()=>'def',make:(n,w)=>[w+' '+(n.h?(n.g==='m'?'مَشْغُولٌ':'مَشْغُولَةٌ'):(n.g==='m'?'جَدِيدٌ':'جَدِيدَةٌ')),`${VB.cap(the(n,'def'))} is ${n.h?'busy':'new'}.`],role:'مُبْتَدَأٌ',ir:w=>JW.irab(w,'mubtada')},
+  khabar:{c:'raf',pool:ALL,st:()=>'ind',make:(n,w)=>[(n.g==='m'?'هٰذا ':'هٰذِهِ ')+w,`This is ${the(n,'ind')}.`],role:'خَبَرٌ',ir:w=>JW.irab(w,'khabar')},
+  fail:{c:'raf',pool:HUM,st:()=>'def',make:(n,w)=>[(n.g==='m'?'رَجَعَ ':'رَجَعَتْ ')+w,`${VB.cap(the(n,'def'))} returned.`],role:'فاعِلٌ',ir:(w,n)=>JW.irab(w,'fail',{amil:n.g==='m'?'رَجَعَ':'رَجَعَتْ'})},
+  maf:{c:'nasb',pool:ALL,st:()=>pick(['def','ind']),make:(n,w,st)=>['رَأَيْتُ '+w,`I saw ${the(n,st)}.`],role:'مَفْعُولٌ بِهِ',ir:w=>JW.irab(w,'maf',{amil:'رَأَيْتُ'})},
+  khabarK:{c:'nasb',pool:JOB,st:()=>'ind',make:(n,w)=>[(n.g==='m'?'كانَ أَخِي ':'كانَتْ أُخْتِي ')+w,`My ${n.g==='m'?'brother':'sister'} was ${the(n,'ind')}.`],role:'خَبَرُ كانَ',ir:(w,n)=>JW.irab(w,'khabarK',{amil:n.g==='m'?'كانَ':'كانَتْ'})},
+  tamyiz:{c:'nasb',pool:ALL,st:()=>'ind',make:(n,w)=>['كَمْ '+w+' عِنْدَكَ؟',`How many ${n.en[1]} do you have?`],role:'تَمْيِيزٌ',ir:w=>JW.irab(w,'تَمْيِيزٌ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ',{amil:'كَمْ'})},
+  majrur:{c:'jarr',pool:ALL,st:()=>pick(['def','ind']),make:(n,w,st)=>['كَتَبْتُ عَنْ '+w,`I wrote about ${the(n,st)}.`],role:'اسْمٌ مَجْرُورٌ',ir:w=>JW.irab(w,'majrur',{amil:'عَنْ'})},
+  mudaf:{c:'jarr',pool:ALL,st:()=>'def',make:(n,w)=>['اسْمُ '+w,`the name of ${the(n,'def')}`],role:'مُضافٌ إِلَيْهِ',ir:w=>JW.irab(w,'mudafIlayh',{amil:'اسْمُ'})}};
+const ROLES=[...new Set(Object.values(FR).map(f=>f.role))];
+function build(key){const f=FR[key];const n=pick(f.pool),st=f.st();const w=F(n,f.c,st);const [s,en]=f.make(n,w,st);return{f,n,st,w,s:fix(s),en,key,base:st==='def'?NB.al(n.s).replace(/[ٌُ]$/,''):n.s.replace(/[ٌُ]$/,'')}}
+const gap=s=>s.replace(/^(\S+ )?(\S+ )?/,'');
+const G={
+  caseOf(keys){const x=build(pick(keys||Object.keys(FR)));return{type:'mc',prompt:`${ar(x.s,'sm')} <span class="muted">(${x.en})</span><br>Which case is ${ar(x.w,'sm')}?`,answer:CASE[x.f.c],options:Object.values(CASE),explain:`${ar(x.w,'sm')} is ${ar(x.f.role,'sm')}, so ${ar(CASE[x.f.c],'sm')}.`+x.f.ir(x.w,x.n),cat:x.f.c}},
+  role(){const x=build(pick(Object.keys(FR)));return{type:'mc',prompt:`${ar(x.s,'sm')} <span class="muted">(${x.en})</span><br>What is the job of ${ar(x.w,'sm')}?`,answer:x.f.role,options:shuffle([x.f.role,...shuffle(ROLES.filter(r=>r!==x.f.role)).slice(0,3)]),explain:x.f.ir(x.w,x.n),cat:x.f.c}},
+  fill(keys){const x=build(pick(keys||Object.keys(FR)));const blank=x.s.replace(x.w,'____');return{type:'type',prompt:`Complete with ${ar(x.n.s,'sm')}${x.st==='def'?' (with الـ)':''}, full vowels:<br>${ar(blank,'sm')} <span class="muted">(${x.en})</span>`,answers:[x.w],hint:`What is its job? ${'رَفْعٌ: ُ ٌ · نَصْبٌ: َ ً · جَرٌّ: ِ ٍ'}`,explain:`${ar(x.s,'sm')}.`+x.f.ir(x.w,x.n),cat:x.f.c}},
+  sent(){const x=build(pick(['fail','maf','majrur','khabarK','tamyiz']));return{type:'type',prompt:`Translate, with full vowels: <b>${x.en}</b>`,answers:[x.s,x.s.replace(/؟$/,'')],hint:'Decide the job of the noun first, then the ending.',explain:`${ar(x.s,'sm')}.`+x.f.ir(x.w,x.n),cat:x.f.c}}
+};
+G.caseOf1=()=>G.caseOf();G.fillR=()=>G.fill(['mubtada','khabar','fail']);G.fillN=()=>G.fill(['maf','khabarK','tamyiz']);G.fillJ=()=>G.fill(['majrur','mudaf']);G.fillAll=()=>G.fill();
+
+JW.build({
+  id:'U6L44',unit:6,n:44,title:'الْإِعْرابُ (١): case endings on singular nouns',short:'Case endings (1)',
+  prev:{href:'l43.html',title:'Lesson 43 · Don\'t! لا النّاهِيَةُ'},next:{href:'l45.html',title:'Lesson 45 · Case endings (2)'},
+  cats:{raf:'الرَّفْعُ',nasb:'النَّصْبُ',jarr:'الْجَرُّ'},
+  donowLead:'Five minutes, four questions: from Lesson 43, Lesson 40 (four lessons back), Lesson 30 (fourteen back) and Lesson 19.',
+  donow:[
+   {label:'Q1 · Lesson 43',q:{type:'type',prompt:'Tell a man: <b>Don\'t go!</b>',answers:['لا تَذْهَبْ'],explain:ar('لا تَذْهَبْ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 40',q:{type:'type',prompt:'Translate with لَمْ: <b>She did not go out.</b>',answers:['لَمْ تَخْرُجْ','هِيَ لَمْ تَخْرُجْ'],explain:ar('لَمْ تَخْرُجْ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 30',q:{type:'type',prompt:'Translate: <b>the third lesson</b>',answers:['الدَّرْسُ الثّالِثُ'],explain:ar('الدَّرْسُ الثّالِثُ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 19',q:{type:'type',prompt:'Translate: <b>a big room</b>',answers:['غُرْفَةٌ كَبِيرَةٌ'],explain:ar('غُرْفَةٌ كَبِيرَةٌ','sm'),cat:'other'}}],
+  why:`You have met every case one job at a time. This lesson puts them side by side: which jobs make a noun ${ar('مَرْفُوعٌ','sm')}, ${ar('مَنْصُوبٌ','sm')} or ${ar('مَجْرُورٌ','sm')}, and how the ending shows it. From now on, read every noun by asking "what is its job?" before "what does it mean?".`,
+  prereq:[`<b>1. The three cases</b> (Lessons 10–23): ${ar('الْكِتابُ، الْكِتابَ، الْكِتابِ','sm')}.`,`<b>2. Tanwīn</b> (Lesson 1): ${ar('ـٌ ـً ـٍ','sm')}; ${ar('ـةً','sm')} takes no extra alif.`],
+  keywords:[
+   {ar:'الْإِعْرابُ',en:'Iʿrāb',def:'The change of a word\'s ending according to its job in the sentence.',ex:'الْكِتابُ · الْكِتابَ · الْكِتابِ'},
+   {ar:'الْمَرْفُوعاتُ',en:'Nominative jobs',def:'مُبْتَدَأٌ، خَبَرٌ، فاعِلٌ، اسْمُ كانَ.',ex:'رَجَعَ الْمُدِيرُ'},
+   {ar:'الْمَنْصُوباتُ',en:'Accusative jobs',def:'مَفْعُولٌ بِهِ، خَبَرُ كانَ، ظَرْفٌ، تَمْيِيزٌ (so far).',ex:'رَأَيْتُ الْمُدِيرَ'},
+   {ar:'الْمَجْرُوراتُ',en:'Genitive jobs',def:'اسْمٌ مَجْرُورٌ بِحَرْفِ جَرٍّ، مُضافٌ إِلَيْهِ.',ex:'عَنِ الْمُدِيرِ'},
+   {ar:'الْعَلامَةُ الْأَصْلِيَّةُ',en:'Original sign',def:'ḍamma, fatḥa, kasra (and sukūn): the signs of the singular.',ex:'ـُ ـَ ـِ'},
+   {ar:'الْوَقْفُ',en:'The pause',def:'At the end of a phrase the final short vowel is not said; ـًا is said "-ā".',ex:'كِتابًا → kitābā'}],
+  vocabLead:'No new words: the nouns are ones you know.',
+  vocab:[],
+  wordlist:LEX[44],
+  explore:{lead:'Pick a noun and a job: the sentence and the ending change together.',init(host,done){
+    let n=ALL[0],key='mubtada';const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    ALL.forEach(x=>{const b=h('button',{html:ar(x.s,'sm')});b._x=x;b.onclick=()=>{n=x;draw()};r1.append(b)});
+    Object.keys(FR).forEach(k=>{const b=h('button',{html:ar(FR[k].role,'sm')});b._x=k;b.onclick=()=>{key=k;draw()};r2.append(b)});
+    function draw(){if(!FR[key].pool.includes(n))n=FR[key].pool[0];r1.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b._x===n);b.disabled=!FR[key].pool.includes(b._x)});r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===key));
+      const f=FR[key],st=key==='maf'||key==='majrur'?'def':f.st();const w=F(n,f.c,st);const [s,en]=f.make(n,w,st);
+      out.innerHTML=`<div class="ar">${fix(s)}</div><div class="muted">${en}</div><div style="margin-top:6px">${ar(w,'sm')}: ${ar(f.role,'sm')} → ${ar(CASE[f.c],'sm')}</div>`;done()}
+    draw()}},
+  los:[
+   {objective:'Name the job of a noun and its case.',title:'Job → case',
+    exitText:`In ${ar('كانَ أَخِي مُهَنْدِسًا','sm')}, give the job and case of ${ar('مُهَنْدِسًا','sm')}.`,
+    exitA:{type:'mc',prompt:`In ${ar('كانَ أَخِي مُهَنْدِسًا','sm')}, ${ar('مُهَنْدِسًا','sm')} is …`,answer:'خَبَرُ كانَ مَنْصُوبٌ',options:['خَبَرُ كانَ مَنْصُوبٌ','مَفْعُولٌ بِهِ مَنْصُوبٌ','اسْمُ كانَ مَرْفُوعٌ','خَبَرٌ مَرْفُوعٌ'],explain:JW.irab('مُهَنْدِسًا','khabarK'),cat:'nasb'},
+    exitB:{type:'mc',prompt:`Second chance. In ${ar('رَجَعَ الْمُدِيرُ','sm')}, ${ar('الْمُدِيرُ','sm')} is …`,answer:'فاعِلٌ مَرْفُوعٌ',options:['فاعِلٌ مَرْفُوعٌ','مُبْتَدَأٌ مَرْفُوعٌ','مَفْعُولٌ بِهِ مَنْصُوبٌ'],explain:JW.irab('الْمُدِيرُ','fail',{amil:'رَجَعَ'}),cat:'raf'},
+    lead:'Every noun in a sentence has a job, and the job decides the case. Learn the jobs in three lists.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Case'),h('th',{},'Jobs (so far)'),h('th',{},'Example')));
+      [['الرَّفْعُ','مُبْتَدَأٌ · خَبَرٌ · فاعِلٌ · اسْمُ كانَ','الْكِتابُ جَدِيدٌ · رَجَعَ الْمُدِيرُ'],['النَّصْبُ','مَفْعُولٌ بِهِ · خَبَرُ كانَ · ظَرْفٌ · تَمْيِيزٌ','رَأَيْتُ الْمُدِيرَ · كانَ مُهَنْدِسًا · غَدًا · كَمْ كِتابًا'],['الْجَرُّ','بَعْدَ حَرْفِ جَرٍّ · مُضافٌ إِلَيْهِ','عَنِ الْمُدِيرِ · اسْمُ الْمُدِيرِ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Adjectives have no job of their own.</b> A ${ar('نَعْتٌ','sm')} copies the case of its noun (Lesson 33): ${ar('رَأَيْتُ الْبَيْتَ الْكَبِيرَ','sm')}.`,
+           `<b>Particles and verbs</b> (except the present) are ${ar('مَبْنِيٌّ','sm')}: they have no case. Only nouns are ${ar('مَرْفُوعٌ، مَنْصُوبٌ، مَجْرُورٌ','sm')}.`],
+    steps:['Find the verb or the start of the sentence.','Ask the job of the noun: doer? object? after a preposition? second in an iḍāfa?','The job gives the case.'],
+    pairs:[{ex:{prompt:`In ${ar('رَأَيْتُ مُعَلِّمَةً','sm')}, which case is ${ar('مُعَلِّمَةً','sm')}?`,steps:[`It is what I saw: ${ar('مَفْعُولٌ بِهِ','sm')}.`,`Answer: ${ar('مَنْصُوبٌ','sm')}.`]},yt:{...G.caseOf1(),gen:G.caseOf1}},
+           {ex:{prompt:`In ${ar('اسْمُ الْمُهَنْدِسِ','sm')}, what is the job of ${ar('الْمُهَنْدِسِ','sm')}?`,steps:['Second noun of an iḍāfa.',`Answer: ${ar('مُضافٌ إِلَيْهِ','sm')}.`]},yt:{...G.role(),gen:G.role}}],
+    mis:[{en:'I saw the manager.',tokens:['رَأَيْتُ','الْمُدِيرُ'],bad:1,right:'الْمُدِيرَ',why:'The manager is the object (مَفْعُولٌ بِهِ): مَنْصُوبٌ.'}],
+    cloze:{parts:['The ',{a:'فاعِلٌ'},' is always مَرْفُوعٌ; the ',{a:'مَفْعُولٌ بِهِ'},' is always مَنْصُوبٌ; the ',{a:'مُضافٌ إِلَيْهِ'},' is always مَجْرُورٌ.'],chips:['فاعِلٌ','مَفْعُولٌ بِهِ','مُضافٌ إِلَيْهِ','نَعْتٌ']},
+    mc:[{type:'mc',prompt:`In ${ar('كَمْ كِتابًا عِنْدَكَ؟','sm')}, ${ar('كِتابًا','sm')} is …`,answer:'تَمْيِيزٌ',options:['تَمْيِيزٌ','مَفْعُولٌ بِهِ','خَبَرٌ','حالٌ'],explain:'After كَمْ: تَمْيِيزٌ مَنْصُوبٌ.',cat:'nasb'},
+        {type:'mc',prompt:`In ${ar('هٰذِهِ سَيّارَةٌ','sm')}, ${ar('سَيّارَةٌ','sm')} is …`,answer:'خَبَرٌ',options:['خَبَرٌ','مُبْتَدَأٌ','فاعِلٌ','نَعْتٌ'],explain:'هٰذِهِ is the مُبْتَدَأٌ.',cat:'raf'}]},
+   {objective:'Write the right ending on a singular noun.',title:'Case → ending',
+    exitText:`Complete with ${ar('الطّالِبُ','sm')}, full vowels: ${ar('كَتَبْتُ عَنِ ____','sm')}`,
+    exitA:{type:'type',prompt:`Complete with ${ar('طالِبٌ','sm')} (with الـ), full vowels:<br>${ar('كَتَبْتُ عَنِ ____','sm')} <span class="muted">(I wrote about the student.)</span>`,answers:['الطّالِبِ'],explain:ar('كَتَبْتُ عَنِ الطّالِبِ','sm')+JW.irab('الطّالِبِ','majrur',{amil:'عَنْ'}),cat:'jarr'},
+    exitB:{type:'type',prompt:`Second chance. Complete with ${ar('سَيّارَةٌ','sm')}, full vowels:<br>${ar('رَأَيْتُ ____','sm')} <span class="muted">(I saw a car.)</span>`,answers:['سَيّارَةً'],explain:ar('رَأَيْتُ سَيّارَةً','sm')+': no alif after ـةً.'+JW.irab('سَيّارَةً','maf',{amil:'رَأَيْتُ'}),cat:'nasb'},
+    lead:'Six endings for the singular: three with الـ (or as the first word of an iḍāfa), three with tanwīn.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'With الـ'),h('th',{},'Tanwīn'),h('th',{},'Tanwīn, ـة')));
+      ['raf','nasb','jarr'].forEach(c=>t.append(h('tr',{},h('td',{class:'ar sm'},CASE[c]),h('td',{class:'ar sm'},F(NB.by('كِتابٌ'),c,'def')),h('td',{class:'ar sm'},F(NB.by('كِتابٌ'),c,'ind')),h('td',{class:'ar sm'},F(NB.by('سَيّارَةٌ'),c,'ind')))));host.append(t)},
+    notes:[`<b>The alif of ${ar('ـًا','sm')}</b> is written after most nouns (${ar('كِتابًا','sm')}) but not after ${ar('ـة','sm')} (${ar('سَيّارَةً','sm')}) or after ${ar('ـاء','sm')} (${ar('سَماءً','sm')}).`,
+           `<b>Reading aloud: the pause (${ar('الْوَقْفُ','sm')}).</b> At the end of a sentence drop the final short vowel: ${ar('رَجَعَ الْمُدِيرُ','sm')} → "rajaʿa l-mudīr". ${ar('ـًا','sm')} is said "-ā": ${ar('رَأَيْتُ كِتابًا','sm')} → "kitābā". ${ar('ـة','sm')} is said "-ah". Inside the sentence, say every ending.`,
+           `<b>Diptotes</b> (${ar('الْمَمْنُوعُ مِنَ الصَّرْفِ','sm')}, Lesson 35) have no tanwīn and take fatḥa for kasra: ${ar('مِنْ أَكْبَرَ','sm')}, ${ar('فِي مَدارِسَ','sm')}.`],
+    steps:['Find the job → the case.','With الـ or as first word of an iḍāfa: ـُ ـَ ـِ.','Without: ـٌ ـًا ـٍ (ـةً، ـاءً without alif).'],
+    pairs:[{ex:{prompt:`Complete with ${ar('مُعَلِّمٌ','sm')} (with الـ): ${ar('رَجَعَ ____','sm')}`,steps:[`فاعِلٌ → ${ar('مَرْفُوعٌ','sm')}`,`Answer: ${ar('الْمُعَلِّمُ','sm')}`]},yt:{...G.fillR(),gen:G.fillR}},
+           {ex:{prompt:`Complete with ${ar('دَرْسٌ','sm')}: ${ar('كَمْ ____ عِنْدَكَ؟','sm')}`,steps:[`تَمْيِيزٌ → ${ar('مَنْصُوبٌ','sm')}, indefinite`,`Answer: ${ar('دَرْسًا','sm')}`]},yt:{...G.fillN(),gen:G.fillN}}],
+    mis:[{en:'I saw a car.',tokens:['رَأَيْتُ','سَيّارَةًا'],bad:1,right:'سَيّارَةً',why:'No alif after ـةً.'},{en:'the name of the house',tokens:['اسْمُ','الْبَيْتُ'],bad:1,right:'الْبَيْتِ',why:'مُضافٌ إِلَيْهِ: مَجْرُورٌ.'}],
+    cloze:{parts:['In ',ar('رَأَيْتُ كِتابًا','sm'),' the sign of naṣb is ',{a:'الْفَتْحَةُ'},'. At ',{a:'الْوَقْفُ'},' it is said "kitābā".'],chips:['الْفَتْحَةُ','الْوَقْفُ','الْكَسْرَةُ','الضَّمَّةُ']},
+    mc:[{type:'mc',prompt:'Which is correct: <b>I wrote about a company.</b>',answer:'كَتَبْتُ عَنْ شَرِكَةٍ',options:['كَتَبْتُ عَنْ شَرِكَةٍ','كَتَبْتُ عَنْ شَرِكَةً','كَتَبْتُ عَنْ شَرِكَةٌ','كَتَبْتُ عَنِ شَرِكَةٍ'],explain:'After عَنْ: مَجْرُورٌ; عَنْ only takes kasra before الـ.',cat:'jarr'},
+        {type:'mc',prompt:'Which is correct: <b>My sister was a teacher.</b>',answer:'كانَتْ أُخْتِي مُعَلِّمَةً',options:['كانَتْ أُخْتِي مُعَلِّمَةً','كانَتْ أُخْتِي مُعَلِّمَةٌ','كانَتْ أُخْتِي مُعَلِّمَةًا'],explain:'خَبَرُ كانَ: مَنْصُوبٌ.',cat:'nasb'}]}],
+  practice:{
+    green:[['G1',G.caseOf1],['G2',G.role],['G3',G.fillR]],
+    yellow:[['Y1',G.fillN],['Y2',G.fillJ],['Y3',G.role]],
+    red:[['R1',G.sent],['R2',G.fillAll],['R3',G.sent]],
+    ext:{easy:[G.caseOf1,G.role],medium:[G.fillR,G.fillN,G.fillJ],hard:[G.sent]},
+    extDesc:'Easy: name the case and job. Medium: write the ending. Hard: whole sentences.'},
+  deck:[{id:'g:مرفوعات',front:'الْمَرْفُوعاتُ',back:'مُبْتَدَأٌ، خَبَرٌ، فاعِلٌ، اسْمُ كانَ',extra:''},{id:'g:منصوبات',front:'الْمَنْصُوباتُ',back:'مَفْعُولٌ بِهِ، خَبَرُ كانَ، ظَرْفٌ، تَمْيِيزٌ',extra:''},
+        {id:'g:مجرورات',front:'الْمَجْرُوراتُ',back:'بَعْدَ حَرْفِ جَرٍّ، مُضافٌ إِلَيْهِ',extra:''},{id:'g:وقف',front:'الْوَقْفُ',back:'the pause: drop the last short vowel; ـًا → -ā',extra:''}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

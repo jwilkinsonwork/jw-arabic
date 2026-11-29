@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 46 · Phase 1 review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/numbers.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h,store,Question}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));const cap=V.cap;
+const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:explain||ar(answers[0],'sm'),cat:cat||'other'});
+const THINGS=NB.NOUNS.filter(n=>!n.h),K=['ana','nahnu','anta','anti','huwa','hiya','hum','antum'];
+const ADJ=['كَبِيرٌ','صَغِيرٌ','جَدِيدٌ','قَدِيمٌ'].map(NB.adjBy);
+const third=k=>k==='huwa'||k==='hiya';
+const ans=(f,k)=>[f,fix(V.P[k].ar+' '+f)];
+const PAIRS=[['مَدِينَةٌ','مَدْرَسَةٌ'],['مَكْتَبَةٌ','مَكْتَبٌ'],['جامِعَةٌ','مَدْرَسَةٌ'],['بَيْتٌ','غُرْفَةٌ'],['بَيْتٌ','سَيّارَةٌ'],['شارِعٌ','بَيْتٌ']];
+const COMP=[['أَكْبَرُ','bigger'],['أَصْغَرُ','smaller'],['أَقْدَمُ','older'],['أَجْمَلُ','more beautiful']];
+// one generator per unit of Phase 1
+const D={
+ 1:()=>{const n=pick(THINGS),a=pick(ADJ);if(Math.random()<.5){const f=fix((n.g==='m'?'لَيْسَ ':'لَيْسَتْ ')+NB.form(n,'s','raf','def')+' '+NB.adj(a,n,'s','nasb','ind'));return T(`Translate: <b>The ${n.en[0]} is not ${a.en.split(';')[0]}.</b>`,[f],`${ar(f,'sm')}: ${ar('لَيْسَ','sm')} makes the predicate ${ar('مَنْصُوبٌ','sm')}.`+JW.irab(NB.adj(a,n,'s','nasb','ind'),'khabarK',{of:'لَيْسَ'}),'u1')}
+   const f=fix((n.g==='m'?'هٰذا ':'هٰذِهِ ')+NB.form(n,'s','raf','def')+' '+NB.adj(a,n,'s','raf','ind'));return T(`Translate: <b>This ${n.en[0]} is ${a.en.split(';')[0]}.</b>`,[f],ar(f,'sm'),'u1')},
+ 2:()=>{const v=pick(V.VERBS),k=pick(K),t=pick(['past','pres']);const f=t==='past'?V.past(v,k):V.pres(v,k);return T(`Translate: <b>${t==='past'?V.enPast(v,V.P[k]):V.enPres(v,V.P[k])}.</b>`,ans(f,k),ar(f,'sm')+JW.irab(f,t==='past'?'madi':'mudari',{k}),'u2')},
+ 3:()=>{const n=pick(NB.NOUNS),num=pick(['d','p']),st=pick(['def','ind']);const f=NB.form(n,num,'raf',st);return T(`Translate: <b>${st==='def'?'the ':''}${num==='d'?'two '+n.en[1]:n.en[1]}</b>`,[f],ar(f,'sm'),'u3')},
+ 4:()=>{const x=3+Math.floor(Math.random()*8),N=pick(NUM.NOUNS.filter(n=>n.p));const f=NUM.phrase(x,N,'raf');return T(`Translate: <b>${NUM.EN[x]} ${N.en[1]}</b>`,[f],`${ar(f,'sm')}: 3–10 take the opposite gender to the singular, and a genitive plural.`,'u4')},
+ 5:()=>{if(Math.random()<.5){const c=pick(COMP),p0=pick(PAIRS),pr=c[0]==='أَكْبَرُ'?p0:c[0]==='أَصْغَرُ'?[p0[1],p0[0]]:shuffle(p0),a=NB.by(pr[0]),b=NB.by(pr[1]);const f=fix(NB.form(a,'s','raf','def')+' '+c[0]+' مِنْ '+NB.form(b,'s','jarr','def'));return T(`Translate: <b>The ${a.en[0]} is ${c[1]} than the ${b.en[0]}.</b>`,[f],ar(f,'sm')+': أَفْعَلُ مِنْ never changes for gender.','u5')}
+   const v=pick(V.VERBS),k=pick(K);const f=fix('سَ'+V.pres(v,k));return T(`Translate: <b>${cap(V.P[k].en)} will ${v.en[0]}.</b>`,[...ans(f,k),...ans(fix('سَوْفَ '+V.pres(v,k)),k)],ar(f,'sm'),'u5')},
+ 6:()=>{const v=pick(V.VERBS),typ=pick(['lam','lan','imp','nahy']);
+   if(typ==='lam'){const k=pick(K);const f=fix('لَمْ '+V.juss(v,k));return T(`Translate with ${ar('لَمْ','sm')}: <b>${cap(V.P[k].en)} did not ${v.en[0]}.</b>`,ans(f,k),ar(f,'sm')+JW.irab(V.juss(v,k),'majzum',{by:'لَمْ',k}),'u6')}
+   if(typ==='lan'){const k=pick(K);const f=fix('لَنْ '+V.subj(v,k));return T(`Translate: <b>${cap(V.P[k].en)} will not ${v.en[0]}.</b>`,ans(f,k),ar(f,'sm')+JW.irab(V.subj(v,k),'mansub',{by:'لَنْ',k}),'u6')}
+   const k=pick(['anta','anti','antum']);const who={anta:'a man',anti:'a woman',antum:'a group of men'}[k];
+   if(typ==='imp'){const f=V.imp(v,k);return T(`Tell ${who}: <b>${cap(v.en[0])}!</b>`,[f,V.impPlain(v,k)],ar(f,'sm')+JW.irab(f,'amr',{k}),'u6')}
+   const f=fix('لا '+V.juss(v,k));return T(`Tell ${who}: <b>Don't ${v.en[0]}!</b>`,[f],ar(f,'sm'),'u6')}};
+const UNIT={1:[1,9,'Sentences without verbs: pronouns, the article, this/that, adjectives, لَيْسَ'],2:[10,17,'Verbs: past, present, كانَ, object pronouns'],3:[18,25,'Nouns: gender, plurals, dual, iḍāfa, the five nouns'],4:[26,32,'Questions, prepositions, numbers, time, dates'],5:[33,38,'Adjectives, nisba, comparative, superlative, future'],6:[39,45,'Negation, moods, the imperative, case endings']};
+const unitOf=id=>{const m=/^U(\d+)L(\d+)$/.exec(id||'');return m?+m[1]:null};
+const lessonOf=id=>{const m=/^U(\d+)L(\d+)$/.exec(id||'');return m?+m[2]:null};
+const href=l=>{const u=Object.keys(UNIT).find(u=>l>=UNIT[u][0]&&l<=UNIT[u][1]);return /JW-Arabic-/.test(location.pathname)?`JW-Arabic-U${u}-L${l}.html`:(u==='6'?'':'../u'+u+'/')+'l'+l+'.html'};   // standalone copies use flat file names
+function counts(){const log=store.get('errlog',[]);const byU={},byL={};log.forEach(e=>{const u=unitOf(e.l),l=lessonOf(e.l);if(!u||u>6||e.c==='other')return;byU[u]=(byU[u]||0)+1;byL[l]=(byL[l]||0)+1});return{byU,byL,total:log.length}}
+const TESTS={1:'U1L9',2:'U2L17',3:'U3L25',4:'U4L32',5:'U5L38'};
+const G={};Object.keys(D).forEach(u=>G['u'+u]=D[u]);
+
+JW.build({
+  id:'U6L46',unit:6,n:46,title:'Phase 1 review: from your error log',short:'Phase 1 review',
+  prev:{href:'l45.html',title:'Lesson 45 · Case endings (2)'},next:{href:'l47.html',title:'Lesson 47 · Checkpoint'},
+  cats:{u1:'Unit 1',u2:'Unit 2',u3:'Unit 3',u4:'Unit 4',u5:'Unit 5',u6:'Unit 6'},
+  donowLead:'Five minutes, four questions: from Lesson 45, Lesson 42 (four lessons back), Lesson 32 (fourteen back) and Lesson 21.',
+  donow:[
+   {label:'Q1 · Lesson 45',q:T('Translate: <b>I saw the two engineers.</b>',['رَأَيْتُ الْمُهَنْدِسَيْنِ'])},
+   {label:'Q2 · Lesson 42',q:T('Tell a man: <b>Write!</b>',['اُكْتُبْ','اكْتُبْ'])},
+   {label:'Q3 · Lesson 32',q:T('Write <b>5:30</b> in words.',['السّاعَةُ الْخامِسَةُ وَالنِّصْفُ'])},
+   {label:'Q4 · Lesson 21',q:T(`Write the plural of ${ar('كِتابٌ','sm')}.`,['كُتُبٌ'])}],
+  why:'Phase 1 ends here. Before the checkpoint, spend this lesson on your own mistakes: the error log has recorded every wrong answer since Lesson 1. The drills are ordered by where you lost most marks.',
+  wordlist:LEX[46],
+  los:[{noPanel:true,objective:'Find and fix your weak points across Units 1–6.',exitText:'No exit ticket: Lesson 47 is the checkpoint.'}],
+  noExit:true,
+  custom:[
+   {id:'log',tab:'Your error log',init(s){
+     const {byU,byL,total}=counts();s.append(h('h2',{},'Where the marks went'),h('p',{class:'lead'},total?`${total} wrong answers logged in this browser. Units with the most errors come first.`:'No errors logged in this browser yet. If you studied on another device, work through the drills in order.'));
+     const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Unit'),h('th',{},'Covers'),h('th',{},'Errors'),h('th',{},'Unit test'),h('th',{},'Lessons to redo')));
+     const order=Object.keys(UNIT).sort((a,b)=>(byU[b]||0)-(byU[a]||0)||a-b);
+     order.forEach(u=>{const [a,b,what]=UNIT[u];const ls=Object.entries(byL).filter(([l])=>l>=a&&l<=b).sort((x,y)=>y[1]-x[1]).slice(0,3);const rec=TESTS[u]?store.get(TESTS[u]+':test',{best:null}):null;
+       t.append(h('tr',{},h('td',{},'Unit '+u),h('td',{},what),h('td',{},String(byU[u]||0)),h('td',{},rec?(rec.best==null?'not taken':rec.best+'/20'):'Lesson 47'),h('td',{},...(ls.length?ls.map(([l,n],i)=>h('span',{},i?' · ':'',h('a',{href:href(+l)+'#practice'},`L${l} (${n})`))):[h('span',{class:'muted'},'—')]))))});
+     s.append(h('div',{style:'overflow-x:auto'},t),h('p',{class:'muted',style:'font-size:.85rem'},'Errors are counted from the lesson practice and tests, not from Do Now questions. The full log is in the Review tab.'))}},
+   {id:'drills',tab:'Drills',lo:'L.O.1 · Fix your weak points',init(s,done){
+     const {byU}=counts();s.append(h('h2',{},'Phase 1 drills'),h('p',{class:'lead'},'Six questions per click, one unit at a time. Start at the top: your weakest unit is first. Aim for six in a row before moving on.'));
+     const order=Object.keys(UNIT).sort((a,b)=>(byU[b]||0)-(byU[a]||0)||a-b);let finished=0;
+     order.forEach(u=>{const sec=h('div',{class:'card'});const host=h('div');const btn=h('button',{class:'btn2'},'Six questions');let right=0,asked=0;const score=h('span',{class:'muted',style:'margin-left:8px'});
+       btn.onclick=()=>{host.innerHTML='';let n=0,r=0;for(let i=0;i<6;i++){const box=h('div');host.append(box);Question({single:true,label:`Unit ${u} · ${i+1}`,first:D[u](),onDone:ok=>{n++;if(ok)r++;if(n===6){asked+=6;right+=r;score.textContent=`Last set: ${r}/6 · total ${right}/${asked}`;if(r===6&&!sec.dataset.ok){sec.dataset.ok=1;if(++finished>=3)done()}}}},box)}};
+       sec.append(h('h3',{},`Unit ${u} · ${UNIT[u][2]}`),h('div',{class:'row'},btn,score),host);s.append(sec)});
+     s.append(h('p',{class:'muted',style:'font-size:.85rem'},'This lesson counts as done when three units have each had a full set of six right.'))}},
+   {id:'glance',tab:'Phase 1 at a glance',init(s){
+     s.append(h('h2',{},'Phase 1 at a glance'),h('p',{class:'lead'},'Every structure from Units 1–6 in one table. Cover the right-hand column and say the example aloud.'));
+     const rows=[['1','The article; sun letters','الشَّمْسُ · الْقَمَرُ'],['1','Noun + adjective','بَيْتٌ كَبِيرٌ · الْبَيْتُ الْكَبِيرُ'],['1','لَيْسَ','لَيْسَ الْبَيْتُ كَبِيرًا'],['2','Past · present','كَتَبْتُ · يَكْتُبُونَ'],['2','كانَ + خَبَرٌ مَنْصُوبٌ','كانَ الْمُدِيرُ مَشْغُولًا'],['2','Object pronouns','فَهِمْتُهُ'],
+       ['3','Sound and broken plurals; dual','مُهَنْدِسُونَ · كُتُبٌ · كِتابانِ'],['3','Iḍāfa; to have','بابُ الْبَيْتِ · عِنْدِي'],['3','The five nouns','أَبُوكَ · أَباكَ · أَبِيكَ'],['4','Numbers 3–10; 11–99','ثَلاثَةُ كُتُبٍ · عِشْرُونَ كِتابًا'],['4','Time and dates','السّاعَةُ الْخامِسَةُ · يَوْمَ الْخَمِيسِ'],
+       ['5','Comparative; superlative','أَكْبَرُ مِنْ · أَكْبَرُ مَدِينَةٍ'],['5','Nisba','مِصْرِيٌّ · مِصْرِيَّةٌ'],['5','Future','سَيَكْتُبُ · سَوْفَ يَكْتُبُ'],['6','لا / ما / لَمْ / لَنْ','لا يَكْتُبُ · ما كَتَبَ · لَمْ يَكْتُبْ · لَنْ يَكْتُبَ'],['6','Imperative; prohibition','اُكْتُبْ · لا تَكْتُبْ'],['6','Case signs','ـُ ـَ ـِ · ا و ي · ـاتٍ · مَكاتِبَ']];
+     const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Unit'),h('th',{},'Structure'),h('th',{},'Example')));rows.forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));s.append(h('div',{style:'overflow-x:auto'},t),JW.navLinks())},onShow:()=>JW.markDone('glance')}],
+  deck:[]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

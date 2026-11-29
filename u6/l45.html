@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 6 Lesson 45 · Case endings (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h,Question}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));
+const ALL=NB.NOUNS,HUM=ALL.filter(n=>n.h);
+const F=(n,num,c,st)=>NB.form(n,num,c,st);
+const CASE={raf:'مَرْفُوعٌ',nasb:'مَنْصُوبٌ',jarr:'مَجْرُورٌ'};
+const S={alif:'الْأَلِفُ',waw:'الْواوُ',ya:'الْياءُ',d:'الضَّمَّةُ',f:'الْفَتْحَةُ',k:'الْكَسْرَةُ',kf:'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ',fk:'الْفَتْحَةُ نِيابَةً عَنِ الْكَسْرَةِ'};
+function signOf(n,num,c,st){if(num==='d')return c==='raf'?S.alif:S.ya;if(n.t==='sm')return c==='raf'?S.waw:S.ya;if(n.t==='sf')return c==='raf'?S.d:c==='nasb'?S.kf:S.k;
+  if(n.dip&&st==='ind'&&c==='jarr')return S.fk;return {raf:S.d,nasb:S.f,jarr:S.k}[c]}
+const en=(n,num,st)=>(st==='def'?'the ':'')+(num==='d'?'two '+n.en[1]:n.en[1]);
+const FR={
+  mubtada:{c:'raf',pool:ALL,st:()=>'def',make:(n,num,w)=>[w+' '+NB.adj(NB.adjBy(n.h?'مَشْغُولٌ':'جَدِيدٌ'),n,num,'raf','ind'),`${VB.cap(en(n,num,'def'))} ${num==='d'||n.h?'are':'are'} ${n.h?'busy':'new'}.`],role:'مُبْتَدَأٌ'},
+  fail:{c:'raf',pool:HUM,st:()=>'def',make:(n,num,w)=>[(n.g==='m'?'رَجَعَ ':'رَجَعَتْ ')+w,`${VB.cap(en(n,num,'def'))} returned.`],role:'فاعِلٌ'},
+  maf:{c:'nasb',pool:ALL,st:()=>pick(['def','ind']),make:(n,num,w,st)=>['رَأَيْتُ '+w,`I saw ${en(n,num,st)}.`],role:'مَفْعُولٌ بِهِ'},
+  majrur:{c:'jarr',pool:ALL,st:()=>pick(['def','ind']),make:(n,num,w,st)=>['كَتَبْتُ عَنْ '+w,`I wrote about ${en(n,num,st)}.`],role:'اسْمٌ مَجْرُورٌ'},
+  mudaf:{c:'jarr',pool:ALL,st:()=>'def',make:(n,num,w)=>['عَدَدُ '+w,`the number of ${en(n,num,'def')}`],role:'مُضافٌ إِلَيْهِ'}};
+const ROLEFULL={mubtada:'مُبْتَدَأٌ مَرْفُوعٌ',fail:'فاعِلٌ مَرْفُوعٌ',maf:'مَفْعُولٌ بِهِ مَنْصُوبٌ',majrur:'اسْمٌ مَجْرُورٌ',mudaf:'مُضافٌ إِلَيْهِ مَجْرُورٌ'};
+const NN={raf:'رَفْعِهِ',nasb:'نَصْبِهِ',jarr:'جَرِّهِ'};
+function build(key,nums){const f=FR[key];const num=pick(nums||['d','p']);let pool=f.pool;const n=pick(pool),st=f.st();const w=F(n,num,f.c,st);const [s,e]=f.make(n,num,w,st);
+  const sign=signOf(n,num,f.c,st);const irab=JW.irab(w,`${ROLEFULL[key]} وَعَلامَةُ ${NN[f.c]} ${sign}`);return{f,n,num,st,w,s:fix(s),en:e,sign,irab,key}}
+const SIGNS=Object.values(S);
+const G={
+  sign(nums){const x=build(pick(Object.keys(FR)),nums);return{type:'mc',prompt:`${ar(x.s,'sm')} <span class="muted">(${x.en})</span><br>${ar(x.w,'sm')} is ${ar(CASE[x.f.c],'sm')}. What is the sign?`,answer:x.sign,options:shuffle([x.sign,...shuffle(SIGNS.filter(s=>s!==x.sign)).slice(0,3)]),explain:x.irab,cat:x.num==='d'?'dual':'plural'}},
+  fill(nums,keys){const x=build(pick(keys||Object.keys(FR)),nums);const blank=x.s.replace(x.w,'____');return{type:'type',prompt:`Complete with the ${x.num==='d'?'dual':'plural'} of ${ar(x.n.s,'sm')}${x.st==='def'?' (with الـ)':''}, full vowels:<br>${ar(blank,'sm')} <span class="muted">(${x.en})</span>`,answers:[x.w],hint:'Job → case → the sign for this kind of noun.',explain:`${ar(x.s,'sm')}.`+x.irab,cat:x.num==='d'?'dual':'plural'}},
+  five(){const base=pick(['أَب','أَخ']),p=pick(NB.PRON),fr=pick([['raf','رَجَعَ ',' returned.','فاعِلٌ مَرْفُوعٌ'],['nasb','رَأَيْتُ ','','مَفْعُولٌ بِهِ مَنْصُوبٌ'],['jarr','كَتَبْتُ عَنْ ','','اسْمٌ مَجْرُورٌ']]);const w=NB.five(base,fr[0],p[1]);const who=`${p[2]} ${NB.FIVE[base].en}`;
+    const e=fr[0]==='raf'?`${VB.cap(who)} returned.`:fr[0]==='nasb'?`I saw ${who}.`:`I wrote about ${who}.`;const sg={raf:S.waw,nasb:S.alif,jarr:S.ya}[fr[0]];
+    return{type:'type',prompt:`Translate, with full vowels: <b>${e}</b>`,answers:[fix(fr[1]+w)],hint:'The five nouns: و / ا / ي.',explain:`${ar(fix(fr[1]+w),'sm')}.`+JW.irab(w,`${fr[3]} وَعَلامَةُ ${NN[fr[0]]} ${sg} لِأَنَّهُ مِنَ الْأَسْماءِ الْخَمْسَةِ، وَهُوَ مُضافٌ`),cat:'five'}}
+};
+G.signD=()=>G.sign(['d']);G.signP=()=>G.sign(['p']);G.signAll=()=>G.sign();G.fillD=()=>G.fill(['d']);G.fillP=()=>G.fill(['p']);G.fillAll=()=>G.fill();
+
+// the reading text (written for this course)
+const TEXT=[
+ ['أَبِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ فِي الْقاهِرَةِ.','My father is an engineer in a big company in Cairo.'],
+ ['فِي الشَّرِكَةِ مُهَنْدِسُونَ كَثِيرُونَ وَمُهَنْدِساتٌ كَثِيراتٌ.','In the company there are many engineers, men and women.'],
+ ['أَمْسِ دَخَلَ مُدِيرانِ أَلْمانِيّانِ مَكْتَبَ أَبِي.','Yesterday two German managers came into my father\'s office.'],
+ ['كانَ الْمُهَنْدِسُونَ مَشْغُولِينَ جِدًّا.','The engineers were very busy.'],
+ ['شَرِبَ الْمُدِيرانِ الْقَهْوَةَ مَعَ الْمُهَنْدِسِينَ.','The two managers drank coffee with the engineers.'],
+ ['أَخُو الْمُدِيرِ الْأَوَّلِ مُهَنْدِسٌ أَيْضًا، وَهُوَ يَعْرِفُ أَبِي.','The first manager\'s brother is also an engineer, and he knows my father.'],
+ ['لَمْ يَرْجِعِ الْمُدِيرانِ إِلَى أَلْمانِيا بَعْدُ، وَسَيَعْمَلانِ فِي الْقاهِرَةِ شَهْرًا.','The two managers have not returned to Germany yet; they will work in Cairo for a month.']];
+const PARSE=[
+ [2,'مُهَنْدِسُونَ','مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ','The khabar (فِي الشَّرِكَةِ) comes first.'],
+ [2,'كَثِيراتٌ','نَعْتٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الضَّمَّةُ','The sound feminine plural has ḍamma in the nominative.'],
+ [3,'مُدِيرانِ','فاعِلٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْأَلِفُ','The doer of دَخَلَ; the verb stays singular before it.'],
+ [3,'مَكْتَبَ','مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضافٌ','What they entered; first word of an iḍāfa.'],
+ [4,'الْمُهَنْدِسُونَ','اسْمُ كانَ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ','The subject of كانَ.'],
+ [4,'مَشْغُولِينَ','خَبَرُ كانَ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ','The predicate of كانَ.'],
+ [5,'الْمُهَنْدِسِينَ','مُضافٌ إِلَيْهِ مَجْرُورٌ وَعَلامَةُ جَرِّهِ الْياءُ','مَعَ is a ظَرْفٌ, so the noun after it is مُضافٌ إِلَيْهِ.'],
+ [6,'أَخُو','مُبْتَدَأٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ لِأَنَّهُ مِنَ الْأَسْماءِ الْخَمْسَةِ، وَهُوَ مُضافٌ','One of the five nouns.'],
+ [7,'الْمُدِيرانِ','فاعِلٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْأَلِفُ','The doer of يَرْجِعِ.']];
+const POOL=[...new Set(PARSE.map(p=>p[2]))].concat(['مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ','نَعْتٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ','فاعِلٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ','خَبَرٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الضَّمَّةُ']);
+const pq=(p)=>({type:'mc',prompt:`Sentence ${p[0]}: ${ar(TEXT[p[0]-1][0],'sm')}<br>Parse ${ar(p[1],'sm')}:`,answer:p[2],options:[p[2],...shuffle(POOL.filter(x=>x!==p[2])).slice(0,3)],explain:JW.irab(p[1],p[2])+' '+p[3],cat:'parse'});
+
+JW.build({
+  id:'U6L45',unit:6,n:45,title:'الْإِعْرابُ (٢): duals, plurals, the five nouns; reading aloud',short:'Case endings (2)',
+  prev:{href:'l44.html',title:'Lesson 44 · Case endings (1)'},next:{href:'l46.html',title:'Lesson 46 · Phase 1 review'},
+  cats:{dual:'الْمُثَنّى',plural:'الْجَمْعُ',five:'الْأَسْماءُ الْخَمْسَةُ',parse:'إِعْرابُ النَّصِّ'},
+  donowLead:'Five minutes, four questions: from Lesson 44, Lesson 41 (four lessons back), Lesson 31 (fourteen back) and Lesson 20.',
+  donow:[
+   {label:'Q1 · Lesson 44',q:{type:'type',prompt:`Complete with ${ar('مُدِيرٌ','sm')} (with الـ): ${ar('رَأَيْتُ ____','sm')}`,answers:['الْمُدِيرَ'],explain:ar('رَأَيْتُ الْمُدِيرَ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 41',q:{type:'type',prompt:'Translate: <b>We will not go out.</b>',answers:['لَنْ نَخْرُجَ','نَحْنُ لَنْ نَخْرُجَ'],explain:ar('لَنْ نَخْرُجَ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 31',q:{type:'mc',prompt:'Which is <b>Thursday</b>?',answer:'الْخَمِيسُ',options:['الْخَمِيسُ','الْأَرْبِعاءُ','الْجُمُعَةُ','الْأَحَدُ'],explain:'الْخَمِيسُ: the fifth day.',cat:'other'}},
+   {label:'Q4 · Lesson 20',q:{type:'type',prompt:'Translate: <b>the engineers (m.)</b>',answers:['الْمُهَنْدِسُونَ'],explain:ar('الْمُهَنْدِسُونَ','sm'),cat:'other'}}],
+  why:`Lesson 44 used the original signs, ḍamma, fatḥa, kasra. Duals, sound plurals and the five nouns use <b>substitute signs</b> (${ar('الْعَلاماتُ الْفَرْعِيَّةُ','sm')}): letters instead of vowels. You know each one already; here they are in one table, and then in a text you read aloud and parse.`,
+  prereq:[`<b>1. Job → case</b> (Lesson 44).`,`<b>2. Dual, sound plurals, five nouns</b> (Lessons 20, 22, 24).`],
+  keywords:[
+   {ar:'الْعَلامَةُ الْفَرْعِيَّةُ',en:'Substitute sign',def:'A sign that replaces a vowel: ا، و، ي، ثُبُوتُ النُّونِ، حَذْفُ النُّونِ، or one vowel for another.',ex:'الْمُهَنْدِسُونَ'},
+   {ar:'الْمُثَنّى',en:'The dual',def:'رَفْعٌ بِالْأَلِفِ، نَصْبٌ وَجَرٌّ بِالْياءِ.',ex:'مُدِيرانِ · مُدِيرَيْنِ'},
+   {ar:'جَمْعُ الْمُذَكَّرِ السّالِمُ',en:'Sound masculine plural',def:'رَفْعٌ بِالْواوِ، نَصْبٌ وَجَرٌّ بِالْياءِ.',ex:'مُهَنْدِسُونَ · مُهَنْدِسِينَ'},
+   {ar:'جَمْعُ الْمُؤَنَّثِ السّالِمُ',en:'Sound feminine plural',def:'رَفْعٌ بِالضَّمَّةِ، نَصْبٌ بِالْكَسْرَةِ نِيابَةً عَنِ الْفَتْحَةِ، جَرٌّ بِالْكَسْرَةِ.',ex:'رَأَيْتُ الْمُهَنْدِساتِ'},
+   {ar:'نِيابَةً عَنْ',en:'In place of',def:'Said of a sign that stands for another.',ex:'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ'}],
+  vocabLead:'Words in the reading text.',
+  vocab:[{ar:'أَلْمانِيا',pl:null,en:'Germany',root:'—'},{ar:'أَيْضًا',pl:null,en:'also',root:'أ ي ض'},{ar:'جِدًّا',pl:null,en:'very',root:'ج د د'},{ar:'مَعَ',pl:null,en:'with (a ظَرْفٌ)',root:'—'}],
+  wordlist:LEX[45],
+  explore:{lead:'Pick a noun: all its endings, singular, dual and plural, in the three cases.',init(host,done){
+    let n=ALL[0];const r1=h('div',{class:'nouns'}),out=h('div',{style:'margin-top:12px;overflow-x:auto'});host.append(r1,out);
+    ALL.forEach(x=>{const b=h('button',{html:ar(x.s,'sm')});b._x=x;b.onclick=()=>{n=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===n));out.innerHTML='';const t=h('table',{class:'pron'});
+      t.append(h('tr',{},h('th',{},''),h('th',{},'Singular'),h('th',{},'Dual'),h('th',{},'Plural')));
+      ['raf','nasb','jarr'].forEach(c=>t.append(h('tr',{},h('td',{class:'ar sm'},CASE[c]),...['s','d','p'].map(num=>h('td',{class:'ar sm',html:F(n,num,c,'def')+'<br><span class="muted" style="font-size:.8em">'+(num==='s'?{raf:S.d,nasb:S.f,jarr:S.k}[c]:signOf(n,num,c,'def'))+'</span>'})))));
+      out.append(t);done()}
+    draw()}},
+  los:[
+   {objective:'Use the substitute signs of duals, sound plurals and the five nouns.',title:'Letters for vowels',
+    exitText:'Translate, with full vowels: <b>I saw the two engineers.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>I saw the two engineers.</b>',answers:['رَأَيْتُ الْمُهَنْدِسَيْنِ'],explain:ar('رَأَيْتُ الْمُهَنْدِسَيْنِ','sm')+JW.irab('الْمُهَنْدِسَيْنِ','مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ لِأَنَّهُ مُثَنًّى'),cat:'dual'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>I wrote about the teachers (f.).</b>',answers:['كَتَبْتُ عَنِ الْمُعَلِّماتِ'],explain:ar('كَتَبْتُ عَنِ الْمُعَلِّماتِ','sm')+JW.irab('الْمُعَلِّماتِ','majrur',{num:'pf',amil:'عَنْ'}),cat:'plural'},
+    lead:'Four kinds of noun, four sets of signs. Learn the table by columns.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'الرَّفْعُ'),h('th',{},'النَّصْبُ'),h('th',{},'الْجَرُّ')));
+      [['الْمُثَنّى','مُدِيرانِ (ا)','مُدِيرَيْنِ (ي)','مُدِيرَيْنِ (ي)'],['جَمْعُ الْمُذَكَّرِ السّالِمُ','مُدِيرُونَ (و)','مُدِيرِينَ (ي)','مُدِيرِينَ (ي)'],['جَمْعُ الْمُؤَنَّثِ السّالِمُ','مُدِيراتٌ (ـُ)','مُدِيراتٍ (ـِ for ـَ)','مُدِيراتٍ (ـِ)'],['الْأَسْماءُ الْخَمْسَةُ','أَبُوكَ (و)','أَباكَ (ا)','أَبِيكَ (ي)'],['الْمَمْنُوعُ مِنَ الصَّرْفِ','مَكاتِبُ (ـُ)','مَكاتِبَ (ـَ)','مَكاتِبَ (ـَ for ـِ)']].forEach(r=>t.append(h('tr',{},...r.map(x=>h('td',{class:'ar sm'},x)))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Two traps.</b> The sound feminine plural is never ${ar('ـاتًا','sm')}: ${ar('رَأَيْتُ مُهَنْدِساتٍ','sm')}. The diptote is never ${ar('ـٍ','sm')}: ${ar('فِي مَكاتِبَ','sm')}; with ${ar('الـ','sm')} or in an iḍāfa it takes kasra again: ${ar('فِي الْمَكاتِبِ','sm')}.`,
+           `<b>The nūn of the dual and the plural</b> is not a case sign. It drops when the noun is the first word of an iḍāfa: ${ar('مُهَنْدِسُو الشَّرِكَةِ','sm')}, ${ar('مُدِيرا الشَّرِكَةِ','sm')}.`],
+    steps:['Job → case.','Which kind of noun? singular, dual, sound m. pl., sound f. pl., five nouns, diptote.','Read the sign from the table.'],
+    pairs:[{ex:{prompt:`In ${ar('رَجَعَ الْمُدِيرانِ','sm')}, what is the sign of رَفْع?`,steps:['Dual, nominative.',`Answer: ${ar('الْأَلِفُ','sm')}`]},yt:{...G.signD(),gen:G.signD}},
+           {ex:{prompt:`Complete with the plural of ${ar('مُهَنْدِسٌ','sm')} (with الـ): ${ar('رَأَيْتُ ____','sm')}`,steps:[`مَفْعُولٌ بِهِ → نَصْبٌ → ي`,`Answer: ${ar('الْمُهَنْدِسِينَ','sm')}`]},yt:{...G.fillP(),gen:G.fillP}}],
+    mis:[{en:'I saw engineers (f.).',tokens:['رَأَيْتُ','مُهَنْدِساتًا'],bad:1,right:'مُهَنْدِساتٍ',why:'The sound feminine plural takes kasra in place of fatḥa.'},{en:'I saw your father.',tokens:['رَأَيْتُ','أَبُوكَ'],bad:1,right:'أَباكَ',why:'Five nouns: naṣb with alif.'}],
+    cloze:{parts:['In ',ar('رَأَيْتُ الْمُهَنْدِساتِ','sm'),' the sign of naṣb is ',{a:'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ'},'. In ',ar('الْمُهَنْدِسُونَ','sm'),' the sign of raf\' is ',{a:'الْواوُ'},'.'],chips:['الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','الْواوُ','الْياءُ','الْأَلِفُ','الْفَتْحَةُ']},
+    mc:[{type:'mc',prompt:'Which is correct: <b>with the two managers</b>?',answer:'مَعَ الْمُدِيرَيْنِ',options:['مَعَ الْمُدِيرَيْنِ','مَعَ الْمُدِيرانِ','مَعَ الْمُدِيرِينَ','مَعَ الْمُدِيرِ'],explain:'مُضافٌ إِلَيْهِ, dual: ي.',cat:'dual'},
+        {type:'mc',prompt:'Which is correct: <b>I wrote about your brother.</b>',answer:'كَتَبْتُ عَنْ أَخِيكَ',options:['كَتَبْتُ عَنْ أَخِيكَ','كَتَبْتُ عَنْ أَخُوكَ','كَتَبْتُ عَنْ أَخاكَ'],explain:'Five nouns: jarr with ي.',cat:'five'}]},
+   {objective:'Read a short text aloud with every ending, and parse its nouns.',title:'Read aloud and parse',
+    exitText:`Parse ${ar('مَشْغُولِينَ','sm')} in ${ar('كانَ الْمُهَنْدِسُونَ مَشْغُولِينَ جِدًّا','sm')}.`,
+    exitA:{type:'mc',prompt:`Parse ${ar('مَشْغُولِينَ','sm')} in ${ar('كانَ الْمُهَنْدِسُونَ مَشْغُولِينَ جِدًّا','sm')}:`,answer:'خَبَرُ كانَ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ',options:['خَبَرُ كانَ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ','اسْمُ كانَ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ','نَعْتٌ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ','خَبَرٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْواوُ'],explain:JW.irab('مَشْغُولِينَ','خَبَرُ كانَ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سالِمٌ',{amil:'كانَ'}),cat:'parse'},
+    exitB:{type:'mc',prompt:`Second chance. Parse ${ar('مُدِيرانِ','sm')} in ${ar('دَخَلَ مُدِيرانِ أَلْمانِيّانِ مَكْتَبَ أَبِي','sm')}:`,answer:'فاعِلٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْأَلِفُ',options:['فاعِلٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الْأَلِفُ','مُبْتَدَأٌ مَرْفُوعٌ وَعَلامَةُ رَفْعِهِ الضَّمَّةُ','مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلامَةُ نَصْبِهِ الْياءُ'],explain:JW.irab('مُدِيرانِ','fail',{num:'d',amil:'دَخَلَ'}),cat:'parse'},
+    lead:'Read the text aloud, slowly, saying every ending inside each sentence and pausing (الْوَقْفُ) at each full stop. Then parse the nouns below. The text was written for this course.',
+    table:host=>{const box=h('div',{class:'card'});TEXT.forEach((t,i)=>box.append(h('p',{class:'ar',style:'margin:4px 0'},`(${i+1}) `+t[0])));const tr=h('div',{class:'card tint',style:'display:none'},...TEXT.map((t,i)=>h('p',{style:'margin:4px 0'},`(${i+1}) ${t[1]}`)));
+      const b=h('button',{class:'btn3'},'Show the translation');b.onclick=()=>{tr.style.display=tr.style.display==='none'?'block':'none'};host.append(box,b,tr)},
+    notes:[`<b>Reading aloud, step by step.</b> 1) Read once for meaning. 2) Mark each noun's job in your head. 3) Read aloud with every ending. 4) Pause on the last word of each sentence: ${ar('الْقاهِرَةِ','sm')} → "al-qāhirah", ${ar('شَهْرًا','sm')} → "shahrā".`,
+           `<b>Things to listen for:</b> ${ar('لَمْ يَرْجِعِ الْمُدِيرانِ','sm')}: the kasra on ${ar('يَرْجِعِ','sm')} joins it to the next word. ${ar('أَبِي','sm')} keeps the same form in every case (the ي of "my" hides the ending).`],
+    steps:['Find the verb or the start.','Name each noun\'s job.','Say the ending: vowel or letter.'],
+    pairs:[{ex:{prompt:`Parse ${ar('الْمُهَنْدِسِينَ','sm')} in sentence 5.`,steps:[`After ${ar('مَعَ','sm')} (a ظَرْفٌ): ${ar('مُضافٌ إِلَيْهِ','sm')}.`,`Sound masc. plural: ي. ${ar('مُضافٌ إِلَيْهِ مَجْرُورٌ وَعَلامَةُ جَرِّهِ الْياءُ','sm')}.`]},yt:{...pq(PARSE[1]),gen:()=>pq(pick(PARSE))}}],
+    mis:[{en:'with the engineers',tokens:['مَعَ','الْمُهَنْدِسُونَ'],bad:1,right:'الْمُهَنْدِسِينَ',why:'After مَعَ the noun is مَجْرُورٌ: ي.'}],
+    cloze:{parts:['In ',ar('أَخُو الْمُدِيرِ','sm'),', ',ar('أَخُو','sm'),' is ',{a:'مُبْتَدَأٌ'},' and its sign is ',{a:'الْواوُ'},' because it is one of ',{a:'الْأَسْماءُ الْخَمْسَةُ'},'.'],chips:['مُبْتَدَأٌ','الْواوُ','الْأَسْماءُ الْخَمْسَةُ','فاعِلٌ','الضَّمَّةُ']},
+    mc:[pq(PARSE[0]),pq(PARSE[7])]}],
+  custom:[{id:'parse',tab:'Parse the text',lo:'L.O.2 · Parse every noun',init(s,done){
+    s.append(h('h2',{},'Parse the text'),h('p',{class:'lead'},'Nine nouns from the reading text. Choose the full iʿrāb.'));const host=h('div');s.append(host);let n=0;
+    PARSE.forEach((p,i)=>Question({label:`Word ${i+1}`,first:pq(p),onDone:()=>{if(++n===PARSE.length)done()}},host))}}],
+  practice:{
+    green:[['G1',G.signD],['G2',G.signP],['G3',G.five]],
+    yellow:[['Y1',G.fillD],['Y2',G.fillP],['Y3',G.five]],
+    red:[['R1',G.fillAll],['R2',G.signAll],['R3',G.fillAll]],
+    ext:{easy:[G.signD,G.signP],medium:[G.fillD,G.fillP,G.five],hard:[G.fillAll]},
+    extDesc:'Easy: name the sign. Medium: write duals, plurals and the five nouns. Hard: mixed.'},
+  deck:[{id:'g:مثنى',front:'الْمُثَنّى',back:'ا · ي · ي',extra:'مُدِيرانِ · مُدِيرَيْنِ'},{id:'g:جمس',front:'جَمْعُ الْمُذَكَّرِ السّالِمُ',back:'و · ي · ي',extra:'مُدِيرُونَ · مُدِيرِينَ'},
+        {id:'g:جمؤس',front:'جَمْعُ الْمُؤَنَّثِ السّالِمُ',back:'ـُ · ـِ (for ـَ) · ـِ',extra:'مُدِيراتٌ · مُدِيراتٍ'},{id:'g:خمسة',front:'الْأَسْماءُ الْخَمْسَةُ',back:'و · ا · ي',extra:'أَبُوكَ · أَباكَ · أَبِيكَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

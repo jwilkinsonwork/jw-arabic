@@ -1,7 +1,7 @@
 # Build notes (for whoever builds the next lessons)
 
 ## Lesson numbering (after Unit 3 grew to 8 lessons)
-- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33–38 (built)
+- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33–38 (built) · Unit 6: L39–47 (built)
 - Unit 4 (questions, prepositions, numbers, time, dates): L26–32 (programme L24–30 + 2)
 - Unit 5 (adjectives, nisba, comparative, superlative, future): L33–38
 - Unit 6 (negation, moods, commands, case endings, Phase 1 review, checkpoint): L39–47
@@ -24,7 +24,7 @@
 - `python3 tools/build_standalone.py OUTDIR` for the phone copies.
 
 ## Vocabulary
-- assets/lexicon.js: keys 18–38 done (KELLY A1 in frequency order, skipping known words, numbers, months, grammar words).
+- assets/lexicon.js: keys 18–47 done (KELLY A1 in frequency order, skipping known words, numbers, months, grammar words).
 - Next batches continue down `/home/claude/data/lex/a1.txt` from about item 228, then the A2 band.
 
 ## Assets added in Units 3–5
@@ -32,3 +32,13 @@
 - assets/numbers.js: NUM.COUNT, NUM.phrase(3–10), NUM.oneTwo, NUM.card(11–99,g,case), NUM.ORD, NUM.hour.
 - Unit 5 plan: L34 nisba (ـِيٌّ / ـِيَّةٌ, rules of النسب) · L35 comparative أَفْعَلُ مِنْ, أَكْثَرُ + tamyiz, first meeting with الممنوع من الصرف · L36 superlative (أَفْعَلُ + indefinite noun; الْأَفْعَلُ after a noun; فُعْلَى) · L37 future سَـ / سَوْفَ, time phrases (حَرْفُ اسْتِقْبالٍ) · L38 review (80–90-word text comparing two places) + test.
 - Unit 6 plan (L39–47): لا / ما; لَمْ + jussive; لَنْ / أَنْ + subjunctive; imperative; لا الناهية; case endings (1) singular; (2) sound plurals and duals + read aloud; Phase 1 review from error log; Cambridge 0544 checkpoint.
+
+## Added in Unit 6
+- verbs.js: VB.juss, VB.subj, VB.moodSign(k,'j'|'n'), VB.imp, VB.impPlain; VB.wasl now gives ḍamma only to the plural mīm (هُمْ، كُمْ، تُمْ) and kasra to a jussive or لَمْ before الـ.
+- jw.js iʿrāb roles: majzum / mansub ({by, k}), amr ({k}).
+- CAMeL has almost no form-I imperatives: verify imperatives with the scratch allow list (imp_allow.txt) built from VB.imp; the hamzat al-waṣl rule (ḍamma when the middle vowel is ḍamma, else kasra) is the standard one.
+- L46 reads the error log (store 'errlog', lesson ids UnLn) and the unit-test records (UnLm:test).
+- L47: original reading paper in the layout of IGCSE 0544 Paper 2 (6 groups, 40 marks; syllabus 2028–30). Record: U6L47:test. Specimen listening is on Cambridge's School Support Hub (secure).
+- Lexicon overrides added (Hans Wehr plurals): زِيّ/أَزْياء, colours (بِيض، حُمْر، خُضْر، صُفْر), ظَنّ/ظُنُون, ذِكْرَى/ذِكْرَيات, بَصَر/أَبْصار.
+- Fixed: Saudi is سَعُودِيٌّ (not سُعُودِيٌّ) in L34/L38.
+- Next: write the Unit 7–12 lesson tables in the Programme of study tab (Stage 2 is Arabic-medium from Unit 7), then build L48+.
