@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 5 Lesson 38 · Review and test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,h,store,Question}=JW;
+const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:explain||ar(answers[0],'sm'),cat:cat||'other'});
+const M=(prompt,answer,options,explain,arOpts)=>({type:'mc',prompt,answer,options,explain,arOpts,cat:'other'});
+const FUT=(a,b)=>[a,b,...[a,b].map(x=>'نَحْنُ '+x)];
+const TEST=[
+ {l:33,A:T('Translate: <b>a new car</b>',['سَيّارَةٌ جَدِيدَةٌ']),B:T('Translate: <b>a small room</b>',['غُرْفَةٌ صَغِيرَةٌ'])},
+ {l:33,A:T('Translate: <b>the big cities</b>',['الْمُدُنُ الْكَبِيرَةُ'],ar('الْمُدُنُ الْكَبِيرَةُ','sm')+': a plural of things takes a feminine singular adjective.'),B:T('Translate: <b>the new books</b>',['الْكُتُبُ الْجَدِيدَةُ'],ar('الْكُتُبُ الْجَدِيدَةُ','sm')+': a plural of things takes a feminine singular adjective.')},
+ {l:33,A:T('Translate: <b>the new managers</b> (men)',['الْمُدِيرُونَ الْجُدُدُ']),B:T('Translate: <b>busy engineers (f.)</b>',['مُهَنْدِساتٌ مَشْغُولاتٌ'])},
+ {l:33,A:T('Translate: <b>in the big house</b>',['فِي الْبَيْتِ الْكَبِيرِ'],ar('فِي الْبَيْتِ الْكَبِيرِ','sm')+JW.irab('الْكَبِيرِ','naat',{cas:'jarr'})),B:T('Translate: <b>in a small school</b>',['فِي مَدْرَسَةٍ صَغِيرَةٍ'],ar('فِي مَدْرَسَةٍ صَغِيرَةٍ','sm')+JW.irab('صَغِيرَةٍ','naat',{cas:'jarr'}))},
+ {l:34,A:T('Translate: <b>an Egyptian teacher (m.)</b>',['مُعَلِّمٌ مِصْرِيٌّ']),B:T('Translate: <b>a Lebanese engineer (f.)</b>',['مُهَنْدِسَةٌ لُبْنانِيَّةٌ'])},
+ {l:34,A:T('Translate: <b>the Arabic language</b>',['اللُّغَةُ الْعَرَبِيَّةُ']),B:T('Translate: <b>the French language</b>',['اللُّغَةُ الْفَرَنْسِيَّةُ'])},
+ {l:34,A:M(`The ${ar('نِسْبَةٌ','sm')} of ${ar('الْعِراقُ','sm')} (masculine) is …`,'عِراقِيٌّ',['عِراقِيٌّ','عِراقٌ','عَرَبِيٌّ'],'Drop الـ, then add ـِيٌّ.'),B:M(`The ${ar('نِسْبَةٌ','sm')} of ${ar('بِرِيطانِيا','sm')} (masculine) is …`,'بِرِيطانِيٌّ',['بِرِيطانِيٌّ','بِرِيطانِيا','إِنْجِلِيزِيٌّ'],'Drop the final ـيا, then add ـِيٌّ.')},
+ {l:34,A:T('Translate: <b>Saudi students (m.)</b>',['طُلّابٌ سَعُودِيُّونَ'],ar('طُلّابٌ سَعُودِيُّونَ','sm')+': people, so the nisba takes the sound plural.'),B:T('Translate: <b>Japanese engineers (f.)</b>',['مُهَنْدِساتٌ يابانِيّاتٌ'])},
+ {l:35,A:T('Translate: <b>The library is bigger than the office.</b>',['الْمَكْتَبَةُ أَكْبَرُ مِنَ الْمَكْتَبِ']),B:T('Translate: <b>The lesson is easier than the book.</b>',['الدَّرْسُ أَسْهَلُ مِنَ الْكِتابِ'])},
+ {l:35,A:T('Translate: <b>The city is older than the village.</b>',['الْمَدِينَةُ أَقْدَمُ مِنَ الْقَرْيَةِ']),B:T('Translate: <b>The street is wider than the road.</b>',['الشّارِعُ أَوْسَعُ مِنَ الطَّرِيقِ'])},
+ {l:35,A:T('Translate: <b>This book is more useful than that book.</b>',['هٰذا الْكِتابُ أَكْثَرُ فائِدَةً مِنْ ذٰلِكَ الْكِتابِ']),B:T('Translate: <b>This house is more comfortable than that house.</b>',['هٰذا الْبَيْتُ أَكْثَرُ راحَةً مِنْ ذٰلِكَ الْبَيْتِ'])},
+ {l:35,A:M(`Why does ${ar('أَكْبَرُ','sm')} never take tanwīn?`,'مَمْنُوعٌ مِنَ الصَّرْفِ',['مَمْنُوعٌ مِنَ الصَّرْفِ','مُضافٌ','مَبْنِيٌّ'],'The pattern أَفْعَلُ is a diptote.'),B:M(`In ${ar('رَأَيْتُ أَكْبَرَ مِنْ هٰذا','sm')}, why is there no tanwīn on ${ar('أَكْبَرَ','sm')}?`,'مَمْنُوعٌ مِنَ الصَّرْفِ',['مَمْنُوعٌ مِنَ الصَّرْفِ','مُعَرَّفٌ بِأَلْ','مَبْنِيٌّ'],'The pattern أَفْعَلُ is a diptote.')},
+ {l:36,A:T('Translate: <b>the biggest city</b>',['أَكْبَرُ مَدِينَةٍ']),B:T('Translate: <b>the most important lesson</b>',['أَهَمُّ دَرْسٍ'])},
+ {l:36,A:T('Translate: <b>the oldest university</b>',['أَقْدَمُ جامِعَةٍ']),B:T('Translate: <b>the smallest room</b>',['أَصْغَرُ غُرْفَةٍ'])},
+ {l:36,A:T('Translate: <b>my older brother</b>',['أَخِي الْأَكْبَرُ']),B:T('Translate: <b>my younger sister</b>',['أُخْتِي الصُّغْرَى'])},
+ {l:36,A:M(`The feminine of ${ar('الْأَكْبَرُ','sm')} is …`,'الْكُبْرَى',['الْكُبْرَى','الْأَكْبَرَةُ','الْكَبِيرَةُ'],'الْأَفْعَلُ → الْفُعْلَى.'),B:M(`The feminine of ${ar('الْأَصْغَرُ','sm')} is …`,'الصُّغْرَى',['الصُّغْرَى','الْأَصْغَرَةُ','الصَّغِيرَةُ'],'الْأَفْعَلُ → الْفُعْلَى.')},
+ {l:37,A:T('Translate: <b>We will work tomorrow.</b>',[...FUT('سَنَعْمَلُ غَدًا','سَوْفَ نَعْمَلُ غَدًا'),'غَدًا سَنَعْمَلُ']),B:T('Translate: <b>We will study tomorrow.</b>',[...FUT('سَنَدْرُسُ غَدًا','سَوْفَ نَدْرُسُ غَدًا'),'غَدًا سَنَدْرُسُ'])},
+ {l:37,A:T('Translate: <b>She will return in a week.</b>',['سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','سَوْفَ تَرْجِعُ بَعْدَ أُسْبُوعٍ','هِيَ سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','هِيَ سَوْفَ تَرْجِعُ بَعْدَ أُسْبُوعٍ','بَعْدَ أُسْبُوعٍ سَتَرْجِعُ']),B:T('Translate: <b>He will go out in an hour.</b>',['سَيَخْرُجُ بَعْدَ ساعَةٍ','سَوْفَ يَخْرُجُ بَعْدَ ساعَةٍ','هُوَ سَيَخْرُجُ بَعْدَ ساعَةٍ','هُوَ سَوْفَ يَخْرُجُ بَعْدَ ساعَةٍ','بَعْدَ ساعَةٍ سَيَخْرُجُ'])},
+ {l:37,A:T(`Change to the future (with ${ar('سَـ','sm')}): ${ar('يَكْتُبُونَ','sm')}`,['سَيَكْتُبُونَ']),B:T(`Change to the future (with ${ar('سَـ','sm')}): ${ar('تَدْرُسِينَ','sm')}`,['سَتَدْرُسِينَ'])},
+ {l:37,A:M(`In ${ar('سَيَذْهَبُ','sm')}, the ${ar('سَـ','sm')} is …`,'حَرْفُ اسْتِقْبالٍ',['حَرْفُ اسْتِقْبالٍ','حَرْفُ جَرٍّ','ضَمِيرٌ مُتَّصِلٌ'],'سَـ / سَوْفَ: حَرْفُ اسْتِقْبالٍ.'),B:M('Which means <b>next week</b>?','الْأُسْبُوعَ الْقادِمَ',['الْأُسْبُوعَ الْقادِمَ','الْأُسْبُوعُ الْقادِمُ','أُسْبُوعًا قادِمًا'],'As a time phrase: مَنْصُوبٌ, definite.')}];
+const SA=(...xs)=>{const out=[];xs.forEach(x=>{out.push(x);out.push(x.replace(/سَ([أنيت])/g,'سَوْفَ $1'))});return out};
+const LET=['سَأَكْتُبُ لَكَ رِسالَةً مِنَ الْإِسْكَنْدَرِيَّةِ','سَأَكْتُبُ إِلَيْكَ رِسالَةً مِنَ الْإِسْكَنْدَرِيَّةِ','سَأَكْتُبُ رِسالَةً لَكَ مِنَ الْإِسْكَنْدَرِيَّةِ','سَأَكْتُبُ رِسالَةً إِلَيْكَ مِنَ الْإِسْكَنْدَرِيَّةِ'];
+const MODEL=[
+ {en:'I live (سَكَنَ، يَسْكُنُ) in Cairo, and my sister lives in Alexandria.',ar:'أَسْكُنُ فِي الْقاهِرَةِ، وَتَسْكُنُ أُخْتِي فِي الْإِسْكَنْدَرِيَّةِ',alt:['أَسْكُنُ فِي الْقاهِرَةِ، وَأُخْتِي تَسْكُنُ فِي الْإِسْكَنْدَرِيَّةِ','أَنا أَسْكُنُ فِي الْقاهِرَةِ، وَتَسْكُنُ أُخْتِي فِي الْإِسْكَنْدَرِيَّةِ','أَنا أَسْكُنُ فِي الْقاهِرَةِ، وَأُخْتِي تَسْكُنُ فِي الْإِسْكَنْدَرِيَّةِ'],uses:'Lessons 13, 14'},
+ {en:'My sister is younger than me, and she is a teacher at a big school.',ar:'أُخْتِي أَصْغَرُ مِنِّي، وَهِيَ مُعَلِّمَةٌ فِي مَدْرَسَةٍ كَبِيرَةٍ',uses:'Lessons 27, 33, 35'},
+ {en:'Cairo and Alexandria are two famous Egyptian cities.',ar:'الْقاهِرَةُ وَالْإِسْكَنْدَرِيَّةُ مَدِينَتانِ مِصْرِيَّتانِ مَشْهُورَتانِ',alt:['الْقاهِرَةُ وَالْإِسْكَنْدَرِيَّةُ مَدِينَتانِ مَشْهُورَتانِ مِصْرِيَّتانِ'],uses:'Lessons 22, 33, 34'},
+ {en:'Cairo is bigger than Alexandria, and it is the biggest Arab city.',ar:'الْقاهِرَةُ أَكْبَرُ مِنَ الْإِسْكَنْدَرِيَّةِ، وَهِيَ أَكْبَرُ مَدِينَةٍ عَرَبِيَّةٍ',uses:'Lessons 35, 36'},
+ {en:'In Cairo there are long streets, old universities and many companies.',ar:'فِي الْقاهِرَةِ شَوارِعُ طَوِيلَةٌ، وَجامِعاتٌ قَدِيمَةٌ، وَشَرِكاتٌ كَثِيرَةٌ',alt:['فِي الْقاهِرَةِ شَوارِعُ طَوِيلَةٌ وَجامِعاتٌ قَدِيمَةٌ وَشَرِكاتٌ كَثِيرَةٌ'],uses:'Lessons 21, 33'},
+ {en:'Al-Azhar University is the oldest university in Egypt.',ar:'جامِعَةُ الْأَزْهَرِ أَقْدَمُ جامِعَةٍ فِي مِصْرَ',uses:'Lessons 23, 36'},
+ {en:'Alexandria is smaller and older, and it is on the sea.',ar:'الْإِسْكَنْدَرِيَّةُ أَصْغَرُ وَأَقْدَمُ، وَهِيَ عَلَى الْبَحْرِ',uses:'Lesson 35'},
+ {en:'Life in Alexandria is easier, and there are fewer cars in it.',ar:'الْحَياةُ فِي الْإِسْكَنْدَرِيَّةِ أَسْهَلُ، وَالسَّيّاراتُ فِيها أَقَلُّ',alt:['الْحَياةُ فِي الْإِسْكَنْدَرِيَّةِ أَسْهَلُ، وَالسَّيّاراتُ أَقَلُّ فِيها'],uses:'Lesson 35'},
+ {en:'The most important building (مَبْنًى) in it is its big library.',ar:'أَهَمُّ مَبْنًى فِيها مَكْتَبَتُها الْكَبِيرَةُ',uses:'Lessons 33, 36'},
+ {en:'I will go to Egypt next year.',ar:'سَأَذْهَبُ إِلَى مِصْرَ السَّنَةَ الْقادِمَةَ',alt:['سَوْفَ أَذْهَبُ إِلَى مِصْرَ السَّنَةَ الْقادِمَةَ','السَّنَةَ الْقادِمَةَ سَأَذْهَبُ إِلَى مِصْرَ','السَّنَةَ الْقادِمَةَ سَوْفَ أَذْهَبُ إِلَى مِصْرَ'],uses:'Lesson 37'},
+ {en:'I will work in Cairo for a month, then (ثُمَّ) I will go to my sister in Alexandria.',ar:'سَأَعْمَلُ فِي الْقاهِرَةِ شَهْرًا، ثُمَّ سَأَذْهَبُ إِلَى أُخْتِي فِي الْإِسْكَنْدَرِيَّةِ',alt:SA('سَأَعْمَلُ فِي الْقاهِرَةِ شَهْرًا، ثُمَّ سَأَذْهَبُ إِلَى أُخْتِي فِي الْإِسْكَنْدَرِيَّةِ').concat(['سَوْفَ أَعْمَلُ فِي الْقاهِرَةِ شَهْرًا، ثُمَّ سَأَذْهَبُ إِلَى أُخْتِي فِي الْإِسْكَنْدَرِيَّةِ','سَأَعْمَلُ فِي الْقاهِرَةِ شَهْرًا، ثُمَّ سَوْفَ أَذْهَبُ إِلَى أُخْتِي فِي الْإِسْكَنْدَرِيَّةِ']),uses:'Lesson 37'},
+ {en:'I will write you (m.) a letter from Alexandria.',ar:LET[0],alt:SA(...LET),uses:'Lessons 27, 37'}];
+const CHECKS=['two places, compared','at least two comparatives (أَفْعَلُ مِنْ)','one superlative (أَفْعَلُ + noun)','a nisba adjective (ـِيٌّ / ـِيَّةٌ)','a plural noun with an adjective','two future verbs (سَـ / سَوْفَ)','80–90 words','full vowels'];
+const REVISE=[[33,'Adjectives: agreement, plurals, case','كُتُبٌ جَدِيدَةٌ · الْمُدِيرُونَ الْجُدُدُ'],[34,'Nisba: ـِيٌّ / ـِيَّةٌ','مِصْرِيٌّ · اللُّغَةُ الْعَرَبِيَّةُ'],[35,'Comparative: أَفْعَلُ مِنْ; أَكْثَرُ + تَمْيِيزٌ','أَكْبَرُ مِنَ الْمَكْتَبِ · أَكْثَرُ فائِدَةً'],
+ [36,'Superlative: أَفْعَلُ + noun; الْأَفْعَلُ / الْفُعْلَى','أَكْبَرُ مَدِينَةٍ · أُخْتِي الصُّغْرَى'],[37,'Future: سَـ / سَوْفَ; time phrases','سَنَعْمَلُ غَدًا · بَعْدَ أُسْبُوعٍ']];
+const WC=s=>(s.match(/[ء-ي]+/g)||[]).length;
+JW.build({
+  id:'U5L38',unit:5,n:38,title:'Unit 5 review and test',short:'Review and test',
+  prev:{href:'l37.html',title:'Lesson 37 · The future'},next:{href:'../u6/l39.html',title:'Lesson 39 · Negation: لا and ما'},
+  donowLead:'Five minutes, four questions: from Lesson 37, Lesson 34 (four lessons back), Lesson 24 (fourteen back) and Lesson 13.',
+  donow:[
+   {label:'Q1 · Lesson 37',q:T('Translate: <b>They (m.) will study.</b>',['سَيَدْرُسُونَ','سَوْفَ يَدْرُسُونَ','هُمْ سَيَدْرُسُونَ','هُمْ سَوْفَ يَدْرُسُونَ'])},
+   {label:'Q2 · Lesson 34',q:T('Translate: <b>a Moroccan student (f.)</b>',['طالِبَةٌ مَغْرِبِيَّةٌ'])},
+   {label:'Q3 · Lesson 24',q:T('Translate: <b>your (m.) father</b>',['أَبُوكَ'],ar('أَبُوكَ','sm')+': one of الْأَسْماءُ الْخَمْسَةُ, with و in the nominative.')},
+   {label:'Q4 · Lesson 13',q:T('Translate: <b>She writes a letter.</b>',['تَكْتُبُ رِسالَةً','هِيَ تَكْتُبُ رِسالَةً'])}],
+  why:'No new grammar. Revise, write a short text comparing two places, then take the unit test. Pass at 80% (16 of 20) to open Unit 6.',
+  wordlist:LEX[38],
+  los:[{noPanel:true,objective:'Write 80–90 words comparing two places.',exitText:'Unit 5 test: 20 questions, pass at 80%; your text marked by your tutor.'}],
+  noExit:true,
+  custom:[
+   {id:'revise',tab:'Revision',init(s){s.append(h('h2',{},'Unit 5 at a glance'),h('p',{class:'lead'},'One line per lesson. If a line looks unfamiliar, redo that lesson\'s exit ticket before the test.'));
+     const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Lesson'),h('th',{},'Structure'),h('th',{},'Example'),h('th',{},'')));
+     REVISE.forEach(([n,what,ex])=>{const done1=store.get('U5L'+n+':exit',{})['a0']!==undefined;t.append(h('tr',{},h('td',{},String(n)),h('td',{},what),h('td',{class:'ar sm'},ex),h('td',{},h('a',{href:'l'+n+'.html#exit'},done1?'exit ticket done ✓':'exit ticket'))))});
+     s.append(h('div',{style:'overflow-x:auto'},t))},onShow:()=>JW.markDone('revise')},
+   {id:'writing',tab:'Writing',lo:'L.O.1 · Compare two places',init(s,done){
+     s.append(h('h2',{},'Guided writing'),h('p',{class:'lead'},'Translate the model text sentence by sentence. Then write your own: 80–90 words comparing two places you know (two cities, two towns, two schools).'));
+     const host=h('div');s.append(host);let n=0;
+     MODEL.forEach((m,i)=>Question({label:`Sentence ${i+1} · ${m.uses}`,first:{type:'type',prompt:`Translate: <b>${m.en}</b>`,answers:[m.ar,...(m.alt||[])],explain:ar(m.ar,'sm'),hint:'Use a comma (،) between two halves and join وَ to the next word.',cat:'other'},onDone:()=>{if(++n===MODEL.length)done()}},host));
+     s.append(h('h3',{},'Your sentences'),h('p',{class:'muted',style:'margin-top:-6px'},'Write 80–90 words. Tick each item when you have done it.'));
+     const ta=h('textarea',{class:'arin',id:'myPara',dir:'rtl',lang:'ar',spellcheck:'false','aria-label':'Your text in Arabic'});ta.value=store.get('U5L38:para','');const wc=h('div',{class:'muted',style:'font-size:.85rem;margin:4px 0 8px'});const upd=()=>{const n=WC(ta.value);wc.textContent=n+' words'+(n>=80&&n<=90?' ✓':n>90?' (aim for 80–90)':'')};ta.addEventListener('input',()=>{store.set('U5L38:para',ta.value);upd()});upd();ta.addEventListener('focus',()=>JW.attachKB(ta));
+     const ticks=store.get('U5L38:ticks',{});const cl=h('div',{class:'checklist card'});
+     CHECKS.forEach((c,i)=>{const cb=h('input',{type:'checkbox',id:'ck'+i});cb.checked=!!ticks[i];cb.onchange=()=>{ticks[i]=cb.checked;store.set('U5L38:ticks',ticks)};cl.append(h('label',{for:'ck'+i},cb,h('span',{html:c.replace(/\(([^)]*[؀-ۿ][^)]*)\)/,(m,x)=>'('+ar(x,'sm')+')')})))});
+     const msg=h('span',{class:'muted',style:'font-size:.85rem'});const copy=h('button',{class:'btn2'},'Copy my text for marking');
+     copy.onclick=()=>{const txt='Unit 5 text, two places compared:\n'+ta.value.trim();const sel=()=>{ta.focus();ta.select();msg.textContent='Selected: press Ctrl+C (⌘C) to copy, then paste it into our chat.'};
+       try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied. Paste it into our chat and I will mark it.',sel)}catch(e){sel()}};
+     const model=h('div',{class:'card tint',style:'display:none'},h('b',{},'Model text'),h('div',{class:'ar',style:'margin-top:6px'},MODEL.map(m=>m.ar).join('. ')+'.'),h('div',{class:'muted',style:'margin-top:6px'},MODEL.map(m=>m.en).join(' ')));
+     const show=h('button',{class:'btn3'},'Show the model');show.onclick=()=>{model.style.display=model.style.display==='none'?'block':'none'};
+     s.append(ta,wc,cl,h('div',{class:'row'},copy,show,msg),model,h('p',{class:'muted',style:'font-size:.85rem;margin-top:12px'},'Your own writing cannot be checked automatically. Paste it into our chat: I will mark every vowel and explain each correction.'))}},
+   {id:'test',tab:'Unit test',lo:'Unit 5 test · 20 questions · pass at 80%',init(s,done){
+     const rec=store.get('U5L38:test',{best:null,tries:0});
+     s.append(h('h2',{},'Unit 5 test'),h('p',{class:'lead'},'20 questions, one try each, covering Lessons 33–37. Strict vowels apply whatever your setting. Pass mark: 16 of 20.'));
+     const status=h('div',{class:'card'});const host=h('div');const result=h('div',{class:'card',style:'display:none'});s.append(status,host,result);
+     function drawStatus(){status.innerHTML=rec.best==null?'<b>Not taken yet.</b>':`<b>Best score:</b> <span class="score">${rec.best}/20</span> ${rec.best>=16?'· <b style="color:var(--ok)">passed</b>':'· not passed yet'} · attempts: ${rec.tries}`}
+     drawStatus();
+     function start(){host.innerHTML='';result.style.display='none';const ver=rec.tries%2===0?'A':'B';const prev=JW.settings.strict;JW.settings.strict=true;let answered=0,right=0;const missed=[];
+       TEST.forEach((it,i)=>{const box=h('div');host.append(box);Question({single:true,label:`Q${i+1} · Lesson ${it.l} · version ${ver}`,first:it[ver],onDone:ok=>{answered++;if(ok)right++;else missed.push(it.l);if(answered===TEST.length)finish()}},box)});
+       function finish(){JW.settings.strict=prev;rec.tries++;rec.best=Math.max(rec.best||0,right);store.set('U5L38:test',rec);drawStatus();const pass=right>=16;const lessons=[...new Set(missed)].sort((a,b)=>a-b);
+         result.style.display='block';result.innerHTML=`<div class="score">${right}/20 · ${pass?'Pass':'Not yet'}</div>`+(pass?'<p>Unit 5 is secure. Unit 6 opens next.</p>':'<p>You need 16. Revise the lessons below, then take the test again: you will get version '+(ver==='A'?'B':'A')+'.</p>')+(lessons.length?'<p>Questions missed came from: '+lessons.map(n=>`<a href="l${n}.html">Lesson ${n}</a>`).join(', ')+'.</p>':'');
+         const again=h('button',{class:'btn3'},'Take the test again');again.onclick=start;result.append(again);if(pass)done();window.scrollTo({top:result.offsetTop-120})}}
+     const go=h('button',{class:'btn2'},rec.tries?'Retake the test':'Start the test');go.onclick=()=>{go.remove();start()};status.after(go);s.append(JW.navLinks())}}],
+  deck:[]
+});
+window.__jw={G:{},TEST,MODEL};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 5 Lesson 36 · The superlative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const nfc=s=>s.normalize('NFC');
+// [comparative, english superlative, nouns it fits]
+const SUP=[['أَكْبَرُ','biggest','مَدِينَةٌ شَرِكَةٌ جامِعَةٌ مَكْتَبَةٌ بَيْتٌ غُرْفَةٌ مَكْتَبٌ مَدْرَسَةٌ'],['أَصْغَرُ','smallest','مَدِينَةٌ غُرْفَةٌ سَيّارَةٌ بَيْتٌ مَكْتَبٌ'],['أَطْوَلُ','longest','شارِعٌ دَرْسٌ رِسالَةٌ'],['أَقْدَمُ','oldest','مَدِينَةٌ جامِعَةٌ مَكْتَبَةٌ مَدْرَسَةٌ بَيْتٌ'],
+ ['أَجْمَلُ','most beautiful','مَدِينَةٌ بَيْتٌ شارِعٌ غُرْفَةٌ'],['أَسْهَلُ','easiest','دَرْسٌ كِتابٌ'],['أَهَمُّ','most important','دَرْسٌ كِتابٌ رِسالَةٌ شَرِكَةٌ'],['أَحْسَنُ','best','مُهَنْدِسٌ مُعَلِّمٌ طالِبٌ مُدِيرٌ كِتابٌ'],['أَفْضَلُ','best','مُهَنْدِسٌ مُعَلِّمٌ طالِبٌ مُدِيرٌ جامِعَةٌ']];
+const FAM=[['أَخِي','my brother','m'],['أُخْتِي','my sister','f'],['ابْنِي','my son','m'],['بِنْتِي','my daughter','f']];
+const OLDYOUNG={m:[['الْأَكْبَرُ','older; eldest'],['الْأَصْغَرُ','younger; youngest']],f:[['الْكُبْرَى','older; eldest'],['الصُّغْرَى','younger; youngest']]};
+const G={
+  indef(){const s=pick(SUP),n=NB.by(pick(s[2].split(' ')));const w=`${s[0]} ${NB.sg(n,'jarr','ind')}`;
+    return{type:'type',prompt:`Translate: <b>the ${s[1]} ${n.en[0].replace(' (f.)','')}</b>`,answers:[nfc(w)],hint:`${ar('أَفْعَلُ','sm')} + a singular indefinite noun, ${ar('مَجْرُورٌ','sm')}.`,explain:`${ar(w,'sm')}: literally "the biggest of a city".`+JW.irab(NB.sg(n,'jarr','ind'),'mudafIlayh'),cat:'sup'}},
+  defPl(){const s=pick(SUP),n=NB.by(pick(s[2].split(' ')));const w=`${s[0]} ${NB.pl(n,'jarr','def')}`;
+    return{type:'type',prompt:`Translate: <b>the ${s[1]} of the ${n.en[1].replace(' (f.)','')}</b>`,answers:[nfc(w)],hint:`${ar('أَفْعَلُ','sm')} + the definite plural, ${ar('مَجْرُورٌ','sm')}.`,explain:`${ar(w,'sm')}.`,cat:'sup'}},
+  sent(){const s=pick(SUP.filter(x=>!['أَحْسَنُ','أَفْضَلُ'].includes(x[0]))),n=NB.by(pick(s[2].split(' ')));const subj=pick([['هٰذِهِ','This is',1],['هٰذا','This is',0]].filter(x=>x[2]===(n.g==='f'?1:0)));
+    const w=nfc(`${subj[0]} ${s[0]} ${NB.sg(n,'jarr','ind')}`);return{type:'type',prompt:`Translate: <b>${subj[1]} the ${s[1]} ${n.en[0].replace(' (f.)','')}.</b>`,answers:[w,nfc(`${subj[0]} ${s[0]} ${NB.pl(n,'jarr','def')}`)],explain:`${ar(w,'sm')}. ${ar(s[0],'sm')} is the ${ar('خَبَرٌ','sm')}; it does not change for gender when it is ${ar('مُضافٌ','sm')}.`,cat:'sup'}},
+  fam(){const f=pick(FAM),o=pick(OLDYOUNG[f[2]]);const w=`${f[0]} ${o[0]}`;return{type:'type',prompt:`Translate: <b>${f[1].replace('my ','my '+(o[1].startsWith('older')?'older ':'younger '))}</b>`,answers:[w],hint:f[2]==='f'?`Feminine: ${ar('فُعْلَى','sm')}: ${ar('الْكُبْرَى / الصُّغْرَى','sm')}.`:`${ar('الْأَفْعَلُ','sm')} after the noun.`,explain:`${ar(w,'sm')}.`+JW.irab(o[0],'naat',{cas:'raf',sign:/ى$/.test(o[0])?'الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ لِلتَّعَذُّرِ':undefined}),cat:'sup'}},
+  femMC(){const it=pick([['الْأُخْتُ','الْكُبْرَى','الْأَكْبَرُ','the eldest sister'],['الْبِنْتُ','الصُّغْرَى','الْأَصْغَرُ','the youngest girl'],['الْمَرَّةُ','الْأُولَى','الْأَوَّلُ','the first time'],['الْمَدِينَةُ','الْكُبْرَى','الْأَكْبَرُ','the greatest city']]);
+    return{type:'mc',prompt:`Which means <b>${it[3]}</b>?`,answer:`${it[0]} ${it[1]}`,options:[`${it[0]} ${it[1]}`,`${it[0]} ${it[2]}`,`${it[0]} ${it[1].replace(/^ال(.)([َُِ]?)ّ/,'$1$2').replace(/^الْ/,'')}`],explain:`With الـ, the superlative agrees: feminine ${ar('فُعْلَى','sm')}.`,cat:'sup'}},
+  kind(){const it=pick([['أَكْبَرُ مِنَ الْمَكْتَبِ','bigger than the office','الْمُجَرَّدُ'],['أَكْبَرُ مَدِينَةٍ','the biggest city','الْمُضافُ'],['أُخْتِي الْكُبْرَى','my eldest sister','الْمُحَلَّى بِأَلْ']]);
+    return{type:'mc',prompt:`${ar(it[0],'sm')} (${it[1]}): which kind of ${ar('اسْمُ التَّفْضِيلِ','sm')}?`,answer:it[2],options:['الْمُجَرَّدُ','الْمُضافُ','الْمُحَلَّى بِأَلْ'],explain:{'الْمُجَرَّدُ':'Bare: with مِنْ, it never changes.','الْمُضافُ':'In an idafa: with an indefinite noun it never changes.','الْمُحَلَّى بِأَلْ':'With الـ: it agrees with its noun.'}[it[2]],cat:'sup'}}
+};
+
+JW.build({
+  id:'U5L36',unit:5,n:36,title:'التَّفْضِيلُ: the superlative',short:'The superlative',
+  prev:{href:'l35.html',title:'Lesson 35 · Comparing'},next:{href:'l37.html',title:'Lesson 37 · The future'},
+  cats:{sup:'اسْمُ التَّفْضِيلِ (superlative)'},
+  donowLead:'Five minutes, four questions: from Lesson 35, Lesson 32 (four lessons back), Lesson 22 (fourteen back) and Lesson 11.',
+  donow:[
+   {label:'Q1 · Lesson 35',q:{type:'type',prompt:'Translate: <b>The city is older than the village.</b>',answers:['الْمَدِينَةُ أَقْدَمُ مِنَ الْقَرْيَةِ'],explain:ar('الْمَدِينَةُ أَقْدَمُ مِنَ الْقَرْيَةِ','sm'),cat:'sup'}},
+   {label:'Q2 · Lesson 32',q:{type:'type',prompt:'Translate: <b>At ten o\'clock.</b>',answers:['فِي السّاعَةِ الْعاشِرَةِ'],explain:ar('فِي السّاعَةِ الْعاشِرَةِ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 22',q:{type:'type',prompt:'Translate: <b>in two offices</b>',answers:['فِي مَكْتَبَيْنِ'],explain:ar('فِي مَكْتَبَيْنِ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 11',q:{type:'type',prompt:'Translate: <b>We understood the lesson.</b>',answers:['فَهِمْنا الدَّرْسَ','نَحْنُ فَهِمْنا الدَّرْسَ'],explain:ar('فَهِمْنا الدَّرْسَ','sm'),cat:'other'}}],
+  why:`Arabic has no separate superlative form: ${ar('أَكْبَرُ','sm')} means both "bigger" and "biggest". The construction decides. With ${ar('مِنْ','sm')} it compares; as the first noun of an idafa (${ar('أَكْبَرُ مَدِينَةٍ','sm')}) or with الـ after a noun (${ar('أَخِي الْأَكْبَرُ','sm')}) it is a superlative. Classical grammar names these three uses.`,
+  prereq:[`<b>1. أَفْعَلُ</b> (Lesson 35).`,`<b>2. The idafa</b> (Lesson 23).`,`<b>3. Feminine in ـى</b> (Lesson 19): ${ar('الْأَلِفُ الْمَقْصُورَةُ','sm')}.`],
+  keywords:[
+   {ar:'الْمُجَرَّدُ',en:'Bare',def:'أَفْعَلُ with no الـ and no idafa, followed by مِنْ: never changes.',ex:'أَكْبَرُ مِنْ'},
+   {ar:'الْمُضافُ',en:'In an idafa',def:'أَفْعَلُ + a noun: the superlative.',ex:'أَكْبَرُ مَدِينَةٍ'},
+   {ar:'الْمُحَلَّى بِأَلْ',en:'With الـ',def:'الْأَفْعَلُ after a noun: agrees with it in gender and number.',ex:'الْأَخُ الْأَكْبَرُ'},
+   {ar:'فُعْلَى',en:'Feminine superlative',def:'The feminine of أَفْعَلُ: كُبْرَى، صُغْرَى، أُولَى.',ex:'الْكُبْرَى'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'كُبْرَى',pl:null,en:'biggest; eldest (f.)',root:'ك ب ر'},{ar:'صُغْرَى',pl:null,en:'smallest; youngest (f.)',root:'ص غ ر'},{ar:'أَفْضَلُ',pl:null,en:'better; best',root:'ف ض ل'},{ar:'الشَّرْقُ الْأَوْسَطُ',pl:null,en:'the Middle East',root:'ش ر ق · و س ط'}],
+  wordlist:LEX[36],
+  explore:{lead:'The same word, three jobs.',init(host,done){const out=h('div',{class:'card'});host.append(out);
+    const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Use'),h('th',{},'Example'),h('th',{},'Meaning'),h('th',{},'Agrees?')));
+    [['الْمُجَرَّدُ','الْمَدِينَةُ أَكْبَرُ مِنَ الْقَرْيَةِ','bigger than','never'],['الْمُضافُ','أَكْبَرُ مَدِينَةٍ · أَكْبَرُ الْمُدُنِ','the biggest','no (with an indefinite noun)'],['الْمُحَلَّى بِأَلْ','الْمَدِينَةُ الْكُبْرَى · الْأَخُ الْأَكْبَرُ','the biggest / eldest','yes']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]),h('td',{},r[3]))));
+    out.append(t);done()}},
+  los:[
+   {objective:'Form the superlative with أَفْعَلُ and an indefinite noun.',title:'أَكْبَرُ مَدِينَةٍ',
+    exitText:'Translate, with full vowels: <b>the biggest city</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>the biggest city</b>',answers:['أَكْبَرُ مَدِينَةٍ'],explain:ar('أَكْبَرُ مَدِينَةٍ','sm')+JW.irab('مَدِينَةٍ','mudafIlayh'),cat:'sup'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>the most important lesson</b>',answers:['أَهَمُّ دَرْسٍ'],explain:ar('أَهَمُّ دَرْسٍ','sm'),cat:'sup'},
+    lead:`${ar('أَفْعَلُ','sm')} + a singular indefinite noun in an idafa means "the most …". It is definite in meaning, though neither word has الـ. With a definite plural it means "the most … of the …": ${ar('أَكْبَرُ الْمُدُنِ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'+ indefinite singular'),h('th',{},'+ definite plural')));
+      [['the biggest city','أَكْبَرُ مَدِينَةٍ','أَكْبَرُ الْمُدُنِ'],['the best engineer','أَفْضَلُ مُهَنْدِسٍ','أَفْضَلُ الْمُهَنْدِسِينَ'],['the longest street','أَطْوَلُ شارِعٍ','أَطْوَلُ الشَّوارِعِ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>No feminine here either.</b> ${ar('دُبَيُّ أَكْبَرُ مَدِينَةٍ فِي الْإِماراتِ','sm')} "Dubai is the biggest city in the Emirates": ${ar('أَكْبَرُ','sm')}, not ${ar('كُبْرَى','sm')}, because it is ${ar('مُضافٌ','sm')} to an indefinite noun.`],
+    steps:['Comparative form: أَكْبَرُ.','Add a singular indefinite noun with a kasra: مَدِينَةٍ.','Or a definite plural: الْمُدُنِ.'],
+    pairs:[{ex:{prompt:'Translate: <b>the oldest university</b>',steps:[`${ar('أَقْدَمُ','sm')}`,`${ar('جامِعَةٍ','sm')}`,`Answer: ${ar('أَقْدَمُ جامِعَةٍ','sm')}`]},yt:{...G.indef(),gen:G.indef}},
+           {ex:{prompt:'Translate: <b>This is the biggest company.</b>',steps:[`${ar('هٰذِهِ','sm')} (company is feminine)`,`${ar('أَكْبَرُ شَرِكَةٍ','sm')}`,`Answer: ${ar('هٰذِهِ أَكْبَرُ شَرِكَةٍ','sm')}`]},yt:{...G.sent(),gen:G.sent}}],
+    mis:[{en:'the biggest city',tokens:['الْأَكْبَرُ','مَدِينَةٍ'],bad:0,right:'أَكْبَرُ مَدِينَةٍ',why:`The ${ar('مُضافٌ','sm')} never takes الـ.`}],
+    cloze:{parts:[ar('أَكْبَرُ مِنَ الْقَرْيَةِ','sm'),' is ',{a:'الْمُجَرَّدُ'},'; ',ar('أَكْبَرُ مَدِينَةٍ','sm'),' is ',{a:'الْمُضافُ'},'.'],chips:['الْمُجَرَّدُ','الْمُضافُ','الْمُحَلَّى بِأَلْ','فُعْلَى']},
+    mc:[{type:'mc',prompt:'Which means <b>the best students</b> (of the students)?',answer:'أَفْضَلُ الطُّلّابِ',options:['أَفْضَلُ الطُّلّابِ','الْأَفْضَلُ الطُّلّابِ','أَفْضَلُ طُلّابٌ'],explain:'أَفْعَلُ + definite plural.',cat:'sup'},
+        {type:'mc',prompt:`${ar('أَطْوَلُ شارِعٍ','sm')} means …`,answer:'the longest street',arOpts:false,options:['the longest street','a longer street','the long street'],explain:'أَفْعَلُ + indefinite noun = superlative.',cat:'sup'}]},
+   {objective:'Use الْأَفْعَلُ / فُعْلَى after a noun.',title:'أَخِي الْأَكْبَرُ',
+    exitText:'Translate, with full vowels: <b>my older brother</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>my older brother</b>',answers:['أَخِي الْأَكْبَرُ'],explain:ar('أَخِي الْأَكْبَرُ','sm')+JW.irab('الْأَكْبَرُ','naat',{cas:'raf'}),cat:'sup'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>my younger sister</b>',answers:['أُخْتِي الصُّغْرَى'],explain:ar('أُخْتِي الصُّغْرَى','sm'),cat:'sup'},
+    lead:`With الـ, the superlative is an adjective after its noun and agrees with it. Masculine ${ar('الْأَفْعَلُ','sm')}, feminine ${ar('الْفُعْلَى','sm')}: ${ar('أَخِي الْأَكْبَرُ','sm')}, ${ar('أُخْتِي الْكُبْرَى','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Masculine'),h('th',{},'Feminine'),h('th',{},'')));
+      [['الْأَكْبَرُ','الْكُبْرَى','eldest; biggest'],['الْأَصْغَرُ','الصُّغْرَى','youngest; smallest'],['الْأَوَّلُ','الْأُولَى','first'],['الْأَوْسَطُ','الْوُسْطَى','middle']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]))));host.append(t)},
+    notes:[`<b>Set phrases.</b> ${ar('الشَّرْقُ الْأَوْسَطُ','sm')} "the Middle East"; ${ar('الْمَدِينَةُ الْكُبْرَى','sm')} "the great city"; ${ar('الْمَرَّةُ الْأُولَى','sm')} "the first time".`,
+           `<b>${ar('فُعْلَى','sm')} has a hidden case vowel.</b> Its ${ar('ى','sm')} cannot carry a vowel, so its case is ${ar('مُقَدَّرٌ','sm')}: ${ar('الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ لِلتَّعَذُّرِ','sm')}. You will meet this fully in Units 9 and 12.`],
+    steps:['Noun first (with الـ or a possessive ending).','Then الْأَفْعَلُ (masculine) or الْفُعْلَى (feminine).','It copies the noun\'s case.'],
+    pairs:[{ex:{prompt:'Translate: <b>my eldest daughter</b>',steps:[`${ar('بِنْتِي','sm')}: feminine.`,`${ar('الْكُبْرَى','sm')}`,`Answer: ${ar('بِنْتِي الْكُبْرَى','sm')}`]},yt:{...G.fam(),gen:G.fam}},
+           {ex:{prompt:'Which means <b>the first time</b>?',steps:[`${ar('الْمَرَّةُ','sm')}: feminine.`,`Answer: ${ar('الْمَرَّةُ الْأُولَى','sm')}`]},yt:{...G.femMC(),gen:G.femMC}}],
+    mis:[{en:'my older sister',tokens:['أُخْتِي','الْأَكْبَرُ'],bad:1,right:'أُخْتِي الْكُبْرَى',why:`With الـ, the superlative agrees: feminine ${ar('الْكُبْرَى','sm')}.`}],
+    cloze:{parts:[ar('أُخْتِي الْكُبْرَى','sm'),': ',ar('الْكُبْرَى','sm'),' is ',{a:'الْمُحَلَّى بِأَلْ'},', on the pattern ',{a:'فُعْلَى'},'.'],chips:['الْمُحَلَّى بِأَلْ','فُعْلَى','الْمُضافُ','الْمُجَرَّدُ']},
+    mc:[{type:'mc',prompt:'Which means <b>the Middle East</b>?',answer:'الشَّرْقُ الْأَوْسَطُ',options:['الشَّرْقُ الْأَوْسَطُ','أَوْسَطُ الشَّرْقِ','الشَّرْقُ الْوُسْطَى'],explain:'شَرْقٌ is masculine: الْأَوْسَطُ.',cat:'sup'},
+        {type:'mc',prompt:'Which means <b>my youngest son</b>?',answer:'ابْنِي الْأَصْغَرُ',options:['ابْنِي الْأَصْغَرُ','ابْنِي الصُّغْرَى','ابْنِي أَصْغَرُ'],explain:'Masculine, with الـ.',cat:'sup'}]}],
+  practice:{
+    green:[['G1',G.kind],['G2',G.femMC],['G3',G.indef]],
+    yellow:[['Y1',G.fam],['Y2',G.defPl],['Y3',G.indef]],
+    red:[['R1',G.sent],['R2',G.fam],['R3',G.defPl]],
+    ext:{easy:[G.kind,G.femMC],medium:[G.indef,G.fam],hard:[G.sent,G.defPl]},
+    extDesc:'Easy: the three uses. Medium: superlative phrases and family. Hard: sentences and "of the …".'},
+  deck:[{id:'w:كُبْرَى',front:'الْكُبْرَى · الصُّغْرَى',back:'eldest / biggest · youngest / smallest (f.)',extra:'فُعْلَى'},{id:'w:أَفْضَلُ',front:'أَفْضَلُ',back:'better; best',extra:''},{id:'w:الشَّرْقُ الْأَوْسَطُ',front:'الشَّرْقُ الْأَوْسَطُ',back:'the Middle East',extra:''},
+        {id:'g:أَكْبَرُ مَدِينَةٍ',front:'أَكْبَرُ مَدِينَةٍ · أَكْبَرُ الْمُدُنِ',back:'the biggest city · the biggest of the cities',extra:'اسْمُ التَّفْضِيلِ الْمُضافُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

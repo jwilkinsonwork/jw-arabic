@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 5 Lesson 37 · The future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const fix=s=>VB.wasl(s.normalize('NFC'));const cap=V.cap;
+const K=['ana','nahnu','anta','anti','huwa','hiya','hum','hunna','antum'];
+const fut=(v,k,w)=>w==='sawf'?fix('سَوْفَ '+V.pres(v,k)):fix('سَ'+V.pres(v,k));
+const futAns=(v,k,tail='')=>{const a=[fut(v,k,'sa'),fut(v,k,'sawf')].map(x=>fix(x+tail));return[...a,...a.map(x=>fix(V.P[k].ar+' '+x))]};
+const TIME=[['غَدًا','tomorrow'],['بَعْدَ غَدٍ','the day after tomorrow'],['بَعْدَ أُسْبُوعٍ','in a week'],['بَعْدَ ساعَةٍ','in an hour'],['الْأُسْبُوعَ الْقادِمَ','next week'],['السَّنَةَ الْقادِمَةَ','next year'],['فِي الْمُسْتَقْبَلِ','in the future']];
+const enFut=(k,v)=>`${cap(V.P[k].en)} will ${v.en[0]}`;
+const irS=JW.irab('السِّينُ','حَرْفُ اسْتِقْبالٍ مَبْنِيٌّ عَلَى الْفَتْحِ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ');
+const G={
+  form(){const v=pick(V.VERBS),k=pick(K);return{type:'type',prompt:`Write: <b>${enFut(k,v)}</b> (${ar(v.p,'sm')})`,answers:futAns(v,k),hint:`${ar('سَـ','sm')} joined to the present, or ${ar('سَوْفَ','sm')} before it.`,explain:`${ar(fut(v,k,'sa'),'sm')} or ${ar(fut(v,k,'sawf'),'sm')}.`+irS,cat:'fut'}},
+  sent(){const v=pick(V.VERBS.filter(x=>V.comp(x))),k=pick(K),t=pick(TIME);const c=V.comp(v);const tail=' '+c[0]+' '+t[0];
+    return{type:'type',prompt:`Translate: <b>${enFut(k,v)} ${c[1]} ${t[1]}.</b>`,answers:[...futAns(v,k,tail),...[fut(v,k,'sa'),fut(v,k,'sawf')].map(x=>fix(t[0]+' '+x+' '+c[0]))],hint:'Future verb, then the rest, then the time phrase (or the time phrase first).',explain:`${ar(fix(fut(v,k,'sa')+tail),'sm')}.`,cat:'fut'}},
+  conv(){const v=pick(V.VERBS),k=pick(K);const p=V.pres(v,k);return{type:'type',prompt:`Change to the future (with ${ar('سَـ','sm')}): ${ar(p,'sm')}`,answers:[fut(v,k,'sa')],explain:`${ar(fut(v,k,'sa'),'sm')}: the present form does not change; ${ar('سَـ','sm')} is added.`,cat:'fut'}},
+  tense(){const v=pick(V.VERBS),k=pick(['huwa','hiya','nahnu','hum']);const opts=[['past',V.past(v,k)],['present',V.pres(v,k)],['future',fut(v,k,pick(['sa','sawf']))]];const o=pick(opts);
+    return{type:'mc',arOpts:false,prompt:`Which tense is ${ar(o[1],'sm')}?`,answer:o[0],options:['past','present','future'],explain:o[0]==='future'?`${ar('سَـ','sm')} / ${ar('سَوْفَ','sm')} + present = future.`:o[0]==='present'?'Present prefix, no سَـ.':'Past: no prefix.',cat:'fut'}},
+  time(){const t=pick(TIME);return{type:'mc',prompt:`Which means <b>${t[1]}</b>?`,answer:t[0],options:[t[0],...shuffle(TIME.filter(x=>x!==t)).slice(0,3).map(x=>x[0])],explain:`${ar(t[0],'sm')}: ${t[1]}.`,cat:'time'}}
+};
+
+JW.build({
+  id:'U5L37',unit:5,n:37,title:'الْمُسْتَقْبَلُ: the future',short:'The future',
+  prev:{href:'l36.html',title:'Lesson 36 · The superlative'},next:{href:'l38.html',title:'Lesson 38 · Unit 5 review and test'},
+  cats:{fut:'السِّينُ وَسَوْفَ (future)',time:'ظُرُوفُ الزَّمانِ (time phrases)'},
+  donowLead:'Five minutes, four questions: from Lesson 36, Lesson 33 (four lessons back), Lesson 23 (fourteen back) and Lesson 12.',
+  donow:[
+   {label:'Q1 · Lesson 36',q:{type:'type',prompt:'Translate: <b>the oldest university</b>',answers:['أَقْدَمُ جامِعَةٍ'],explain:ar('أَقْدَمُ جامِعَةٍ','sm'),cat:'other'}},
+   {label:'Q2 · Lesson 33',q:{type:'type',prompt:'Translate: <b>in the big house</b>',answers:['فِي الْبَيْتِ الْكَبِيرِ'],explain:ar('فِي الْبَيْتِ الْكَبِيرِ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 23',q:{type:'type',prompt:'Translate: <b>the door of the house</b>',answers:['بابُ الْبَيْتِ'],explain:ar('بابُ الْبَيْتِ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 12',q:{type:'type',prompt:'Translate: <b>They (m.) were in the office.</b>',answers:['كانُوا فِي الْمَكْتَبِ','هُمْ كانُوا فِي الْمَكْتَبِ'],explain:ar('كانُوا فِي الْمَكْتَبِ','sm'),cat:'other'}}],
+  why:`Arabic has no separate future tense. Put ${ar('سَـ','sm')} or ${ar('سَوْفَ','sm')} in front of the present, and it becomes future: ${ar('يَكْتُبُ','sm')} "he writes" → ${ar('سَيَكْتُبُ','sm')} "he will write". In Lesson 18 you used these as signs of the verb; now you use them.`,
+  prereq:[`<b>1. The present, every person</b> (Lessons 13–14).`,`<b>2. Signs of the verb</b> (Lesson 18): ${ar('السِّينُ، سَوْفَ','sm')}.`],
+  keywords:[
+   {ar:'حَرْفُ اسْتِقْبالٍ',en:'Future particle',def:'سَـ or سَوْفَ: turns the present into the future.',ex:'سَيَكْتُبُ'},
+   {ar:'السِّينُ',en:'The sīn',def:'سَـ, joined to the verb: "will", often soon.',ex:'سَأَذْهَبُ'},
+   {ar:'سَوْفَ',en:'Sawfa',def:'A separate word: "will", often further off.',ex:'سَوْفَ أَذْهَبُ'},
+   {ar:'الْمُسْتَقْبَلُ',en:'The future',def:'Time to come.',ex:'فِي الْمُسْتَقْبَلِ'},
+   {ar:'ظَرْفُ زَمانٍ',en:'Time adverb',def:'A noun of time, مَنْصُوبٌ: غَدًا، الْأُسْبُوعَ الْقادِمَ.',ex:'غَدًا'}],
+  vocabLead:'Lesson words: time to come.',
+  vocab:TIME.map(t=>({ar:t[0],pl:null,en:t[1],root:'—'})),
+  wordlist:LEX[37],
+  explore:{lead:'Pick a verb and a person: past, present and future side by side.',init(host,done){
+    let v=V.VERBS[0],k='ana';const r1=h('div',{class:'nouns'}),r2=h('div',{class:'pgrid',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    V.VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._x=x;b.onclick=()=>{v=x;draw()};r1.append(b)});
+    K.forEach(x=>{const b=h('button',{html:ar(V.P[x].ar,'sm')+'<span class="e">'+V.P[x].en+'</span>'});b._x=x;b.onclick=()=>{k=x;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===v));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===k));
+      out.innerHTML=`<div>past: <span class="ar">${V.past(v,k)}</span></div><div>present: <span class="ar">${V.pres(v,k)}</span></div><div>future: <span class="ar">${fut(v,k,'sa')}</span> · <span class="ar">${fut(v,k,'sawf')}</span></div>`;done()}
+    draw()}},
+  los:[
+   {objective:'Form the future with سَـ and سَوْفَ.',title:'سَـ and سَوْفَ',
+    exitText:'Translate, with full vowels: <b>We will work tomorrow.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>We will work tomorrow.</b>',answers:['سَنَعْمَلُ غَدًا','سَوْفَ نَعْمَلُ غَدًا','غَدًا سَنَعْمَلُ','نَحْنُ سَنَعْمَلُ غَدًا'],explain:ar('سَنَعْمَلُ غَدًا','sm')+irS,cat:'fut'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>I will write a letter.</b>',answers:['سَأَكْتُبُ رِسالَةً','سَوْفَ أَكْتُبُ رِسالَةً','أَنا سَأَكْتُبُ رِسالَةً'],explain:ar('سَأَكْتُبُ رِسالَةً','sm'),cat:'fut'},
+    lead:`${ar('سَـ','sm')} is written joined to the present verb; ${ar('سَوْفَ','sm')} is a separate word. The verb itself does not change.`,
+    table:host=>{const v=V.VERBS[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Present'),h('th',{},'Future')));K.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm'},V.pres(v,k)),h('td',{class:'ar sm'},fut(v,k,'sa')))));host.append(t)},
+    notes:[`<b>Near and far?</b> Traditional grammar says ${ar('سَـ','sm')} is for the near future and ${ar('سَوْفَ','sm')} for the further future. Modern writers use them almost interchangeably; ${ar('سَـ','sm')} is commoner.`,
+           `<b>Both are ${ar('حَرْفٌ','sm')}</b>: ${ar('حَرْفُ اسْتِقْبالٍ مَبْنِيٌّ، لا مَحَلَّ لَهُ مِنَ الْإِعْرابِ','sm')}. The verb after them stays ${ar('مَرْفُوعٌ','sm')}, as it has no particle that changes its case.`],
+    steps:['Write the present form for the person.','Add سَـ in front (joined), or سَوْفَ as a separate word.','Nothing else changes.'],
+    pairs:[{ex:{prompt:'Write: <b>they (m.) will study</b>',steps:[`${ar('يَدْرُسُونَ','sm')}`,`+ ${ar('سَـ','sm')}`,`Answer: ${ar('سَيَدْرُسُونَ','sm')}`]},yt:{...G.form(),gen:G.form}},
+           {ex:{prompt:`Change to the future: ${ar('تَشْرَبِينَ','sm')}`,steps:[`Answer: ${ar('سَتَشْرَبِينَ','sm')}`]},yt:{...G.conv(),gen:G.conv}}],
+    mis:[{en:'He will go.',tokens:['سَذَهَبَ'],bad:0,right:'سَيَذْهَبُ',why:`${ar('سَـ','sm')} goes on the <b>present</b>, never on the past.`}],
+    cloze:{parts:[ar('سَيَكْتُبُ','sm'),': ',ar('سَـ','sm'),' is ',{a:'حَرْفُ اسْتِقْبالٍ'},'. The separate form is ',{a:'سَوْفَ'},'. Both point to ',{a:'الْمُسْتَقْبَلُ'},'.'],chips:['حَرْفُ اسْتِقْبالٍ','سَوْفَ','الْمُسْتَقْبَلُ','السِّينُ']},
+    mc:[{type:'mc',prompt:'Which means <b>she will return</b>?',answer:'سَتَرْجِعُ',options:['سَتَرْجِعُ','سَرَجَعَتْ','سَيَرْجِعُ','سَأَرْجِعُ'],explain:'تَـ for she.',cat:'fut'},
+        {type:'mc',arOpts:false,prompt:`Which tense is ${ar('سَوْفَ يَعْرِفُونَ','sm')}?`,answer:'future',options:['future','present','past'],explain:'سَوْفَ + present.',cat:'fut'}]},
+   {objective:'Use time phrases such as غَدًا and بَعْدَ أُسْبُوعٍ.',title:'Tomorrow, next week',
+    exitText:'Translate, with full vowels: <b>She will return in a week.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>She will return in a week.</b>',answers:['سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','سَوْفَ تَرْجِعُ بَعْدَ أُسْبُوعٍ','هِيَ سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','بَعْدَ أُسْبُوعٍ سَتَرْجِعُ'],explain:ar('سَتَرْجِعُ بَعْدَ أُسْبُوعٍ','sm')+JW.irab('أُسْبُوعٍ','mudafIlayh',{amil:'بَعْدَ'}),cat:'time'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>We will go to the library next week.</b>',answers:['سَنَذْهَبُ إِلَى الْمَكْتَبَةِ الْأُسْبُوعَ الْقادِمَ','سَوْفَ نَذْهَبُ إِلَى الْمَكْتَبَةِ الْأُسْبُوعَ الْقادِمَ','الْأُسْبُوعَ الْقادِمَ سَنَذْهَبُ إِلَى الْمَكْتَبَةِ'],explain:ar('سَنَذْهَبُ إِلَى الْمَكْتَبَةِ الْأُسْبُوعَ الْقادِمَ','sm'),cat:'time'},
+    lead:`Time phrases are nouns in the ${ar('مَنْصُوبٌ','sm')} case (${ar('ظَرْفُ زَمانٍ','sm')}): ${ar('غَدًا','sm')}, ${ar('الْأُسْبُوعَ الْقادِمَ','sm')}. "In a week" is "after a week": ${ar('بَعْدَ أُسْبُوعٍ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});TIME.forEach(x=>t.append(h('tr',{},h('td',{class:'ar sm'},x[0]),h('td',{},x[1]))));host.append(t)},
+    notes:[`<b>"In" a time = after it.</b> ${ar('بَعْدَ ساعَةٍ','sm')} "in an hour" (an hour from now). ${ar('فِي ساعَةٍ','sm')} would mean "within an hour".`,
+           `<b>${ar('الْأُسْبُوعَ الْقادِمَ','sm')}</b>: the noun takes a fatha (${ar('ظَرْفٌ','sm')}), and the adjective copies it.`],
+    steps:['Future verb (سَـ / سَوْفَ).','The rest of the sentence.','The time phrase at the end, or at the start.'],
+    pairs:[{ex:{prompt:'Translate: <b>He will open the door in an hour.</b>',steps:[`${ar('سَيَفْتَحُ الْبابَ','sm')}`,`${ar('بَعْدَ ساعَةٍ','sm')}`,`Answer: ${ar('سَيَفْتَحُ الْبابَ بَعْدَ ساعَةٍ','sm')}`]},yt:{...G.sent(),gen:G.sent}},
+           {ex:{prompt:'Which means <b>next year</b>?',steps:[`Answer: ${ar('السَّنَةَ الْقادِمَةَ','sm')}`]},yt:{...G.time(),gen:G.time}}],
+    mis:[{en:'in a week',tokens:['فِي','أُسْبُوعٍ'],bad:0,right:'بَعْدَ أُسْبُوعٍ',why:`"In a week" (from now) is ${ar('بَعْدَ أُسْبُوعٍ','sm')}.`}],
+    cloze:{parts:[ar('غَدًا','sm'),' is a ',{a:'ظَرْفُ زَمانٍ'},'. ',ar('سَوْفَ','sm'),' is a ',{a:'حَرْفُ اسْتِقْبالٍ'},'.'],chips:['ظَرْفُ زَمانٍ','حَرْفُ اسْتِقْبالٍ','الْمُسْتَقْبَلُ']},
+    mc:[{type:'mc',prompt:'Which means <b>the day after tomorrow</b>?',answer:'بَعْدَ غَدٍ',options:['بَعْدَ غَدٍ','قَبْلَ غَدٍ','غَدًا'],explain:'"After tomorrow".',cat:'time'},
+        {type:'mc',prompt:'Which means <b>next week</b>?',answer:'الْأُسْبُوعَ الْقادِمَ',options:['الْأُسْبُوعَ الْقادِمَ','الْأُسْبُوعُ الْقادِمُ','أُسْبُوعًا قادِمًا'],explain:'As a time phrase: مَنْصُوبٌ, definite.',cat:'time'}]}],
+  practice:{
+    green:[['G1',G.tense],['G2',G.conv],['G3',G.time]],
+    yellow:[['Y1',G.form],['Y2',G.sent],['Y3',G.conv]],
+    red:[['R1',G.sent],['R2',G.form],['R3',G.sent]],
+    ext:{easy:[G.tense,G.conv,G.time],medium:[G.form],hard:[G.sent]},
+    extDesc:'Easy: recognise and convert. Medium: every person. Hard: full sentences with time phrases.'},
+  deck:[...TIME.map(t=>({id:'w:'+t[0],front:t[0],back:t[1],extra:''})),{id:'g:سَـ',front:'سَيَكْتُبُ · سَوْفَ يَكْتُبُ',back:'he will write',extra:'حَرْفُ اسْتِقْبالٍ + present'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

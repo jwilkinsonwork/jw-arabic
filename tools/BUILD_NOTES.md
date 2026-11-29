@@ -1,7 +1,7 @@
 # Build notes (for whoever builds the next lessons)
 
 ## Lesson numbering (after Unit 3 grew to 8 lessons)
-- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33 built, L34–38 next
+- Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33–38 (built)
 - Unit 4 (questions, prepositions, numbers, time, dates): L26–32 (programme L24–30 + 2)
 - Unit 5 (adjectives, nisba, comparative, superlative, future): L33–38
 - Unit 6 (negation, moods, commands, case endings, Phase 1 review, checkpoint): L39–47
@@ -24,7 +24,7 @@
 - `python3 tools/build_standalone.py OUTDIR` for the phone copies.
 
 ## Vocabulary
-- assets/lexicon.js: keys 18–38 done (Unit 5 lists written and checked) (KELLY A1 in frequency order, skipping known words, numbers, months, grammar words).
+- assets/lexicon.js: keys 18–38 done (KELLY A1 in frequency order, skipping known words, numbers, months, grammar words).
 - Next batches continue down `/home/claude/data/lex/a1.txt` from about item 228, then the A2 band.
 
 ## Assets added in Units 3–5

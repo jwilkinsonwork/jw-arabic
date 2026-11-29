@@ -23,7 +23,7 @@ const {ar,pick,shuffle,h}=JW;const nfc=s=>s.normalize('NFC');
 const C=[['مِصْرُ','مِصْر','Egypt','Egyptian','add'],['لُبْنانُ','لُبْنان','Lebanon','Lebanese','add'],['قَطَرُ','قَطَر','Qatar','Qatari','add'],['تُونِسُ','تُونِس','Tunisia','Tunisian','add'],
  ['الْعِراقُ','عِراق','Iraq','Iraqi','al'],['الْيَمَنُ','يَمَن','Yemen','Yemeni','al'],['الْكُوَيْتُ','كُوَيْت','Kuwait','Kuwaiti','al'],['الْمَغْرِبُ','مَغْرِب','Morocco','Moroccan','al'],['الْجَزائِرُ','جَزائِر','Algeria','Algerian','al'],['الصِّينُ','صِين','China','Chinese','al'],['الْيابانُ','يابان','Japan','Japanese','al'],['الْهِنْدُ','هِنْد','India','Indian','al'],['الْأُرْدُنُّ','أُرْدُنّ','Jordan','Jordanian','al'],
  ['بِرِيطانِيا','بِرِيطان','Britain','British','ya'],['أَلْمانِيا','أَلْمان','Germany','German','ya'],['إِسْبانِيا','إِسْبان','Spain','Spanish','ya'],['سُورِيا','سُور','Syria','Syrian','ya'],['فَرَنْسا','فَرَنْس','France','French','a'],['أَمْرِيكا','أَمْرِيك','America','American','a'],
- ['السُّعُودِيَّةُ','سُعُود','Saudi Arabia','Saudi','iyya'],['الْإِماراتُ','إِمارات','the Emirates','Emirati','al']].map(([c,st,en,adj,r])=>({c,st,en,adj,r,m:nfc(st+'ِيٌّ'),f:nfc(st+'ِيَّةٌ'),mp:nfc(st+'ِيُّونَ'),fp:nfc(st+'ِيّاتٌ')}));
+ ['السَّعُودِيَّةُ','سَعُود','Saudi Arabia','Saudi','iyya'],['الْإِماراتُ','إِمارات','the Emirates','Emirati','al']].map(([c,st,en,adj,r])=>({c,st,en,adj,r,m:nfc(st+'ِيٌّ'),f:nfc(st+'ِيَّةٌ'),mp:nfc(st+'ِيُّونَ'),fp:nfc(st+'ِيّاتٌ')}));
 const RULE={add:'add ـِيٌّ to the name',al:'drop الـ, then add ـِيٌّ',ya:'drop the final ـيا, then add ـِيٌّ',a:'drop the final ـا, then add ـِيٌّ',iyya:'drop الـ and ـِيَّة, then add ـِيٌّ'};
 const LANG=[['الْعَرَبِيَّةُ','Arabic'],['الْإِنْجِلِيزِيَّةُ','English'],['الْفَرَنْسِيَّةُ','French'],['الْأَلْمانِيَّةُ','German'],['الْإِسْبانِيَّةُ','Spanish'],['الصِّينِيَّةُ','Chinese'],['الْيابانِيَّةُ','Japanese']];
 const JOBS=['مُهَنْدِسٌ','مُعَلِّمٌ','مُدِيرٌ','طالِبٌ'].map(NB.by);
@@ -82,7 +82,7 @@ JW.build({
            {ex:{prompt:'Translate: <b>She is Lebanese.</b>',steps:[`${ar('هِيَ','sm')}`,`${ar('لُبْنانِيَّةٌ','sm')}`,`Answer: ${ar('هِيَ لُبْنانِيَّةٌ','sm')}`]},yt:{...G.iAm(),gen:G.iAm}}],
     mis:[{en:'I am Iraqi.',tokens:['أَنا','الْعِراقِيٌّ'],bad:1,right:'أَنا عِراقِيٌّ',why:`Drop الـ from ${ar('الْعِراقُ','sm')} before the nisba.`},{en:'a German engineer',tokens:['مُهَنْدِسٌ','أَلْمانِيايٌّ'],bad:1,right:'مُهَنْدِسٌ أَلْمانِيٌّ',why:`Drop ${ar('ـيا','sm')} first: ${ar('أَلْمانِيٌّ','sm')}.`}],
     cloze:{parts:['In ',ar('مِصْرِيٌّ','sm'),', ',ar('ـِيٌّ','sm'),' is ',{a:'ياءُ النَّسَبِ'},'; ',ar('مِصْرُ','sm'),' is ',{a:'الْمَنْسُوبُ إِلَيْهِ'},'; ',ar('مِصْرِيٌّ','sm'),' is ',{a:'الِاسْمُ الْمَنْسُوبُ'},'.'],chips:['ياءُ النَّسَبِ','الْمَنْسُوبُ إِلَيْهِ','الِاسْمُ الْمَنْسُوبُ','الْمَصْدَرُ الصِّناعِيُّ']},
-    mc:[{type:'mc',prompt:'Which means <b>Saudi (m.)</b>?',answer:'سُعُودِيٌّ',options:['سُعُودِيٌّ','سُعُودِيَّةٌ','السُّعُودِيَّةِيٌّ'],explain:'Drop الـ and ـِيَّة.',cat:'nisba'},
+    mc:[{type:'mc',prompt:'Which means <b>Saudi (m.)</b>?',answer:'سَعُودِيٌّ',options:['سَعُودِيٌّ','سَعُودِيَّةٌ','السَّعُودِيَّةِيٌّ'],explain:'Drop الـ and ـِيَّة.',cat:'nisba'},
         {type:'mc',prompt:'Which means <b>Emirati engineers</b> (men)?',answer:'مُهَنْدِسُونَ إِماراتِيُّونَ',options:['مُهَنْدِسُونَ إِماراتِيُّونَ','مُهَنْدِسُونَ إِماراتِيَّةٌ','مُهَنْدِسُونَ إِماراتِيّاتٌ'],explain:'People: plural nisba ـِيُّونَ.',cat:'nisba'}]}],
   practice:{
     green:[['G1',G.nisba],['G2',G.country],['G3',G.lang]],
