@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 1 Lesson 6 · Describing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;
+const SUN='تثدذرزسشصضطظلن';
+const fix=s=>s.normalize('NFC');
+const def=stem=>fix(SUN.includes(stem[0])?'ال'+stem[0]+'ّ'+stem.slice(1):'الْ'+stem)+'ُ';
+
+/* ---------- data ---------- */
+// adjectives: masculine stem; feminine adds ة
+const ADJ={'كَبِير':'big','صَغِير':'small','جَدِيد':'new','قَدِيم':'old','جَمِيل':'beautiful','صَعْب':'difficult','سَهْل':'easy'};
+// nouns: stem, gender (m / f / tp = plural of things), which adjectives make sense
+const NOUNS=[
+ {s:'بَيْت',g:'m',en:'house',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},
+ {s:'كِتاب',g:'m',en:'book',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل','صَعْب','سَهْل']},
+ {s:'دَرْس',g:'m',en:'lesson',a:['جَدِيد','صَعْب','سَهْل','جَمِيل']},
+ {s:'عَمَل',g:'m',en:'job',a:['جَدِيد','صَعْب','سَهْل','جَمِيل']},
+ {s:'مَكْتَب',g:'m',en:'office',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},
+ {s:'مَكْتَبَة',g:'f',en:'library',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},
+ {s:'سَيّارَة',g:'f',en:'car',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},
+ {s:'مُدِير',g:'m',en:'manager',a:['جَدِيد']},{s:'مُدِيرَة',g:'f',en:'manager (f.)',a:['جَدِيد']},
+ {s:'طالِب',g:'m',en:'student',a:['جَدِيد']},{s:'طالِبَة',g:'f',en:'student (f.)',a:['جَدِيد']},
+ {s:'كُتُب',g:'tp',en:'books',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل','صَعْب','سَهْل']},
+ {s:'بُيُوت',g:'tp',en:'houses',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},
+ {s:'سَيّارات',g:'tp',en:'cars',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},
+ {s:'دُرُوس',g:'tp',en:'lessons',a:['جَدِيد','صَعْب','سَهْل']}];
+const SG=NOUNS.filter(n=>n.g!=='tp'),TP=NOUNS.filter(n=>n.g==='tp');
+const fem=n=>n.g!=='m';                                  // f, and plurals of things
+const aStem=(n,a)=>fem(n)?a+'َة':a;
+const F={ // the four shapes
+  ii:(n,a)=>fix(n.s+'ٌ '+aStem(n,a)+'ٌ'),               // a big house
+  dd:(n,a)=>fix(def(n.s)+' '+def(aStem(n,a))),             // the big house
+  di:(n,a)=>fix(def(n.s)+' '+aStem(n,a)+'ٌ'),              // The house is big.
+  bad:(n,a)=>fix(n.s+'ٌ '+def(aStem(n,a)))};               // never correct
+const pl=n=>n.g==='tp';
+const aN=en=>(/^[aeiou]/.test(en)?'an ':'a ')+en;
+const EN={ii:(n,a)=>pl(n)?`${ADJ[a]} ${n.en}`:aN(`${ADJ[a]} ${n.en.replace(' (f.)','')}`)+(n.en.includes('(f.)')?' (f.)':''),
+          dd:(n,a)=>`the ${ADJ[a]} ${n.en.replace(' (f.)','')}`+(n.en.includes('(f.)')?' (f.)':''),
+          di:(n,a)=>`The ${n.en.replace(' (f.)','')}${n.en.includes('(f.)')?' (f.)':''} ${pl(n)?'are':'is'} ${ADJ[a]}.`};
+const genWhy=n=>n.g==='m'?'masculine':n.g==='f'?'feminine':'a plural of things, so feminine singular';
+const why=(shape,n,a)=>({ii:`Adjective after the noun, both with tanwīn; ${ar(n.s+'ٌ','sm')} is ${genWhy(n)}.`,dd:`Both have ${ar('الـ','sm')}: a phrase, "the ${ADJ[a]} ${n.en}". The adjective is ${genWhy(n)}.`,di:`${ar('الـ','sm')} on the noun only: a sentence, "is ${ADJ[a]}". The predicate is ${genWhy(n)}.`})[shape];
+const item=(shape,n,a)=>({ar:F[shape](n,a),en:EN[shape](n,a),why:why(shape,n,a)});
+const rnd=(list)=>{const n=pick(list);return[n,pick(n.a)]};
+const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:[it.ar],explain:`${ar(it.ar,'sm')}. ${it.why}`,cat,...extra});
+// phrase + predicate: The big house is new.
+function full(list){let n,a,b;do{[n,a]=rnd(list);b=pick(n.a)}while(a===b);
+  const s=fix(F.dd(n,a)+' '+aStem(n,b)+'ٌ');return{ar:s,en:`The ${ADJ[a]} ${n.en.replace(' (f.)','')}${n.en.includes('(f.)')?' (f.)':''} ${pl(n)?'are':'is'} ${ADJ[b]}.`,why:`${ar(F.dd(n,a),'sm')} is the subject (a phrase), ${ar(aStem(n,b)+'ٌ','sm')} the predicate.`}}
+
+const G={
+  form(){const [n,a]=rnd(NOUNS);const right=fem(n)?a+'َةٌ':a+'ٌ';return{type:'mc',prompt:`Which form of ${ar(a+'ٌ','sm')} (${ADJ[a]}) goes after ${ar(n.s+'ٌ','sm')}?`,answer:fix(right),options:[fix(a+'ٌ'),fix(a+'َةٌ'),fix(def(a)),fix(def(a+'َة'))],explain:`${ar(n.s+'ٌ','sm')} is ${genWhy(n)}, and indefinite.`,cat:'agree'}},
+  indefM:()=>{const [n,a]=rnd(SG.filter(x=>x.g==='m'));return tq(item('ii',n,a),'agree')},
+  indefF:()=>{const [n,a]=rnd(SG.filter(x=>x.g==='f'));return tq(item('ii',n,a),'agree',{hint:'The noun is feminine, so the adjective takes ة too.'})},
+  defPh:()=>{const [n,a]=rnd(SG);return tq(item('dd',n,a),'def',{hint:`Both words need ${ar('الـ','sm')}. Watch for sun letters.`})},
+  sent:()=>{const [n,a]=rnd(SG);return tq(item('di',n,a),'def',{hint:`${ar('الـ','sm')} on the noun only; the predicate has tanwīn.`})},
+  meaning(){const [n,a]=rnd(SG);const sh=pick(['ii','dd','di']);const it=item(sh,n,a);
+    return{type:'mc',arOpts:false,prompt:`What does ${ar(it.ar,'sm')} mean?`,answer:it.en,options:[EN.ii(n,a),EN.dd(n,a),EN.di(n,a)],explain:it.why,cat:'def'}},
+  full:()=>tq(full(SG),'def',{hint:'First the phrase (both with الـ), then the predicate (tanwīn).'}),
+  things(){const [n,a]=rnd(TP);const sh=pick(['ii','dd','di']);return tq(item(sh,n,a),'agree',{hint:'A plural of things takes a feminine singular adjective.'})},
+  fix(){const [n,a]=rnd(SG);const sh=pick(['ii','dd']);const it=item(sh,n,a);
+    const bads=[F.bad(n,a)];if(sh==='dd')bads.push(fix(def(n.s)+' '+def(n.g==='m'?a+'َة':a)));if(sh==='ii')bads.push(fix(n.s+'ٌ '+(n.g==='m'?a+'َةٌ':a+'ٌ')));
+    const bad=pick(bads);return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct version.`,answers:[it.ar],hint:'Check two things: gender, and الـ on both words or neither.',explain:`${ar(it.ar,'sm')}. ${it.why}`,cat:'def'}}
+};
+
+JW.build({
+  id:'U1L6',unit:1,n:6,title:'Describing: noun and adjective',short:'Describing',
+  prev:{href:'l5.html',title:'Lesson 5 · That and those'},next:{href:'l7.html',title:'Lesson 7 · Where things are'},
+  cats:{def:'Adjective: الـ on both or neither'},
+  donowLead:'Five minutes, four questions: from Lesson 5, Lesson 2 (four lessons back), Lesson 4 and Lesson 3.',
+  donow:[
+   {label:'Q1 · Lesson 5',q:{type:'type',prompt:'Translate: <b>That is a house.</b>',answers:['ذٰلِكَ بَيْتٌ'],hint:`${ar('بَيْتٌ','sm')} is masculine.`,explain:ar('ذٰلِكَ بَيْتٌ','sm'),cat:'dem'}},
+   {label:'Q2 · Lesson 2',q:{type:'type',prompt:`Write <b>to me</b> (use ${ar('إِلى','sm')}).`,answers:['إِلَيَّ'],hint:'The two ي merge with a shadda.',explain:ar('إِلَيَّ','sm'),cat:'maqsura'}},
+   {label:'Q3 · Lesson 4',q:{type:'type',prompt:'Translate: <b>These are students.</b>',answers:['هٰؤُلاءِ طُلّابٌ'],explain:ar('هٰؤُلاءِ طُلّابٌ','sm'),cat:'dem'}},
+   {label:'Q4 · Lesson 3',q:{type:'type',prompt:'Write <b>and the moon</b>, fully vowelled.',answers:['وَالْقَمَرُ'],explain:`${ar('وَالْقَمَرُ','sm')}, read <span class="translit">wal-qamaru</span>.`,cat:'wasl'}}],
+  why:`You have used adjectives as predicates since your placement test (${ar('الْبَيْتُ كَبِيرٌ','sm')}). Now they go straight after a noun to describe it. One ${ar('الـ','sm')} decides whether you have made "the big house" or "The house is big."`,
+  prereq:[`<b>1. Gender</b>: ${ar('كَبِيرٌ','sm')} (m.), ${ar('كَبِيرَةٌ','sm')} (f.).`,`<b>2. The article and sun letters</b> (Lesson 3): ${ar('الصَّغِيرُ','sm')}, ${ar('الْكَبِيرُ','sm')}.`,`<b>3. Plurals of things are feminine singular</b> (Lessons 4 and 5): ${ar('تِلْكَ الْكُتُبُ جَدِيدَةٌ','sm')}.`],
+  keywords:[
+   {ar:'صِفَةٌ',en:'Adjective (describing word)',def:'A word that describes the noun before it.',ex:'بَيْتٌ كَبِيرٌ'},
+   {ar:'مَوْصُوفٌ',en:'Described noun',def:'The noun that the adjective describes.',ex:'بَيْتٌ'},
+   {ar:'مُطابَقَةٌ',en:'Agreement',def:'Matching gender and definiteness.',ex:'السَّيّارَةُ الْجَدِيدَةُ'},
+   {ar:'مَعْرِفَةٌ',en:'Definite noun',def:'A noun that points to a particular thing, for example with الـ.',ex:'الْبَيْتُ'},
+   {ar:'نَكِرَةٌ',en:'Indefinite noun',def:'A noun that means "a ...", with tanwīn.',ex:'بَيْتٌ'},
+   {ar:'مُبْتَدَأٌ',en:'Subject',def:'What the sentence is about; it comes first.',ex:'الْبَيْتُ'},
+   {ar:'خَبَرٌ',en:'Predicate',def:'What is said about the subject.',ex:'كَبِيرٌ'}],
+  vocabLead:'Seven adjectives. Each makes its feminine with ة.',
+  vocab:Object.entries(ADJ).map(([a,en])=>({ar:a+'ٌ',pl:null,en:en+' · f. '+a+'َةٌ',root:[...a.replace(/[ً-ْ]/g,'')].filter(c=>c!=='ا'&&c!=='ي'||a.startsWith(c)).join(' ')})),
+  vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
+  explore:{lead:'Pick a noun and an adjective, then switch الـ on or off for each word. Four combinations: three are correct, one never is.',init(host,done){
+    let n=NOUNS[0],a='كَبِير';const nb=h('div',{class:'nouns'}),ab=h('div',{class:'nouns'});const dn=h('input',{type:'checkbox',id:'exDN'}),da=h('input',{type:'checkbox',id:'exDA'});
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Arabic'),h('div',{class:'ar xl',id:'exA'})),h('div',{class:'box'},h('div',{class:'lbl'},'Meaning'),h('div',{style:'font-size:1.3rem;margin:14px 0;font-weight:600',id:'exE'}),h('div',{class:'muted',id:'exK'})));
+    host.append(h('div',{class:'row'},h('b',{},'Noun:'),nb),h('div',{class:'row',style:'margin-top:8px'},h('b',{},'Adjective:'),ab),h('div',{class:'row',style:'margin:10px 0'},h('label',{class:'row',style:'gap:6px'},dn,'الـ on the noun'),h('label',{class:'row',style:'gap:6px'},da,'الـ on the adjective')),out,h('div',{class:'card tint',id:'exW'}));
+    NOUNS.forEach(x=>{const b=h('button',{html:ar(x.s+'ٌ','sm')});b._n=x;b.onclick=()=>{n=x;if(!n.a.includes(a))a=n.a[0];draw()};nb.append(b)});
+    function adjBtns(){ab.innerHTML='';n.a.forEach(x=>{const b=h('button',{html:ar(x+'ٌ','sm')});b.classList.toggle('on',x===a);b.onclick=()=>{a=x;draw()};ab.append(b)})}
+    dn.onchange=da.onchange=()=>draw();
+    function draw(){nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._n===n));adjBtns();const sh=(dn.checked?'d':'i')+(da.checked?'d':'i');
+      host.querySelector('#exA').textContent=sh==='id'?F.bad(n,a):F[sh](n,a);
+      host.querySelector('#exE').textContent=sh==='id'?'✗ not correct Arabic':EN[sh](n,a);
+      host.querySelector('#exK').textContent=sh==='ii'?'a phrase':sh==='dd'?'a phrase: needs a predicate to be a sentence':sh==='di'?'a sentence':'';
+      host.querySelector('#exW').innerHTML=sh==='id'?`An adjective can never be more definite than its noun. Either both have ${ar('الـ','sm')} or neither does, unless the adjective is the predicate.`:why(sh,n,a);done()}
+    draw()}},
+  los:[
+   {objective:`Put an adjective after its noun, matching its gender (${ar('مَكْتَبَةٌ كَبِيرَةٌ','sm')}).`,title:'The adjective follows and matches',
+    exitText:'Translate, with full vowels: <b>a big library</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>a big library</b>',answers:['مَكْتَبَةٌ كَبِيرَةٌ'],explain:ar('مَكْتَبَةٌ كَبِيرَةٌ','sm'),cat:'agree'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>a new car</b>',answers:['سَيّارَةٌ جَدِيدَةٌ'],explain:ar('سَيّارَةٌ جَدِيدَةٌ','sm'),cat:'agree'},
+    lead:`In Arabic the adjective (${ar('صِفَةٌ','sm')}) comes <b>after</b> the noun it describes, and copies it: masculine or feminine, with tanwīn or with ${ar('الـ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic'),h('th',{},'Noun is')));
+      [[NOUNS[0],'كَبِير'],[NOUNS[6],'جَدِيد'],[NOUNS[2],'صَعْب'],[NOUNS[5],'قَدِيم'],[NOUNS[11],'جَدِيد']].forEach(([n,a])=>t.append(h('tr',{},h('td',{},EN.ii(n,a)),h('td',{class:'ar'},F.ii(n,a)),h('td',{},genWhy(n)))));host.append(t)},
+    notes:[`<b>Back to front.</b> English says "a big house"; Arabic says "a house big": ${ar('بَيْتٌ كَبِيرٌ','sm')}. Both words take tanwīn.`,
+           `<b>Plurals of things</b> follow the Lesson 4 rule: ${ar('كُتُبٌ جَدِيدَةٌ','sm')} = new books, with a feminine singular adjective.`],
+    steps:['Write the noun.','Is it masculine, feminine, or a plural of things?','Write the adjective after it: add ة for feminine and for plurals of things.','Give both the same ending: tanwīn here.'],
+    pairs:[{ex:{prompt:'Translate: <b>a beautiful car</b>',steps:[`Noun: ${ar('سَيّارَةٌ','sm')}, feminine`,`Adjective: ${ar('جَمِيلٌ','sm')} → feminine ${ar('جَمِيلَةٌ','sm')}`,`Adjective second: ${ar('سَيّارَةٌ جَمِيلَةٌ','sm')}`]},
+            yt:{...tq(item('ii',NOUNS[2],'سَهْل'),'agree'),gen:G.indefM}},
+           {ex:{prompt:'Translate: <b>old books</b>',steps:[`Noun: ${ar('كُتُبٌ','sm')}, a plural of things`,`So the adjective is feminine singular: ${ar('قَدِيمَةٌ','sm')}`,`Answer: ${ar('كُتُبٌ قَدِيمَةٌ','sm')}`]},
+            yt:{...tq(item('ii',NOUNS[5],'جَمِيل'),'agree'),gen:G.indefF}}],
+    mis:[{en:'a small car',tokens:['سَيّارَةٌ','صَغِيرٌ'],bad:1,right:'سَيّارَةٌ صَغِيرَةٌ',why:`${ar('سَيّارَةٌ','sm')} is feminine, so the adjective must be ${ar('صَغِيرَةٌ','sm')}.`},
+         {en:'a big house',tokens:['كَبِيرٌ','بَيْتٌ'],bad:0,right:'بَيْتٌ كَبِيرٌ',why:'The adjective comes after the noun. (Tap the word in the wrong place. Remember the line reads right to left.)'}],
+    cloze:{parts:['In ',ar('سَيّارَةٌ جَدِيدَةٌ','sm'),', ',ar('جَدِيدَةٌ','sm'),' is the ',{a:'صِفَةٌ'},' and ',ar('سَيّارَةٌ','sm'),' is the ',{a:'مَوْصُوفٌ'},'. The adjective copies the noun\'s gender: this is called ',{a:'مُطابَقَةٌ'},'. Both words have tanwīn because the noun is a ',{a:'نَكِرَةٌ'},'.'],
+           chips:['صِفَةٌ','مَوْصُوفٌ','مُطابَقَةٌ','نَكِرَةٌ','مَعْرِفَةٌ','خَبَرٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>a difficult lesson</b>?',answer:'دَرْسٌ صَعْبٌ',options:['دَرْسٌ صَعْبٌ','صَعْبٌ دَرْسٌ','دَرْسٌ صَعْبَةٌ','الدَّرْسُ صَعْبٌ'],explain:'Noun first, masculine adjective, both with tanwīn.',cat:'agree'},
+        {type:'mc',prompt:'Which means <b>new cars</b>?',answer:'سَيّاراتٌ جَدِيدَةٌ',options:['سَيّاراتٌ جَدِيدَةٌ','سَيّاراتٌ جَدِيدٌ','سَيّارَةٌ جَدِيدَةٌ','السَّيّاراتُ جَدِيدَةٌ'],explain:'A plural of things takes a feminine singular adjective.',cat:'agree'}]},
+   {objective:`Match definiteness, and tell the phrase ${ar('الْبَيْتُ الْكَبِيرُ','sm')} from the sentence ${ar('الْبَيْتُ كَبِيرٌ','sm')}.`,title:'The big house, or the house is big?',
+    exitText:'Translate, with full vowels: <b>The big house is new.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>The big house is new.</b>',answers:['الْبَيْتُ الْكَبِيرُ جَدِيدٌ'],explain:`${ar('الْبَيْتُ الْكَبِيرُ','sm')} = the big house (subject); ${ar('جَدِيدٌ','sm')} = is new (predicate).`,cat:'def'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The small car is new.</b>',answers:['السَّيّارَةُ الصَّغِيرَةُ جَدِيدَةٌ'],explain:ar('السَّيّارَةُ الصَّغِيرَةُ جَدِيدَةٌ','sm'),cat:'def'},
+    lead:`If the noun has ${ar('الـ','sm')}, a describing adjective needs ${ar('الـ','sm')} too. If the adjective has no ${ar('الـ','sm')}, it is not describing any more: it is the predicate, and you have a sentence.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Noun'),h('th',{},'Adjective'),h('th',{},'Arabic'),h('th',{},'Meaning')));
+      const n=NOUNS[0],a='كَبِير';[['a ...','a ...','ii'],['الـ','الـ','dd'],['الـ','tanwīn','di']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{},r[1]),h('td',{class:'ar'},F[r[2]](n,a)),h('td',{},EN[r[2]](n,a)))));
+      t.append(h('tr',{},h('td',{},'tanwīn'),h('td',{},'الـ'),h('td',{class:'ar',style:'text-decoration:line-through;color:var(--bad)'},F.bad(n,a)),h('td',{},'never correct')));host.append(t)},
+    notes:[`<b>Building a sentence on a phrase.</b> "The big house" is a phrase, so it can be a subject: ${ar('الْبَيْتُ الْكَبِيرُ','sm')} + ${ar('جَدِيدٌ','sm')} = The big house is new.`],
+    small:`This is the same idea as Lesson 5: ${ar('هٰذا الْكِتابُ','sm')} (phrase) against ${ar('هٰذا كِتابٌ','sm')} (sentence). The ${ar('الـ','sm')} tells you whether the sentence has finished.`,
+    steps:[`"the + adjective + noun" → ${ar('الـ','sm')} on both: phrase.`,`"the noun is + adjective" → ${ar('الـ','sm')} on the noun only, tanwīn on the adjective: sentence.`,`"The big house is new" → phrase first, then the predicate.`],
+    pairs:[{ex:{prompt:'Translate: <b>the easy lesson</b>',steps:[`Noun with ${ar('الـ','sm')}: ${ar('الدَّرْسُ','sm')} (sun letter)`,`Adjective with ${ar('الـ','sm')} too: ${ar('السَّهْلُ','sm')} (sun letter)`,`Answer: ${ar('الدَّرْسُ السَّهْلُ','sm')}`]},
+            yt:{...tq(item('dd',NOUNS[6],'جَمِيل'),'def'),gen:G.defPh}},
+           {ex:{prompt:'Translate: <b>The library is old.</b>',steps:[`"The library" = subject: ${ar('الْمَكْتَبَةُ','sm')}`,`"is old" = predicate, feminine, tanwīn: ${ar('قَدِيمَةٌ','sm')}`,`Answer: ${ar('الْمَكْتَبَةُ قَدِيمَةٌ','sm')}`]},
+            yt:{...tq(item('di',NOUNS[3],'صَعْب'),'def'),gen:G.sent}}],
+    mis:[{en:'the new car',tokens:['السَّيّارَةُ','جَدِيدَةٌ'],bad:1,right:'السَّيّارَةُ الْجَدِيدَةُ',why:`Without ${ar('الـ','sm')} on the adjective this says "The car is new." For "the new car", both words need ${ar('الـ','sm')}.`},
+         {en:'The big house is new.',tokens:['الْبَيْتُ','كَبِيرٌ','جَدِيدٌ'],bad:1,right:'الْبَيْتُ الْكَبِيرُ جَدِيدٌ',why:`${ar('الْبَيْتُ كَبِيرٌ','sm')} is already a sentence. "The big house" needs ${ar('الْكَبِيرُ','sm')}.`}],
+    cloze:{parts:['In ',ar('الْبَيْتُ كَبِيرٌ','sm'),', ',ar('الْبَيْتُ','sm'),' is the ',{a:'مُبْتَدَأٌ'},' and ',ar('كَبِيرٌ','sm'),' is the ',{a:'خَبَرٌ'},'. In ',ar('الْبَيْتُ الْكَبِيرُ','sm'),', ',ar('الْكَبِيرُ','sm'),' is a ',{a:'صِفَةٌ'},': it is a ',{a:'مَعْرِفَةٌ'},', like its noun.'],
+           chips:['مُبْتَدَأٌ','خَبَرٌ','صِفَةٌ','مَعْرِفَةٌ','نَكِرَةٌ','مَوْصُوفٌ']},
+    mc:[{type:'mc',arOpts:false,prompt:`What does ${ar('الطّالِبَةُ جَدِيدَةٌ','sm')} mean?`,answer:'The student (f.) is new.',options:['The student (f.) is new.','the new student (f.)','a new student (f.)','The new student (f.) is …'],explain:`${ar('الـ','sm')} on the noun only: a sentence.`,cat:'def'},
+        {type:'mc',prompt:'Which means <b>the old office</b>?',answer:'الْمَكْتَبُ الْقَدِيمُ',options:['الْمَكْتَبُ الْقَدِيمُ','الْمَكْتَبُ قَدِيمٌ','مَكْتَبٌ الْقَدِيمُ','الْمَكْتَبُ الْقَدِيمَةُ'],explain:`${ar('الـ','sm')} on both, masculine.`,cat:'def'}]}],
+  practice:{
+    green:[['G1',G.form],['G2',G.indefM],['G3',G.indefF]],
+    yellow:[['Y1',G.defPh],['Y2',G.sent],['Y3',G.meaning]],
+    red:[['R1',G.full],['R2',G.things],['R3',G.fix]],
+    ext:{easy:[G.form,G.indefM,G.indefF],medium:[G.defPh,G.sent,G.meaning],hard:[G.full,G.things,G.fix]},
+    extDesc:'Easy: a + noun + adjective. Medium: the phrase and the sentence. Hard: phrase + predicate, plurals of things, corrections.'},
+  deck:[...Object.entries(ADJ).map(([a,en])=>({id:'v:'+a+'ٌ',front:a+'ٌ',back:en,extra:'f. '+a+'َةٌ'})).filter(c=>!['v:كَبِيرٌ','v:صَغِيرٌ','v:جَدِيدٌ'].includes(c.id))]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>

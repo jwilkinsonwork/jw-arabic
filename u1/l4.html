@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 1 Lesson 4 · This and these</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,optsFrom,h}=JW;
+const HADHA='هٰذا',HADHIHI='هٰذِهِ',HA_ULA='هٰؤُلاءِ';
+
+/* ---------- data: indefinite forms written out in full ---------- */
+// things: sg, gender, plural (none here is a diptote)
+const THINGS=[
+ {sg:'كِتابٌ',g:'m',pl:'كُتُبٌ',en:'book',enpl:'books'},{sg:'بَيْتٌ',g:'m',pl:'بُيُوتٌ',en:'house',enpl:'houses'},
+ {sg:'دَرْسٌ',g:'m',pl:'دُرُوسٌ',en:'lesson',enpl:'lessons'},{sg:'عَمَلٌ',g:'m',pl:'أَعْمالٌ',en:'job',enpl:'jobs'},
+ {sg:'مَكْتَبَةٌ',g:'f',pl:'مَكْتَباتٌ',en:'library',enpl:'libraries'},{sg:'سَيّارَةٌ',g:'f',pl:'سَيّاراتٌ',en:'car',enpl:'cars'},
+ {sg:'مَكْتَبٌ',g:'m',pl:null,en:'office',enpl:null},{sg:'شَمْسٌ',g:'f',pl:null,en:'sun',enpl:null},{sg:'قَمَرٌ',g:'m',pl:null,en:'moon',enpl:null}];
+// people: m, f, m pl, f pl
+const PEOPLE=[
+ {m:'مُدِيرٌ',f:'مُدِيرَةٌ',mpl:'مُدِيرُونَ',fpl:'مُدِيراتٌ',en:'manager',enpl:'managers'},
+ {m:'كاتِبٌ',f:'كاتِبَةٌ',mpl:'كُتّابٌ',fpl:'كاتِباتٌ',en:'writer',enpl:'writers'},
+ {m:'عامِلٌ',f:'عامِلَةٌ',mpl:'عُمّالٌ',fpl:'عامِلاتٌ',en:'worker',enpl:'workers'},
+ {m:'طالِبٌ',f:'طالِبَةٌ',mpl:'طُلّابٌ',fpl:'طالِباتٌ',en:'student',enpl:'students'},
+ {m:'رَجُلٌ',f:null,mpl:'رِجالٌ',fpl:null,en:'man',enpl:'men'}];
+const PLTHINGS=THINGS.filter(t=>t.pl);
+const aN=en=>(/^[aeiou]/.test(en)?'an ':'a ')+en;
+// build every item as {ar sentence, en sentence, dem, kind}
+function itemThingSg(t){const d=t.g==='m'?HADHA:HADHIHI;return{d,s:d+' '+t.sg,en:`This is ${aN(t.en)}.`,why:`${ar(t.sg,'sm')} is ${t.g==='m'?'masculine':'feminine'}${t.sg==='شَمْسٌ'?' (one of the few feminine nouns with no ة)':''}, so ${ar(d,'sm')}.`}}
+function itemThingPl(t){return{d:HADHIHI,s:HADHIHI+' '+t.pl,en:`These are ${t.enpl}.`,why:`${ar(t.pl,'sm')} is a plural of things, so it takes ${ar(HADHIHI,'sm')}, like a feminine singular.`}}
+function itemPerson(p,g){const w=p[g];const d=g==='m'?HADHA:g==='f'?HADHIHI:HA_ULA;
+  const en=g==='m'?`This is ${aN(p.en)}${p.f?' (m.)':''}.`:g==='f'?`This is ${aN(p.en)} (f.).`:`These are ${p.enpl}${p.fpl&&p.mpl?(g==='mpl'?' (m.)':' (f.)'):''}.`;
+  return{d,s:d+' '+w,en,why:g==='m'?`One man: ${ar(HADHA,'sm')}.`:g==='f'?`One woman: ${ar(HADHIHI,'sm')}.`:`A plural of people, men or women: ${ar(HA_ULA,'sm')}.`}}
+const personGs=p=>['m','f','mpl','fpl'].filter(g=>p[g]);
+const anyItem=()=>{const r=Math.random();if(r<.3)return itemThingSg(pick(THINGS));if(r<.6)return itemThingPl(pick(PLTHINGS));const p=pick(PEOPLE);return itemPerson(p,pick(personGs(p)))};
+const sgItem=()=>Math.random()<.5?itemThingSg(pick(THINGS)):(p=>itemPerson(p,pick(['m','f'].filter(g=>p[g]))))(pick(PEOPLE));
+const plPeople=()=>{const p=pick(PEOPLE);return itemPerson(p,pick(['mpl','fpl'].filter(g=>p[g])))};
+const plMixed=()=>Math.random()<.5?itemThingPl(pick(PLTHINGS)):plPeople();
+const tq=(it,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:[it.s],hint:`Which word for "this/these"? ${it.why.replace(/, so .*$/,'.').replace(/: .*$/,'.')}`,explain:`${ar(it.s,'sm')}. ${it.why}`,cat:'dem',...extra});
+const swap=it=>{const others=[HADHA,HADHIHI,HA_ULA].filter(x=>x!==it.d);return others.map(o=>o+it.s.slice(it.d.length))};
+
+const G={
+  choose(){const it=Math.random()<.5?sgItem():plMixed();const noun=it.s.slice(it.d.length+1);
+    return{type:'mc',prompt:`Which word goes in front of ${ar(noun,'sm')} to say "${it.en.replace(/^(This is|These are) /,'$1 ').replace(/\.$/,'')}"?`,answer:it.d,options:[HADHA,HADHIHI,HA_ULA],explain:it.why,cat:'dem'}},
+  sg:()=>tq(itemThingSg(pick(THINGS))),
+  person:()=>{const p=pick(PEOPLE);return tq(itemPerson(p,pick(['m','f'].filter(g=>p[g]))))},
+  people:()=>tq(plPeople()),
+  things:()=>tq(itemThingPl(pick(PLTHINGS))),
+  mixedPl:()=>tq(plMixed()),
+  any:()=>{const it=anyItem();const q=Math.random()<.35;
+    if(!q)return tq(it);const s='هَلْ '+it.s+'؟';const en=it.en.replace(/^This is/,'Is this').replace(/^These are/,'Are these').replace(/\.$/,'?');
+    return{type:'type',prompt:`Translate: <b>${en}</b>`,answers:[s],hint:`Start with ${ar('هَلْ','sm')}.`,explain:`${ar(s,'sm')}. ${it.why}`,cat:'dem'}},
+  spot(){const it=anyItem();return{type:'mc',prompt:`Which means <b>${it.en}</b>?`,answer:it.s,options:[it.s,...swap(it)],explain:it.why,cat:'dem'}},
+  ask(){const thing=Math.random()<.5;let it,qw,qen;
+    if(thing){it=Math.random()<.5?itemThingSg(pick(THINGS)):itemThingPl(pick(PLTHINGS));qw='ما';qen='What'}else{it=Math.random()<.5?plPeople():(p=>itemPerson(p,pick(['m','f'].filter(g=>p[g]))))(pick(PEOPLE));qw='مَنْ';qen='Who'}
+    const pl=it.d===HA_ULA||(it.en.startsWith('These'));const qEn=`${qen} ${pl?'are these':'is this'}?`;
+    const ans=[`${qw} ${it.d}؟ ${it.s}`];if(thing&&it.d===HADHIHI)ans.push(`${qw} ${HADHA}؟ ${it.s}`);
+    return{type:'type',prompt:`Translate both: <b>${qEn} ${it.en}</b>`,answers:ans,hint:`${thing?ar('ما','sm')+' = what (things)':ar('مَنْ','sm')+' = who (people)'}. Put ${ar('؟','sm')} after the question.`,explain:`${ar(ans[0],'sm')}. ${it.why}`,cat:'dem'}},
+  fix(){const it=anyItem();const bad=pick(swap(it));return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct sentence.`,answers:[it.s],hint:'Is the noun one thing or several? People or things? Masculine or feminine?',explain:`${ar(it.s,'sm')}. ${it.why}`,cat:'dem'}}
+};
+
+JW.build({
+  id:'U1L4',unit:1,n:4,title:'This and these',short:'This and these',
+  prev:{href:'l3.html',title:'Lesson 3 · The article'},next:{href:'l5.html',title:'Lesson 5 · That and those'},
+  cats:{dem:'This / these: wrong word'},
+  donowLead:'Five minutes, four questions: two from Lesson 3, one from Lesson 2, one from your placement test.',
+  donow:[
+   {label:'Q1 · Lesson 3',q:{type:'type',prompt:'Write <b>the sun</b>, fully vowelled.',answers:['الشَّمْسُ'],hint:`${ar('ش','sm')} is a sun letter.`,explain:ar('الشَّمْسُ','sm'),cat:'sun'}},
+   {label:'Q2 · Lesson 3',q:{type:'mc',arOpts:false,prompt:`How is ${ar('وَالرَّجُلُ','sm')} read?`,answer:'war-rajulu',options:['war-rajulu','wal-rajulu','wa-ar-rajulu','wa-l-rajulun'],explain:'The alif is silent after wa, and ر swallows the l.',cat:'wasl'}},
+   {label:'Q3 · Lesson 2',q:{type:'type',prompt:'Write <b>on her</b>.',answers:['عَلَيْها'],explain:ar('عَلَيْها','sm'),cat:'maqsura'}},
+   {label:'Q4 · placement',q:{type:'mc',arOpts:false,prompt:`In your placement test you met ${ar(HADHIHI,'sm')}. What does it mean?`,answer:'this (f.)',options:['this (f.)','these (people)','that (f.)','here'],explain:`${ar(HADHIHI,'sm')} = this (feminine). Today you learn its other use: plurals of things.`,cat:'dem'}}],
+  why:`In your placement test you translated ${ar(HADHIHI,'sm')} as "this (female or non-living thing)". That instinct is right, and this lesson makes it exact: ${ar(HADHIHI,'sm')} also means "these" for things.`,
+  prereq:[`<b>1. Nominal sentences</b> (Lesson 1): no word for "is". ${ar('هُوَ مُدِيرٌ','sm')} = He is a manager.`,
+    `<b>2. Gender.</b> Most feminine nouns end in ${ar('ة','sm')}: ${ar('سَيّارَةٌ','sm')}. A few do not: ${ar('شَمْسٌ','sm')} (sun) is feminine.`,
+    `<b>3. Plurals you know:</b> ${ar('كُتُبٌ، بُيُوتٌ، عُمّالٌ، كُتّابٌ، مُدِيرُونَ','sm')}.`],
+  keywords:[
+   {ar:'اسْمُ إِشارَةٍ',en:'Demonstrative',def:'A pointing word: this, these, that, those.',ex:'هٰذا'},
+   {ar:'مُفْرَدٌ',en:'Singular',def:'One person or thing.',ex:'كِتابٌ'},
+   {ar:'جَمْعٌ',en:'Plural',def:'Three or more people or things.',ex:'كُتُبٌ'},
+   {ar:'مُذَكَّرٌ',en:'Masculine',def:'Grammatically male.',ex:'مُدِيرٌ'},
+   {ar:'مُؤَنَّثٌ',en:'Feminine',def:'Grammatically female; usually ends in ة.',ex:'مُدِيرَةٌ'},
+   {ar:'عاقِلٌ',en:'Human (rational)',def:'The grammar word for people.',ex:'طُلّابٌ'},
+   {ar:'غَيْرُ عاقِلٍ',en:'Non-human',def:'The grammar word for things, animals and ideas.',ex:'سَيّاراتٌ'}],
+  vocabLead:`The three demonstratives, the question word for people, and the plurals of things you will use today. ${ar('هٰذا','sm')} is written with a small "dagger" alif: say <i>hādhā</i>. You may type it as ${ar('هَذا','sm')}.`,
+  vocab:[{ar:'هٰذا',en:'this (m.)'},{ar:'هٰذِهِ',en:'this (f.); these (things)'},{ar:'هٰؤُلاءِ',en:'these (people)'},{ar:'مَنْ',en:'who?'},{ar:'ما',en:'what?'},
+         {ar:'سَيّارَةٌ',pl:'سَيّاراتٌ',en:'car',root:'س ي ر'},{ar:'دَرْسٌ',pl:'دُرُوسٌ',en:'lesson',root:'د ر س'},{ar:'طالِبَةٌ',pl:'طالِباتٌ',en:'student (f.)',root:'ط ل ب'}],
+  vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
+  explore:{lead:'Pick a word. Watch which demonstrative it takes, and why.',init(host,done){
+    const items=[...THINGS.map(t=>({lbl:t.sg,it:itemThingSg(t)})),...PLTHINGS.map(t=>({lbl:t.pl,it:itemThingPl(t)})),...PEOPLE.flatMap(p=>personGs(p).map(g=>({lbl:p[g],it:itemPerson(p,g)})))];
+    const nb=h('div',{class:'nouns'});const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Sentence'),h('div',{class:'ar xl',id:'exS'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'Why'),h('div',{id:'exW',style:'margin-top:12px'})));
+    host.append(nb,out);let cur=items[0];
+    items.forEach(x=>{const b=h('button',{html:ar(x.lbl,'sm')});b._x=x;b.onclick=()=>{cur=x;draw()};nb.append(b)});
+    function draw(){nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===cur));host.querySelector('#exS').textContent=cur.it.s;host.querySelector('#exE').textContent=cur.it.en;host.querySelector('#exW').innerHTML=cur.it.why;done()}
+    draw()}},
+  los:[
+   {objective:`Choose ${ar('هٰذا، هٰذِهِ','sm')} or ${ar('هٰؤُلاءِ','sm')} to match the noun.`,title:'This and these for people',
+    exitText:'Translate, with full vowels: <b>These are workers.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>These are workers.</b>',answers:['هٰؤُلاءِ عُمّالٌ'],explain:`${ar('هٰؤُلاءِ عُمّالٌ','sm')}: a plural of people.`,cat:'dem'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>This is a library.</b>',answers:['هٰذِهِ مَكْتَبَةٌ'],explain:`${ar('هٰذِهِ مَكْتَبَةٌ','sm')}: ${ar('مَكْتَبَةٌ','sm')} is feminine.`,cat:'dem'},
+    lead:`A demonstrative (${ar('اسْمُ إِشارَةٍ','sm')}) points. Put it first, then an indefinite noun, and you have a sentence: ${ar('هٰذا كِتابٌ','sm')} = This is a book.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Use it for'),h('th',{},'Word'),h('th',{},'Said'),h('th',{},'Example')));
+      [['one masculine person or thing',HADHA,'hādhā','هٰذا مُدِيرٌ'],['one feminine person or thing',HADHIHI,'hādhihi','هٰذِهِ طالِبَةٌ'],['several people, men or women',HA_ULA,'hāʾulāʾi','هٰؤُلاءِ طُلّابٌ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{class:'translit'},r[2]),h('td',{class:'ar sm'},r[3]))));host.append(t)},
+    notes:[`<b>One word for "these" people.</b> ${ar(HA_ULA,'sm')} is the same for men and for women: ${ar('هٰؤُلاءِ مُدِيرُونَ','sm')}, ${ar('هٰؤُلاءِ مُدِيراتٌ','sm')}. It never changes its ending.`,
+           `<b>Questions.</b> ${ar('مَنْ هٰذا؟','sm')} = Who is this? ${ar('ما هٰذا؟','sm')} = What is this? ${ar('هَلْ هٰذا كِتابٌ؟','sm')} = Is this a book?`],
+    small:`"These two" has its own forms (${ar('هٰذانِ، هاتانِ','sm')}); they come with the dual in Unit 3.`,
+    steps:['Find the noun. Is it one, or several?','One: masculine → هٰذا; feminine → هٰذِهِ.','Several people → هٰؤُلاءِ. (Several things: L.O.2.)','Add the noun with tanwīn: the sentence is done.'],
+    pairs:[{ex:{prompt:'Translate: <b>This is a student (f.).</b>',steps:[`One person, a woman`,`Feminine → ${ar(HADHIHI,'sm')}`,`"Student (f.)" → ${ar('طالِبَةٌ','sm')}`,`Answer: ${ar('هٰذِهِ طالِبَةٌ','sm')}`]},
+            yt:{...tq(itemThingSg(THINGS[2])),gen:G.sg}},
+           {ex:{prompt:'Translate: <b>These are managers (m.).</b>',steps:[`Several people`,`People → ${ar(HA_ULA,'sm')}`,`"Managers (m.)" → ${ar('مُدِيرُونَ','sm')}, no tanwīn on ${ar('ـُونَ','sm')}`,`Answer: ${ar('هٰؤُلاءِ مُدِيرُونَ','sm')}`]},
+            yt:{...tq(itemPerson(PEOPLE[1],'fpl')),gen:G.people}}],
+    mis:[{en:'This is a car.',tokens:['هٰذا','سَيّارَةٌ'],bad:0,right:'هٰذِهِ سَيّارَةٌ',why:`${ar('سَيّارَةٌ','sm')} is feminine, so it needs ${ar(HADHIHI,'sm')}.`},
+         {intro:'A learner meant <b>This is a manager (m.)</b> and wrote this. Tap the word with the mistake.',tokens:['هٰذِهِ','مُدِيرٌ'],bad:0,right:'هٰذا مُدِيرٌ',why:`${ar('مُدِيرٌ','sm')} is masculine: ${ar(HADHA,'sm')}.`}],
+    cloze:{parts:[ar(HADHA,'sm'),' is an ',{a:'اسْمُ إِشارَةٍ'},'. Use it with one ',{a:'مُذَكَّرٌ'},' noun, and use ',ar(HADHIHI,'sm'),' with one ',{a:'مُؤَنَّثٌ'},' noun. For people in the ',{a:'جَمْعٌ'},', use ',ar(HA_ULA,'sm'),'.'],
+           chips:['اسْمُ إِشارَةٍ','مُذَكَّرٌ','مُؤَنَّثٌ','جَمْعٌ','مُفْرَدٌ','عاقِلٌ']},
+    mc:[{type:'mc',prompt:`Which word goes with ${ar('شَمْسٌ','sm')} (sun)?`,answer:HADHIHI,options:[HADHA,HADHIHI,HA_ULA],explain:`${ar('شَمْسٌ','sm')} has no ${ar('ة','sm')} but is feminine.`,cat:'dem'},
+        {type:'mc',prompt:'Which means <b>These are writers (f.)</b>?',answer:'هٰؤُلاءِ كاتِباتٌ',options:['هٰؤُلاءِ كاتِباتٌ','هٰذِهِ كاتِباتٌ','هٰذِهِ كاتِبَةٌ','هٰؤُلاءِ كُتّابٌ'],explain:`Women are people: ${ar(HA_ULA,'sm')}. ${ar('كُتّابٌ','sm')} is the masculine plural.`,cat:'dem'}]},
+   {objective:`Use ${ar('هٰذِهِ','sm')} with plurals of things.`,title:`${ar(HADHIHI,'sm')} for plurals of things`,
+    exitText:'Translate, with full vowels: <b>These are books.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>These are books.</b>',answers:['هٰذِهِ كُتُبٌ'],explain:`${ar('هٰذِهِ كُتُبٌ','sm')}: books are things.`,cat:'dem'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>These are houses.</b>',answers:['هٰذِهِ بُيُوتٌ'],explain:ar('هٰذِهِ بُيُوتٌ','sm'),cat:'dem'},
+    lead:`Arabic treats a plural of things (${ar('غَيْرُ عاقِلٍ','sm')}) as if it were one feminine thing. So "these books" uses ${ar(HADHIHI,'sm')}, not ${ar(HA_ULA,'sm')}. ${ar(HA_ULA,'sm')} is only for people (${ar('عاقِلٌ','sm')}).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Things'),h('th',{},''),h('th',{},'People'),h('th',{},'')));
+      [[PLTHINGS[0],PEOPLE[3]],[PLTHINGS[5],PEOPLE[2]],[PLTHINGS[3],PEOPLE[4]]].forEach(([t1,p])=>t.append(h('tr',{},h('td',{},'These are '+t1.enpl+'.'),h('td',{class:'ar sm'},HADHIHI+' '+t1.pl),h('td',{},'These are '+p.enpl+'.'),h('td',{class:'ar sm'},HA_ULA+' '+p.mpl))));host.append(t)},
+    notes:[`<b>This rule spreads.</b> Later, adjectives, verbs and pronouns all follow it: a plural of things takes feminine singular forms. Learning it here with ${ar(HADHIHI,'sm')} saves you from many mistakes later.`],
+    steps:['Several of something: are they people or things?','People → هٰؤُلاءِ.','Things (also animals, ideas) → هٰذِهِ, whatever their gender in the singular.'],
+    pairs:[{ex:{prompt:'Translate: <b>These are cars.</b>',steps:[`Several things`,`Things → ${ar(HADHIHI,'sm')}`,`"Cars" → ${ar('سَيّاراتٌ','sm')}`,`Answer: ${ar('هٰذِهِ سَيّاراتٌ','sm')}`]},
+            yt:{...tq(itemThingPl(PLTHINGS[2])),gen:G.things}},
+           {ex:{prompt:'Translate: <b>These are jobs.</b>',steps:[`${ar('عَمَلٌ','sm')} is masculine, but that does not matter in the plural`,`Several things → ${ar(HADHIHI,'sm')}`,`Answer: ${ar('هٰذِهِ أَعْمالٌ','sm')}`]},
+            yt:{...tq(itemPerson(PEOPLE[4],'mpl')),gen:G.mixedPl}}],
+    mis:[{en:'These are books.',tokens:['هٰؤُلاءِ','كُتُبٌ'],bad:0,right:'هٰذِهِ كُتُبٌ',why:`Books are things, not people: ${ar(HADHIHI,'sm')}.`},
+         {en:'These are students.',tokens:['هٰذِهِ','طُلّابٌ'],bad:0,right:'هٰؤُلاءِ طُلّابٌ',why:`Students are people: ${ar(HA_ULA,'sm')}.`}],
+    cloze:{parts:['Plurals of things are ',{a:'غَيْرُ عاقِلٍ'},', so they take ',ar(HADHIHI,'sm'),', as if they were one ',{a:'مُؤَنَّثٌ'},' thing. Plurals of people are ',{a:'عاقِلٌ'},', so they take ',ar(HA_ULA,'sm'),'.'],
+           chips:['غَيْرُ عاقِلٍ','مُؤَنَّثٌ','عاقِلٌ','مُذَكَّرٌ','مُفْرَدٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>These are lessons</b>?',answer:'هٰذِهِ دُرُوسٌ',options:['هٰذِهِ دُرُوسٌ','هٰؤُلاءِ دُرُوسٌ','هٰذا دُرُوسٌ','هٰذا دَرْسٌ'],explain:'Lessons are things.',cat:'dem'},
+        {type:'mc',prompt:`Which noun would take ${ar(HA_ULA,'sm')}?`,answer:'عُمّالٌ',options:['عُمّالٌ','أَعْمالٌ','مَكْتَباتٌ','سَيّاراتٌ'],explain:`${ar('عُمّالٌ','sm')} (workers) are people; ${ar('أَعْمالٌ','sm')} (jobs) are things, though both come from the root ${ar('ع م ل','sm')}.`,cat:'dem'}]}],
+  practice:{
+    green:[['G1',G.choose],['G2',G.sg],['G3',G.person]],
+    yellow:[['Y1',G.people],['Y2',G.things],['Y3',G.any]],
+    red:[['R1',G.spot],['R2',G.ask],['R3',G.fix]],
+    ext:{easy:[G.choose,G.sg,G.person],medium:[G.people,G.things,G.any],hard:[G.spot,G.ask,G.fix]},
+    extDesc:'Easy: one person or thing. Medium: plurals and yes/no questions. Hard: choose, ask and answer, correct.'},
+  deck:[{id:'v:هٰذا',front:'هٰذا',back:'this (m.)',extra:'hādhā'},{id:'v:هٰذِهِ',front:'هٰذِهِ',back:'this (f.); these (things)',extra:'hādhihi · هٰذِهِ كُتُبٌ'},
+        {id:'v:هٰؤُلاءِ',front:'هٰؤُلاءِ',back:'these (people)',extra:'hāʾulāʾi'},{id:'v:مَنْ',front:'مَنْ',back:'who?',extra:'مَنْ هٰذا؟'},{id:'v:ما',front:'ما',back:'what?',extra:'ما هٰذا؟'},
+        {id:'v:سَيّارَةٌ',front:'سَيّارَةٌ',back:'car',extra:'Plural: سَيّاراتٌ'}]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>

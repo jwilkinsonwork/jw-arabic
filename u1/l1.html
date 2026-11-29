@@ -180,7 +180,7 @@ footer .lotag{flex:1}
 </head>
 <body>
 <header class="top">
-  <span class="brand">JW Arabic</span>
+  <a class="brand" href="../index.html" style="color:#fff;text-decoration:none">JW Arabic</a>
   <h1>Unit 1 · Lesson 1 · Pronouns (1): who and whose</h1>
   <button class="btn" id="setBtn" aria-haspopup="true">Settings</button>
   <div class="settings" id="settings">
@@ -304,6 +304,7 @@ footer .lotag{flex:1}
   <p class="lead">One question per objective, one try each. If you miss one, a second version appears. Rate your confidence for each question.</p>
   <div id="exitQs"></div>
   <div class="card" id="exitSummary" style="display:none"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:18px"><a href="l2.html" style="color:var(--petrol);font-weight:600;text-decoration:none;border:1px solid var(--petrol);border-radius:8px;padding:7px 14px">Lesson 2 · Pronouns (2) →</a></div>
 </section>
 
 <!-- REVIEW -->
@@ -670,6 +671,7 @@ cloze($('#lo2Cloze'),['In ',ar('كِتابُهُ','sm'),', the ending ',ar('ـه
 
 /* ---------- SRS ---------- */
 const DECK=[...VOCAB.map(v=>({id:'v:'+v.ar,front:v.ar,back:v.en,extra:'Plural: '+v.pl+' · root '+v.root})),...PR.map(p=>({id:'p:'+p.k,front:p.ar,back:p.en,extra:'Attached: ـ'+p.suf+' ('+p.poss+')'}))];
+store.set('deck:U1L1',DECK); // join the course-wide review deck
 const CARDS=[];DECK.forEach(d=>{CARDS.push({id:d.id+':r',dir:'r',d});CARDS.push({id:d.id+':p',dir:'p',d})});
 let srs=store.get('srs',{});let queue=[],cur=null,revealed=false;
 const DAY=864e5,NEW_PER_DAY=20;

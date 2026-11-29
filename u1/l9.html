@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 1 Lesson 9 · Review and test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script>
+(function(){
+const {ar,h,store,shuffle,Question}=JW;
+const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:explain||ar(answers[0],'sm'),cat:cat||'other'});
+const M=(prompt,answer,options,explain,arOpts)=>({type:'mc',prompt,answer,options,explain,arOpts,cat:'other'});
+
+/* ---------- the unit test: 20 items, each with an A and a B version ---------- */
+const TEST=[
+ {l:1,A:T('Translate: <b>They (f.) are writers.</b>',['هُنَّ كاتِباتٌ']),B:T('Translate: <b>You (m. pl.) are workers.</b>',['أَنْتُمْ عُمّالٌ'])},
+ {l:1,A:T('Write: <b>our library</b>',['مَكْتَبَتُنا']),B:T('Write: <b>your (f. sing.) house</b>',['بَيْتُكِ'])},
+ {l:1,A:M('Which means <b>his books</b>?','كُتُبُهُ',['كُتُبُهُ','الْكُتُبُهُ','كُتُبُها','كِتابُهُ'],'Plural كُتُب + ـُهُ, no الـ.'),B:M('Which means <b>their (f.) books</b>?','كُتُبُهُنَّ',['كُتُبُهُنَّ','كُتُبُهُمْ','الْكُتُبُهُنَّ','كُتُبُها'],'ـهُنَّ = their (f.).')},
+ {l:2,A:T(`Write: <b>with me</b> (use ${ar('مَعَ','sm')})`,['مَعِي']),B:T(`Write: <b>for us</b> (use ${ar('لِـ','sm')})`,['لَنا'])},
+ {l:2,A:T('Write: <b>in them (two)</b>',['فِيهِما']),B:T(`Write: <b>on him</b> (use ${ar('عَلى','sm')})`,['عَلَيْهِ'])},
+ {l:2,A:M('Which means <b>to you (m. pl.)</b>?','إِلَيْكُمْ',['إِلَيْكُمْ','إِلىكُمْ','إِلَيْكِ','عَلَيْكُمْ'],'ى → يْ before the ending.'),B:M('Which means <b>from her</b>?','مِنْها',['مِنْها','مِنْهُ','مِنّا','مَعَها'],'مِنْ + ـها.')},
+ {l:3,A:T('Write, fully vowelled: <b>the car</b>',['السَّيّارَةُ']),B:T('Write, fully vowelled: <b>the lesson</b>',['الدَّرْسُ'])},
+ {l:3,A:M(`How is ${ar('وَالشَّمْسُ','sm')} read?`,'wash-shamsu',['wash-shamsu','wal-shamsu','wa-ash-shamsu','wa-l-shamsun'],'The alif drops after wa; ش swallows the l.',false),B:M(`How is ${ar('وَالْبَيْتُ','sm')} read?`,'wal-baytu',['wal-baytu','wa-al-baytu','wab-baytu','wa-l-baytun'],'The alif drops after wa; ب is a moon letter.',false)},
+ {l:4,A:T('Translate: <b>These are cars.</b>',['هٰذِهِ سَيّاراتٌ']),B:T('Translate: <b>These are lessons.</b>',['هٰذِهِ دُرُوسٌ'])},
+ {l:4,A:T('Translate: <b>These are men.</b>',['هٰؤُلاءِ رِجالٌ']),B:T('Translate: <b>This is a student (f.).</b>',['هٰذِهِ طالِبَةٌ'])},
+ {l:5,A:T('Translate: <b>Those are books.</b>',['تِلْكَ كُتُبٌ']),B:T('Translate: <b>That is a man.</b>',['ذٰلِكَ رَجُلٌ'])},
+ {l:5,A:M(`What does ${ar('ذٰلِكَ الْكِتابُ','sm')} mean?`,'that book',['that book','That is a book.','those books','this book'],'A noun with الـ after the demonstrative: a phrase.',false),B:M(`What does ${ar('تِلْكَ سَيّارَةٌ','sm')} mean?`,'That is a car.',['That is a car.','that car','those cars','This is a car.'],'An indefinite noun after the demonstrative: a sentence.',false)},
+ {l:5,A:T('Translate: <b>This lesson is easy.</b>',['هٰذا الدَّرْسُ سَهْلٌ']),B:T('Translate: <b>That library is old.</b>',['تِلْكَ الْمَكْتَبَةُ قَدِيمَةٌ'])},
+ {l:6,A:T('Translate: <b>a beautiful house</b>',['بَيْتٌ جَمِيلٌ']),B:T('Translate: <b>an old car</b>',['سَيّارَةٌ قَدِيمَةٌ'])},
+ {l:6,A:T('Translate: <b>The new manager is here.</b>',['الْمُدِيرُ الْجَدِيدُ هُنا']),B:T('Translate: <b>The small room is beautiful.</b>',['الْغُرْفَةُ الصَّغِيرَةُ جَمِيلَةٌ'])},
+ {l:6,A:M('Which means <b>The car is new.</b>?','السَّيّارَةُ جَدِيدَةٌ',['السَّيّارَةُ جَدِيدَةٌ','السَّيّارَةُ الْجَدِيدَةُ','سَيّارَةٌ جَدِيدَةٌ','السَّيّارَةُ جَدِيدٌ'],'الـ on the noun only, feminine predicate.'),B:M('Which means <b>the easy lessons</b>?','الدُّرُوسُ السَّهْلَةُ',['الدُّرُوسُ السَّهْلَةُ','الدُّرُوسُ سَهْلَةٌ','الدُّرُوسُ السَّهْلُ','دُرُوسٌ سَهْلَةٌ'],'الـ on both; plural of things: feminine singular.')},
+ {l:7,A:T('Translate: <b>The student is in the room.</b>',['الطّالِبُ فِي الْغُرْفَةِ']),B:T('Translate: <b>The book is under the table.</b>',['الْكِتابُ تَحْتَ الطّاوِلَةِ'])},
+ {l:7,A:T('Translate: <b>There is a car behind the house.</b>',['وَراءَ الْبَيْتِ سَيّارَةٌ']),B:T('Translate: <b>We have a house.</b>',['عِنْدَنا بَيْتٌ'])},
+ {l:8,A:T('Translate: <b>You (f. sing.) are not a student.</b>',['لَسْتِ طالِبَةً','أَنْتِ لَسْتِ طالِبَةً']),B:T('Translate: <b>I (a man) am not a writer.</b>',['لَسْتُ كاتِبًا','أَنا لَسْتُ كاتِبًا'])},
+ {l:8,A:T('Translate: <b>The lesson is not difficult.</b>',['الدَّرْسُ لَيْسَ صَعْبًا','لَيْسَ الدَّرْسُ صَعْبًا']),B:T('Translate: <b>They (f.) are not managers.</b>',['لَسْنَ مُدِيراتٍ','هُنَّ لَسْنَ مُدِيراتٍ'])}];
+
+/* ---------- guided writing: the model paragraph, sentence by sentence ---------- */
+const MODEL=[
+ {en:'This is my office, and it is in the library.',ar:'هٰذا مَكْتَبِي، وَهُوَ فِي الْمَكْتَبَةِ',uses:'Lessons 1, 4, 7'},
+ {en:'The office is not big.',ar:'الْمَكْتَبُ لَيْسَ كَبِيرًا',alt:['لَيْسَ الْمَكْتَبُ كَبِيرًا'],uses:'Lesson 8'},
+ {en:'In the office there is a new table, and on the table there are books.',ar:'فِي الْمَكْتَبِ طاوِلَةٌ جَدِيدَةٌ، وَعَلَى الطّاوِلَةِ كُتُبٌ',uses:'Lessons 3, 6, 7'},
+ {en:'The manager (f.) is with me in the office, and that car is hers.',ar:'الْمُدِيرَةُ مَعِي فِي الْمَكْتَبِ، وَتِلْكَ السَّيّارَةُ لَها',uses:'Lessons 2, 5, 7'},
+ {en:'These are students, and they are not workers.',ar:'هٰؤُلاءِ طُلّابٌ، وَهُمْ لَيْسُوا عُمّالًا',alt:['هٰؤُلاءِ طُلّابٌ، وَلَيْسُوا عُمّالًا'],uses:'Lessons 1, 4, 8'}];
+const CHECKS=['a pronoun or an attached ending (هُوَ، مَكْتَبِي، مَعِي)','this / that (هٰذا، تِلْكَ …)','a noun + adjective, and الـ on both or neither','a place phrase, with the genitive (فِي الْمَكْتَبِ)','"there is": place first (فِي الْمَكْتَبِ طاوِلَةٌ)','لَيْسَ with an accusative predicate','full vowels on every word, including the endings'];
+
+const REVISE=[
+ [1,'Pronouns and possessive endings','هُوَ مُدِيرٌ · كِتابُهُ'],[2,'Endings on prepositions','مَعَها · فِيهِ · عَلَيْهِ'],[3,'The article: sun and moon letters','الشَّمْسُ · الْقَمَرُ · وَالْبَيْتُ'],
+ [4,'This and these','هٰذا · هٰذِهِ كُتُبٌ · هٰؤُلاءِ طُلّابٌ'],[5,'That and those; sentence or phrase','تِلْكَ مَكْتَبَةٌ · هٰذا الْكِتابُ كَبِيرٌ'],[6,'Noun and adjective','مَكْتَبَةٌ كَبِيرَةٌ · الْبَيْتُ الْكَبِيرُ جَدِيدٌ'],
+ [7,'Where things are; "there is"; "have"','الْمُدِيرُ فِي الْمَكْتَبِ · فِي الْبَيْتِ مَكْتَبَةٌ · عِنْدِي كِتابٌ'],[8,'Negation with لَيْسَ','لَسْتُ مُدِيرًا · الْبَيْتُ لَيْسَ كَبِيرًا']];
+
+JW.build({
+  id:'U1L9',unit:1,n:9,title:'Unit 1 review and test',short:'Review and test',
+  prev:{href:'l8.html',title:'Lesson 8 · Negation with لَيْسَ'},next:null,
+  donowLead:'Five minutes, four questions: from Lesson 8, Lesson 5 (four lessons back), Lesson 1 and Lesson 7.',
+  donow:[
+   {label:'Q1 · Lesson 8',q:T('Write: <b>she is not</b>',['لَيْسَتْ'],ar('لَيْسَتْ','sm'),'laysa')},
+   {label:'Q2 · Lesson 5',q:T('Translate: <b>Those are cars.</b>',['تِلْكَ سَيّاراتٌ'],`${ar('تِلْكَ سَيّاراتٌ','sm')}: things take ${ar('تِلْكَ','sm')}.`,'dem')},
+   {label:'Q3 · Lesson 1',q:T('Write: <b>her books</b>',['كُتُبُها'])},
+   {label:'Q4 · Lesson 7',q:T('Write: <b>in a house</b>',['فِي بَيْتٍ'],`${ar('فِي بَيْتٍ','sm')}: genitive with tanwīn.`,'gen')}],
+  why:'This lesson has no new grammar. Revise, write your own paragraph, then take the unit test. Pass at 80% (16 of 20) to open Unit 2.',
+  los:[{noPanel:true,objective:'Write a vowelled paragraph of five sentences about your office and the people in it, using every Unit 1 structure.',exitText:'Unit 1 test: 20 questions, pass at 80%.'}],
+  noExit:true,
+  custom:[
+   {id:'revise',tab:'Revision',init(s,done){s.append(h('h2',{},'Unit 1 at a glance'),h('p',{class:'lead'},'One line per lesson. If a line looks unfamiliar, open that lesson and do its exit ticket again before the test.'));
+     const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Lesson'),h('th',{},'Structure'),h('th',{},'Example'),h('th',{},'')));
+     REVISE.forEach(([n,what,ex])=>{const ok=(store.get('U1L'+n+':exit',{})),done1=ok['a0']!==undefined;
+       t.append(h('tr',{},h('td',{},String(n)),h('td',{},what),h('td',{class:'ar sm'},ex),h('td',{},h('a',{href:'l'+n+'.html#exit'},done1?'exit ticket done ✓':'exit ticket'))))});
+     s.append(h('div',{style:'overflow-x:auto'},t))},onShow:()=>JW.markDone('revise')},
+   {id:'writing',tab:'Writing',lo:'L.O.1 · Write a vowelled paragraph about your office',init(s,done){
+     s.append(h('h2',{},'Guided writing'),h('p',{class:'lead'},'First translate the model paragraph one sentence at a time. Then write your own paragraph about your office and the people in it.'));
+     const host=h('div');s.append(host);let n=0;
+     MODEL.forEach((m,i)=>Question({label:`Sentence ${i+1} · ${m.uses}`,first:{type:'type',prompt:`Translate: <b>${m.en}</b>`,answers:[m.ar,...(m.alt||[])],explain:ar(m.ar,'sm'),hint:'Use a comma (،) between the two halves and join وَ to the next word.',cat:'other'},onDone:()=>{if(++n===MODEL.length)done()}},host));
+     s.append(h('h3',{},'Your paragraph'),h('p',{class:'muted',style:'margin-top:-6px'},'Five sentences about your own office. Use the keyboard below the box if you need vowel marks. Tick each structure when you have used it.'));
+     const ta=h('textarea',{class:'arin',id:'myPara',dir:'rtl',lang:'ar',spellcheck:'false','aria-label':'Your paragraph in Arabic'});ta.value=store.get('U1L9:para','');ta.addEventListener('input',()=>store.set('U1L9:para',ta.value));ta.addEventListener('focus',()=>JW.attachKB(ta));
+     const ticks=store.get('U1L9:ticks',{});const cl=h('div',{class:'checklist card'});
+     CHECKS.forEach((c,i)=>{const cb=h('input',{type:'checkbox',id:'ck'+i});cb.checked=!!ticks[i];cb.onchange=()=>{ticks[i]=cb.checked;store.set('U1L9:ticks',ticks)};cl.append(h('label',{for:'ck'+i},cb,h('span',{html:c.replace(/\(([^)]*[؀-ۿ][^)]*)\)/,(m,x)=>'('+ar(x,'sm')+')')})))});
+     const msg=h('span',{class:'muted',style:'font-size:.85rem'});
+     const copy=h('button',{class:'btn2'},'Copy my paragraph for marking');copy.onclick=()=>{const txt='Unit 1 paragraph:\n'+ta.value.trim();
+       const sel=()=>{ta.focus();ta.select();msg.textContent='Selected: press Ctrl+C (⌘C) to copy, then paste it into our chat.'};
+       try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied. Paste it into our chat and I will mark it.',sel)}catch(e){sel()}};
+     const model=h('div',{class:'card tint',style:'display:none'},h('b',{},'Model paragraph'),h('div',{class:'ar',style:'margin-top:6px'},MODEL.map(m=>m.ar).join('. ')+'.'),h('div',{class:'muted',style:'margin-top:6px'},MODEL.map(m=>m.en).join(' ')));
+     const show=h('button',{class:'btn3'},'Show the model paragraph');show.onclick=()=>{model.style.display=model.style.display==='none'?'block':'none'};
+     s.append(ta,cl,h('div',{class:'row'},copy,show,msg),model);
+     s.append(h('p',{class:'muted',style:'font-size:.85rem;margin-top:12px'},'Your own writing cannot be checked automatically. Paste it into our chat: I will mark every vowel and explain each correction.'));}},
+   {id:'test',tab:'Unit test',lo:'Unit 1 test · 20 questions · pass at 80%',init(s,done){
+     const rec=store.get('U1L9:test',{best:null,tries:0});
+     s.append(h('h2',{},'Unit 1 test'),h('p',{class:'lead'},'20 questions, one try each, covering all eight lessons. Strict vowels apply whatever your setting. Pass mark: 16 of 20.'));
+     const status=h('div',{class:'card'});const host=h('div');const result=h('div',{class:'card',style:'display:none'});s.append(status,host,result);
+     function drawStatus(){status.innerHTML=rec.best==null?'<b>Not taken yet.</b>':`<b>Best score:</b> <span class="score">${rec.best}/20</span> ${rec.best>=16?'· <b style="color:var(--ok)">passed</b>':'· not passed yet'} · attempts: ${rec.tries}`}
+     drawStatus();
+     function start(){host.innerHTML='';result.style.display='none';const ver=rec.tries%2===0?'A':'B';const prevStrict=JW.settings.strict;JW.settings.strict=true;
+       let answered=0,right=0;const missed=[];
+       TEST.forEach((it,i)=>{const box=h('div');host.append(box);Question({single:true,label:`Q${i+1} · Lesson ${it.l} · version ${ver}`,first:it[ver],onDone:ok=>{answered++;if(ok)right++;else missed.push(it.l);if(answered===TEST.length)finish()}},box)});
+       function finish(){JW.settings.strict=prevStrict;rec.tries++;rec.best=Math.max(rec.best||0,right);store.set('U1L9:test',rec);drawStatus();
+         const pass=right>=16;const lessons=[...new Set(missed)].sort();
+         result.style.display='block';result.innerHTML=`<div class="score">${right}/20 · ${pass?'Pass':'Not yet'}</div>`+(pass?'<p>Unit 1 is secure. Unit 2 opens next.</p>':'<p>You need 16. Revise the lessons below, then take the test again: you will get version '+(ver==='A'?'B':'A')+'.</p>')+(lessons.length?'<p>Questions missed came from: '+lessons.map(n=>`<a href="l${n}.html">Lesson ${n}</a>`).join(', ')+'.</p>':'');
+         const again=h('button',{class:'btn3'},'Take the test again');again.onclick=start;result.append(again);if(pass)done();window.scrollTo({top:result.offsetTop-120})}}
+     const go=h('button',{class:'btn2'},rec.tries?'Retake the test':'Start the test');go.onclick=()=>{go.remove();start()};status.after(go);
+     s.append(JW.navLinks());}}],
+  deck:[]
+});
+window.__jw={G:{},TEST,MODEL};
+})();
+</script>
+</body>
+</html>

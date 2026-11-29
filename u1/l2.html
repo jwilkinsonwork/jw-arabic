@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 1 Lesson 2 · Pronouns (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script>
+(function(){
+const {ar,arx,pick,shuffle,optsFrom,cap,PR,P,h}=JW;
+
+/* ---------- data: every form written out in full, none generated ---------- */
+const PREPS=[
+ {k:'maa',ar:'مَعَ',en:'with',use:'with (together with)'},
+ {k:'inda',ar:'عِنْدَ',en:'at',use:'at (someone\'s place); with'},
+ {k:'li',ar:'لِـ',en:'for',use:'for; belonging to'},
+ {k:'min',ar:'مِنْ',en:'from',use:'from'},
+ {k:'fi',ar:'فِي',en:'in',use:'in'},
+ {k:'ala',ar:'عَلى',en:'on',use:'on'},
+ {k:'ila',ar:'إِلى',en:'to',use:'to (towards)'}];
+const PP=Object.fromEntries(PREPS.map(p=>[p.k,p]));
+const ORDER=['ana','nahnu','anta','anti','antuma','antum','antunna','huwa','hiya','huma','hum','hunna'];
+const row=s=>Object.fromEntries(ORDER.map((k,i)=>[k,s.split(' ')[i]]));
+const F={
+ maa: row('مَعِي مَعَنا مَعَكَ مَعَكِ مَعَكُما مَعَكُمْ مَعَكُنَّ مَعَهُ مَعَها مَعَهُما مَعَهُمْ مَعَهُنَّ'),
+ inda:row('عِنْدِي عِنْدَنا عِنْدَكَ عِنْدَكِ عِنْدَكُما عِنْدَكُمْ عِنْدَكُنَّ عِنْدَهُ عِنْدَها عِنْدَهُما عِنْدَهُمْ عِنْدَهُنَّ'),
+ li:  row('لِي لَنا لَكَ لَكِ لَكُما لَكُمْ لَكُنَّ لَهُ لَها لَهُما لَهُمْ لَهُنَّ'),
+ min: row('مِنِّي مِنّا مِنْكَ مِنْكِ مِنْكُما مِنْكُمْ مِنْكُنَّ مِنْهُ مِنْها مِنْهُما مِنْهُمْ مِنْهُنَّ'),
+ fi:  row('فِيَّ فِينا فِيكَ فِيكِ فِيكُما فِيكُمْ فِيكُنَّ فِيهِ فِيها فِيهِما فِيهِمْ فِيهِنَّ'),
+ ala: row('عَلَيَّ عَلَيْنا عَلَيْكَ عَلَيْكِ عَلَيْكُما عَلَيْكُمْ عَلَيْكُنَّ عَلَيْهِ عَلَيْها عَلَيْهِما عَلَيْهِمْ عَلَيْهِنَّ'),
+ ila: row('إِلَيَّ إِلَيْنا إِلَيْكَ إِلَيْكِ إِلَيْكُما إِلَيْكُمْ إِلَيْكُنَّ إِلَيْهِ إِلَيْها إِلَيْهِما إِلَيْهِمْ إِلَيْهِنَّ')};
+const HU=['huwa','huma','hum','hunna'];           // the endings that start with ـهُ
+const Y=['fi','ala','ila'];                        // prepositions that end in i/y before an ending
+const REG=['maa','inda','li','min'];
+const objEn=(pk,p)=>`${PP[pk].en} ${p.obj}`;
+function how(pk,p){
+  const f=F[pk][p.k];
+  if(pk==='fi'){if(p.k==='ana')return `${arx(['فِي','ـيَ'])}: the two ${ar('ي','sm')} merge, written once with a shadda: ${ar(f,'sm')}.`;
+    if(HU.includes(p.k))return `After the ${ar('ي','sm')} of ${ar('فِي','sm')}, ${ar('ـ'+p.suf,'sm')} changes its ḍamma to a kasra: ${ar(f,'sm')}.`;return `${ar('فِي','sm')} + ${ar('ـ'+p.suf,'sm')}, no change: ${ar(f,'sm')}.`}
+  if(pk==='ala'||pk==='ila'){const base=pk==='ala'?'عَلَيْـ':'إِلَيْـ',orig=PP[pk].ar;
+    if(p.k==='ana')return `${ar(orig,'sm')} → ${ar(base,'sm')}, then "me" merges with that ${ar('ي','sm')} under a shadda: ${ar(f,'sm')}.`;
+    if(HU.includes(p.k))return `${ar('ى','sm')} → ${ar('يْ','sm')}, and after ${ar('ي','sm')} the ending takes a kasra: ${ar(f,'sm')}.`;
+    return `${ar('ى','sm')} → ${ar('يْ','sm')} before the ending: ${ar(f,'sm')}.`}
+  if(pk==='li')return p.k==='ana'?`"For me" keeps the kasra: ${ar(f,'sm')}.`:`${ar('لِـ','sm')} becomes ${ar('لَـ','sm')} before every ending except "me": ${ar(f,'sm')}.`;
+  if(pk==='min'){if(p.k==='ana')return `The ${ar('ن','sm')} doubles before "me": ${ar(f,'sm')}.`;if(p.k==='nahnu')return `${ar('مِنْ','sm')} + ${ar('نا','sm')}: the two ${ar('ن','sm')} merge under a shadda: ${ar(f,'sm')}.`;return `${ar('مِنْ','sm')} keeps its sukūn: ${ar(f,'sm')}.`}
+  return p.k==='ana'?`"Me" ${ar('ـِي','sm')} replaces the last vowel: ${ar(f,'sm')}.`:`${ar(PP[pk].ar,'sm')} + ${ar('ـ'+p.suf,'sm')}, no change: ${ar(f,'sm')}.`;
+}
+function ruleErr(pk,p){
+  const f=F[pk][p.k];
+  if(Y.includes(pk)&&HU.includes(p.k))return f.replace('هِ','هُ');
+  if((pk==='ala'||pk==='ila')&&p.k!=='ana')return PP[pk].ar+p.suf;
+  if((pk==='ala'||pk==='ila')&&p.k==='ana')return pk==='ala'?'عَلَيْ':'إِلَيْ';
+  if(pk==='fi'&&p.k==='ana')return 'فِي';
+  if(pk==='li'&&p.k!=='ana')return 'لِ'+p.suf;
+  if(pk==='min'&&p.k==='ana')return 'مِنِي';
+  if(pk==='min'&&p.k==='nahnu')return 'مِنَا';
+  if(REG.includes(pk)&&HU.includes(p.k)&&pk!=='li')return f.replace('هُ','هِ');
+  return null;
+}
+const cat=(pk,p)=>Y.includes(pk)&&HU.includes(p.k)?'hi':(pk==='ala'||pk==='ila')?'maqsura':'other';
+
+/* ---------- generators ---------- */
+const gForm=(pks,pks2,opts={})=>()=>{const pk=pick(pks);const p=pick(pks2?PR.filter(x=>pks2.includes(x.k)):PR);const f=F[pk][p.k];
+  const ans=[f];if(opts.liToo&&pk==='ila'&&p.k==='huwa')ans.push(F.li.huwa);
+  return{type:'type',prompt:`Write <b>${objEn(pk,p)}</b> using ${ar(PP[pk].ar,'sm')}.`,scaffold:opts.scaffold?`${arx([PP[pk].ar,'ـ'+p.suf])}`:null,answers:ans,hint:how(pk,p).replace(/: <span[^]*$/,'.'),explain:how(pk,p),cat:cat(pk,p)}};
+const G={
+  attach:gForm(REG,['nahnu','anta','anti','antum','huwa','hiya','hum','hunna'],{scaffold:true}),
+  meaning(){const pk=pick(PREPS).k,p=pick(PR);const f=F[pk][p.k];const right=objEn(pk,p);
+    const opts=optsFrom(right,[...PR.filter(x=>x!==p).map(x=>objEn(pk,x)),...PREPS.filter(x=>x.k!==pk).map(x=>objEn(x.k,p))]);
+    return{type:'mc',arOpts:false,prompt:`What does ${ar(f,'sm')} mean?`,answer:right,options:opts,explain:how(pk,p),cat:'vocab'}},
+  me:gForm(REG,['ana']),
+  hi:gForm(['fi','ala','ila'],HU),
+  alaila:gForm(['ala','ila']),
+  any:gForm(PREPS.map(p=>p.k)),
+  spot(){let pk,p,bad;do{pk=pick(PREPS).k;p=pick(PR);bad=ruleErr(pk,p)}while(!bad);const f=F[pk][p.k];
+    const others=[bad,F[pk][pick(PR.filter(x=>x!==p)).k],F[pick(PREPS.filter(x=>x.k!==pk)).k][p.k]];
+    return{type:'mc',prompt:`Which is correct for <b>${objEn(pk,p)}</b>?`,answer:f,options:[...new Set([f,...others])],explain:how(pk,p),cat:cat(pk,p)}},
+  two(){const pk=pick(PREPS).k;const [a,b]=shuffle(PR.filter(x=>!['antuma','huma'].includes(x.k))).slice(0,2);const ans=F[pk][a.k]+' وَ'+F[pk][b.k];
+    return{type:'type',prompt:`Write <b>${objEn(pk,a)} and ${objEn(pk,b)}</b> using ${ar(PP[pk].ar,'sm')} twice.`,answers:[ans],hint:`Join the two with ${ar('وَ','sm')}, written onto the second word.`,explain:ar(ans,'sm'),cat:'other'}},
+  fix(){let pk,p,bad;do{pk=pick(PREPS).k;p=pick(PR);bad=ruleErr(pk,p)}while(!bad);const f=F[pk][p.k];
+    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${objEn(pk,p)}</b>. Type the correct form.`,answers:[f],hint:how(pk,p).replace(/: <span[^]*$/,'.'),explain:how(pk,p),cat:cat(pk,p)}}
+};
+
+/* ---------- tables ---------- */
+function formTable(host,pks,mark){const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Person'),...pks.map(pk=>h('th',{class:'c',html:ar(PP[pk].ar,'sm')+' <span style="text-transform:none">'+PP[pk].en+'</span>'}))));
+  PR.forEach(p=>t.append(h('tr',{},h('td',{},p.obj),...pks.map(pk=>h('td',{class:'ar c',html:mark&&mark(pk,p)?'<span class="suffix">'+F[pk][p.k]+'</span>':F[pk][p.k]})))));
+  host.append(h('div',{style:'overflow-x:auto'},t))}
+
+JW.build({
+  id:'U1L2',unit:1,n:2,title:'Pronouns (2): endings on prepositions',short:'Pronouns (2)',
+  prev:{href:'l1.html',title:'Lesson 1 · Pronouns (1)'},next:{href:'l3.html',title:'Lesson 3 · The article'},
+  cats:{hi:'ـهُ not changed to ـهِ after i/y',maqsura:'ى not changed to ي before an ending'},
+  donowLead:'Five minutes, four questions: three from Lesson 1 and one from your placement test.',
+  donow:[
+   {label:'Q1 · Lesson 1',q:{type:'mc',arOpts:false,prompt:`What does ${ar('كُتُبُنا','sm')} mean?`,answer:'our books',options:['our books','my books','your books','their books'],explain:`${ar('ـنا','sm')} = our.`,cat:'pronoun'}},
+   {label:'Q2 · Lesson 1',q:{type:'type',prompt:'Write <b>her library</b> in Arabic.',answers:['مَكْتَبَتُها'],hint:`${ar('ة','sm')} becomes ${ar('ت','sm')} before the ending.`,explain:ar('مَكْتَبَتُها','sm'),cat:'taa'}},
+   {label:'Q3 · Lesson 1',q:{type:'type',prompt:'Translate: <b>We are workers.</b>',answers:['نَحْنُ عُمّالٌ'],hint:`Plural of ${ar('عامِل','sm')} is ${ar('عُمّال','sm')}.`,explain:ar('نَحْنُ عُمّالٌ','sm'),cat:'agree'}},
+   {label:'Q4 · placement',q:{type:'mc',arOpts:false,prompt:`What does ${ar('أَيْنَ','sm')} mean?`,answer:'where',options:['where','what','who','when'],explain:`${ar('أَيْنَ','sm')} = where.`,cat:'vocab'}}],
+  why:`Lesson 1 put endings on nouns. The same twelve endings go on prepositions: ${ar('مَعَهُ','sm')} = with him. Two spelling changes happen on the way, and they are the whole of L.O.2 and L.O.3.`,
+  prereq:[`<b>1. The twelve attached endings</b> from Lesson 1: ${ar('ـِي، ـنا، ـكَ، ـكِ، ـكُما، ـكُمْ، ـكُنَّ، ـهُ، ـها، ـهُما، ـهُمْ، ـهُنَّ','sm')}.`,
+    `<b>2. Sukūn and shadda.</b> ${ar('ـْ','sm')} means no vowel; ${ar('ـّ','sm')} doubles the letter: ${ar('مِنِّي','sm')} = <i>minnī</i>.`,
+    `<b>3. Alif maqṣūra.</b> ${ar('ى','sm')} at the end of a word is read as a long <i>ā</i>: ${ar('عَلى','sm')} = <i>ʿalā</i>.`],
+  keywords:[
+   {ar:'حَرْفُ جَرٍّ',en:'Preposition',def:'A small word before a noun or an ending, such as "in", "on", "to".',ex:'فِي'},
+   {ar:'ضَمِيرٌ مُتَّصِلٌ',en:'Attached pronoun',def:'A pronoun ending joined to another word.',ex:'مَعَهُ'},
+   {ar:'ياءُ الْمُتَكَلِّمِ',en:'The "me / my" ending',def:'The ending ـي that means "me" or "my".',ex:'مَعِي'},
+   {ar:'أَلِفٌ مَقْصُورَةٌ',en:'Alif maqṣūra (ى)',def:'A long ā written like ي without dots, at the end of a word.',ex:'عَلى'},
+   {ar:'فَتْحَةٌ',en:'Fatḥa',def:'The short vowel a, written above the letter.',ex:'مَعَ'},
+   {ar:'كَسْرَةٌ',en:'Kasra',def:'The short vowel i, written below the letter.',ex:'فِيهِ'},
+   {ar:'شَدَّةٌ',en:'Shadda',def:'The mark that doubles a letter.',ex:'عَلَيَّ'}],
+  vocabLead:'Seven prepositions. Learn each with its "me" form, because that is where most of the changes happen.',
+  vocab:PREPS.map(p=>({ar:p.ar,pl:null,en:p.use,root:null})),
+  vocabSource:'fixed grammar words; every form on this page is in the table that each lesson draws from, written out in full, and checked by morphological analysis before publishing.',
+  explore:{lead:'Pick a preposition and a person. Watch what happens to the preposition and to the ending.',init(host,done){
+    let pk='maa',p=P.huwa;const nb=h('div',{class:'nouns'}),pg=h('div',{class:'pgrid'});
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Preposition + ending'),h('div',{class:'ar xl',id:'exF'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'How it is built'),h('div',{id:'exHow',style:'text-align:left'})));
+    host.append(h('div',{class:'row',style:'margin-bottom:10px'},h('b',{},'Preposition:'),nb),pg,out);
+    PREPS.forEach(x=>{const b=h('button',{html:ar(x.ar,'sm')});b._k=x.k;b.onclick=()=>{pk=x.k;draw()};nb.append(b)});
+    PR.forEach(x=>{const b=h('button',{html:ar(x.ar,'sm')+'<span class="e">'+x.obj+'</span>'});b._p=x;b.onclick=()=>{p=x;draw()};pg.append(b)});
+    function draw(){nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._k===pk));pg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._p===p));
+      host.querySelector('#exF').textContent=F[pk][p.k];host.querySelector('#exE').textContent=objEn(pk,p);host.querySelector('#exHow').innerHTML=how(pk,p);done()}
+    draw()}},
+  los:[
+   {objective:'Attach pronoun endings to prepositions.',title:'Endings on prepositions',
+    exitText:'Translate, with full vowels: <b>with her</b> (use '+ar('مَعَ','sm')+')',
+    exitA:{type:'type',prompt:`Translate, with full vowels: <b>with her</b> (use ${ar('مَعَ','sm')})`,answers:['مَعَها'],explain:ar('مَعَها','sm'),cat:'other'},
+    exitB:{type:'type',prompt:`Second chance. Translate: <b>from us</b> (use ${ar('مِنْ','sm')})`,answers:['مِنّا'],explain:how('min',P.nahnu),cat:'other'},
+    lead:`A preposition (${ar('حَرْفُ جَرٍّ','sm')}) takes the same attached endings as a noun. The preposition does not change, with three small exceptions.`,
+    table:host=>formTable(host,REG,(pk,p)=>p.k==='ana'||(pk==='li')||(pk==='min'&&p.k==='nahnu')),
+    notes:[`<b>Three exceptions, highlighted in the table.</b> (1) "Me" ${ar('ـِي','sm')} replaces the last vowel: ${ar('مَعِي','sm')}, ${ar('عِنْدِي','sm')}. (2) ${ar('لِـ','sm')} becomes ${ar('لَـ','sm')} before every ending except "me": ${ar('لَهُ','sm')}, but ${ar('لِي','sm')}. (3) ${ar('مِنْ','sm')} doubles its ${ar('ن','sm')} in ${ar('مِنِّي','sm')} and ${ar('مِنّا','sm')}.`],
+    small:`${ar('لِـ','sm')} is always written joined to the next word. ${ar('عِنْدَ','sm')} means "at someone's place" or "with someone": ${ar('عِنْدَهُ','sm')} = at his place. In Lesson 7 you will use it to say "have".`,
+    steps:['Choose the preposition.','Take the ending for the person.','Check the three exceptions: "me", لِـ, and مِنْ with "me" or "us".','Join them with no space.'],
+    pairs:[{ex:{prompt:'Write: <b>with him</b>',steps:[`Preposition: ${ar('مَعَ','sm')}`,`"Him": ${ar('ـهُ','sm')}`,`Not "me", not ${ar('لِـ','sm')} or ${ar('مِنْ','sm')}: no change`,`Answer: ${ar('مَعَهُ','sm')}`]},
+            yt:{type:'type',prompt:`Write: <b>from them (m.)</b> (use ${ar('مِنْ','sm')})`,answers:['مِنْهُمْ'],hint:`${ar('مِنْ','sm')} keeps its sukūn.`,explain:how('min',P.hum),cat:'other',gen:G.attach}},
+           {ex:{prompt:'Write: <b>for me</b>',steps:[`Preposition: ${ar('لِـ','sm')}`,`"Me": ${ar('ـِي','sm')}`,`"Me" keeps the kasra of ${ar('لِـ','sm')}`,`Answer: ${ar('لِي','sm')}`]},
+            yt:{type:'type',prompt:`Write: <b>for us</b> (use ${ar('لِـ','sm')})`,answers:['لَنا'],hint:`${ar('لِـ','sm')} becomes ${ar('لَـ','sm')} before every ending except "me".`,explain:how('li',P.nahnu),cat:'other',gen:G.me}}],
+    mis:[{en:'from me and from you (m. sing.)',tokens:['مِنِي','وَمِنْكَ'],bad:0,right:'مِنِّي وَمِنْكَ',why:`Before "me", the ${ar('ن','sm')} of ${ar('مِنْ','sm')} doubles: ${ar('مِنِّي','sm')}, with a shadda.`},
+         {en:'for her and for him',tokens:['لِها','وَلَهُ'],bad:0,right:'لَها وَلَهُ',why:`${ar('لِـ','sm')} becomes ${ar('لَـ','sm')} before every ending except "me".`}],
+    cloze:{parts:['In ',ar('مَعَهُ','sm'),', the word ',ar('مَعَ','sm'),' is a ',{a:'حَرْفُ جَرٍّ'},' and ',ar('ـهُ','sm'),' is a ',{a:'ضَمِيرٌ مُتَّصِلٌ'},'. In ',ar('مَعِي','sm'),', the ending is the ',{a:'ياءُ الْمُتَكَلِّمِ'},', which replaces the last vowel. In ',ar('مِنِّي','sm'),', the ',ar('ن','sm'),' is doubled with a ',{a:'شَدَّةٌ'},'.'],
+           chips:['حَرْفُ جَرٍّ','ضَمِيرٌ مُتَّصِلٌ','ياءُ الْمُتَكَلِّمِ','شَدَّةٌ','كَسْرَةٌ','أَلِفٌ مَقْصُورَةٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>with us</b>?',answer:'مَعَنا',options:['مَعَنا','مَعِي','مَعَكُمْ','مِنّا'],explain:`${ar('ـنا','sm')} = us.`,cat:'pronoun'},
+        {type:'mc',prompt:'Which means <b>for me</b>?',answer:'لِي',options:['لِي','لَنا','لَهُ','مِنِّي'],explain:how('li',P.ana),cat:'other'}]},
+   {objective:`Use ${ar('ـهِ','sm')} instead of ${ar('ـهُ','sm')} after i or y (${ar('فِيهِ','sm')}).`,title:`${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')} after i or y`,
+    exitText:'Translate, with full vowels: <b>in it (m.)</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>in it (m.)</b>',answers:['فِيهِ'],explain:how('fi',P.huwa),cat:'hi'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>in them (m.)</b>',answers:['فِيهِمْ'],explain:how('fi',P.hum),cat:'hi'},
+    lead:`Arabic does not like <i>u</i> straight after <i>i</i> or <i>y</i>. So after ${ar('ـِ','sm')} or ${ar('ي','sm')}, the four endings that start with ${ar('هُ','sm')} switch to ${ar('هِ','sm')}.`,
+    table:host=>formTable(host,['fi','maa'],(pk,p)=>HU.includes(p.k)),
+    notes:[`<b>Only four endings change:</b> ${ar('ـهُ ← ـهِ، ـهُما ← ـهِما، ـهُمْ ← ـهِمْ، ـهُنَّ ← ـهِنَّ','sm')}. ${ar('ـها','sm')} never changes. Compare ${ar('فِيهِ','sm')} (in it) with ${ar('مَعَهُ','sm')} (with him): ${ar('مَعَ','sm')} ends in a fatḥa, so nothing changes.`],
+    small:`The same rule works on nouns. In Lesson 7, a noun after a preposition ends in ${ar('ـِ','sm')}, so "in his house" is ${ar('فِي بَيْتِهِ','sm')}.`,
+    steps:[`Look at the sound just before the ending.`,`If it is ${ar('ـِ','sm')} or ${ar('ي','sm')}, change ${ar('هُ','sm')} to ${ar('هِ','sm')}.`,`Anything else: keep ${ar('هُ','sm')}.`],
+    pairs:[{ex:{prompt:'Write: <b>in them (m.)</b>',steps:[`Preposition: ${ar('فِي','sm')}, which ends in ${ar('ي','sm')}`,`"Them (m.)": ${ar('ـهُمْ','sm')}`,`After ${ar('ي','sm')}: ${ar('ـهِمْ','sm')}`,`Answer: ${ar('فِيهِمْ','sm')}`]},
+            yt:{type:'type',prompt:'Write: <b>in them (two)</b>',answers:['فِيهِما'],hint:`${ar('ـهُما','sm')} becomes ${ar('ـهِما','sm')} after ${ar('ي','sm')}.`,explain:how('fi',P.huma),cat:'hi',gen:G.hi}},
+           {ex:{prompt:'Write: <b>in her</b>',steps:[`Preposition: ${ar('فِي','sm')}`,`"Her": ${ar('ـها','sm')}`,`${ar('ـها','sm')} has no ${ar('هُ','sm')}, so it never changes`,`Answer: ${ar('فِيها','sm')}`]},
+            yt:{type:'type',prompt:'Write: <b>in them (f.)</b>',answers:['فِيهِنَّ'],hint:`${ar('ـهُنَّ','sm')} becomes ${ar('ـهِنَّ','sm')} after ${ar('ي','sm')}.`,explain:how('fi',P.hunna),cat:'hi',gen:G.hi}}],
+    mis:[{en:'in it (m.) and in them (m.)',tokens:['فِيهُ','وَفِيهِمْ'],bad:0,right:'فِيهِ وَفِيهِمْ',why:`After the ${ar('ي','sm')} of ${ar('فِي','sm')}, ${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')}.`},
+         {en:'with him and in him',tokens:['مَعَهِ','وَفِيهِ'],bad:0,right:'مَعَهُ وَفِيهِ',why:`${ar('مَعَ','sm')} ends in a fatḥa, not i or y, so ${ar('ـهُ','sm')} stays.`}],
+    cloze:{parts:['In ',ar('فِيهِ','sm'),', the ending has a ',{a:'كَسْرَةٌ'},' because it comes straight after ',{a:'ي'},'. In ',ar('مَعَهُ','sm'),' the ending keeps its ḍamma, because ',ar('مَعَ','sm'),' ends in a ',{a:'فَتْحَةٌ'},'.'],
+           chips:['كَسْرَةٌ','ي','فَتْحَةٌ','شَدَّةٌ','ن']},
+    mc:[{type:'mc',prompt:'Which is correctly vowelled for <b>in them (f.)</b>?',answer:'فِيهِنَّ',options:['فِيهِنَّ','فِيهُنَّ','فِيهِمْ','فِيها'],explain:how('fi',P.hunna),cat:'hi'},
+        {type:'mc',prompt:`In which word does the ending keep its ḍamma (${ar('ـهُ','sm')})?`,answer:'عِنْدَهُ',options:['عِنْدَهُ','فِيهِ','عَلَيْهِ','إِلَيْهِ'],explain:`${ar('عِنْدَ','sm')} ends in a fatḥa. The other three end in ${ar('ي','sm')}.`,cat:'hi'}]},
+   {objective:`Change ${ar('ى','sm')} to ${ar('ي','sm')} in ${ar('عَلى','sm')} and ${ar('إِلى','sm')} before an ending (${ar('عَلَيْهِ','sm')}).`,title:`${ar('عَلى','sm')} and ${ar('إِلى','sm')}`,
+    exitText:'Translate, with full vowels: <b>to him</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>to him</b>',answers:['إِلَيْهِ','لَهُ'],explain:`${how('ila',P.huwa)} (${ar('لَهُ','sm')} is also right when "to" means "for".)`,cat:'maqsura'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>on her</b>',answers:['عَلَيْها'],explain:how('ala',P.hiya),cat:'maqsura'},
+    lead:`${ar('عَلى','sm')} and ${ar('إِلى','sm')} end in an alif maqṣūra (${ar('ى','sm')}). Before any ending it turns into ${ar('يْ','sm')}, and then L.O.2 applies too.`,
+    table:host=>formTable(host,['ala','ila']),
+    notes:[`<b>"Me" is special again.</b> The ${ar('ي','sm')} of the preposition and the ${ar('ي','sm')} of "me" merge into one ${ar('ي','sm')} with a shadda: ${ar('عَلَيَّ','sm')}, ${ar('إِلَيَّ','sm')}. ${ar('فِي','sm')} does the same: ${ar('فِيَّ','sm')}.`],
+    steps:[`Change ${ar('ى','sm')} to ${ar('يْ','sm')}: ${ar('عَلَيْـ','sm')}, ${ar('إِلَيْـ','sm')}.`,`Add the ending. For ${ar('ـهُ','sm')}-endings, use ${ar('ـهِ','sm')} (L.O.2).`,`For "me", write ${ar('يَّ','sm')}: one ${ar('ي','sm')} with a shadda and a fatḥa.`],
+    pairs:[{ex:{prompt:'Write: <b>on you (m. pl.)</b>',steps:[`${ar('عَلى','sm')} → ${ar('عَلَيْـ','sm')}`,`"You (m. pl.)": ${ar('ـكُمْ','sm')}`,`Answer: ${ar('عَلَيْكُمْ','sm')}`]},
+            yt:{type:'type',prompt:'Write: <b>to you (f. sing.)</b> (use '+ar('إِلى','sm')+')',answers:['إِلَيْكِ'],hint:`${ar('إِلى','sm')} → ${ar('إِلَيْـ','sm')}.`,explain:how('ila',P.anti),cat:'maqsura',gen:G.alaila}},
+           {ex:{prompt:'Write: <b>on me</b>',steps:[`${ar('عَلى','sm')} → ${ar('عَلَيْـ','sm')}`,`"Me" is ${ar('ي','sm')} as well`,`The two merge with a shadda`,`Answer: ${ar('عَلَيَّ','sm')}`]},
+            yt:{type:'type',prompt:'Write: <b>to me</b> (use '+ar('إِلى','sm')+')',answers:['إِلَيَّ'],hint:'The two ي merge with a shadda.',explain:how('ila',P.ana),cat:'maqsura',gen:G.alaila}}],
+    mis:[{en:'on you (m. sing.) and to her',tokens:['عَلىكَ','وَإِلَيْها'],bad:0,right:'عَلَيْكَ وَإِلَيْها',why:`${ar('ى','sm')} must become ${ar('يْ','sm')} before the ending: ${ar('عَلَيْكَ','sm')}.`},
+         {en:'to him and on him',tokens:['إِلَيْهِ','وَعَلَيْهُ'],bad:1,right:'إِلَيْهِ وَعَلَيْهِ',why:`After ${ar('ي','sm')}, ${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')}, in ${ar('عَلَيْهِ','sm')} just as in ${ar('إِلَيْهِ','sm')}.`}],
+    cloze:{parts:[ar('عَلى','sm'),' ends in an ',{a:'أَلِفٌ مَقْصُورَةٌ'},'. Before an ending it changes to ',{a:'ي'},': ',ar('عَلَيْكَ','sm'),'. With "me", the two ',ar('ي','sm'),' merge under a ',{a:'شَدَّةٌ'},': ',ar('عَلَيَّ','sm'),'.'],
+           chips:['أَلِفٌ مَقْصُورَةٌ','ي','شَدَّةٌ','كَسْرَةٌ','حَرْفُ جَرٍّ']},
+    mc:[{type:'mc',prompt:'Which means <b>on me</b>?',answer:'عَلَيَّ',options:['عَلَيَّ','عَلَيْنا','عَلَيْكَ','إِلَيَّ'],explain:how('ala',P.ana),cat:'maqsura'},
+        {type:'mc',prompt:'Which is correct for <b>to them (two)</b>?',answer:'إِلَيْهِما',options:['إِلَيْهِما','إِلَيْهُما','إِلىهُما','عَلَيْهِما'],explain:how('ila',P.huma),cat:'maqsura'}]}],
+  practice:{
+    green:[['G1',G.attach],['G2',G.meaning],['G3',G.me]],
+    yellow:[['Y1',G.hi],['Y2',G.alaila],['Y3',G.any]],
+    red:[['R1',G.spot],['R2',G.two],['R3',G.fix]],
+    ext:{easy:[G.attach,G.meaning,G.me],medium:[G.hi,G.alaila,G.any],hard:[G.spot,G.two,G.fix]},
+    extDesc:`Easy: ${ar('مَعَ، عِنْدَ، لِـ، مِنْ','sm')}. Medium: ${ar('فِي، عَلى، إِلى','sm')} and the ${ar('ـهِ','sm')} rule. Hard: choose, combine and correct.`},
+  deck:[...PREPS.map(p=>({id:'v:'+p.ar,front:p.ar,back:p.use,extra:'"me": '+F[p.k].ana+' · "him": '+F[p.k].huwa})),
+        {id:'f:فِيَّ',front:'فِيَّ',back:'in me',extra:'فِي + ـي'},{id:'f:عَلَيَّ',front:'عَلَيَّ',back:'on me',extra:'عَلى + ـي'},
+        {id:'f:مِنِّي',front:'مِنِّي',back:'from me',extra:'مِنْ + ـي'},{id:'f:لَهُ',front:'لَهُ',back:'for him; his',extra:'لِـ + ـهُ'}]
+});
+window.__jw={G,F,check:JW.check};
+})();
+</script>
+</body>
+</html>

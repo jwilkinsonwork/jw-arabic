@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 1 Lesson 5 · That and those</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;
+const NEAR={m:'هٰذا',f:'هٰذِهِ',hp:'هٰؤُلاءِ'},FAR={m:'ذٰلِكَ',f:'تِلْكَ',hp:'أُولٰئِكَ'};
+const SUN='تثدذرزسشصضطظلن';
+const def=stem=>(SUN.includes(stem[0])?'ال'+stem[0]+'ّ'+stem.slice(1):'الْ'+stem).normalize('NFC')+'ُ';
+
+/* ---------- data: stems written out; the indefinite adds ٌ, the definite adds الـ and ُ ---------- */
+// kind: m / f (one thing), tp (plural of things: treated as f. sing.), hp (plural of people)
+const NOUNS=[
+ {s:'كِتاب',k:'m',en:'book',adj:['كَبِير','صَغِير','جَدِيد','صَعْب']},{s:'بَيْت',k:'m',en:'house',adj:['كَبِير','صَغِير','جَدِيد']},
+ {s:'دَرْس',k:'m',en:'lesson',adj:['صَعْب','جَدِيد']},{s:'مَكْتَب',k:'m',en:'office',adj:['كَبِير','صَغِير','جَدِيد']},
+ {s:'مَكْتَبَة',k:'f',en:'library',adj:['كَبِير','صَغِير','جَدِيد']},{s:'سَيّارَة',k:'f',en:'car',adj:['كَبِير','صَغِير','جَدِيد']},
+ {s:'كُتُب',k:'tp',en:'books',adj:['كَبِير','صَغِير','جَدِيد','صَعْب']},{s:'بُيُوت',k:'tp',en:'houses',adj:['كَبِير','صَغِير','جَدِيد']},
+ {s:'دُرُوس',k:'tp',en:'lessons',adj:['صَعْب','جَدِيد']},{s:'سَيّارات',k:'tp',en:'cars',adj:['كَبِير','صَغِير','جَدِيد']},
+ {s:'مُدِير',k:'m',en:'manager',adj:['جَدِيد']},{s:'مُدِيرَة',k:'f',en:'manager (f.)',adj:['جَدِيد']},
+ {s:'طالِب',k:'m',en:'student',adj:['جَدِيد']},{s:'طالِبَة',k:'f',en:'student (f.)',adj:['جَدِيد']},
+ {s:'رَجُل',k:'m',en:'man',adj:[]},{s:'كاتِب',k:'m',en:'writer',adj:[]},
+ {s:'مُدِيرُونَ',k:'hp',en:'managers (m.)',adj:[],sound:true},{s:'عُمّال',k:'hp',en:'workers',adj:[]},{s:'طالِبات',k:'hp',en:'students (f.)',adj:[]},{s:'رِجال',k:'hp',en:'men',adj:[]}];
+const ADJ={'كَبِير':'big','صَغِير':'small','جَدِيد':'new','صَعْب':'difficult'};
+const indef=n=>n.sound?n.s:n.s+'ٌ';
+const defN=n=>n.sound?def(n.s.replace(/ُونَ$/,''))+'ونَ':def(n.s);   // الْمُدِيرُونَ
+const fix=s=>s.normalize('NFC');
+const demFor=(n,far)=>(far?FAR:NEAR)[n.k==='tp'?'f':n.k];
+const kindWhy=n=>n.k==='m'?'one masculine':n.k==='f'?'one feminine':n.k==='tp'?'a plural of things, so feminine singular':'a plural of people';
+const enDem=(n,far)=>{const pl=n.k==='tp'||n.k==='hp';return far?(pl?'those':'that'):(pl?'these':'this')};
+const aN=en=>(/^[aeiou]/.test(en)?'an ':'a ')+en;
+function sentence(n,far){const d=demFor(n,far);const pl=n.k==='tp'||n.k==='hp';return{ar:fix(d+' '+indef(n)),en:`${cap(enDem(n,far))} ${pl?'are':'is'} ${pl?n.en:aN(n.en)}.`,why:`${ar(indef(n),'sm')} is ${kindWhy(n)}: ${ar(d,'sm')}.`}}
+function phrase(n,far){const d=demFor(n,far);return{ar:fix(d+' '+defN(n)),en:`${enDem(n,far)} ${n.en}`,why:`${ar(d,'sm')} + a noun with ${ar('الـ','sm')} = "${enDem(n,far)} ${n.en}", not a full sentence.`}}
+function withAdj(n,far){const a=pick(n.adj);const fem=n.k==='f'||n.k==='tp';const p=phrase(n,far);const pr=a+(fem?'َةٌ':'ٌ');
+  return{ar:fix(p.ar+' '+pr),en:`${cap(p.en)} ${n.k==='tp'?'are':'is'} ${ADJ[a]}.`,why:`${ar(p.ar,'sm')} is the subject ("${p.en}"); ${ar(pr,'sm')} is the predicate${fem?', feminine to match'+(n.k==='tp'?' a plural of things':''):''}.`}}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const hasAdj=NOUNS.filter(n=>n.adj.length);
+const tq=(it,cat)=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:[it.ar],explain:`${ar(it.ar,'sm')}. ${it.why}`,hint:it.why.replace(/<[^>]+>/g,'').length<90?it.why:'Near or far? One or several? People or things?',cat});
+
+const G={
+  farWord(){const n=pick(NOUNS);const d=demFor(n,true);return{type:'mc',prompt:`Which word means "${enDem(n,true)}" for ${ar(indef(n),'sm')}?`,answer:d,options:[FAR.m,FAR.f,FAR.hp,demFor(n,false)],explain:`${ar(indef(n),'sm')} is ${kindWhy(n)}: ${ar(d,'sm')}.`,cat:'dem'}},
+  farSg(){const n=pick(NOUNS.filter(x=>x.k==='m'||x.k==='f'));return tq(sentence(n,true),'dem')},
+  farPl(){const n=pick(NOUNS.filter(x=>x.k==='tp'||x.k==='hp'));return tq(sentence(n,true),'dem')},
+  which(){const n=pick(NOUNS);const far=Math.random()<.5;const s=sentence(n,far),p=phrase(n,far);const isS=Math.random()<.5;const it=isS?s:p;
+    return{type:'mc',arOpts:false,prompt:`What does ${ar(it.ar,'sm')} mean?`,answer:isS?s.en:p.en,options:[s.en,p.en,sentence(n,!far).en,phrase(n,!far).en],explain:isS?`An indefinite noun after the demonstrative: a full sentence.`:`A noun with ${ar('الـ','sm')} after the demonstrative: only a phrase.`,cat:'phrase'}},
+  phrase(){const n=pick(NOUNS);const far=Math.random()<.5;return tq(phrase(n,far),'phrase')},
+  adj(){const n=pick(hasAdj);return tq(withAdj(n,Math.random()<.5),'phrase')},
+  spot(){const n=pick(hasAdj);const far=Math.random()<.5;const it=withAdj(n,far);const d=demFor(n,far);
+    const noAl=fix(d+' '+indef(n)+' '+it.ar.split(' ').pop());const wrongDem=fix(demFor({k:n.k==='m'?'f':'m'},far)+it.ar.slice(d.length));const noun=defN(n);
+    const otherSide=fix(demFor(n,!far)+it.ar.slice(d.length));
+    return{type:'mc',prompt:`Which means <b>${it.en}</b>?`,answer:it.ar,options:[...new Set([it.ar,noAl,wrongDem,otherSide])],explain:it.why,cat:'phrase'}},
+  mix(){const n=pick(NOUNS);const far=Math.random()<.5;const r=Math.random();const it=r<.33?sentence(n,far):r<.66||!n.adj.length?phrase(n,far):withAdj(n,far);return tq(it,'phrase')},
+  fix(){const n=pick(hasAdj);const far=Math.random()<.5;const it=withAdj(n,far);const d=demFor(n,far);const bad=fix(d+' '+indef(n)+' '+it.ar.split(' ').pop());
+    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct sentence.`,answers:[it.ar],hint:`"${it.en.split(' ').slice(0,2).join(' ')}" is a phrase: the noun needs ${ar('الـ','sm')}.`,explain:`${ar(it.ar,'sm')}. Without ${ar('الـ','sm')}, ${ar(d+' '+indef(n),'sm')} is already a full sentence, and the adjective has nowhere to go.`,cat:'phrase'}}
+};
+
+JW.build({
+  id:'U1L5',unit:1,n:5,title:'That and those',short:'That and those',
+  prev:{href:'l4.html',title:'Lesson 4 · This and these'},next:{href:'l6.html',title:'Lesson 6 · Describing'},
+  cats:{dem:'This / that: wrong word',phrase:'Sentence or phrase (الـ after هٰذا)'},
+  donowLead:'Five minutes, four questions: from Lesson 4, Lesson 1 (four lessons back), Lesson 3 and Lesson 2.',
+  donow:[
+   {label:'Q1 · Lesson 4',q:{type:'type',prompt:'Translate: <b>These are cars.</b>',answers:['هٰذِهِ سَيّاراتٌ'],hint:'Cars are things.',explain:ar('هٰذِهِ سَيّاراتٌ','sm'),cat:'dem'}},
+   {label:'Q2 · Lesson 1',q:{type:'type',prompt:'Translate: <b>Are you (f. sing.) a manager?</b>',answers:['هَلْ أَنْتِ مُدِيرَةٌ؟'],hint:`Start with ${ar('هَلْ','sm')}.`,explain:ar('هَلْ أَنْتِ مُدِيرَةٌ؟','sm'),cat:'agree'}},
+   {label:'Q3 · Lesson 3',q:{type:'type',prompt:'Write <b>the student</b>, fully vowelled.',answers:['الطّالِبُ'],hint:`${ar('ط','sm')} is a sun letter.`,explain:ar('الطّالِبُ','sm'),cat:'sun'}},
+   {label:'Q4 · Lesson 2',q:{type:'type',prompt:`Write <b>from me</b> (use ${ar('مِنْ','sm')}).`,answers:['مِنِّي'],explain:ar('مِنِّي','sm'),cat:'other'}}],
+  why:`"That" and "those" follow exactly the same rules as "this" and "these", so L.O.1 is quick. L.O.2 is the important one: one ${ar('الـ','sm')} turns "This is a book" into "this book", and that changes how you build every sentence after it.`,
+  prereq:[`<b>1. This and these</b> (Lesson 4): ${ar('هٰذا، هٰذِهِ، هٰؤُلاءِ','sm')}, with ${ar('هٰذِهِ','sm')} for plurals of things.`,
+    `<b>2. The article</b> (Lesson 3): ${ar('الْكِتابُ','sm')}, ${ar('السَّيّارَةُ','sm')}.`,
+    `<b>3. Adjectives as predicates</b> (placement): ${ar('الْبَيْتُ كَبِيرٌ','sm')} = The house is big; feminine ${ar('كَبِيرَةٌ','sm')}.`],
+  keywords:[
+   {ar:'اسْمُ إِشارَةٍ لِلْقَرِيبِ',en:'Near demonstrative',def:'Points to something close: this, these.',ex:'هٰذا'},
+   {ar:'اسْمُ إِشارَةٍ لِلْبَعِيدِ',en:'Far demonstrative',def:'Points to something far: that, those.',ex:'ذٰلِكَ'},
+   {ar:'الْمُشارُ إِلَيْهِ',en:'The thing pointed to',def:'The noun with الـ straight after a demonstrative.',ex:'هٰذا الْكِتابُ'},
+   {ar:'جُمْلَةٌ اسْمِيَّةٌ',en:'Nominal sentence',def:'A complete sentence with no verb "is".',ex:'هٰذا كِتابٌ'},
+   {ar:'مُبْتَدَأٌ',en:'Subject',def:'What the sentence is about; it comes first.',ex:'هٰذا'},
+   {ar:'خَبَرٌ',en:'Predicate',def:'What is said about the subject.',ex:'كِتابٌ'},
+   {ar:'نَكِرَةٌ',en:'Indefinite noun',def:'A noun that means "a ...", with tanwīn.',ex:'كِتابٌ'}],
+  vocabLead:`Three far demonstratives. In ${ar('أُولٰئِكَ','sm')} the ${ar('و','sm')} is written but not said: <i>ulāʾika</i>.`,
+  vocab:[{ar:'ذٰلِكَ',en:'that (m.)'},{ar:'تِلْكَ',en:'that (f.); those (things)'},{ar:'أُولٰئِكَ',en:'those (people)'},{ar:'جَدِيدٌ',en:'new',root:'ج د د'},{ar:'كَبِيرٌ',en:'big',root:'ك ب ر'},{ar:'صَغِيرٌ',en:'small',root:'ص غ ر'}],
+  vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
+  explore:{lead:'Pick a noun, near or far, and with or without الـ. Watch a sentence turn into a phrase.',init(host,done){
+    let n=NOUNS[0];const nb=h('div',{class:'nouns'});const far=h('input',{type:'checkbox',id:'exFar'}),al=h('input',{type:'checkbox',id:'exAl'});
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Arabic'),h('div',{class:'ar xl',id:'exA'})),h('div',{class:'box'},h('div',{class:'lbl'},'Meaning'),h('div',{style:'font-size:1.4rem;margin:14px 0;font-weight:600',id:'exE'}),h('div',{class:'muted',id:'exK'})));
+    host.append(nb,h('div',{class:'row',style:'margin:10px 0'},h('label',{class:'row',style:'gap:6px'},far,'far (that / those)'),h('label',{class:'row',style:'gap:6px'},al,'add الـ to the noun')),out,h('div',{class:'card tint',id:'exW'}));
+    NOUNS.forEach(x=>{const b=h('button',{html:ar(indef(x),'sm')});b._n=x;b.onclick=()=>{n=x;draw()};nb.append(b)});far.onchange=al.onchange=()=>draw();
+    function draw(){nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._n===n));const it=al.checked?phrase(n,far.checked):sentence(n,far.checked);
+      host.querySelector('#exA').textContent=it.ar;host.querySelector('#exE').textContent=al.checked?it.en+' …':it.en;host.querySelector('#exK').textContent=al.checked?'a phrase: it needs a predicate':'a complete sentence';
+      host.querySelector('#exW').innerHTML=it.why+(al.checked&&n.adj.length?` Finish it: ${ar(withAdj(n,far.checked).ar,'sm')}.`:'');done()}
+    draw()}},
+  los:[
+   {objective:`Choose ${ar('ذٰلِكَ، تِلْكَ','sm')} or ${ar('أُولٰئِكَ','sm')}.`,title:'That and those',
+    exitText:'Translate, with full vowels: <b>That is a library.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>That is a library.</b>',answers:['تِلْكَ مَكْتَبَةٌ'],explain:`${ar('تِلْكَ مَكْتَبَةٌ','sm')}: one feminine thing, far away.`,cat:'dem'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>Those are managers (m.).</b>',answers:['أُولٰئِكَ مُدِيرُونَ'],explain:ar('أُولٰئِكَ مُدِيرُونَ','sm'),cat:'dem'},
+    lead:`Each "this" word has a "that" partner. The rules for choosing are the same as in Lesson 4.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Use it for'),h('th',{},'Near'),h('th',{},'Far'),h('th',{},'Said')));
+      [['one masculine','m','dhālika'],['one feminine; plural of things','f','tilka'],['plural of people','hp','ulāʾika']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},NEAR[r[1]]),h('td',{class:'ar'},FAR[r[1]]),h('td',{class:'translit'},r[2]))));host.append(t)},
+    notes:[`<b>Same choice, two distances.</b> ${ar('تِلْكَ سَيّاراتٌ','sm')} = Those are cars (things: feminine singular). ${ar('أُولٰئِكَ طُلّابٌ','sm')} = Those are students (people).`],
+    steps:['Near or far?','One masculine → ذٰلِكَ; one feminine → تِلْكَ.','Several things → تِلْكَ; several people → أُولٰئِكَ.'],
+    pairs:[{ex:{prompt:'Translate: <b>Those are cars.</b>',steps:[`Far, several, things`,`Plural of things → feminine singular → ${ar('تِلْكَ','sm')}`,`Answer: ${ar('تِلْكَ سَيّاراتٌ','sm')}`]},
+            yt:{...tq(sentence(NOUNS[13],true),'dem'),gen:G.farSg}},
+           {ex:{prompt:'Translate: <b>Those are men.</b>',steps:[`Far, several, people`,`→ ${ar('أُولٰئِكَ','sm')}`,`Answer: ${ar('أُولٰئِكَ رِجالٌ','sm')}`]},
+            yt:{...tq(sentence(NOUNS[17],true),'dem'),gen:G.farPl}}],
+    mis:[{en:'Those are books.',tokens:['أُولٰئِكَ','كُتُبٌ'],bad:0,right:'تِلْكَ كُتُبٌ',why:`Books are things: ${ar('تِلْكَ','sm')}, as if one feminine thing.`},
+         {en:'That is a house.',tokens:['تِلْكَ','بَيْتٌ'],bad:0,right:'ذٰلِكَ بَيْتٌ',why:`${ar('بَيْتٌ','sm')} is masculine: ${ar('ذٰلِكَ','sm')}.`}],
+    cloze:{parts:[ar('هٰذا','sm'),' is an ',{a:'اسْمُ إِشارَةٍ لِلْقَرِيبِ'},' and ',ar('ذٰلِكَ','sm'),' is an ',{a:'اسْمُ إِشارَةٍ لِلْبَعِيدِ'},'. In ',ar('ذٰلِكَ بَيْتٌ','sm'),', ',ar('ذٰلِكَ','sm'),' is the ',{a:'مُبْتَدَأٌ'},' and ',ar('بَيْتٌ','sm'),' is the ',{a:'خَبَرٌ'},'.'],
+           chips:['اسْمُ إِشارَةٍ لِلْقَرِيبِ','اسْمُ إِشارَةٍ لِلْبَعِيدِ','مُبْتَدَأٌ','خَبَرٌ','الْمُشارُ إِلَيْهِ']},
+    mc:[{type:'mc',prompt:'Which means <b>That is a car</b>?',answer:'تِلْكَ سَيّارَةٌ',options:['تِلْكَ سَيّارَةٌ','ذٰلِكَ سَيّارَةٌ','هٰذِهِ سَيّارَةٌ','أُولٰئِكَ سَيّارَةٌ'],explain:'Far, one feminine thing.',cat:'dem'},
+        {type:'mc',prompt:`Which goes with ${ar('طالِباتٌ','sm')} for "those"?`,answer:'أُولٰئِكَ',options:['أُولٰئِكَ','تِلْكَ','ذٰلِكَ','هٰؤُلاءِ'],explain:'Students are people.',cat:'dem'}]},
+   {objective:`Tell a sentence (${ar('هٰذا كِتابٌ','sm')}, this is a book) from a phrase (${ar('هٰذا الْكِتابُ','sm')}, this book).`,title:'Sentence or phrase?',
+    exitText:'Translate, with full vowels: <b>This book is big.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>This book is big.</b>',answers:['هٰذا الْكِتابُ كَبِيرٌ'],explain:`${ar('هٰذا الْكِتابُ','sm')} = this book; ${ar('كَبِيرٌ','sm')} = is big.`,cat:'phrase'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>That car is small.</b>',answers:['تِلْكَ السَّيّارَةُ صَغِيرَةٌ'],explain:ar('تِلْكَ السَّيّارَةُ صَغِيرَةٌ','sm'),cat:'phrase'},
+    lead:`After a demonstrative, ${ar('الـ','sm')} decides everything. An indefinite noun makes a sentence. A noun with ${ar('الـ','sm')} makes a phrase that still needs its predicate.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Arabic'),h('th',{},'Meaning'),h('th',{},'Complete?')));
+      [['هٰذا كِتابٌ','This is a book.','yes: a sentence'],['هٰذا الْكِتابُ','this book …','no: a phrase'],['هٰذا الْكِتابُ كَبِيرٌ','This book is big.','yes: phrase + predicate'],['تِلْكَ الْكُتُبُ جَدِيدَةٌ','Those books are new.','yes (things: feminine singular)']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar'},r[0]),h('td',{},r[1]),h('td',{},r[2]))));host.append(t)},
+    notes:[`<b>The test.</b> Can you stop after the noun? ${ar('هٰذا كِتابٌ.','sm')} Yes: it says something. ${ar('هٰذا الْكِتابُ','sm')}... No: "this book" what? Add a predicate: ${ar('هٰذا الْكِتابُ كَبِيرٌ','sm')}.`,
+           `<b>"This is the book"</b> needs a pronoun in the middle: ${ar('هٰذا هُوَ الْكِتابُ','sm')}. Without ${ar('هُوَ','sm')} it would read as "this book".`],
+    small:`Plurals of things keep the L.O.1 rule all the way through: ${ar('تِلْكَ الْكُتُبُ جَدِيدَةٌ','sm')}, with a feminine singular predicate.`,
+    steps:[`Is there "a" in English (This is a ...)? Indefinite noun, no ${ar('الـ','sm')}.`,`Is it "this/that + noun" followed by more? Noun with ${ar('الـ','sm')}.`,`Then add the predicate, matching the noun: masculine, or feminine (also for plurals of things).`],
+    pairs:[{ex:{prompt:'Translate: <b>This lesson is difficult.</b>',steps:[`"This lesson" is a phrase: ${ar('هٰذا الدَّرْسُ','sm')}`,`Predicate: "difficult", masculine → ${ar('صَعْبٌ','sm')}`,`Answer: ${ar('هٰذا الدَّرْسُ صَعْبٌ','sm')}`]},
+            yt:{type:'type',prompt:'Translate: <b>This car is new.</b>',answers:['هٰذِهِ السَّيّارَةُ جَدِيدَةٌ'],hint:`"This car" = ${ar('هٰذِهِ السَّيّارَةُ','sm')}; the predicate is feminine.`,explain:ar('هٰذِهِ السَّيّارَةُ جَدِيدَةٌ','sm'),cat:'phrase',gen:G.adj}},
+           {ex:{prompt:`Sentence or phrase? ${ar('تِلْكَ الْمَكْتَبَةُ','sm')}`,steps:[`The noun has ${ar('الـ','sm')}`,`So it is a phrase: "that library …"`,`To finish it, add a predicate: ${ar('تِلْكَ الْمَكْتَبَةُ كَبِيرَةٌ','sm')} = That library is big.`]},
+            yt:{...G.which(),gen:G.which}}],
+    mis:[{en:'This book is big.',tokens:['هٰذا','كِتابٌ','كَبِيرٌ'],bad:1,right:'هٰذا الْكِتابُ كَبِيرٌ',why:`${ar('هٰذا كِتابٌ','sm')} is already a full sentence ("This is a book"). "This book" needs ${ar('الـ','sm')}: ${ar('هٰذا الْكِتابُ','sm')}.`},
+         {en:'These books are new.',tokens:['هٰذِهِ','الْكُتُبُ','جَدِيدٌ'],bad:2,right:'هٰذِهِ الْكُتُبُ جَدِيدَةٌ',why:`A plural of things is feminine singular: ${ar('جَدِيدَةٌ','sm')}.`}],
+    cloze:{parts:['In ',ar('هٰذا كِتابٌ','sm'),', ',ar('كِتابٌ','sm'),' is a ',{a:'نَكِرَةٌ'},' and it is the ',{a:'خَبَرٌ'},', so this is a complete ',{a:'جُمْلَةٌ اسْمِيَّةٌ'},'. In ',ar('هٰذا الْكِتابُ','sm'),', ',ar('الْكِتابُ','sm'),' is the ',{a:'الْمُشارُ إِلَيْهِ'},', and the sentence is not finished yet.'],
+           chips:['نَكِرَةٌ','خَبَرٌ','جُمْلَةٌ اسْمِيَّةٌ','الْمُشارُ إِلَيْهِ','مُبْتَدَأٌ','اسْمُ إِشارَةٍ لِلْبَعِيدِ']},
+    mc:[{type:'mc',arOpts:false,prompt:`What does ${ar('ذٰلِكَ الْبَيْتُ','sm')} mean?`,answer:'that house',options:['that house','That is a house.','that is the house','those houses'],explain:`A noun with ${ar('الـ','sm')}: a phrase.`,cat:'phrase'},
+        {type:'mc',prompt:'Which means <b>Those cars are new</b>?',answer:'تِلْكَ السَّيّاراتُ جَدِيدَةٌ',options:['تِلْكَ السَّيّاراتُ جَدِيدَةٌ','تِلْكَ سَيّاراتٌ جَدِيدَةٌ','أُولٰئِكَ السَّيّاراتُ جَدِيدَةٌ','تِلْكَ السَّيّاراتُ جَدِيدٌ'],explain:'Phrase with الـ; things take تِلْكَ and a feminine singular predicate.',cat:'phrase'}]}],
+  practice:{
+    green:[['G1',G.farWord],['G2',G.farSg],['G3',G.farPl]],
+    yellow:[['Y1',G.which],['Y2',G.phrase],['Y3',G.adj]],
+    red:[['R1',G.spot],['R2',G.mix],['R3',G.fix]],
+    ext:{easy:[G.farWord,G.farSg,G.farPl],medium:[G.which,G.phrase,G.adj],hard:[G.spot,G.mix,G.fix]},
+    extDesc:'Easy: that and those. Medium: sentence or phrase, and phrase + predicate. Hard: choose, mix and correct.'},
+  deck:[{id:'v:ذٰلِكَ',front:'ذٰلِكَ',back:'that (m.)',extra:'dhālika'},{id:'v:تِلْكَ',front:'تِلْكَ',back:'that (f.); those (things)',extra:'tilka'},
+        {id:'v:أُولٰئِكَ',front:'أُولٰئِكَ',back:'those (people)',extra:'ulāʾika · و not said'},{id:'v:جَدِيدٌ',front:'جَدِيدٌ',back:'new',extra:'f. جَدِيدَةٌ'},
+        {id:'v:كَبِيرٌ',front:'كَبِيرٌ',back:'big',extra:'f. كَبِيرَةٌ'},{id:'v:صَغِيرٌ',front:'صَغِيرٌ',back:'small',extra:'f. صَغِيرَةٌ'}]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>
