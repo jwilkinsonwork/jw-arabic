@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 3 Lesson 23 · Idafa and "to have"</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));const B=NB.by;
+// [owned noun, owner noun]
+const PAIRS=[['مَكْتَبٌ','مُدِيرٌ'],['بابٌ','بَيْتٌ'],['سَيّارَةٌ','مُهَنْدِسٌ'],['كِتابٌ','طالِبٌ'],['غُرْفَةٌ','مُعَلِّمٌ'],['مُدِيرٌ','شَرِكَةٌ'],['مَكْتَبَةٌ','جامِعَةٌ'],['شارِعٌ','مَدِينَةٌ'],['قَلَمٌ','مُتَرْجِمٌ'],['طاوِلَةٌ','مُحاسِبٌ'],['بَيْتٌ','عامِلٌ'],['مَدْرَسَةٌ','مَدِينَةٌ']].map(([a,b])=>[B(a),B(b)]);
+const ADJ=[['كَبِيرٌ','كَبِيرَةٌ','big'],['صَغِيرٌ','صَغِيرَةٌ','small'],['جَدِيدٌ','جَدِيدَةٌ','new'],['قَدِيمٌ','قَدِيمَةٌ','old']];
+const PREP=[['فِي','in'],['مِنْ','from'],['إِلَى','to']];
+const HAVE=[['ana','I have','عِنْدِي','لِي'],['nahnu','We have','عِنْدَنا','لَنا'],['anta','You (m.) have','عِنْدَكَ','لَكَ'],['anti','You (f.) have','عِنْدَكِ','لَكِ'],['huwa','He has','عِنْدَهُ','لَهُ'],['hiya','She has','عِنْدَها','لَها'],['hum','They (m.) have','عِنْدَهُمْ','لَهُمْ'],['antum','You (m. pl.) have','عِنْدَكُمْ','لَكُمْ']];
+const OWN=['سَيّارَةٌ','كِتابٌ','بَيْتٌ','مَكْتَبٌ','غُرْفَةٌ','قَلَمٌ'].map(B);
+const idf=(a,b,c='raf')=>NB.sg(a,c,'con')+' '+NB.sg(b,'jarr','def');
+const enOf=(a,b)=>`the ${b.en[0].replace(/ \(f\.\)/,'')}'s ${a.en[0].replace(/ \(f\.\)/,'')}`;
+const mudafLine=(a,b,c,role,o={})=>JW.irab(NB.sg(a,c,'con'),role,{mudaf:true,...o})+JW.irab(NB.sg(b,'jarr','def'),'mudafIlayh');
+const G={
+  idafa(){const [a,b]=pick(PAIRS);const s=idf(a,b);return{type:'type',prompt:`Translate: <b>${enOf(a,b)}</b>`,answers:[s],hint:'First noun: no الـ, no tanwīn. Second noun: الـ and a kasra.',explain:`${ar(s,'sm')}.`+JW.irab(NB.sg(b,'jarr','def'),'mudafIlayh'),cat:'idafa'}},
+  build(){const [a,b]=pick(PAIRS);const s=idf(a,b);const bad1=NB.sg(a,'raf','def')+' '+NB.sg(b,'jarr','def'),bad2=NB.sg(a,'raf','ind')+' '+NB.sg(b,'jarr','def'),bad3=NB.sg(a,'raf','con')+' '+NB.sg(b,'raf','def');
+    return{type:'mc',prompt:`Which means <b>${enOf(a,b)}</b>?`,answer:s,options:[s,bad1,bad2,bad3].map(x=>x.normalize('NFC')),explain:`${ar(s,'sm')}: the ${ar('مُضافٌ','sm')} has no الـ and no tanwīn; the ${ar('مُضافٌ إِلَيْهِ','sm')} is ${ar('مَجْرُورٌ','sm')}.`,cat:'idafa'}},
+  sent(){const [a,b]=pick(PAIRS.filter(p=>!p[0].h));const ad=pick(ADJ);const s=`${idf(a,b)} ${a.g==='f'?ad[1]:ad[0]}`;
+    return{type:'type',prompt:`Translate: <b>${enOf(a,b).replace(/^the/,'The')} is ${ad[2]}.</b>`,answers:[s],hint:`The adjective agrees with the first noun, ${ar(NB.sg(a,'raf','con'),'sm')}.`,explain:`${ar(s,'sm')}.`+mudafLine(a,b,'raf','mubtada'),cat:'idafa'}},
+  prep(){const [a,b]=pick(PAIRS.filter(p=>!p[0].h));const [p,en]=pick(PREP);const s=fix(`${p} ${idf(a,b,'jarr')}`);
+    return{type:'type',prompt:`Translate: <b>${en} ${enOf(a,b)}</b>`,answers:[s],hint:'Both nouns end in a kasra, for two different reasons.',explain:`${ar(s,'sm')}.`+JW.irab(NB.sg(a,'jarr','con'),'majrur',{mudaf:true,amil:p})+JW.irab(NB.sg(b,'jarr','def'),'mudafIlayh'),cat:'idafa'}},
+  have(){const [k,en,ind,li]=pick(HAVE);const n=pick(OWN);const dual=Math.random()<.4;const obj=dual?NB.du(n):NB.sg(n);const objEn=dual?'two '+n.en[1]:(/^[aeiou]/.test(n.en[0])?'an ':'a ')+n.en[0];
+    return{type:'type',prompt:`Translate: <b>${en} ${objEn}.</b>`,answers:[`${ind} ${obj}`,`${li} ${obj}`],hint:`${ar('عِنْدَ','sm')} + the "my / your / his" ending, then the noun.`,explain:`${ar(ind+' '+obj,'sm')} or ${ar(li+' '+obj,'sm')}.`+JW.irab(obj,'mubtada',{num:dual?'d':'',label:'مُبْتَدَأٌ مُؤَخَّرٌ'}),cat:'have'}},
+  haveN(){const owner=pick(['مُدِيرٌ','مُهَنْدِسٌ','طالِبٌ','شَرِكَةٌ','جامِعَةٌ'].map(B));const n=pick(OWN.filter(x=>x!==owner));const o=NB.sg(owner,'jarr','def');
+    const a1=`عِنْدَ ${o} ${NB.sg(n)}`,a2=`لِ${o.replace(/^ال/,'ل')} ${NB.sg(n)}`.normalize('NFC');
+    return{type:'type',prompt:`Translate: <b>The ${owner.en[0].replace(/ \(f\.\)/,'')} has a${/^[aeiou]/.test(n.en[0])?'n':''} ${n.en[0]}.</b>`,answers:[a1,a2],hint:`${ar('عِنْدَ','sm')} + the owner (مَجْرُورٌ), then the thing.`,explain:`${ar(a1,'sm')}.`+JW.irab(o,'mudafIlayh',{amil:'عِنْدَ'}),cat:'have'}},
+  dropN(){const opt=pick([['مُهَنْدِسٌ','شَرِكَةٌ','the company\'s engineers','p'],['مُعَلِّمٌ','جامِعَةٌ','the university\'s teachers','p'],['بابٌ','بَيْتٌ','the two doors of the house','d'],['مُدِيرٌ','شَرِكَةٌ','the two managers of the company','d']]);
+    const a=B(opt[0]),b=B(opt[1]);const first=opt[3]==='p'?NB.pl(a,'raf','con'):NB.du(a,'raf','con');const s=`${first} ${NB.sg(b,'jarr','def')}`;
+    return{type:'type',prompt:`Translate: <b>${opt[2]}</b>`,answers:[s],hint:`A ${opt[3]==='p'?'sound plural':'dual'} drops its ن when it is ${ar('مُضافٌ','sm')}.`,explain:`${ar(s,'sm')}: ${ar(opt[3]==='p'?NB.pl(a):NB.du(a),'sm')} loses its ن.`,cat:'idafa'}}
+};
+
+JW.build({
+  id:'U3L23',unit:3,n:23,title:'الْإِضافَةُ: idafa and "to have"',short:'Idafa and "to have"',
+  prev:{href:'l22.html',title:'Lesson 22 · The dual'},next:{href:'l24.html',title:'Lesson 24 · The five nouns'},
+  cats:{idafa:'الْإِضافَةُ (idafa)',have:'عِنْدَ / لِـ ("have")'},
+  donowLead:'Five minutes, four questions: from Lesson 22, Lesson 19 (four lessons back), Lesson 9 (fourteen back) and Lesson 2.',
+  donow:[
+   {label:'Q1 · Lesson 22',q:{type:'type',prompt:'Translate: <b>in two rooms</b>',answers:['فِي غُرْفَتَيْنِ'],explain:ar('فِي غُرْفَتَيْنِ','sm')+JW.irab('غُرْفَتَيْنِ','majrur',{num:'d',amil:'فِي'}),cat:'dual'}},
+   {label:'Q2 · Lesson 19',q:{type:'mc',prompt:`Which noun is <b>masculine</b>?`,answer:'ماءٌ',options:['ماءٌ','صَحْراءُ','نارٌ','يَدٌ'],explain:`${ar('ماءٌ','sm')}: its ${ar('ء','sm')} is a root letter.`,cat:'gender'}},
+   {label:'Q3 · Lesson 9',q:{type:'type',prompt:'Translate: <b>The manager is not in the office.</b>',answers:['لَيْسَ الْمُدِيرُ فِي الْمَكْتَبِ','الْمُدِيرُ لَيْسَ فِي الْمَكْتَبِ'],explain:ar('لَيْسَ الْمُدِيرُ فِي الْمَكْتَبِ','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 2',q:{type:'type',prompt:'Translate: <b>I have a book.</b>',answers:['عِنْدِي كِتابٌ','لِي كِتابٌ'],explain:ar('عِنْدِي كِتابٌ','sm'),cat:'have'}}],
+  why:`"The manager's office", "the door of the house": Arabic joins two nouns with no word for "of" and no apostrophe. The first noun drops its الـ and tanwīn; the second goes into the ${ar('مَجْرُورٌ','sm')} case. This is ${ar('الْإِضافَةُ','sm')}, the third way (after prepositions) that a noun becomes ${ar('مَجْرُورٌ','sm')}, and it is everywhere in Arabic.`,
+  prereq:[`<b>1. ${ar('عِنْدِي','sm')} "I have"</b> (Lesson 2).`,`<b>2. Fronted predicate</b> (Lesson 7): ${ar('فِي الْبَيْتِ رَجُلٌ','sm')}.`,`<b>3. Dual and sound plural</b> (Lessons 20, 22).`],
+  keywords:[
+   {ar:'الْإِضافَةُ',en:'Idafa',def:'Two nouns joined: "the X of Y".',ex:'مَكْتَبُ الْمُدِيرِ'},
+   {ar:'الْمُضافُ',en:'First noun',def:'The thing owned or described. No الـ, no tanwīn; its case depends on its job.',ex:'مَكْتَبُ'},
+   {ar:'الْمُضافُ إِلَيْهِ',en:'Second noun',def:'The owner, always مَجْرُورٌ.',ex:'الْمُدِيرِ'},
+   {ar:'مَجْرُورٌ بِالْإِضافَةِ',en:'Genitive by idafa',def:'Made مَجْرُورٌ by the first noun, not by a preposition.',ex:'بابُ الْبَيْتِ'},
+   {ar:'ظَرْفٌ',en:'Adverb noun',def:'A noun of place or time: عِنْدَ، مَعَ، قَبْلَ. What follows it is مُضافٌ إِلَيْهِ.',ex:'عِنْدَ الْمُدِيرِ'},
+   {ar:'خَبَرٌ مُقَدَّمٌ',en:'Fronted predicate',def:'In عِنْدِي كِتابٌ, عِنْدِي comes first.',ex:'عِنْدِي'},
+   {ar:'مُبْتَدَأٌ مُؤَخَّرٌ',en:'Delayed subject',def:'The thing you have: مَرْفُوعٌ.',ex:'كِتابٌ'}],
+  wordlist:LEX[23],
+  explore:{lead:'Pick an owner and a thing: the idafa builds itself, in all three cases.',init(host,done){
+    let a=PAIRS[0][0],b=PAIRS[0][1];const as=[...new Set(PAIRS.map(p=>p[0]))],bs=[...new Set(PAIRS.map(p=>p[1]))];
+    const ra=h('div',{class:'nouns'}),rb=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{style:'margin-top:12px'});host.append(h('b',{},'Thing:'),ra,h('b',{},'Owner:'),rb,out);
+    as.forEach(x=>{const bt=h('button',{html:ar(x.s,'sm')});bt._x=x;bt.onclick=()=>{a=x;draw()};ra.append(bt)});bs.forEach(x=>{const bt=h('button',{html:ar(x.s,'sm')});bt._x=x;bt.onclick=()=>{b=x;draw()};rb.append(bt)});
+    function draw(){ra.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x._x===a));rb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x._x===b));
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Case of the مُضافٌ'),h('th',{},'Idafa')));[['raf','مَرْفُوعٌ'],['nasb','مَنْصُوبٌ'],['jarr','مَجْرُورٌ']].forEach(([c,l])=>t.append(h('tr',{},h('td',{class:'ar sm'},l),h('td',{class:'ar'},idf(a,b,c)))));
+      out.innerHTML='';out.append(h('p',{},enOf(a,b)),t);out.insertAdjacentHTML('beforeend',JW.irab(NB.sg(b,'jarr','def'),'mudafIlayh'));done()}
+    draw()}},
+  los:[
+   {objective:'Build a simple idafa: first noun with no الـ and no tanwīn, second noun مَجْرُورٌ.',title:'Two nouns, one phrase',
+    exitText:'Translate, with full vowels: <b>the manager\'s office</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>the manager\'s office</b>',answers:['مَكْتَبُ الْمُدِيرِ'],explain:ar('مَكْتَبُ الْمُدِيرِ','sm')+JW.irab('الْمُدِيرِ','mudafIlayh'),cat:'idafa'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>the door of the house</b>',answers:['بابُ الْبَيْتِ'],explain:ar('بابُ الْبَيْتِ','sm'),cat:'idafa'},
+    lead:`In ${ar('مَكْتَبُ الْمُدِيرِ','sm')} the first noun, ${ar('الْمُضافُ','sm')}, is already definite because of the second, so it never takes الـ or tanwīn. The second, ${ar('الْمُضافُ إِلَيْهِ','sm')}, is always ${ar('مَجْرُورٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'المُضافُ'),h('th',{},'المُضافُ إِلَيْهِ')));
+      [['the manager\'s office','مَكْتَبُ','الْمُدِيرِ'],['the door of the house','بابُ','الْبَيْتِ'],['the engineer\'s car','سَيّارَةُ','الْمُهَنْدِسِ'],['a student\'s book','كِتابُ','طالِبٍ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>The first noun keeps its own case.</b> It is ${ar('مَرْفُوعٌ','sm')}, ${ar('مَنْصُوبٌ','sm')} or ${ar('مَجْرُورٌ','sm')} according to its job: ${ar('مَكْتَبُ الْمُدِيرِ كَبِيرٌ','sm')} (${ar('مُبْتَدَأٌ','sm')}), ${ar('فِي مَكْتَبِ الْمُدِيرِ','sm')} (after فِي). An adjective describing it goes after the whole idafa and agrees with the first noun: ${ar('سَيّارَةُ الْمُهَنْدِسِ جَدِيدَةٌ','sm')}.`,
+           `<b>Duals and sound masculine plurals drop their ن.</b> ${ar('مُهَنْدِسُونَ','sm')} → ${ar('مُهَنْدِسُو الشَّرِكَةِ','sm')}; ${ar('بابانِ','sm')} → ${ar('بابا الْبَيْتِ','sm')}.`,
+           `<b>Indefinite idafa.</b> If the second noun is indefinite, so is the phrase: ${ar('كِتابُ طالِبٍ','sm')} "a student's book".`],
+    steps:['Put the thing first: no الـ, no tanwīn; its case comes from its job.','Put the owner second, with الـ, ending in a kasra.','An adjective for the first noun goes at the very end.'],
+    pairs:[{ex:{prompt:'Translate: <b>the city\'s street</b>',steps:[`${ar('شارِعٌ','sm')} → ${ar('شارِعُ','sm')}`,`${ar('الْمَدِينَةِ','sm')}`,`Answer: ${ar('شارِعُ الْمَدِينَةِ','sm')}`]},yt:{...G.idafa(),gen:G.idafa}},
+           {ex:{prompt:'Translate: <b>in the teacher\'s room</b>',steps:[`${ar('فِي','sm')} + ${ar('غُرْفَةِ','sm')} (${ar('مَجْرُورٌ','sm')} by فِي)`,`${ar('الْمُعَلِّمِ','sm')} (${ar('مَجْرُورٌ','sm')} by idafa)`,`Answer: ${ar('فِي غُرْفَةِ الْمُعَلِّمِ','sm')}`]},yt:{...G.prep(),gen:G.prep}}],
+    mis:[{en:'the manager\'s office',tokens:['الْمَكْتَبُ','الْمُدِيرِ'],bad:0,right:'مَكْتَبُ الْمُدِيرِ',why:`${ar('الْمُضافُ','sm')} never takes الـ.`},
+         {en:'The engineer\'s car is new.',tokens:['سَيّارَةُ','الْمُهَنْدِسِ','جَدِيدٌ'],bad:2,right:'سَيّارَةُ الْمُهَنْدِسِ جَدِيدَةٌ',why:`The adjective describes ${ar('سَيّارَةُ','sm')}, which is feminine.`}],
+    cloze:{parts:['In ',ar('بابُ الْبَيْتِ','sm'),', ',ar('بابُ','sm'),' is ',{a:'الْمُضافُ'},' and ',ar('الْبَيْتِ','sm'),' is ',{a:'الْمُضافُ إِلَيْهِ'},', ',{a:'مَجْرُورٌ بِالْإِضافَةِ'},'.'],
+           chips:['الْمُضافُ','الْمُضافُ إِلَيْهِ','مَجْرُورٌ بِالْإِضافَةِ','ظَرْفٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>the company\'s manager</b>?',answer:'مُدِيرُ الشَّرِكَةِ',options:['مُدِيرُ الشَّرِكَةِ','الْمُدِيرُ الشَّرِكَةِ','مُدِيرٌ الشَّرِكَةِ','مُدِيرُ الشَّرِكَةُ'],explain:'No الـ or tanwīn on the first noun; kasra on the second.',cat:'idafa'},
+        {type:'mc',prompt:'Which means <b>the company\'s engineers</b>?',answer:'مُهَنْدِسُو الشَّرِكَةِ',options:['مُهَنْدِسُو الشَّرِكَةِ','مُهَنْدِسُونَ الشَّرِكَةِ','الْمُهَنْدِسُونَ الشَّرِكَةِ'],explain:'The sound plural drops its ن in an idafa.',cat:'idafa'}]},
+   {objective:'Say "have" with عِنْدَ and لِـ.',title:'"To have"',
+    exitText:'Translate, with full vowels: <b>We have two cars.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>We have two cars.</b>',answers:['عِنْدَنا سَيّارَتانِ','لَنا سَيّارَتانِ'],explain:ar('عِنْدَنا سَيّارَتانِ','sm')+JW.irab('سَيّارَتانِ','mubtada',{num:'d',label:'مُبْتَدَأٌ مُؤَخَّرٌ'}),cat:'have'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The manager has an office.</b>',answers:['عِنْدَ الْمُدِيرِ مَكْتَبٌ','لِلْمُدِيرِ مَكْتَبٌ'],explain:ar('عِنْدَ الْمُدِيرِ مَكْتَبٌ','sm'),cat:'have'},
+    lead:`Arabic has no verb "to have". It says "with me (is) a book": ${ar('عِنْدِي كِتابٌ','sm')}, or "to me (is) a book": ${ar('لِي كِتابٌ','sm')}. The thing you have is the ${ar('مُبْتَدَأٌ مُؤَخَّرٌ','sm')}, so it is ${ar('مَرْفُوعٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'عِنْدَ'),h('th',{},'لِـ')));HAVE.forEach(r=>t.append(h('tr',{},h('td',{},r[1]),h('td',{class:'ar sm'},r[2]),h('td',{class:'ar sm'},r[3]))));host.append(t)},
+    notes:[`<b>${ar('عِنْدَ','sm')} is a noun</b> (a ${ar('ظَرْفٌ','sm')}), so the owner after it is ${ar('مُضافٌ إِلَيْهِ','sm')}: ${ar('عِنْدَ الْمُدِيرِ سَيّارَةٌ','sm')}. ${ar('لِـ','sm')} is a preposition: ${ar('لِلْمُدِيرِ سَيّارَةٌ','sm')} (${ar('لِـ','sm')} + ${ar('الْـ','sm')} → ${ar('لِلْـ','sm')}).`,
+           `<b>Which one?</b> Both mean "have". ${ar('عِنْدَ','sm')} is commoner for things you have with you; ${ar('لِـ','sm')} is commoner for what belongs to you, such as family (${ar('لِي أَخٌ','sm')}).`],
+    steps:['Start with عِنْدَ or لِـ + the owner.','Then the thing, مَرْفُوعٌ, usually indefinite.','For "two", use the dual: ـانِ.'],
+    pairs:[{ex:{prompt:'Translate: <b>She has two books.</b>',steps:[`${ar('عِنْدَها','sm')}`,`${ar('كِتابانِ','sm')} (${ar('مَرْفُوعٌ','sm')}: ${ar('ـانِ','sm')})`,`Answer: ${ar('عِنْدَها كِتابانِ','sm')}`]},yt:{...G.have(),gen:G.have}},
+           {ex:{prompt:'Translate: <b>The engineer has a car.</b>',steps:[`${ar('عِنْدَ الْمُهَنْدِسِ','sm')}`,`${ar('سَيّارَةٌ','sm')}`,`Answer: ${ar('عِنْدَ الْمُهَنْدِسِ سَيّارَةٌ','sm')}`]},yt:{...G.haveN(),gen:G.haveN}}],
+    mis:[{en:'We have two cars.',tokens:['عِنْدَنا','سَيّارَتَيْنِ'],bad:1,right:'عِنْدَنا سَيّارَتانِ',why:`The thing you have is the ${ar('مُبْتَدَأٌ','sm')}: ${ar('مَرْفُوعٌ','sm')}, so ${ar('ـانِ','sm')}.`}],
+    cloze:{parts:['In ',ar('عِنْدِي سَيّارَةٌ','sm'),', ',ar('عِنْدِي','sm'),' is the ',{a:'خَبَرٌ مُقَدَّمٌ'},' and ',ar('سَيّارَةٌ','sm'),' is the ',{a:'مُبْتَدَأٌ مُؤَخَّرٌ'},'. ',ar('عِنْدَ','sm'),' is a ',{a:'ظَرْفٌ'},'.'],
+           chips:['خَبَرٌ مُقَدَّمٌ','مُبْتَدَأٌ مُؤَخَّرٌ','ظَرْفٌ','الْمُضافُ']},
+    mc:[{type:'mc',prompt:'Which means <b>They have a house.</b>?',answer:'عِنْدَهُمْ بَيْتٌ',options:['عِنْدَهُمْ بَيْتٌ','عِنْدَهُمْ بَيْتًا','عِنْدَهُمُ الْبَيْتُ'],explain:'The thing you have is مَرْفُوعٌ and usually indefinite.',cat:'have'},
+        {type:'mc',prompt:`In ${ar('عِنْدَ الْمُدِيرِ سَيّارَةٌ','sm')}, ${ar('الْمُدِيرِ','sm')} is …`,answer:'مُضافٌ إِلَيْهِ',options:['مُضافٌ إِلَيْهِ','اسْمٌ مَجْرُورٌ بِحَرْفِ الْجَرِّ','مُبْتَدَأٌ'],explain:'عِنْدَ is a noun, not a preposition.',cat:'have'}]}],
+  practice:{
+    green:[['G1',G.build],['G2',G.idafa],['G3',G.have]],
+    yellow:[['Y1',G.sent],['Y2',G.prep],['Y3',G.haveN]],
+    red:[['R1',G.dropN],['R2',G.sent],['R3',G.haveN]],
+    ext:{easy:[G.build,G.idafa,G.have],medium:[G.sent,G.prep,G.haveN],hard:[G.dropN,G.prep]},
+    extDesc:'Easy: build the idafa, say "I have". Medium: idafa in sentences and after prepositions. Hard: the dropped ن.'},
+  deck:[{id:'g:الْإِضافَةُ',front:'مَكْتَبُ الْمُدِيرِ',back:'the manager\'s office',extra:'الْمُضافُ + الْمُضافُ إِلَيْهِ (مَجْرُورٌ)'},{id:'g:مُهَنْدِسُو',front:'مُهَنْدِسُو الشَّرِكَةِ',back:'the company\'s engineers',extra:'ن dropped in idafa'},{id:'f:عِنْدَنا',front:'عِنْدَنا / لَنا',back:'we have',extra:'+ مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

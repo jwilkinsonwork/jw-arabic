@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 3 Lesson 25 · Review and test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,h,store,Question}=JW;
+const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:explain||ar(answers[0],'sm'),cat:cat||'other'});
+const M=(prompt,answer,options,explain,arOpts)=>({type:'mc',prompt,answer,options,explain,arOpts,cat:'other'});
+const TEST=[
+ {l:18,A:M(`Which of these is a ${ar('حَرْفٌ','sm')}?`,'عَنْ',['عَنْ','سُؤالٌ','قالَتْ','الْعالَمُ'],'عَنْ takes no sign of the noun or the verb.'),B:M(`Which of these is a ${ar('فِعْلٌ','sm')}?`,'سَيَذْهَبُ',['سَيَذْهَبُ','الدَّوْلَةُ','إِلَى','كِتابٌ'],'السِّينُ is a sign of the verb.')},
+ {l:18,A:M(`Which sign proves that ${ar('قالَتْ','sm')} is a ${ar('فِعْلٌ','sm')}?`,'تاءُ التَّأْنِيثِ السّاكِنَةُ',['تاءُ التَّأْنِيثِ السّاكِنَةُ','التَّنْوِينُ','أَلْ'],'The silent feminine تْ.'),B:M(`Which sign proves that ${ar('كِتابٌ','sm')} is an ${ar('اسْمٌ','sm')}?`,'التَّنْوِينُ',['التَّنْوِينُ','قَدْ','سَوْفَ'],'Tanwīn.')},
+ {l:19,A:T('Translate: <b>The land is big.</b>',['الْأَرْضُ كَبِيرَةٌ']),B:T('Translate: <b>The hand is small.</b>',['الْيَدُ صَغِيرَةٌ'])},
+ {l:19,A:M('Which noun is <b>masculine</b>?','مُسْتَشْفًى',['مُسْتَشْفًى','صَحْراءُ','شَكْوَى','نارٌ'],'Its ى belongs to the root.'),B:M('Which noun is <b>masculine</b>?','مَعْنًى',['مَعْنًى','حَلْوَى','عَيْنٌ','دارٌ'],'Its ى belongs to the root.')},
+ {l:20,A:T(`Give the plurals of ${ar('مُعَلِّمٌ','sm')} and ${ar('مُدِيرَةٌ','sm')}, separated by a comma.`,['مُعَلِّمُونَ، مُدِيراتٌ']),B:T(`Give the plurals of ${ar('مُتَرْجِمٌ','sm')} and ${ar('طالِبَةٌ','sm')}, separated by a comma.`,['مُتَرْجِمُونَ، طالِباتٌ'])},
+ {l:20,A:T('Translate: <b>with the engineers</b>',['مَعَ الْمُهَنْدِسِينَ']),B:T('Translate: <b>from the accountants</b>',['مِنَ الْمُحاسِبِينَ'])},
+ {l:20,A:T('Translate: <b>I know the teachers (f.).</b>',['أَعْرِفُ الْمُعَلِّماتِ','أَنا أَعْرِفُ الْمُعَلِّماتِ']),B:T('Translate: <b>We know the players (f.).</b>',['نَعْرِفُ اللّاعِباتِ','نَحْنُ نَعْرِفُ اللّاعِباتِ'])},
+ {l:20,A:M(`${ar('عَرَفْتُ الْمُعَلِّماتِ','sm')}: the sign of ${ar('نَصْبٌ','sm')} on ${ar('الْمُعَلِّماتِ','sm')} is …`,'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ',['الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','الْفَتْحَةُ','الْياءُ']),B:M(`${ar('خَرَجَ الْمُهَنْدِسُونَ','sm')}: the sign of ${ar('رَفْعٌ','sm')} on ${ar('الْمُهَنْدِسُونَ','sm')} is …`,'الْواوُ',['الْواوُ','الضَّمَّةُ','الْأَلِفُ'])},
+ {l:21,A:T(`Give the plurals of ${ar('كِتابٌ','sm')} and ${ar('وَلَدٌ','sm')}, separated by a comma.`,['كُتُبٌ، أَوْلادٌ']),B:T(`Give the plurals of ${ar('قَلَمٌ','sm')} and ${ar('رَجُلٌ','sm')}, separated by a comma.`,['أَقْلامٌ، رِجالٌ'])},
+ {l:21,A:T(`Write the singular of ${ar('دُرُوسٌ','sm')}.`,['دَرْسٌ']),B:T(`Write the singular of ${ar('عُمّالٌ','sm')}.`,['عامِلٌ'])},
+ {l:21,A:T('Translate: <b>These are houses.</b>',['هٰذِهِ بُيُوتٌ']),B:T('Translate: <b>These are men.</b>',['هٰؤُلاءِ رِجالٌ'])},
+ {l:21,A:M('Which means <b>in schools</b>?','فِي مَدارِسَ',['فِي مَدارِسَ','فِي مَدارِسٍ','فِي مَدارِسِ'],'No tanwīn; fatha for جَرٌّ.'),B:M('Which means <b>from offices</b>?','مِنْ مَكاتِبَ',['مِنْ مَكاتِبَ','مِنْ مَكاتِبٍ','مِنْ مَكاتِبِ'],'No tanwīn; fatha for جَرٌّ.')},
+ {l:22,A:T('Write: <b>two cars</b>',['سَيّارَتانِ']),B:T('Write: <b>two engineers</b>',['مُهَنْدِسانِ'])},
+ {l:22,A:T('Translate: <b>in two offices</b>',['فِي مَكْتَبَيْنِ']),B:T('Translate: <b>from two cities</b>',['مِنْ مَدِينَتَيْنِ'])},
+ {l:22,A:T('Translate: <b>You two are managers.</b>',['أَنْتُما مُدِيرانِ']),B:T('Translate: <b>They two (f.) are teachers.</b>',['هُما مُعَلِّمَتانِ'])},
+ {l:23,A:T('Translate: <b>the manager\'s office</b>',['مَكْتَبُ الْمُدِيرِ']),B:T('Translate: <b>the door of the house</b>',['بابُ الْبَيْتِ'])},
+ {l:23,A:T('Translate: <b>The engineer\'s car is new.</b>',['سَيّارَةُ الْمُهَنْدِسِ جَدِيدَةٌ']),B:T('Translate: <b>The teacher\'s room is big.</b>',['غُرْفَةُ الْمُعَلِّمِ كَبِيرَةٌ'])},
+ {l:23,A:T('Translate: <b>We have two cars.</b>',['عِنْدَنا سَيّارَتانِ','لَنا سَيّارَتانِ']),B:T('Translate: <b>She has a house.</b>',['عِنْدَها بَيْتٌ','لَها بَيْتٌ'])},
+ {l:24,A:T('Translate: <b>His father is a teacher.</b>',['أَبُوهُ مُعَلِّمٌ']),B:T('Translate: <b>Her brother is a doctor.</b>',['أَخُوها طَبِيبٌ'])},
+ {l:24,A:M('Which means <b>with his father</b>?','مَعَ أَبِيهِ',['مَعَ أَبِيهِ','مَعَ أَبُوهُ','مَعَ أَباهُ']),B:M('Which means <b>I saw your (m.) brother</b>?','رَأَيْتُ أَخاكَ',['رَأَيْتُ أَخاكَ','رَأَيْتُ أَخُوكَ','رَأَيْتُ أَخِيكَ'])}];
+const MODEL=[
+ {en:'My father is an engineer, and my mother is a teacher.',ar:'أَبِي مُهَنْدِسٌ، وَأُمِّي مُعَلِّمَةٌ',uses:'Lessons 19, 24'},
+ {en:'I have a brother and two sisters.',ar:'لِي أَخٌ وَأُخْتانِ',alt:['عِنْدِي أَخٌ وَأُخْتانِ'],uses:'Lessons 22, 23'},
+ {en:'My brother\'s car is new.',ar:'سَيّارَةُ أَخِي جَدِيدَةٌ',uses:'Lessons 23, 24'},
+ {en:'My sisters are students.',ar:'أَخَواتِي طالِباتٌ',uses:'Lesson 20'},
+ {en:'In my office there are two engineers.',ar:'فِي مَكْتَبِي مُهَنْدِسانِ',uses:'Lesson 22'},
+ {en:'I know their father.',ar:'أَعْرِفُ أَباهُمْ',alt:['أَنا أَعْرِفُ أَباهُمْ'],uses:'Lesson 24'}];
+const CHECKS=['at least one idafa (سَيّارَةُ أَخِي، مَكْتَبُ الْمُدِيرِ)','at least one sound plural (مُهَنْدِسُونَ، طالِباتٌ)','at least one broken plural (أَوْلادٌ، كُتُبٌ)','at least one dual (أُخْتانِ)','"have" with عِنْدَ or لِـ','أَبُو / أَبا / أَبِي or أَخُو / أَخا / أَخِي with the right case letter','full vowels, including every case ending'];
+const REVISE=[[18,'أَقْسامُ الْكَلِمَةِ and their signs','اسْمٌ · فِعْلٌ · حَرْفٌ'],[19,'Feminine with ـى، ـاءُ or no ending','صَحْراءُ · شَكْوَى · الشَّمْسُ كَبِيرَةٌ'],[20,'Sound plurals; و / ي; ـاتِ','الْمُهَنْدِسُونَ · مَعَ الْمُهَنْدِسِينَ · الْمُعَلِّماتِ'],
+ [21,'Broken plurals; هٰذِهِ for things; مَفاعِلُ','كُتُبٌ · أَقْلامٌ · فِي مَدارِسَ'],[22,'The dual: ـانِ / ـَيْنِ','كِتابانِ · فِي مَكْتَبَيْنِ · أَنْتُما مُدِيرانِ'],[23,'Idafa; عِنْدَ and لِـ','مَكْتَبُ الْمُدِيرِ · عِنْدَنا سَيّارَتانِ'],[24,'The five nouns','أَبُوكَ · أَباكَ · أَبِيكَ · أَبِي']];
+
+JW.build({
+  id:'U3L25',unit:3,n:25,title:'Unit 3 review and test',short:'Review and test',
+  prev:{href:'l24.html',title:'Lesson 24 · The five nouns'},next:{href:'../u4/l26.html',title:'Lesson 26 · Question words'},
+  donowLead:'Five minutes, four questions: from Lesson 24, Lesson 21 (four lessons back), Lesson 11 (fourteen back) and Lesson 3.',
+  donow:[
+   {label:'Q1 · Lesson 24',q:T('Translate: <b>I know her father.</b>',['أَعْرِفُ أَباها','أَنا أَعْرِفُ أَباها'],ar('أَعْرِفُ أَباها','sm')+JW.irab('أَباها','maf',{num:'five',mudaf:true}),'five')},
+   {label:'Q2 · Lesson 21',q:T(`Write the plural of ${ar('مَكْتَبٌ','sm')}.`,['مَكاتِبُ'],`${ar('مَكاتِبُ','sm')}: no tanwīn.`,'plural')},
+   {label:'Q3 · Lesson 11',q:T('Translate: <b>You two went home.</b>',['ذَهَبْتُما إِلَى الْبَيْتِ','أَنْتُما ذَهَبْتُما إِلَى الْبَيْتِ'])},
+   {label:'Q4 · Lesson 3',q:T('Write, fully vowelled: <b>the sun</b>',['الشَّمْسُ'],`${ar('الشَّمْسُ','sm')}: a sun letter takes the shadda.`)}],
+  why:'No new grammar. Revise, describe your family or team, then take the unit test. Pass at 80% (16 of 20) to open Unit 4.',
+  wordlist:LEX[25],
+  los:[{noPanel:true,objective:'Write a vowelled description of your family or team: who they are and what they have.',exitText:'Unit 3 test: 20 questions, pass at 80%.'}],
+  noExit:true,
+  custom:[
+   {id:'revise',tab:'Revision',init(s){s.append(h('h2',{},'Unit 3 at a glance'),h('p',{class:'lead'},'One line per lesson. If a line looks unfamiliar, redo that lesson\'s exit ticket before the test.'));
+     const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Lesson'),h('th',{},'Structure'),h('th',{},'Example'),h('th',{},'')));
+     REVISE.forEach(([n,what,ex])=>{const done1=store.get('U3L'+n+':exit',{})['a0']!==undefined;t.append(h('tr',{},h('td',{},String(n)),h('td',{},what),h('td',{class:'ar sm'},ex),h('td',{},h('a',{href:'l'+n+'.html#exit'},done1?'exit ticket done ✓':'exit ticket'))))});
+     s.append(h('div',{style:'overflow-x:auto'},t))},onShow:()=>JW.markDone('revise')},
+   {id:'writing',tab:'Writing',lo:'L.O.1 · Describe your family or team',init(s,done){
+     s.append(h('h2',{},'Guided writing'),h('p',{class:'lead'},'Translate the model sentences, then write eight to ten of your own about your family or your team at work.'));
+     const host=h('div');s.append(host);let n=0;
+     MODEL.forEach((m,i)=>Question({label:`Sentence ${i+1} · ${m.uses}`,first:{type:'type',prompt:`Translate: <b>${m.en}</b>`,answers:[m.ar,...(m.alt||[])],explain:ar(m.ar,'sm'),hint:'Use a comma (،) between two halves and join وَ to the next word.',cat:'other'},onDone:()=>{if(++n===MODEL.length)done()}},host));
+     s.append(h('h3',{},'Your sentences'),h('p',{class:'muted',style:'margin-top:-6px'},'Who they are, what they do, what they have. Tick each item when you have done it.'));
+     const ta=h('textarea',{class:'arin',id:'myPara',dir:'rtl',lang:'ar',spellcheck:'false','aria-label':'Your sentences in Arabic'});ta.value=store.get('U3L25:para','');ta.addEventListener('input',()=>store.set('U3L25:para',ta.value));ta.addEventListener('focus',()=>JW.attachKB(ta));
+     const ticks=store.get('U3L25:ticks',{});const cl=h('div',{class:'checklist card'});
+     CHECKS.forEach((c,i)=>{const cb=h('input',{type:'checkbox',id:'ck'+i});cb.checked=!!ticks[i];cb.onchange=()=>{ticks[i]=cb.checked;store.set('U3L25:ticks',ticks)};cl.append(h('label',{for:'ck'+i},cb,h('span',{html:c.replace(/\(([^)]*[؀-ۿ][^)]*)\)/,(m,x)=>'('+ar(x,'sm')+')')})))});
+     const msg=h('span',{class:'muted',style:'font-size:.85rem'});const copy=h('button',{class:'btn2'},'Copy my sentences for marking');
+     copy.onclick=()=>{const txt='Unit 3 description:\n'+ta.value.trim();const sel=()=>{ta.focus();ta.select();msg.textContent='Selected: press Ctrl+C (⌘C) to copy, then paste it into our chat.'};
+       try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied. Paste it into our chat and I will mark it.',sel)}catch(e){sel()}};
+     const model=h('div',{class:'card tint',style:'display:none'},h('b',{},'Model sentences'),h('div',{class:'ar',style:'margin-top:6px'},MODEL.map(m=>m.ar).join('. ')+'.'),h('div',{class:'muted',style:'margin-top:6px'},MODEL.map(m=>m.en).join(' ')));
+     const show=h('button',{class:'btn3'},'Show the model');show.onclick=()=>{model.style.display=model.style.display==='none'?'block':'none'};
+     s.append(ta,cl,h('div',{class:'row'},copy,show,msg),model,h('p',{class:'muted',style:'font-size:.85rem;margin-top:12px'},'Your own writing cannot be checked automatically. Paste it into our chat: I will mark every vowel and explain each correction.'))}},
+   {id:'test',tab:'Unit test',lo:'Unit 3 test · 20 questions · pass at 80%',init(s,done){
+     const rec=store.get('U3L25:test',{best:null,tries:0});
+     s.append(h('h2',{},'Unit 3 test'),h('p',{class:'lead'},'20 questions, one try each, covering Lessons 18–24. Strict vowels apply whatever your setting. Pass mark: 16 of 20.'));
+     const status=h('div',{class:'card'});const host=h('div');const result=h('div',{class:'card',style:'display:none'});s.append(status,host,result);
+     function drawStatus(){status.innerHTML=rec.best==null?'<b>Not taken yet.</b>':`<b>Best score:</b> <span class="score">${rec.best}/20</span> ${rec.best>=16?'· <b style="color:var(--ok)">passed</b>':'· not passed yet'} · attempts: ${rec.tries}`}
+     drawStatus();
+     function start(){host.innerHTML='';result.style.display='none';const ver=rec.tries%2===0?'A':'B';const prev=JW.settings.strict;JW.settings.strict=true;let answered=0,right=0;const missed=[];
+       TEST.forEach((it,i)=>{const box=h('div');host.append(box);Question({single:true,label:`Q${i+1} · Lesson ${it.l} · version ${ver}`,first:it[ver],onDone:ok=>{answered++;if(ok)right++;else missed.push(it.l);if(answered===TEST.length)finish()}},box)});
+       function finish(){JW.settings.strict=prev;rec.tries++;rec.best=Math.max(rec.best||0,right);store.set('U3L25:test',rec);drawStatus();const pass=right>=16;const lessons=[...new Set(missed)].sort((a,b)=>a-b);
+         result.style.display='block';result.innerHTML=`<div class="score">${right}/20 · ${pass?'Pass':'Not yet'}</div>`+(pass?'<p>Unit 3 is secure. Unit 4 opens next.</p>':'<p>You need 16. Revise the lessons below, then take the test again: you will get version '+(ver==='A'?'B':'A')+'.</p>')+(lessons.length?'<p>Questions missed came from: '+lessons.map(n=>`<a href="l${n}.html">Lesson ${n}</a>`).join(', ')+'.</p>':'');
+         const again=h('button',{class:'btn3'},'Take the test again');again.onclick=start;result.append(again);if(pass)done();window.scrollTo({top:result.offsetTop-120})}}
+     const go=h('button',{class:'btn2'},rec.tries?'Retake the test':'Start the test');go.onclick=()=>{go.remove();start()};status.after(go);s.append(JW.navLinks())}}],
+  deck:[]
+});
+window.__jw={G:{},TEST,MODEL};
+})();
+</script>
+</body>
+</html>

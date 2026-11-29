@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 3 Lesson 21 · Broken plurals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));
+// [singular, plural, pattern, english sg, english pl, human]
+const PL=[
+ ['قَلَمٌ','أَقْلامٌ','أَفْعالٌ','pen','pens',0],['بابٌ','أَبْوابٌ','أَفْعالٌ','door','doors',0],['وَلَدٌ','أَوْلادٌ','أَفْعالٌ','boy','boys',1],['وَقْتٌ','أَوْقاتٌ','أَفْعالٌ','time','times',0],['طِفْلٌ','أَطْفالٌ','أَفْعالٌ','child','children',1],['عَمَلٌ','أَعْمالٌ','أَفْعالٌ','job','jobs',0],
+ ['دَرْسٌ','دُرُوسٌ','فُعُولٌ','lesson','lessons',0],['بَيْتٌ','بُيُوتٌ','فُعُولٌ','house','houses',0],['وَجْهٌ','وُجُوهٌ','فُعُولٌ','face','faces',0],['أَمْرٌ','أُمُورٌ','فُعُولٌ','matter','matters',0],['شَرْطٌ','شُرُوطٌ','فُعُولٌ','condition','conditions',0],
+ ['كِتابٌ','كُتُبٌ','فُعُلٌ','book','books',0],['مَدِينَةٌ','مُدُنٌ','فُعُلٌ','city','cities',0],['طَرِيقٌ','طُرُقٌ','فُعُلٌ','road','roads',0],
+ ['رَجُلٌ','رِجالٌ','فِعالٌ','man','men',1],['جَمَلٌ','جِمالٌ','فِعالٌ','camel','camels',0],['بَحْرٌ','بِحارٌ','فِعالٌ','sea','seas',0],['بَلَدٌ','بِلادٌ','فِعالٌ','country','countries',0],
+ ['طالِبٌ','طُلّابٌ','فُعّالٌ','student','students',1],['عامِلٌ','عُمّالٌ','فُعّالٌ','worker','workers',1],['كاتِبٌ','كُتّابٌ','فُعّالٌ','writer','writers',1],
+ ['مَكْتَبٌ','مَكاتِبُ','مَفاعِلُ','office','offices',0],['مَدْرَسَةٌ','مَدارِسُ','مَفاعِلُ','school','schools',0],['مَسْجِدٌ','مَساجِدُ','مَفاعِلُ','mosque','mosques',0],['مَنْزِلٌ','مَنازِلُ','مَفاعِلُ','house; home','homes',0],
+ ['غُرْفَةٌ','غُرَفٌ','فُعَلٌ','room','rooms',0],['صُورَةٌ','صُوَرٌ','فُعَلٌ','picture','pictures',0]].map(([s,p,w,en,enp,hu])=>({s,p,w,en,enp,hu,dip:w==='مَفاعِلُ'}));
+const FIVE=['أَفْعالٌ','فُعُولٌ','فُعُلٌ','فِعالٌ','فُعّالٌ'];
+const PATS=[...FIVE,'مَفاعِلُ','فُعَلٌ'];
+const why=x=>`${ar(x.s,'sm')} → ${ar(x.p,'sm')}, on the pattern ${ar(x.w,'sm')}.`;
+const G={
+  toPl(){const x=pick(PL);return{type:'type',prompt:`Write the plural of ${ar(x.s,'sm')} (${x.en}).`,answers:[x.p],hint:`Pattern ${ar(x.w,'sm')}.`,explain:why(x)+(x.dip?` No tanwīn: ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}.`:''),cat:'plural'}},
+  toSg(){const x=pick(PL);return{type:'type',prompt:`Write the singular of ${ar(x.p,'sm')} (${x.enp}).`,answers:[x.s],hint:'Find the three root letters, then the singular you learned with them.',explain:why(x),cat:'plural'}},
+  pat(){const x=pick(PL);return{type:'mc',prompt:`${ar(x.p,'sm')} (${x.enp}) is on which pattern (${ar('وَزْنٌ','sm')})?`,answer:x.w,options:[x.w,...shuffle(PATS.filter(p=>p!==x.w)).slice(0,3)],explain:why(x),cat:'plural'}},
+  plMC(){const rootOf=y=>y.s.replace(/[ًٌٍَُِّْ]/g,'').replace(/ة$/,'').replace(/[اوي]/g,'');const x=pick(PL.filter(y=>rootOf(y).length===3&&!/[أء]/.test(rootOf(y))&&!['بَحْرٌ','جَمَلٌ','شَرْطٌ','طالِبٌ'].includes(y.s)));const r=[...rootOf(x)];
+    const fake=shuffle(PATS.filter(w=>w!==x.w)).map(w=>w.replace(/[فعل]/g,c=>({'ف':r[0],'ع':r[1],'ل':r[2]})[c]).normalize('NFC'));
+    return{type:'mc',prompt:`Which is the real plural of ${ar(x.s,'sm')} (${x.en})?`,answer:x.p,options:[...new Set([x.p,...fake])].slice(0,4),explain:why(x)+' A broken plural has to be learned with its noun: the other shapes are possible patterns, but not this noun\'s plural.',cat:'plural'}},
+  dem(){const x=pick(PL);const d=x.hu?'هٰؤُلاءِ':'هٰذِهِ';const s=`${d} ${x.p}`;
+    return{type:'type',prompt:`Translate: <b>These are ${x.enp}.</b>`,answers:[s],hint:x.hu?'People: هٰؤُلاءِ.':'Things: a plural of things is treated as feminine singular.',explain:`${ar(s,'sm')}. ${x.hu?'People':'A plural of things takes '+ar('هٰذِهِ','sm')+', like a feminine singular'}.`,cat:'agree'}},
+  dip(){const x=pick(PL.filter(y=>y.dip));const p=pick([['فِي','in'],['مِنْ','from']]);const w=x.p.replace(/ُ$/,'َ');const s=fix(`${p[0]} ${w}`);
+    return{type:'type',prompt:`Translate: <b>${p[1]} ${x.enp}</b> (no "the")`,answers:[s],hint:'No tanwīn, and the مَجْرُورٌ takes a fatha.',explain:`${ar(s,'sm')}.`+JW.irab(w,'majrur',{num:'mf',amil:p[0]})+` ${ar(x.w,'sm')} is ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')} (${ar('صِيغَةُ مُنْتَهَى الْجُمُوعِ','sm')}).`,cat:'irab'}}
+};
+
+JW.build({
+  id:'U3L21',unit:3,n:21,title:'جَمْعُ التَّكْسِيرِ: broken plurals',short:'Broken plurals',
+  prev:{href:'l20.html',title:'Lesson 20 · Sound plurals'},next:{href:'l22.html',title:'Lesson 22 · The dual'},
+  cats:{plural:'الْجَمْعُ (plural)',agree:'الْمُطابَقَةُ (agreement)',irab:'عَلامَةُ الْإِعْرابِ (case sign)'},
+  donowLead:'Five minutes, four questions: from Lesson 20, Lesson 17 (four lessons back), Lesson 7 (fourteen back) and Lesson 1.',
+  donow:[
+   {label:'Q1 · Lesson 20',q:{type:'type',prompt:'Translate: <b>from the engineers</b>',answers:['مِنَ الْمُهَنْدِسِينَ'],explain:ar('مِنَ الْمُهَنْدِسِينَ','sm')+JW.irab('الْمُهَنْدِسِينَ','majrur',{num:'pm',amil:'مِنْ'}),cat:'irab'}},
+   {label:'Q2 · Lesson 17',q:{type:'type',prompt:'Translate: <b>Yesterday we returned home.</b>',answers:['أَمْسِ رَجَعْنا إِلَى الْبَيْتِ','رَجَعْنا إِلَى الْبَيْتِ أَمْسِ'],explain:ar('أَمْسِ رَجَعْنا إِلَى الْبَيْتِ','sm'),cat:'other'}},
+   {label:'Q3 · Lesson 7',q:{type:'type',prompt:'Translate: <b>There is a pen on the table.</b>',answers:['عَلَى الطّاوِلَةِ قَلَمٌ'],explain:`${ar('عَلَى الطّاوِلَةِ قَلَمٌ','sm')}: ${ar('خَبَرٌ مُقَدَّمٌ','sm')} + ${ar('مُبْتَدَأٌ مُؤَخَّرٌ','sm')}.`,cat:'other'}},
+   {label:'Q4 · Lesson 1',q:{type:'type',prompt:'Translate: <b>We are students.</b>',answers:['نَحْنُ طُلّابٌ'],explain:ar('نَحْنُ طُلّابٌ','sm'),cat:'other'}}],
+  why:`Most Arabic nouns do not add an ending to make a plural: they rebuild the word around its root. ${ar('كِتابٌ','sm')} becomes ${ar('كُتُبٌ','sm')}, ${ar('قَلَمٌ','sm')} becomes ${ar('أَقْلامٌ','sm')}. You have used ${ar('طُلّابٌ','sm')} and ${ar('رِجالٌ','sm')} since Unit 1. A handful of patterns cover most of them, and the root you learned in Lesson 13 is the key.`,
+  prereq:[`<b>1. The root and the ${ar('مِيزانٌ','sm')}</b> (Lesson 13): ${ar('ف ع ل','sm')} stands for any three root letters.`,`<b>2. هٰذِهِ for things</b> (Lesson 4): ${ar('هٰذِهِ سَيّاراتٌ','sm')}.`,`<b>3. Sound plurals</b> (Lesson 20).`],
+  keywords:[
+   {ar:'جَمْعُ التَّكْسِيرِ',en:'Broken plural',def:'A plural made by changing the vowels and letters inside the word.',ex:'كُتُبٌ'},
+   {ar:'التَّكْسِيرُ',en:'"Breaking"',def:'The singular\'s shape is broken and rebuilt around the root.',ex:'قَلَمٌ ← أَقْلامٌ'},
+   {ar:'وَزْنٌ',en:'Pattern',def:'The shape of a word, written with ف ع ل for the root letters.',ex:'أَفْعالٌ'},
+   {ar:'جَمْعُ قِلَّةٍ',en:'Plural of paucity',def:'A plural for a small number, 3 to 10: أَفْعالٌ، أَفْعُلٌ، أَفْعِلَةٌ، فِعْلَةٌ.',ex:'أَشْهُرٌ'},
+   {ar:'جَمْعُ كَثْرَةٍ',en:'Plural of abundance',def:'A plural for more than ten: all the other patterns.',ex:'شُهُورٌ'},
+   {ar:'غَيْرُ الْعاقِلِ',en:'Non-human',def:'A plural of things is treated as feminine singular.',ex:'هٰذِهِ كُتُبٌ'},
+   {ar:'مَمْنُوعٌ مِنَ الصَّرْفِ',en:'Diptote',def:'A noun that takes no tanwīn and uses a fatha for جَرٌّ.',ex:'مَدارِسُ'}],
+  wordlist:LEX[21],
+  explore:{lead:'Pick a pattern to see its plurals. Then pick a plural to see its singular and root.',init(host,done){
+    const pb=h('div',{class:'nouns'}),list=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px;min-height:70px'});host.append(pb,list,out);
+    PATS.forEach(w=>{const b=h('button',{html:ar(w,'sm')});b.onclick=()=>{pb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list.innerHTML='';
+      PL.filter(x=>x.w===w).forEach(x=>{const c=h('button',{html:ar(x.p,'sm')});c.onclick=()=>{list.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===c));out.innerHTML=`<div class="ar lg">${x.s} ← ${x.p}</div><div>${x.en} → ${x.enp}. ${why(x)}</div>`;done()};list.append(c)})};pb.append(b)});
+    pb.querySelector('button').click();out.textContent='Pick a plural.'}},
+  los:[
+   {objective:'Recognise the five commonest broken-plural patterns.',title:'Five patterns',
+    exitText:`Give the singulars of ${ar('دُرُوسٌ، أَقْلامٌ، مَدارِسُ','sm')}, separated by commas.`,
+    exitA:{type:'type',prompt:`Give the singulars of ${ar('دُرُوسٌ، أَقْلامٌ، مَدارِسُ','sm')}, separated by commas.`,answers:['دَرْسٌ، قَلَمٌ، مَدْرَسَةٌ'],explain:ar('دَرْسٌ، قَلَمٌ، مَدْرَسَةٌ','sm'),cat:'plural'},
+    exitB:{type:'type',prompt:`Second chance. Give the singulars of ${ar('بُيُوتٌ، أَوْلادٌ، مَكاتِبُ','sm')}, separated by commas.`,answers:['بَيْتٌ، وَلَدٌ، مَكْتَبٌ'],explain:ar('بَيْتٌ، وَلَدٌ، مَكْتَبٌ','sm'),cat:'plural'},
+    lead:`A broken plural keeps the root and changes the pattern. Five patterns cover a large share of everyday plurals.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Pattern'),h('th',{},'Examples')));
+      PATS.forEach(w=>t.append(h('tr',{},h('td',{class:'ar sm'},w),h('td',{class:'ar sm'},PL.filter(x=>x.w===w).slice(0,4).map(x=>x.s+' ← '+x.p).join('  ·  ')))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Learn the plural with the noun.</b> The singular does not tell you which pattern its plural takes: ${ar('قَلَمٌ','sm')} → ${ar('أَقْلامٌ','sm')} but ${ar('جَمَلٌ','sm')} → ${ar('جِمالٌ','sm')}. That is why every noun in your word lists comes with its plural.`,
+           `<b>Few and many.</b> Classical grammar separates ${ar('جَمْعُ قِلَّةٍ','sm')} (3 to 10) from ${ar('جَمْعُ كَثْرَةٍ','sm')}. Some nouns have both: ${ar('أَشْهُرٌ','sm')} "a few months", ${ar('شُهُورٌ','sm')} "many months". Modern writing mostly ignores the difference, but you will see it in the Qur'an and classical prose.`],
+    small:`${ar('مَفاعِلُ','sm')} (${ar('مَكاتِبُ، مَدارِسُ','sm')}): plurals with two letters after the long ${ar('ا','sm')} take no tanwīn. L.O.2 shows what this does to the ending.`,
+    steps:['Strip the plural to its three root letters.','Match the shape to a pattern: أَفْعالٌ، فُعُولٌ، فُعُلٌ، فِعالٌ، فُعّالٌ.','Recall the singular you learned with those root letters.'],
+    pairs:[{ex:{prompt:`Singular of ${ar('أَطْفالٌ','sm')}`,steps:[`Root: ${ar('ط ف ل','sm')}.`,`Pattern ${ar('أَفْعالٌ','sm')}.`,`Answer: ${ar('طِفْلٌ','sm')}`]},yt:{...G.toSg(),gen:G.toSg}},
+           {ex:{prompt:`Pattern of ${ar('عُمّالٌ','sm')}`,steps:[`Root: ${ar('ع م ل','sm')}.`,`${ar('ع','sm')} with ḍamma, ${ar('م','sm')} doubled, then ${ar('ا','sm')}.`,`Answer: ${ar('فُعّالٌ','sm')}`]},yt:{...G.pat(),gen:G.pat}}],
+    mis:[{en:'books',tokens:['كِتابُونَ'],bad:0,right:'كُتُبٌ',why:`${ar('كِتابٌ','sm')} is not a male person: it has a broken plural, ${ar('كُتُبٌ','sm')}.`}],
+    cloze:{parts:[ar('أَقْلامٌ','sm'),' is a ',{a:'جَمْعُ التَّكْسِيرِ'},' on the ',{a:'وَزْنٌ'},' أَفْعالٌ. Because it is used for 3 to 10, it is a ',{a:'جَمْعُ قِلَّةٍ'},'.'],
+           chips:['جَمْعُ التَّكْسِيرِ','وَزْنٌ','جَمْعُ قِلَّةٍ','جَمْعُ كَثْرَةٍ']},
+    mc:[{type:'mc',prompt:`Which is the plural of ${ar('رَجُلٌ','sm')}?`,answer:'رِجالٌ',options:['رِجالٌ','أَرْجالٌ','رُجُولٌ','رَجُلُونَ'],explain:'رَجُلٌ → رِجالٌ (فِعالٌ).',cat:'plural'},
+        {type:'mc',prompt:`${ar('طُرُقٌ','sm')} is the plural of …`,answer:'طَرِيقٌ',options:['طَرِيقٌ','طارِقٌ','طَرْقٌ'],explain:'طَرِيقٌ → طُرُقٌ (فُعُلٌ).',cat:'plural'}]},
+   {objective:'Learn each plural with its noun, and use it in a sentence.',title:'Using broken plurals',
+    exitText:`Give the plurals of ${ar('وَلَدٌ، رَجُلٌ، مَدِينَةٌ','sm')}, separated by commas.`,
+    exitA:{type:'type',prompt:`Give the plurals of ${ar('وَلَدٌ، رَجُلٌ، مَدِينَةٌ','sm')}, separated by commas.`,answers:['أَوْلادٌ، رِجالٌ، مُدُنٌ'],explain:ar('أَوْلادٌ، رِجالٌ، مُدُنٌ','sm'),cat:'plural'},
+    exitB:{type:'type',prompt:`Second chance. Give the plurals of ${ar('بابٌ، طالِبٌ، غُرْفَةٌ','sm')}, separated by commas.`,answers:['أَبْوابٌ، طُلّابٌ، غُرَفٌ'],explain:ar('أَبْوابٌ، طُلّابٌ، غُرَفٌ','sm'),cat:'plural'},
+    lead:`A plural of things is treated as feminine singular: ${ar('هٰذِهِ كُتُبٌ','sm')}, ${ar('هِيَ','sm')} for "they". Plurals of people stay plural: ${ar('هٰؤُلاءِ رِجالٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Things'),h('th',{},'People')));
+      [['These are …','هٰذِهِ كُتُبٌ','هٰؤُلاءِ رِجالٌ'],['They (pronoun)','هِيَ','هُمْ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>No tanwīn on ${ar('مَفاعِلُ','sm')}.</b> ${ar('مَدارِسُ','sm')} is ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}. Without الـ it takes no tanwīn, and after a preposition it takes a fatha: ${ar('فِي مَدارِسَ','sm')} "in schools". With الـ it behaves normally: ${ar('فِي الْمَدارِسِ','sm')}.`,
+           `Al-Ājurrūmiyya lists this among the signs of the genitive: ${ar('وَأَمّا الْفَتْحَةُ فَتَكُونُ عَلامَةً لِلْخَفْضِ فِي الِاسْمِ الَّذِي لا يَنْصَرِفُ','sm')} ("the fatha is the sign of the genitive in the noun that is not declined fully"). Shamela book 11371; vowels added.`],
+    steps:['Learn the plural with the noun.','Things: هٰذِهِ / هِيَ. People: هٰؤُلاءِ / هُمْ.','On مَفاعِلُ: no tanwīn, fatha after a preposition (without الـ).'],
+    pairs:[{ex:{prompt:'Translate: <b>These are houses.</b>',steps:[`${ar('بَيْتٌ','sm')} → ${ar('بُيُوتٌ','sm')}: things.`,`Answer: ${ar('هٰذِهِ بُيُوتٌ','sm')}`]},yt:{...G.dem(),gen:G.dem}},
+           {ex:{prompt:'Translate: <b>in offices</b>',steps:[`${ar('مَكْتَبٌ','sm')} → ${ar('مَكاتِبُ','sm')}: ${ar('مَفاعِلُ','sm')}.`,`After ${ar('فِي','sm')}: fatha, no tanwīn.`,`Answer: ${ar('فِي مَكاتِبَ','sm')}`]},yt:{...G.dip(),gen:G.dip}}],
+    mis:[{en:'These are books.',tokens:['هٰؤُلاءِ','كُتُبٌ'],bad:0,right:'هٰذِهِ كُتُبٌ',why:`Books are things: ${ar('هٰذِهِ','sm')}.`},
+         {en:'in schools',tokens:['فِي','مَدارِسٍ'],bad:1,right:'فِي مَدارِسَ',why:`${ar('مَدارِسُ','sm')} takes no tanwīn; its ${ar('جَرٌّ','sm')} is a fatha.`}],
+    cloze:{parts:[ar('هٰذِهِ كُتُبٌ','sm'),': books are ',{a:'غَيْرُ الْعاقِلِ'},', so the plural is treated as feminine singular. ',ar('مَدارِسُ','sm'),' takes no tanwīn: it is ',{a:'مَمْنُوعٌ مِنَ الصَّرْفِ'},'.'],
+           chips:['غَيْرُ الْعاقِلِ','مَمْنُوعٌ مِنَ الصَّرْفِ','جَمْعُ قِلَّةٍ','وَزْنٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>These are men.</b>?',answer:'هٰؤُلاءِ رِجالٌ',options:['هٰؤُلاءِ رِجالٌ','هٰذِهِ رِجالٌ','هٰذا رِجالٌ'],explain:'People: هٰؤُلاءِ.',cat:'agree'},
+        {type:'mc',prompt:'Which means <b>from mosques</b>?',answer:'مِنْ مَساجِدَ',options:['مِنْ مَساجِدَ','مِنْ مَساجِدٍ','مِنْ مَساجِدِ'],explain:JW.irab('مَساجِدَ','majrur',{num:'mf',amil:'مِنْ'}),cat:'irab'}]}],
+  practice:{
+    green:[['G1',G.toPl],['G2',G.plMC],['G3',G.pat]],
+    yellow:[['Y1',G.toSg],['Y2',G.dem],['Y3',G.toPl]],
+    red:[['R1',G.dip],['R2',G.toSg],['R3',G.pat]],
+    ext:{easy:[G.plMC,G.pat],medium:[G.toPl,G.toSg,G.dem],hard:[G.dip,G.toSg]},
+    extDesc:'Easy: pick the plural, name the pattern. Medium: write plurals and singulars. Hard: diptotes after prepositions.'},
+  deck:[{id:'w:قَلَمٌ',front:'قَلَمٌ',back:'pen',extra:'pl. أَقْلامٌ'},
+        {id:'g:جَمْعُ التَّكْسِيرِ',front:'جَمْعُ التَّكْسِيرِ',back:'broken plural',extra:'أَفْعالٌ، فُعُولٌ، فُعُلٌ، فِعالٌ، فُعّالٌ'},{id:'g:جَمْعُ قِلَّةٍ',front:'جَمْعُ قِلَّةٍ',back:'plural of paucity (3–10)',extra:'أَفْعالٌ، أَفْعُلٌ، أَفْعِلَةٌ، فِعْلَةٌ'},
+        {id:'g:غَيْرُ الْعاقِلِ',front:'هٰذِهِ كُتُبٌ',back:'These are books (things: feminine singular)',extra:'غَيْرُ الْعاقِلِ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

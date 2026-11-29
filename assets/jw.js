@@ -195,8 +195,11 @@ function cloze(host,parts,chips){
 Object.assign(JW,{pair,misconception,cloze});
 
 /* ---------- إعراب lines: word, role, case, sign, عامل ---------- */
-const SIGN={nasb:w=>/ِينَ$/.test(w)?'الْياءُ':/(اتٍ|اتِ)$/.test(w)?'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ':'الْفَتْحَةُ',
-  raf:w=>/ُونَ$/.test(w)?'الْواوُ':'الضَّمَّةُ', jarr:w=>/ِينَ$/.test(w)?'الْياءُ':'الْكَسْرَةُ'};
+const SIGN={nasb:(w,o)=>o.num==='d'||(!o.num&&/َيْنِ$/.test(w))?'الْياءُ':o.num==='pm'||(!o.num&&/ِينَ$/.test(w))?'الْياءُ':o.num==='pf'||(!o.num&&/(اتٍ|اتِ)$/.test(w))?'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ':'الْفَتْحَةُ',
+  raf:(w,o)=>o.num==='d'||(!o.num&&/انِ$/.test(w))?'الْأَلِفُ':o.num==='pm'||(!o.num&&/ُونَ$/.test(w))?'الْواوُ':'الضَّمَّةُ',
+  jarr:(w,o)=>o.num==='d'||(!o.num&&/َيْنِ$/.test(w))?'الْياءُ':o.num==='pm'||(!o.num&&/ِينَ$/.test(w))?'الْياءُ':o.num==='mf'?'الْفَتْحَةُ نِيابَةً عَنِ الْكَسْرَةِ':'الْكَسْرَةُ'};
+// the five nouns (أَبٌ، أَخٌ، حَمٌ، فُو، ذُو) when مضاف: و / ا / ي
+const FIVE={raf:'الْواوُ',nasb:'الْأَلِفُ',jarr:'الْياءُ'};
 const NOUN={nasb:'نَصْبِهِ',raf:'رَفْعِهِ',jarr:'جَرِّهِ'};
 const MABNI={ana:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',anta:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',anti:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',antuma:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',antum:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',antunna:'السُّكُونِ لِاتِّصالِهِ بِتاءِ الْفاعِلِ',
   nahnu:'السُّكُونِ لِاتِّصالِهِ بِـ«نا» الْفاعِلِينَ',hunna:'السُّكُونِ لِاتِّصالِهِ بِنُونِ النِّسْوَةِ',hum:'الضَّمِّ لِاتِّصالِهِ بِواوِ الْجَماعَةِ',huwa:'الْفَتْحِ',hiya:'الْفَتْحِ',humam:'الْفَتْحِ',humaf:'الْفَتْحِ'};
@@ -211,22 +214,25 @@ const FAIL_MUDARI={ana:MUST+'وُجُوبًا تَقْدِيرُهُ أَنا',n
   anti:'وَالْياءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',antum:'وَالْواوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',hum:'وَالْواوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',
   antuma:'وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',humam:'وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',humaf:'وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',
   antunna:'وَالنُّونُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',hunna:'وَالنُّونُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فاعِلٌ'};
-const FAR=['الْياءُ','الْواوُ','الْأَلِفُ','الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','ثُبُوتُ النُّونِ'];
+const FAR=['الْياءُ','الْواوُ','الْأَلِفُ','الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','الْفَتْحَةُ نِيابَةً عَنِ الْكَسْرَةِ','ثُبُوتُ النُّونِ'];
 function irab(word,role,o={}){const w=(word||'').normalize('NFC');let t;
-  const sign=(c)=>{const g=SIGN[c](w);return `وَعَلامَةُ ${NOUN[c]} ${g}${FAR.includes(g)?'، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':''}`};
+  const sign=(c)=>{const g=o.sign||(o.num==='five'?FIVE[c]:SIGN[c](w,o));return `وَعَلامَةُ ${NOUN[c]} ${g}${FAR.includes(g)?'، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':''}`};
   switch(role){
     case 'maf':t=`مَفْعُولٌ بِهِ مَنْصُوبٌ ${sign('nasb')}`;break;
     case 'fail':t=`فاعِلٌ مَرْفُوعٌ ${sign('raf')}`;break;
-    case 'mubtada':t=`مُبْتَدَأٌ مَرْفُوعٌ ${sign('raf')}`;o.amil=o.amil||'الِابْتِداءُ';break;
-    case 'khabar':t=`خَبَرٌ مَرْفُوعٌ ${sign('raf')}`;o.amil=o.amil||'الْمُبْتَدَأُ';break;
+    case 'mubtada':t=`${o.label||'مُبْتَدَأٌ'} مَرْفُوعٌ ${sign('raf')}`;o.amil=o.amil||'الِابْتِداءُ';break;
+    case 'khabar':t=`${o.label||'خَبَرٌ'} مَرْفُوعٌ ${sign('raf')}`;o.amil=o.amil||'الْمُبْتَدَأُ';break;
     case 'ism':t=`اسْمُ ${o.of||'كانَ'} مَرْفُوعٌ ${sign('raf')}`;break;
     case 'khabarK':t=`خَبَرُ ${o.of||'كانَ'} مَنْصُوبٌ ${sign('nasb')}`;break;
     case 'shibh':t=`شِبْهُ جُمْلَةٍ فِي مَحَلِّ نَصْبٍ خَبَرُ ${o.of||'كانَ'}`;break;
     case 'majrur':t=`اسْمٌ مَجْرُورٌ بِحَرْفِ الْجَرِّ ${sign('jarr')}`;break;
+    case 'mudafIlayh':t=`مُضافٌ إِلَيْهِ مَجْرُورٌ ${sign('jarr')}`;o.amil=o.amil||'الْمُضافُ';break;
+    case 'naat':t=`نَعْتٌ ${o.cas==='nasb'?'مَنْصُوبٌ':o.cas==='jarr'?'مَجْرُورٌ':'مَرْفُوعٌ'} ${sign(o.cas||'raf')}`;break;
     case 'mudari':t=(/ْنَ$/.test(w)?'فِعْلٌ مُضارِعٌ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصالِهِ بِنُونِ النِّسْوَةِ':`فِعْلٌ مُضارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النّاصِبِ وَالْجازِمِ، وَعَلامَةُ رَفْعِهِ ${/(ُونَ|ِينَ|انِ)$/.test(w)?'ثُبُوتُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':'الضَّمَّةُ'}`)+(o.k&&!o.noun&&FAIL_MUDARI[o.k]?'، '+FAIL_MUDARI[o.k]:'');break;
     case 'madi':t=`فِعْلٌ ماضٍ مَبْنِيٌّ عَلَى ${MABNI[o.k]||'الْفَتْحِ'}`+(o.k&&!o.noun&&FAIL_MADI[o.k]?'، '+FAIL_MADI[o.k]:'');break;
     case 'objpron':t=`ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ`;break;
     default:t=role}
+  if(o.mudaf)t+='، وَهُوَ مُضافٌ';if(o.tail)t+='، '+o.tail;
   return `<span class="irab" dir="rtl"><b>${w}</b>: ${t}.${o.amil?` الْعامِلُ: ${o.amil}.`:''}</span>`}
 JW.irab=irab;
 
@@ -282,6 +288,24 @@ function buildKeywords(){const s=panel('keywords','Key Words');
       if(all){const kids=[...area.children];area.innerHTML='';kids.filter((_,i)=>i%2===0).forEach(l=>area.append(l,pairs[l.dataset.i]));fb.className='fb ok show';markDone('keywords')}}
   }
   $('#matchBtn').onclick=()=>{build();$('#matchModal').classList.add('on')};$('#matchRetry').onclick=build;
+}
+/* ---------- frequency word list (assets/lexicon.js) ---------- */
+const KIND={n:'noun',a:'adjective',v:'verb',p:'preposition / adverb',x:'expression'};
+const form2=r=>r[1]?(r[4]==='v'?'present '+r[1]:/انِ$/.test(r[1])?'dual '+r[1]:'pl. '+r[1]):'';
+function wordCards(){return(C.wordlist||[]).map(r=>({id:'w:'+r[0],front:r[0],back:r[2],extra:[form2(r),r[3]?'root '+r[3]:''].filter(Boolean).join(' · ')}))}
+function buildWords(){const s=panel('words','Words');const W=C.wordlist;
+  s.append(h('h2',{},'Word list'),h('p',{class:'lead',html:C.wordLead||`${W.length} words from the frequency list, the most common words of written Arabic, in order. They are in your review deck now: learn them there, a few minutes a day.`}));
+  const t=h('table',{class:'pron'});s.append(h('div',{style:'overflow-x:auto'},t));
+  t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Plural / present'),h('th',{},'Meaning'),h('th',{},'Root')));
+  W.forEach(r=>t.append(h('tr',{},h('td',{class:'ar'},r[0]),h('td',{class:'ar'},r[1]||'—'),h('td',{},r[2]),h('td',{class:'ar sm'},r[3]||'—'))));
+  s.append(h('p',{class:'muted',style:'font-size:.8rem'},'Source: KELLY Arabic frequency list (Kilgarriff et al., CC BY-NC-SA). Every singular, plural and present form checked by morphological analysis (CAMeL Tools, MSA database) before publishing.'));
+  const meanings=[...new Set(W.map(r=>r[2]))];
+  const G={toEn(){const r=pick(W);return{type:'mc',arOpts:false,prompt:`What does ${ar(r[0],'sm')} mean?`,answer:r[2],options:[r[2],...shuffle(meanings.filter(m=>m!==r[2])).slice(0,3)],explain:`${ar(r[0],'sm')}: ${r[2]}${r[1]?' ('+form2(r)+')':''}.`,cat:'vocab'}},
+    toAr(){const r=pick(W);const others=shuffle(W.filter(x=>x[0]!==r[0]&&x[2]!==r[2])).slice(0,3).map(x=>x[0]);return{type:'mc',prompt:`Which word means <b>${r[2]}</b>?`,answer:r[0],options:[r[0],...others],explain:`${ar(r[0],'sm')}: ${r[2]}.`,cat:'vocab'}},
+    pl(){const r=pick(W.filter(x=>x[1]&&x[4]!=='v'&&!/انِ$/.test(x[1])));return{type:'type',prompt:`Write the plural of ${ar(r[0],'sm')} (${r[2]}).`,answers:[r[1]],explain:`${ar(r[0],'sm')} → ${ar(r[1],'sm')}.`,cat:'vocab'}}};
+  s.append(h('h3',{},'Test yourself'));const host=h('div');s.append(host);let n=0;
+  [['W1',G.toEn],['W2',G.toAr],['W3',W.some(x=>x[1]&&x[4]!=='v')?G.pl:G.toEn]].forEach(([lab,gen])=>Question({label:lab,gen,level:'yellow',onDone:ok=>{if(ok&&++n===3)markDone('words')}},host));
+  (window.__jw=window.__jw||{}).WG=G;
 }
 function buildExplore(){const s=panel('explore','Explore');
   s.append(h('h2',{},C.explore.title||'Explore: build it yourself'),h('p',{class:'lead',html:C.explore.lead||''}));
@@ -412,11 +436,12 @@ function wireSettings(){
 /* ---------- build ---------- */
 JW.build=function(config){
   C=config;LESSON=C.id;Object.assign(CATS,C.cats||{});
-  store.set('deck:'+LESSON,C.deck||[]);
+  C.deck=[...(C.deck||[]),...wordCards()];store.set('deck:'+LESSON,C.deck);
   skeleton();KB=makeKB();tabsEl=$('#tabs');panels=null;
   doneTabs=new Set(store.get(LESSON+':done',[]));
   buildDoNow();buildObjectives();
   if(C.keywords)buildKeywords();
+  if(C.wordlist&&C.wordlist.length)buildWords();
   if(C.explore)buildExplore();
   (C.los||[]).forEach((lo,i)=>{if(!lo.noPanel)buildLO(lo,i)});
   (C.custom||[]).forEach(cp=>{const s=panel(cp.id,cp.tab,cp.lo);cp.init(s,()=>markDone(cp.id));if(cp.onShow)s._onShow=cp.onShow});

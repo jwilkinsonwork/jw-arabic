@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 3 Lesson 24 · The five nouns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/nouns.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const fix=s=>VB.wasl(s.normalize('NFC'));
+const BASE=[['أَب','father'],['أَخ','brother']];
+const P=NB.PRON; // [display, suffix, english]
+const PR=P.filter(p=>p[1]!=='كِ');
+const f5=(b,c,p)=>NB.five(b,c,p);
+const ir=(w,role,o={})=>JW.irab(w,role,{num:'five',mudaf:true,...o});
+const JOB=[['مُهَنْدِسٌ','an engineer'],['مُعَلِّمٌ','a teacher'],['مُدِيرٌ','a manager'],['طالِبٌ','a student'],['مُحاسِبٌ','an accountant'],['طَبِيبٌ','a doctor']];
+const VERB=[['أَعْرِفُ','I know'],['سَمِعْتُ','I heard'],['رَأَيْتُ','I saw']];
+const PREP=[['مَعَ','with'],['مِنْ','from'],['إِلَى','to'],['عَنْ','about']];
+const enP=(p,b)=>`${p[2]} ${b[1]}`;
+const G={
+  form(){const b=pick(BASE),p=pick(PR);const w=f5(b[0],'raf',p[1]);return{type:'type',prompt:`Write: <b>${enP(p,b)}</b> (as the subject)`,answers:[w],hint:`${ar(b[0],'sm')} + ${ar('ـُو','sm')} + ${ar(p[0],'sm')}.`,explain:`${ar(w,'sm')}.`+ir(w,'mubtada'),cat:'five'}},
+  subj(){const b=pick(BASE),p=pick(PR),j=pick(JOB);const w=f5(b[0],'raf',p[1]);const s=`${w} ${j[0]}`;
+    return{type:'type',prompt:`Translate: <b>${enP(p,b).replace(/^./,c=>c.toUpperCase())} is ${j[1]}.</b>`,answers:[s],hint:`The ${ar('مُبْتَدَأٌ','sm')} is ${ar('مَرْفُوعٌ','sm')}: ${ar('ـُو','sm')}.`,explain:`${ar(s,'sm')}.`+ir(w,'mubtada'),cat:'five'}},
+  obj(){const b=pick(BASE),p=pick(PR),v=pick(VERB);const w=f5(b[0],'nasb',p[1]);const s=`${v[0]} ${w}`;
+    return{type:'type',prompt:`Translate: <b>${v[1]} ${enP(p,b)}.</b>`,answers:[s],hint:`${ar('مَفْعُولٌ بِهِ','sm')}, ${ar('مَنْصُوبٌ','sm')}: ${ar('ـا','sm')}.`,explain:`${ar(s,'sm')}.`+ir(w,'maf',{amil:v[0]}),cat:'five'}},
+  prep(){const b=pick(BASE),p=pick(PR),pp=pick(PREP);const w=f5(b[0],'jarr',p[1]);const s=`${pp[0]} ${w}`;
+    return{type:'type',prompt:`Translate: <b>${pp[1]} ${enP(p,b)}</b>`,answers:[s],hint:`${ar('مَجْرُورٌ','sm')}: ${ar('ـِي','sm')}.${p[1].startsWith('ه')?` After ${ar('ي','sm')}, ${ar('هُ','sm')} becomes ${ar('هِ','sm')}.`:''}`,explain:`${ar(s,'sm')}.`+ir(w,pp[0]==='مَعَ'?'mudafIlayh':'majrur',{amil:pp[0]}),cat:'five'}},
+  sign(){const b=pick(BASE),p=pick(PR),c=pick(['raf','nasb','jarr']);const w=f5(b[0],c,p[1]);const ans={raf:'الْواوُ',nasb:'الْأَلِفُ',jarr:'الْياءُ'}[c];
+    return{type:'mc',prompt:`What is the ${ar('عَلامَةُ الْإِعْرابِ','sm')} of ${ar(w,'sm')}?`,answer:ans,options:['الْواوُ','الْأَلِفُ','الْياءُ','الضَّمَّةُ'],explain:`${ar(w,'sm')}: ${ar(ans,'sm')}, one of the five nouns.`,cat:'five'}},
+  my(){const b=pick(BASE);const ctx=pick([['',`My ${b[1]} is ${pick(JOB)[1]}.`,'raf'],['أَعْرِفُ',`I know my ${b[1]}.`,'nasb'],['مَعَ',`with my ${b[1]}`,'jarr']]);
+    const w=b[0]+'ِي';let s;if(ctx[2]==='raf'){const j=JOB.find(j=>ctx[1].includes(j[1]));s=`${w} ${j[0]}`}else s=`${ctx[0]} ${w}`;s=s.normalize('NFC');
+    return{type:'type',prompt:`Translate: <b>${ctx[1]}</b>`,answers:[s],hint:`With ${ar('ـي','sm')} "my", the five nouns do not change: ${ar(w,'sm')} in every case.`,explain:`${ar(s,'sm')}. ${ar(w.normalize('NFC'),'sm')} is the same in all three cases: its case vowel is hidden (${ar('مُقَدَّرٌ','sm')}) before the ${ar('ياءُ الْمُتَكَلِّمِ','sm')}.`,cat:'five'}},
+  noun(){const b=pick(BASE);const n=pick([['الطّالِبِ','the student'],['الْمُدِيرِ','the manager'],['الْمُهَنْدِسِ','the engineer']]);const c=pick(['raf','nasb','jarr']);
+    const w=b[0]+{raf:'ُو',nasb:'ا',jarr:'ِي'}[c];const fr={raf:['','is here.','هُنا'],nasb:['أَعْرِفُ','I know','' ],jarr:['مَعَ','with','']}[c];
+    const s=fix((c==='raf'?`${w} ${n[0]} هُنا`:`${fr[0]} ${w} ${n[0]}`));const en=c==='raf'?`The ${n[1].slice(4)}'s ${b[1]} is here.`:`${fr[1]} the ${n[1].slice(4)}'s ${b[1]}.`;
+    return{type:'type',prompt:`Translate: <b>${en}</b>`,answers:[s],hint:'The five nouns work the same with a noun after them.',explain:`${ar(s,'sm')}.`+JW.irab(w.normalize('NFC'),c==='raf'?'mubtada':c==='nasb'?'maf':'mudafIlayh',{num:'five',mudaf:true,amil:c==='nasb'?'أَعْرِفُ':c==='jarr'?'مَعَ':undefined}),cat:'five'}},
+  dhu(){const c=pick(['raf','nasb','jarr']);const x=pick([['مالٍ','wealth'],['عِلْمٍ','knowledge']]);const dh={raf:'ذُو',nasb:'ذا',jarr:'ذِي'}[c];const rj={raf:'رَجُلٌ',nasb:'رَجُلًا',jarr:'رَجُلٍ'}[c];
+    const fr={raf:['هُوَ','He is a man of '],nasb:['رَأَيْتُ','I saw a man of '],jarr:['مَعَ','with a man of ']}[c];const s=`${fr[0]} ${rj} ${dh} ${x[0]}`;
+    return{type:'type',prompt:`Translate: <b>${fr[1]}${x[1]}</b>`,answers:[s],hint:`${ar('ذُو','sm')} "having" follows the noun it describes and takes its case: ${ar('ذُو / ذا / ذِي','sm')}.`,explain:`${ar(s,'sm')}.`,cat:'five'}}
+};
+
+JW.build({
+  id:'U3L24',unit:3,n:24,title:'الْأَسْماءُ الْخَمْسَةُ: the five nouns',short:'The five nouns',
+  prev:{href:'l23.html',title:'Lesson 23 · Idafa and "to have"'},next:{href:'l25.html',title:'Lesson 25 · Unit 3 review and test'},
+  cats:{five:'الْأَسْماءُ الْخَمْسَةُ (the five nouns)'},
+  donowLead:'Five minutes, four questions: from Lesson 23, Lesson 20 (four lessons back), Lesson 10 (fourteen back) and Lesson 2.',
+  donow:[
+   {label:'Q1 · Lesson 23',q:{type:'type',prompt:'Translate: <b>in the manager\'s office</b>',answers:['فِي مَكْتَبِ الْمُدِيرِ'],explain:ar('فِي مَكْتَبِ الْمُدِيرِ','sm')+JW.irab('الْمُدِيرِ','mudafIlayh'),cat:'idafa'}},
+   {label:'Q2 · Lesson 20',q:{type:'type',prompt:'Translate: <b>I know the teachers (f.).</b>',answers:['أَعْرِفُ الْمُعَلِّماتِ','أَنا أَعْرِفُ الْمُعَلِّماتِ'],explain:ar('أَعْرِفُ الْمُعَلِّماتِ','sm')+JW.irab('الْمُعَلِّماتِ','maf',{num:'pf'}),cat:'irab'}},
+   {label:'Q3 · Lesson 10',q:{type:'type',prompt:'Translate: <b>She wrote a letter.</b>',answers:['كَتَبَتْ رِسالَةً','هِيَ كَتَبَتْ رِسالَةً'],explain:ar('كَتَبَتْ رِسالَةً','sm'),cat:'other'}},
+   {label:'Q4 · Lesson 2',q:{type:'type',prompt:'Translate: <b>for him</b>',answers:['لَهُ'],explain:ar('لَهُ','sm'),cat:'other'}}],
+  why:`Five nouns break the pattern: when they are followed by a noun or a pronoun, they show their case with a long vowel. "Your father" is ${ar('أَبُوكَ','sm')} as a subject, ${ar('أَباكَ','sm')} as an object, and ${ar('أَبِيكَ','sm')} after a preposition. Two of them, "father" and "brother", are in almost every conversation about family, so you need them now.`,
+  prereq:[`<b>1. The idafa</b> (Lesson 23): ${ar('مَكْتَبُ الْمُدِيرِ','sm')}.`,`<b>2. Pronoun endings on nouns</b> (Lesson 2): ${ar('كِتابُهُ، كِتابُكَ','sm')}.`,`<b>3. Case by letters</b> (Lessons 20, 22).`],
+  keywords:[
+   {ar:'الْأَسْماءُ الْخَمْسَةُ',en:'The five nouns',def:'أَبٌ، أَخٌ، حَمٌ، فُو، ذُو: they show case with و / ا / ي when مُضافٌ.',ex:'أَبُوكَ'},
+   {ar:'أَبٌ',en:'Father',def:'أَبُو / أَبا / أَبِي + noun or pronoun.',ex:'أَبُوهُ'},
+   {ar:'أَخٌ',en:'Brother',def:'أَخُو / أَخا / أَخِي + noun or pronoun.',ex:'أَخاها'},
+   {ar:'حَمٌ',en:'Father-in-law',def:'A husband\'s or wife\'s male relative.',ex:'حَمُوها'},
+   {ar:'فُو',en:'Mouth',def:'The five-noun form of "mouth"; everyday Arabic uses فَمٌ.',ex:'فُوهُ'},
+   {ar:'ذُو',en:'Having; possessor of',def:'Always followed by a noun: ذُو مالٍ "wealthy".',ex:'ذُو عِلْمٍ'},
+   {ar:'مُقَدَّرٌ',en:'Hidden (vowel)',def:'A case vowel that is understood but not seen, as before ـي "my".',ex:'أَبِي'}],
+  vocabLead:'Lesson words.',
+  vocab:[{ar:'طَبِيبٌ',pl:'أَطِبّاءُ',en:'doctor',root:'ط ب ب'},{ar:'فَمٌ',pl:'أَفْواهٌ',en:'mouth',root:'ف و ه'},{ar:'مالٌ',pl:'أَمْوالٌ',en:'money; wealth',root:'م و ل'}],
+  vocabSource:'every form checked by morphological analysis (CAMeL Tools, MSA database).',
+  wordlist:LEX[24],
+  explore:{lead:'Pick a noun, a pronoun and a case.',init(host,done){
+    let b=BASE[0],p=PR[0],c='raf';const rb=h('div',{class:'nouns'}),rp=h('div',{class:'nouns',style:'margin-top:8px'}),rc=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(rb,rp,rc,out);
+    BASE.forEach(x=>{const bt=h('button',{html:ar(x[0]+'ٌ','sm')});bt._x=x;bt.onclick=()=>{b=x;draw()};rb.append(bt)});
+    PR.forEach(x=>{const bt=h('button',{html:ar(x[0],'sm')+'<span class="e">'+x[2]+'</span>'});bt._x=x;bt.onclick=()=>{p=x;draw()};rp.append(bt)});
+    [['raf','مَرْفُوعٌ'],['nasb','مَنْصُوبٌ'],['jarr','مَجْرُورٌ']].forEach(([k,l])=>{const bt=h('button',{html:ar(l,'sm')});bt._x=k;bt.onclick=()=>{c=k;draw()};rc.append(bt)});
+    function draw(){[[rb,b],[rp,p],[rc,c]].forEach(([r,v])=>r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x._x===v)));const w=f5(b[0],c,p[1]);
+      out.innerHTML=`<div class="ar xl">${w}</div><div class="muted">${enP(p,b)}</div>`+JW.irab(w,c==='raf'?'mubtada':c==='nasb'?'maf':'majrur',{num:'five',mudaf:true});done()}
+    draw()}},
+  los:[
+   {objective:'Give the five nouns their case letter: و، ا، ي.',title:'Case with a long vowel',
+    exitText:'Which means <b>I saw your brother</b>?',
+    exitA:{type:'mc',prompt:'Which means <b>I saw your (m.) brother</b>?',answer:'رَأَيْتُ أَخاكَ',options:['رَأَيْتُ أَخاكَ','رَأَيْتُ أَخُوكَ','رَأَيْتُ أَخِيكَ','رَأَيْتُ أَخَكَ'],explain:ar('رَأَيْتُ أَخاكَ','sm')+JW.irab('أَخاكَ','maf',{num:'five',mudaf:true}),cat:'five'},
+    exitB:{type:'mc',prompt:'Second chance. Which means <b>with his father</b>?',answer:'مَعَ أَبِيهِ',options:['مَعَ أَبِيهِ','مَعَ أَبُوهُ','مَعَ أَباهُ','مَعَ أَبِهِ'],explain:ar('مَعَ أَبِيهِ','sm')+JW.irab('أَبِيهِ','mudafIlayh',{num:'five',mudaf:true}),cat:'five'},
+    lead:'Al-Ājurrūmiyya names the five in its chapter on the signs of case. The vowels are added here; the text is checked against the Shamela edition.',
+    table:host=>{host.append(h('blockquote',{class:'card tint',dir:'rtl',lang:'ar',html:'<div class="ar">وَأَمّا الْواوُ فَتَكُونُ عَلامَةً لِلرَّفْعِ فِي مَوْضِعَيْنِ: فِي جَمْعِ الْمُذَكَّرِ السّالِمِ، وَفِي الْأَسْماءِ الْخَمْسَةِ، وَهِيَ: أَبُوكَ، وَأَخُوكَ، وَحَمُوكَ، وَفُوكَ، وَذُو مالٍ.</div>'}),
+      h('p',{class:'muted',style:'font-size:.85rem',html:'"The wāw is the sign of the nominative in two places: in the sound masculine plural, and in the five nouns, which are: your father, your brother, your father-in-law, your mouth, and one who has wealth." <i>Al-Muqaddima al-Ājurrūmiyya</i>, chapter on the signs of case. Shamela book 11371 (Dār al-Ṣumayʿī, 1419/1998), p. 5, via OpenITI; vowels added.'}));
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مَرْفُوعٌ (و)'),h('th',{},'مَنْصُوبٌ (ا)'),h('th',{},'مَجْرُورٌ (ي)')));
+      [['أَب','your father'],['أَخ','your brother']].forEach(([b,en])=>t.append(h('tr',{},h('td',{},en),...['raf','nasb','jarr'].map(c=>h('td',{class:'ar sm'},f5(b,c,'كَ'))))));
+      t.append(h('tr',{},h('td',{},'having wealth'),h('td',{class:'ar sm'},'ذُو مالٍ'),h('td',{class:'ar sm'},'ذا مالٍ'),h('td',{class:'ar sm'},'ذِي مالٍ')));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Only when ${ar('مُضافٌ','sm')}.</b> Alone they are ordinary nouns: ${ar('أَبٌ','sm')} "a father", ${ar('الْأَخُ','sm')} "the brother", with normal vowels. The long vowel appears only when a noun or pronoun follows: ${ar('أَبُوكَ، أَبُو الطّالِبِ','sm')}.`,
+           `<b>${ar('هُ','sm')} after ${ar('ي','sm')}.</b> In ${ar('أَبِيهِ، أَخِيهِمْ','sm')} the pronoun takes a kasra after the ${ar('ي','sm')}, as in ${ar('فِيهِ','sm')} (Lesson 2).`],
+    small:`Al-Ājurrūmiyya's example for the ${ar('أَلِفُ','sm')}: ${ar('رَأَيْتُ أَباكَ وَأَخاكَ','sm')} "I saw your father and your brother".`,
+    steps:['Is the noun أَب or أَخ (or حَم، فُو، ذُو), with a noun or pronoun after it?','Find its job: مَرْفُوعٌ, مَنْصُوبٌ or مَجْرُورٌ.','Add ـُو, ـا or ـِي, then the pronoun or noun.'],
+    pairs:[{ex:{prompt:'Write: <b>our brother</b> (as the subject)',steps:[`${ar('أَخ','sm')} + ${ar('ـُو','sm')}`,`+ ${ar('نا','sm')}`,`Answer: ${ar('أَخُونا','sm')}`]},yt:{...G.form(),gen:G.form}},
+           {ex:{prompt:'Translate: <b>I know her father.</b>',steps:[`${ar('أَعْرِفُ','sm')}`,`${ar('مَفْعُولٌ بِهِ','sm')}: ${ar('أَبا','sm')} + ${ar('ها','sm')}`,`Answer: ${ar('أَعْرِفُ أَباها','sm')}`]},yt:{...G.obj(),gen:G.obj}}],
+    mis:[{en:'I saw his brother.',tokens:['رَأَيْتُ','أَخُوهُ'],bad:1,right:'رَأَيْتُ أَخاهُ',why:`${ar('مَفْعُولٌ بِهِ','sm')}: ${ar('مَنْصُوبٌ','sm')}, so ${ar('الْأَلِفُ','sm')}.`},
+         {en:'from your father',tokens:['مِنْ','أَبُوكَ'],bad:1,right:'مِنْ أَبِيكَ',why:`After ${ar('مِنْ','sm')}: ${ar('مَجْرُورٌ','sm')}, so ${ar('الْياءُ','sm')}.`}],
+    cloze:{parts:[ar('أَبُوكَ','sm'),' is one of ',{a:'الْأَسْماءُ الْخَمْسَةُ'},'. Its sign of رَفْعٌ is ',{a:'الْواوُ'},'; of نَصْبٌ, ',{a:'الْأَلِفُ'},'; of جَرٌّ, ',{a:'الْياءُ'},'.'],
+           chips:['الْأَسْماءُ الْخَمْسَةُ','الْواوُ','الْأَلِفُ','الْياءُ','الضَّمَّةُ']},
+    mc:[{type:'mc',prompt:'Which means <b>Their father is a doctor.</b>?',answer:'أَبُوهُمْ طَبِيبٌ',options:['أَبُوهُمْ طَبِيبٌ','أَباهُمْ طَبِيبٌ','أَبِيهِمْ طَبِيبٌ'],explain:'مُبْتَدَأٌ: مَرْفُوعٌ بِالْواوِ.',cat:'five'},
+        {type:'mc',prompt:`${ar('ذُو','sm')} in ${ar('رَجُلٌ ذُو عِلْمٍ','sm')} means …`,answer:'having',options:['having','without','this'],explain:'"a man having knowledge": a learned man.',cat:'five'}]},
+   {objective:'Use أَب and أَخ with every pronoun, and with "my".',title:'Family in sentences',
+    exitText:'Translate, with full vowels: <b>His father is a teacher.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>His father is a teacher.</b>',answers:['أَبُوهُ مُعَلِّمٌ'],explain:ar('أَبُوهُ مُعَلِّمٌ','sm')+JW.irab('أَبُوهُ','mubtada',{num:'five',mudaf:true}),cat:'five'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>I know your (m.) brother.</b>',answers:['أَعْرِفُ أَخاكَ','أَنا أَعْرِفُ أَخاكَ'],explain:ar('أَعْرِفُ أَخاكَ','sm'),cat:'five'},
+    lead:`With ${ar('ـي','sm')} "my" the rule stops: ${ar('أَبِي','sm')} and ${ar('أَخِي','sm')} never change. Their case vowel is ${ar('مُقَدَّرٌ','sm')}, hidden before the ${ar('ي','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'subject'),h('th',{},'object'),h('th',{},'after a preposition')));
+      [['my father','أَبِي','أَبِي','أَبِي'],['his father','أَبُوهُ','أَباهُ','أَبِيهِ'],['her brother','أَخُوها','أَخاها','أَخِيها'],['our brother','أَخُونا','أَخانا','أَخِينا']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),...r.slice(1).map(x=>h('td',{class:'ar sm'},x)))));host.append(t)},
+    notes:[`<b>"Mouth" in practice.</b> ${ar('فُو','sm')} survives in set phrases and classical texts; everyday Arabic says ${ar('فَمٌ','sm')} (${ar('فَمُهُ','sm')} "his mouth"), which is an ordinary noun.`],
+    steps:['"My": أَبِي / أَخِي, never changing.','Any other pronoun or a noun: ـُو / ـا / ـِي.','Check the job of the noun before you write the vowel.'],
+    pairs:[{ex:{prompt:'Translate: <b>with her brother</b>',steps:[`${ar('مَعَ','sm')}: the next noun is ${ar('مَجْرُورٌ','sm')}.`,`${ar('أَخِي','sm')} + ${ar('ها','sm')}`,`Answer: ${ar('مَعَ أَخِيها','sm')}`]},yt:{...G.prep(),gen:G.prep}},
+           {ex:{prompt:'Translate: <b>My brother is an engineer.</b>',steps:[`"My brother": ${ar('أَخِي','sm')}, no change.`,`Answer: ${ar('أَخِي مُهَنْدِسٌ','sm')}`]},yt:{...G.my(),gen:G.my}}],
+    mis:[{en:'My father is a manager.',tokens:['أَبُويَ','مُدِيرٌ'],bad:0,right:'أَبِي مُدِيرٌ',why:`With "my", always ${ar('أَبِي','sm')}.`}],
+    cloze:{parts:['In ',ar('أَبِي مُهَنْدِسٌ','sm'),', the case vowel of ',ar('أَبِي','sm'),' is ',{a:'مُقَدَّرٌ'},'. In ',ar('أَبُوكَ مُهَنْدِسٌ','sm'),', the sign of رَفْعٌ is ',{a:'الْواوُ'},'.'],
+           chips:['مُقَدَّرٌ','الْواوُ','الْأَلِفُ','الْياءُ']},
+    mc:[{type:'mc',prompt:'Which means <b>I know my father.</b>?',answer:'أَعْرِفُ أَبِي',options:['أَعْرِفُ أَبِي','أَعْرِفُ أَبايَ','أَعْرِفُ أَباكَ'],explain:'With "my": أَبِي in every case.',cat:'five'},
+        {type:'mc',prompt:'Which means <b>The student\'s brother is here.</b>?',answer:'أَخُو الطّالِبِ هُنا',options:['أَخُو الطّالِبِ هُنا','أَخا الطّالِبِ هُنا','أَخُ الطّالِبِ هُنا'],explain:'مُبْتَدَأٌ + مُضافٌ: ـُو.',cat:'five'}]}],
+  practice:{
+    green:[['G1',G.form],['G2',G.sign],['G3',G.subj]],
+    yellow:[['Y1',G.obj],['Y2',G.prep],['Y3',G.my]],
+    red:[['R1',G.noun],['R2',G.dhu],['R3',G.prep]],
+    ext:{easy:[G.form,G.sign,G.subj],medium:[G.obj,G.prep,G.my],hard:[G.noun,G.dhu]},
+    extDesc:'Easy: the forms and their signs. Medium: object, after prepositions, and "my". Hard: with a noun after them, and ذُو.'},
+  deck:[{id:'w:طَبِيبٌ',front:'طَبِيبٌ',back:'doctor',extra:'pl. أَطِبّاءُ'},{id:'w:فَمٌ',front:'فَمٌ',back:'mouth',extra:'pl. أَفْواهٌ'},
+        {id:'g:الْأَسْماءُ الْخَمْسَةُ',front:'الْأَسْماءُ الْخَمْسَةُ',back:'the five nouns',extra:'أَبٌ، أَخٌ، حَمٌ، فُو، ذُو · و / ا / ي'},{id:'f:أَبُوكَ',front:'أَبُوكَ · أَباكَ · أَبِيكَ',back:'your father (مَرْفُوعٌ · مَنْصُوبٌ · مَجْرُورٌ)',extra:''},{id:'f:ذُو مالٍ',front:'ذُو مالٍ',back:'wealthy ("having wealth")',extra:''}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

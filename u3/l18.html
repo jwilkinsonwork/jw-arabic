@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 3 Lesson 18 · Noun, verb, particle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;
+const K={ism:'اسْمٌ',fiil:'فِعْلٌ',harf:'حَرْفٌ'};
+// word bank: w word, k kind, s the sign it shows (or why it has none), en meaning
+const S={tan:'التَّنْوِينُ',al:'أَلْ',khafd:'الْخَفْضُ',hk:'حَرْفُ خَفْضٍ قَبْلَهُ',qad:'قَدْ',sin:'السِّينُ',sawf:'سَوْفَ',taa:'تاءُ التَّأْنِيثِ السّاكِنَةُ'};
+const SHOW={tan:'it has tanwīn',al:'it has الـ',khafd:'it is مَخْفُوضٌ (مَجْرُورٌ): it ends in a kasra because of the word before it',hk:'a حَرْفُ خَفْضٍ comes before it',qad:'قَدْ comes before it',sin:'سَـ is attached to it',sawf:'سَوْفَ comes before it',taa:'it ends in the silent feminine تْ'};
+const BANK=[
+ {w:'كِتابٌ',k:'ism',s:'tan',en:'a book'},{w:'مَدْرَسَةٌ',k:'ism',s:'tan',en:'a school'},{w:'رَجُلٌ',k:'ism',s:'tan',en:'a man'},{w:'سُؤالٌ',k:'ism',s:'tan',en:'a question'},
+ {w:'الْمَكْتَبَةُ',k:'ism',s:'al',en:'the library'},{w:'الطّالِبُ',k:'ism',s:'al',en:'the student'},{w:'الدَّوْلَةُ',k:'ism',s:'al',en:'the state'},{w:'الْعالَمُ',k:'ism',s:'al',en:'the world'},
+ {w:'فِي الْبَيْتِ',x:'الْبَيْتِ',k:'ism',s:'hk',en:'in the house'},{w:'إِلَى الْمَدِينَةِ',x:'الْمَدِينَةِ',k:'ism',s:'hk',en:'to the city'},{w:'مِنَ الْمَكْتَبِ',x:'الْمَكْتَبِ',k:'ism',s:'hk',en:'from the office'},{w:'عَلَى الطّاوِلَةِ',x:'الطّاوِلَةِ',k:'ism',s:'hk',en:'on the table'},
+ {w:'قَدْ فَهِمَ',x:'فَهِمَ',k:'fiil',s:'qad',en:'he has understood'},{w:'قَدْ وَجَدَ',x:'وَجَدَ',k:'fiil',s:'qad',en:'he has found'},
+ {w:'سَيَكْتُبُ',x:'سَيَكْتُبُ',k:'fiil',s:'sin',en:'he will write'},{w:'سَيَذْهَبُ',x:'سَيَذْهَبُ',k:'fiil',s:'sin',en:'he will go'},
+ {w:'سَوْفَ يَعْمَلُ',x:'يَعْمَلُ',k:'fiil',s:'sawf',en:'he will work'},{w:'سَوْفَ يَرْجِعُ',x:'يَرْجِعُ',k:'fiil',s:'sawf',en:'he will return'},
+ {w:'ذَهَبَتْ',k:'fiil',s:'taa',en:'she went'},{w:'كانَتْ',k:'fiil',s:'taa',en:'she was'},{w:'لَيْسَتْ',k:'fiil',s:'taa',en:'she is not'},{w:'وَضَعَتْ',k:'fiil',s:'taa',en:'she put'}];
+const HARF=[['فِي','in'],['مِنْ','from'],['إِلى','to'],['عَلى','on'],['عَنْ','about'],['هَلْ','(question word)'],['وَ','and'],['قَدْ','(has, with a past verb)'],['سَوْفَ','will']];
+const SENT=[ // [sentence words, english]: k per word
+ [[['ذَهَبَ','fiil'],['الطّالِبُ','ism'],['إِلَى','harf'],['الْمَدْرَسَةِ','ism']],'The student went to the school.'],
+ [[['هَلْ','harf'],['وَجَدْتَ','fiil'],['الْكِتابَ','ism']],'Did you find the book?'],
+ [[['كانَتِ','fiil'],['الشَّرِكَةُ','ism'],['فِي','harf'],['الْمَدِينَةِ','ism']],'The company was in the city.'],
+ [[['وَضَعَ','fiil'],['الرَّجُلُ','ism'],['الْقَلَمَ','ism'],['عَلَى','harf'],['الطّاوِلَةِ','ism']],'The man put the pen on the table.'],
+ [[['قالَتِ','fiil'],['الْمُدِيرَةُ','ism'],['شَيْئًا','ism'],['عَنِ','harf'],['الدَّرْسِ','ism']],'The manager (f.) said something about the lesson.']];
+const why=b=>`${ar(b.x||b.w,'sm')} is ${b.k==='ism'?'an':'a'} ${ar(K[b.k],'sm')}: ${SHOW[b.s]} (${ar(S[b.s],'sm')}).`;
+const ISMSIGNS=['tan','al','khafd','hk'],FIILSIGNS=['qad','sin','sawf','taa'];
+const G={
+  kind(){const r=Math.random();if(r<.3){const [w,en]=pick(HARF);return{type:'mc',prompt:`${ar(w,'sm')} (${en}) is …`,answer:K.harf,options:[K.ism,K.fiil,K.harf],explain:`${ar(w,'sm')} is a ${ar(K.harf,'sm')}: it takes none of the signs of the ${ar(K.ism,'sm')} or the ${ar(K.fiil,'sm')}. It has meaning only with other words.`,cat:'kind'}}
+    const b=pick(BANK);return{type:'mc',prompt:`In ${ar(b.w,'sm')} (${b.en}), the word ${ar(b.x||b.w,'sm')} is …`,answer:K[b.k],options:[K.ism,K.fiil,K.harf],explain:why(b),cat:'kind'}},
+  sign(){const b=pick(BANK);const pool=b.k==='ism'?ISMSIGNS:FIILSIGNS;const opts=b.s==='hk'?['hk','tan','al']:[b.s,...shuffle(pool.filter(x=>x!==b.s&&x!=='khafd')).slice(0,2)];
+    return{type:'mc',prompt:`Which sign shows that ${ar(b.x||b.w,'sm')} in ${ar(b.w,'sm')} is ${b.k==='ism'?'an':'a'} ${ar(K[b.k],'sm')}?`,answer:S[b.s],options:opts.map(x=>S[x]),explain:why(b),cat:'sign'}},
+  inSent(){const [ws,en]=pick(SENT);const want=pick(['ism','fiil','harf']);const right=pick(ws.filter(x=>x[1]===want));
+    const opts=[right[0],...ws.filter(x=>x[1]!==want).map(x=>x[0])].slice(0,4);
+    return{type:'mc',prompt:`${ar(ws.map(x=>x[0]).join(' '),'sm')} (${en}) Which word is ${want==='ism'?'an':'a'} ${ar(K[want],'sm')}?`,answer:right[0],options:opts.length>=3?opts:[...opts,...['هَلْ','كِتابٌ','ذَهَبَتْ'].filter(x=>!opts.includes(x))].slice(0,3),explain:ws.map(x=>`${ar(x[0],'sm')}: ${ar(K[x[1]],'sm')}`).join(' · '),cat:'kind'}},
+  addTan(){const it=pick([['مَدِينَة','مَدِينَةٌ','a city'],['كِتاب','كِتابٌ','a book'],['قَلَم','قَلَمٌ','a pen'],['شَرِكَة','شَرِكَةٌ','a company'],['بَيْت','بَيْتٌ','a house'],['سُؤال','سُؤالٌ','a question']]);
+    return{type:'type',prompt:`Give ${ar(it[0],'sm')} its ${ar(S.tan,'sm')} so it means <b>${it[2]}</b>. Write the whole word, fully vowelled, with ـٌ.`,answers:[it[1]],hint:'The double ḍamma ـٌ on the last letter.',explain:`${ar(it[1],'sm')}: tanwīn is a sign of the ${ar(K.ism,'sm')}. No verb and no particle can take it.`,cat:'sign'}},
+  addTaa(){const it=pick([['ذَهَبَ','ذَهَبَتْ','went'],['كَتَبَ','كَتَبَتْ','wrote'],['قالَ','قالَتْ','said'],['وَجَدَ','وَجَدَتْ','found'],['وَضَعَ','وَضَعَتْ','put'],['كانَ','كانَتْ','was'],['لَيْسَ','لَيْسَتْ','is not']]);
+    return{type:'type',prompt:`Add ${ar(S.taa,'sm')} to ${ar(it[0],'sm')}: <b>she ${it[2]}</b>.`,answers:[it[1]],hint:'ـَتْ: a fatha, then تْ with a sukūn.',explain:`${ar(it[1],'sm')}: only a ${ar(K.fiil,'sm')} takes this ${ar('تْ','sm')}${it[0]==='لَيْسَ'?`. That is how grammarians prove ${ar('لَيْسَ','sm')} is a verb, even though it has no present tense`:''}.`,cat:'sign'}},
+  prove(){const b=pick(BANK.filter(x=>['al','taa','tan','sin'].includes(x.s)));const wrong=b.k==='ism'?FIILSIGNS:ISMSIGNS;
+    const opts=shuffle([b.s,...shuffle(wrong).slice(0,2)]);return{type:'mc',prompt:`Prove that ${ar(b.x||b.w,'sm')} is ${b.k==='ism'?'an':'a'} ${ar(K[b.k],'sm')}. Which sign does it show?`,answer:S[b.s],options:opts.map(x=>S[x]),explain:why(b)+` ${ar(S[opts.find(x=>x!==b.s)],'sm')} belongs to the ${ar(b.k==='ism'?K.fiil:K.ism,'sm')}.`,cat:'sign'}}
+};
+
+JW.build({
+  id:'U3L18',unit:3,n:18,title:'أَقْسامُ الْكَلِمَةِ: noun, verb, particle',short:'Noun, verb, particle',
+  prev:{href:'../u2/l17.html',title:'Lesson 17 · Unit 2 review and test'},next:{href:'l19.html',title:'Lesson 19 · Gender (2)'},
+  cats:{kind:'أَقْسامُ الْكَلِمَةِ (word class)',sign:'الْعَلامَةُ (sign of the noun or verb)'},
+  donowLead:'Five minutes, four questions: from Lesson 17, Lesson 14 (four lessons back), Lesson 4 (fourteen back) and Lesson 1.',
+  donow:[
+   {label:'Q1 · Lesson 17',q:{type:'type',prompt:'Translate: <b>They (m.) know the manager.</b>',answers:['يَعْرِفُونَ الْمُدِيرَ','هُمْ يَعْرِفُونَ الْمُدِيرَ'],explain:ar('يَعْرِفُونَ الْمُدِيرَ','sm')+JW.irab('الْمُدِيرَ','maf',{amil:'يَعْرِفُونَ'}),cat:'other'}},
+   {label:'Q2 · Lesson 14',q:{type:'type',prompt:'Write: <b>you (f. sing.) study</b>',answers:['تَدْرُسِينَ','أَنْتِ تَدْرُسِينَ'],explain:ar('تَدْرُسِينَ','sm')+JW.irab('تَدْرُسِينَ','mudari',{k:'anti'}),cat:'other'}},
+   {label:'Q3 · Lesson 4',q:{type:'type',prompt:'Translate: <b>These are cars.</b>',answers:['هٰذِهِ سَيّاراتٌ'],explain:`${ar('هٰذِهِ سَيّاراتٌ','sm')}: a plural of things takes ${ar('هٰذِهِ','sm')}.`,cat:'other'}},
+   {label:'Q4 · Lesson 1',q:{type:'type',prompt:'Translate: <b>I am a student.</b>',answers:['أَنا طالِبٌ'],explain:ar('أَنا طالِبٌ','sm')+JW.irab('طالِبٌ','khabar'),cat:'other'}}],
+  why:`Every grammar book in Arabic starts here. الآجرومية, the first classical text you will read (Unit 13), opens with this chapter: what a word is, and the three kinds. Once you can sort any word into ${ar('اسْمٌ','sm')}, ${ar('فِعْلٌ','sm')} or ${ar('حَرْفٌ','sm')}, the rest of the grammar has somewhere to hang.`,
+  prereq:[`<b>1. Tanwīn</b> (Lesson 3): ${ar('كِتابٌ','sm')} "a book".`,`<b>2. The article</b> (Lesson 3): ${ar('الْكِتابُ','sm')}.`,`<b>3. Prepositions and the kasra after them</b> (Lessons 2 and 7): ${ar('فِي الْبَيْتِ','sm')}.`,`<b>4. The past tense with "she"</b> (Lesson 10): ${ar('كَتَبَتْ','sm')}.`],
+  keywords:[
+   {ar:'الْكَلامُ',en:'Speech; a meaningful sentence',def:'Words put together so that they give a complete meaning.',ex:'ذَهَبَ الطّالِبُ'},
+   {ar:'الْكَلِمَةُ',en:'A word',def:'A single word: a noun, a verb or a particle.',ex:'كِتابٌ'},
+   {ar:'اسْمٌ',en:'Noun',def:'A word for a person, thing or idea, with no time in it. Pronouns and demonstratives are nouns too.',ex:'مَدْرَسَةٌ'},
+   {ar:'فِعْلٌ',en:'Verb',def:'A word for an action or state tied to a time: past, present or command.',ex:'ذَهَبَ'},
+   {ar:'حَرْفٌ',en:'Particle',def:'A word that has meaning only with other words: prepositions, question words, "and".',ex:'فِي'},
+   {ar:'الْخَفْضُ',en:'The genitive (old term)',def:'Al-Ājurrūmiyya\'s word for الْجَرُّ: the kasra after a preposition or in an idafa.',ex:'فِي الْبَيْتِ'},
+   {ar:'التَّنْوِينُ',en:'Tanwīn',def:'The -un, -an, -in ending of an indefinite noun.',ex:'بَيْتٌ'},
+   {ar:'تاءُ التَّأْنِيثِ السّاكِنَةُ',en:'The silent feminine t',def:'The تْ that marks "she" on a past verb. Only verbs take it.',ex:'ذَهَبَتْ'}],
+  wordlist:LEX[18],
+  explore:{lead:'Tap a word to see which kind it is and the sign that proves it.',init(host,done){
+    const words=[...BANK,...HARF.slice(0,6).map(([w,en])=>({w,k:'harf',en}))];const row=h('div',{class:'nouns'});const out=h('div',{class:'card',style:'margin-top:12px;min-height:80px'});
+    host.append(row,out);
+    shuffle(words).forEach(b=>{const btn=h('button',{html:ar(b.w,'sm')});btn.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===btn));
+      out.innerHTML=b.k==='harf'?`<b>${ar(b.w,'sm')}</b> (${b.en}) is a ${ar(K.harf,'sm')}: none of the signs fit it.`:`<b>${ar(b.w,'sm')}</b> (${b.en}): ${why(b)}`;done()};row.append(btn)});
+    out.textContent='Pick a word.'}},
+  los:[
+   {objective:'Sort any word into اسم، فعل or حرف.',title:'Three kinds of word',
+    exitText:`Which of these is a <span class="ar sm">حَرْفٌ</span>: ${ar('مَدْرَسَةٌ، يَكْتُبُ، عَلى، كانَتْ','sm')}?`,
+    exitA:{type:'mc',prompt:`Which of these is a ${ar('حَرْفٌ','sm')}?`,answer:'عَلى',options:['عَلى','مَدْرَسَةٌ','يَكْتُبُ','كانَتْ'],explain:`${ar('عَلى','sm')} is a particle. ${ar('مَدْرَسَةٌ','sm')} has tanwīn (noun); ${ar('يَكْتُبُ','sm')} and ${ar('كانَتْ','sm')} are verbs.`,cat:'kind'},
+    exitB:{type:'mc',prompt:`Second chance. Which of these is a ${ar('فِعْلٌ','sm')}?`,answer:'وَجَدَتْ',options:['وَجَدَتْ','الْعالَمُ','مِنْ','سُؤالٌ'],explain:`${ar('وَجَدَتْ','sm')} ends in ${ar(S.taa,'sm')}.`,cat:'kind'},
+    lead:`Al-Ājurrūmiyya opens with this definition. The vowels are added here; the text is checked against the Shamela edition.`,
+    table:host=>{host.append(h('blockquote',{class:'card tint',dir:'rtl',lang:'ar',html:`<div class="ar">الْكَلامُ: هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ. وَأَقْسامُهُ ثَلاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جاءَ لِمَعْنًى.</div>`}),
+      h('p',{class:'muted',style:'font-size:.85rem',html:'"Speech is an utterance, put together, that gives a meaning, in the language as it is set. It has three kinds: noun, verb, and a particle that comes for a meaning." Ibn Ājurrūm (d. 723 AH), <i>al-Muqaddima al-Ājurrūmiyya</i>, opening chapter. Text: Shamela book 11371 (Dār al-Ṣumayʿī, 1419/1998), via the OpenITI corpus; vowels added.'}));
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Kind'),h('th',{},'What it is'),h('th',{},'Examples')));
+      [[K.ism,'person, thing, idea; no time','كِتابٌ، الْمَدْرَسَةُ، هُوَ، هٰذا'],[K.fiil,'action or state + a time','كَتَبَ، يَكْتُبُ، كانَ، لَيْسَ'],[K.harf,'meaning only with other words','فِي، مِنْ، هَلْ، وَ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>Pronouns and demonstratives are nouns.</b> ${ar('هُوَ','sm')} and ${ar('هٰذا','sm')} stand where a noun stands: they can be the ${ar('مُبْتَدَأٌ','sm')}. They are ${ar('مَبْنِيٌّ','sm')} (Lesson 12), so they never change their ending.`,
+           `<b>${ar('لَيْسَ','sm')} and ${ar('كانَ','sm')} are verbs</b>, even though they do no "action". They take verb endings: ${ar('لَيْسَتْ، كانَتْ، كُنْتُ','sm')}.`],
+    steps:['Can it take الـ or tanwīn, or come straight after فِي، مِنْ، إِلى? → اسْمٌ.','Can it take قَدْ, سَـ, سَوْفَ, or ـَتْ for "she"? → فِعْلٌ.','Neither? → حَرْفٌ.'],
+    pairs:[{ex:{prompt:`Sort ${ar('الْعالَمُ','sm')}`,steps:[`It has ${ar('الْـ','sm')}.`,`Only nouns take ${ar('الْـ','sm')}.`,`Answer: ${ar(K.ism,'sm')}`]},yt:{...G.kind(),gen:G.kind}},
+           {ex:{prompt:`${ar('هَلْ وَجَدْتَ الْكِتابَ؟','sm')} Which word is a ${ar(K.harf,'sm')}?`,steps:[`${ar('وَجَدْتَ','sm')}: past verb (Lesson 11).`,`${ar('الْكِتابَ','sm')}: has ${ar('الْـ','sm')}, a noun.`,`Answer: ${ar('هَلْ','sm')}`]},yt:{...G.inSent(),gen:G.inSent}}],
+    cloze:{parts:[ar('الْكَلامُ','sm'),' is made of words. Each ',{a:'الْكَلِمَةُ'},' is one of three kinds: ',{a:'اسْمٌ'},' (',ar('كِتابٌ','sm'),'), ',{a:'فِعْلٌ'},' (',ar('ذَهَبَ','sm'),') or ',{a:'حَرْفٌ'},' (',ar('فِي','sm'),').'],
+           chips:['الْكَلِمَةُ','اسْمٌ','فِعْلٌ','حَرْفٌ','الْكَلامُ']},
+    mc:[{type:'mc',prompt:`What kind of word is ${ar('هٰذا','sm')}?`,answer:K.ism,options:[K.ism,K.fiil,K.harf],explain:'A demonstrative is a noun: it can be the مُبْتَدَأٌ (هٰذا كِتابٌ).',cat:'kind'},
+        {type:'mc',prompt:`What kind of word is ${ar('لَيْسَ','sm')}?`,answer:K.fiil,options:[K.fiil,K.harf,K.ism],explain:`It takes verb endings: ${ar('لَيْسَتْ','sm')}, ${ar('لَسْتُ','sm')}.`,cat:'kind'}]},
+   {objective:'Prove a word\'s kind with its sign (عَلامَةٌ).',title:'The signs (الْعَلاماتُ)',
+    exitText:`Which sign proves that ${ar('لَيْسَ','sm')} is a <span class="ar sm">فِعْلٌ</span>?`,
+    exitA:{type:'mc',prompt:`Which sign proves that ${ar('لَيْسَ','sm')} is a ${ar('فِعْلٌ','sm')}?`,answer:S.taa,options:[S.taa,S.tan,S.al],explain:`${ar('لَيْسَتْ','sm')}: it takes the silent feminine ${ar('تْ','sm')}.`,cat:'sign'},
+    exitB:{type:'mc',prompt:`Second chance. Which sign proves that ${ar('الْبَيْتِ','sm')} in ${ar('فِي الْبَيْتِ','sm')} is an ${ar('اسْمٌ','sm')}?`,answer:S.hk,options:[S.hk,S.sawf,S.qad],explain:`A ${ar('حَرْفُ خَفْضٍ','sm')} (${ar('فِي','sm')}) comes before it.`,cat:'sign'},
+    lead:'Al-Ājurrūmiyya gives four signs for each of the first two kinds. A word needs to show only one of them.',
+    table:host=>{host.append(h('blockquote',{class:'card tint',dir:'rtl',lang:'ar',html:`<div class="ar">فَالِاسْمُ يُعْرَفُ بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللّامِ، وَحُرُوفِ الْخَفْضِ … وَالْفِعْلُ يُعْرَفُ بِقَدْ، وَالسِّينِ، وَسَوْفَ، وَتاءِ التَّأْنِيثِ السّاكِنَةِ. وَالْحَرْفُ ما لا يَصْلُحُ مَعَهُ دَلِيلُ الِاسْمِ وَلا دَلِيلُ الْفِعْلِ.</div>`}),
+      h('p',{class:'muted',style:'font-size:.85rem'},'Same source. The "…" leaves out the list of prepositions.'));
+      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Signs of the اسْمٌ'),h('th',{},'Example'),h('th',{},'Signs of the فِعْلٌ'),h('th',{},'Example')));
+      [['al','qad'],['tan','sin'],['khafd','sawf'],['hk','taa']].forEach(([a,b],i)=>{const exA=['الْكِتابُ','كِتابٌ','بابِ الْبَيْتِ','فِي بَيْتٍ'][i],exB=['قَدْ فَهِمَ','سَيَكْتُبُ','سَوْفَ يَعْمَلُ','ذَهَبَتْ'][i];
+        t.append(h('tr',{},h('td',{class:'ar sm'},S[a]),h('td',{class:'ar sm'},exA),h('td',{class:'ar sm'},S[b]),h('td',{class:'ar sm'},exB)))});host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('الْخَفْضُ','sm')} = ${ar('الْجَرُّ','sm')}.</b> Al-Ājurrūmiyya uses the older word ${ar('الْخَفْضُ','sm')}; most grammars today say ${ar('الْجَرُّ','sm')} and ${ar('مَجْرُورٌ','sm')}. They mean the same thing.`,
+           `<b>More signs later.</b> Later grammars add signs you already use: ${ar('تاءُ الْفاعِلِ','sm')} (${ar('كَتَبْتُ','sm')}) and the ${ar('ـِينَ','sm')} of "you (f.)" (${ar('تَكْتُبِينَ','sm')}) mark a verb.`],
+    small:`${ar('سَـ','sm')} and ${ar('سَوْفَ','sm')} make the future ("will"). You will use them properly in Unit 5; here you only need to recognise them.`,
+    steps:['Look at the start of the word: الـ? قَدْ? سَـ?','Look at the end: tanwīn? ـَتْ? a kasra after a preposition?','Name the sign in Arabic.'],
+    pairs:[{ex:{prompt:`Prove that ${ar('مَدِينَةٌ','sm')} is an ${ar(K.ism,'sm')}.`,steps:['Look at the end: ـٌ.',`That is ${ar(S.tan,'sm')}.`,`Answer: ${ar(S.tan,'sm')}`]},yt:{...G.sign(),gen:G.sign}},
+           {ex:{prompt:`Add ${ar(S.taa,'sm')} to ${ar('قالَ','sm')}: <b>she said</b>.`,steps:[`${ar('قالَ','sm')} + ${ar('ـتْ','sm')}`,`Answer: ${ar('قالَتْ','sm')}`]},yt:{...G.addTaa(),gen:G.addTaa}}],
+    mis:[{intro:'A learner labelled three words. Tap the label that is wrong.',tokens:['هَلْ: اسْمٌ','كِتابٌ: اسْمٌ','ذَهَبَتْ: فِعْلٌ'],bad:0,right:'هَلْ: حَرْفٌ',why:`${ar('هَلْ','sm')} takes no noun sign: no الـ, no tanwīn, nothing before it. It is a ${ar(K.harf,'sm')}.`}],
+    cloze:{parts:[ar('الْكِتابُ','sm'),' is an ',{a:'اسْمٌ'},' because of ',{a:'أَلْ'},'. ',ar('ذَهَبَتْ','sm'),' is a ',{a:'فِعْلٌ'},' because of ',{a:'تاءُ التَّأْنِيثِ السّاكِنَةُ'},'.'],
+           chips:['اسْمٌ','فِعْلٌ','أَلْ','تاءُ التَّأْنِيثِ السّاكِنَةُ','التَّنْوِينُ']},
+    mc:[{type:'mc',prompt:`Which of these is <b>not</b> a sign of the ${ar(K.ism,'sm')}?`,answer:S.qad,options:[S.qad,S.tan,S.al,S.hk],explain:`${ar('قَدْ','sm')} comes before verbs.`,cat:'sign'},
+        {type:'mc',prompt:`Al-Ājurrūmiyya's ${ar('الْخَفْضُ','sm')} is today's …`,answer:'الْجَرُّ',options:['الْجَرُّ','الرَّفْعُ','النَّصْبُ'],explain:'Two names for one thing: the case after a preposition.',cat:'sign'}]}],
+  practice:{
+    green:[['G1',G.kind],['G2',G.addTan],['G3',G.addTaa]],
+    yellow:[['Y1',G.sign],['Y2',G.inSent],['Y3',G.kind]],
+    red:[['R1',G.prove],['R2',G.inSent],['R3',G.sign]],
+    ext:{easy:[G.kind,G.addTan,G.addTaa],medium:[G.sign,G.inSent],hard:[G.prove,G.inSent,G.sign]},
+    extDesc:'Easy: sort single words, add a sign. Medium: name the sign, find the word in a sentence. Hard: prove the kind against wrong signs.'},
+  deck:[{id:'g:الْكَلامُ',front:'الْكَلامُ',back:'speech: words with a complete meaning',extra:'أَقْسامُهُ: اسْمٌ، فِعْلٌ، حَرْفٌ'},{id:'g:حَرْفٌ',front:'حَرْفٌ',back:'particle',extra:'فِي، مِنْ، هَلْ'},
+        {id:'g:عَلاماتُ الِاسْمِ',front:'عَلاماتُ الِاسْمِ',back:'signs of the noun',extra:'الْخَفْضُ، التَّنْوِينُ، أَلْ، حَرْفُ الْخَفْضِ'},{id:'g:عَلاماتُ الْفِعْلِ',front:'عَلاماتُ الْفِعْلِ',back:'signs of the verb',extra:'قَدْ، السِّينُ، سَوْفَ، تاءُ التَّأْنِيثِ السّاكِنَةُ'},
+        {id:'g:الْخَفْضُ',front:'الْخَفْضُ',back:'= الْجَرُّ (the genitive)',extra:'Ājurrūmiyya term'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

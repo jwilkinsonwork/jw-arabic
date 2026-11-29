@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 3 Lesson 19 · Gender (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;
+// d: definite form · k: m masc · fT ة · fA ـى · fM ـاء · fS feminine by usage (no marker) · fR female being
+const N=[
+ ['الشَّمْسُ','fS','sun'],['الْأَرْضُ','fS','earth'],['الدّارُ','fS','house'],['الْيَدُ','fS','hand'],['الْقَدَمُ','fS','foot'],['الْعَيْنُ','fS','eye'],['الْحَرْبُ','fS','war'],['النّارُ','fS','fire'],
+ ['الْأُمُّ','fR','mother'],['الْبِنْتُ','fR','girl'],['الْأُخْتُ','fR','sister'],
+ ['الْمَدِينَةُ','fT','city'],['السَّيّارَةُ','fT','car'],['الشَّرِكَةُ','fT','company'],['الصُّورَةُ','fT','picture'],['الْغُرْفَةُ','fT','room'],
+ ['الصَّحْراءُ','fM','desert'],['الشَّكْوَى','fA','complaint'],['الْحَلْوَى','fA','dessert'],
+ ['الْبَيْتُ','m','house'],['الْكِتابُ','m','book'],['الْعالَمُ','m','world'],['الْبَلَدُ','m','country'],['الْمُسْتَشْفَى','m','hospital'],['الْماءُ','m','water'],['الْمَعْنَى','m','meaning']].map(([d,k,en])=>({d,k,en,f:k!=='m'}));
+const MARK={fT:'التّاءُ الْمَرْبُوطَةُ',fA:'الْأَلِفُ الْمَقْصُورَةُ',fM:'الْأَلِفُ الْمَمْدُودَةُ',fS:'لا عَلامَةَ',fR:'لا عَلامَةَ',m:'لا عَلامَةَ'};
+const ADJ=[['كَبِيرٌ','كَبِيرَةٌ','big'],['صَغِيرٌ','صَغِيرَةٌ','small']];
+const kindEn={m:'masculine',fT:'feminine: ends in ة',fA:'feminine: ends in the feminine ـى',fM:'feminine: ends in the feminine ـاءُ',fS:'feminine with no marker: learn it',fR:'feminine by meaning: a female'};
+const why=n=>`${ar(n.d,'sm')} (${n.en}) is ${kindEn[n.k]}.`+(n.d==='الْمُسْتَشْفَى'||n.d==='الْمَعْنَى'?` Its ${ar('ى','sm')} is part of the root, not a feminine ending.`:n.d==='الْماءُ'?` Its ${ar('ء','sm')} is a root letter, not a feminine ending.`:'');
+const sent=(n,a)=>`${n.d} ${n.f?a[1]:a[0]}`;
+const G={
+  mf(){const n=pick(N);const ans=n.f?'مُؤَنَّثٌ':'مُذَكَّرٌ';return{type:'mc',prompt:`Is ${ar(n.d,'sm')} (${n.en}) masculine or feminine?`,answer:ans,options:['مُذَكَّرٌ','مُؤَنَّثٌ','مُذَكَّرٌ وَمُؤَنَّثٌ'],explain:why(n),cat:'gender'}},
+  marker(){const n=pick(N.filter(x=>x.k!=='fR'));return{type:'mc',prompt:`Which feminine ending does ${ar(n.d,'sm')} (${n.en}) have?`,answer:MARK[n.k],options:['التّاءُ الْمَرْبُوطَةُ','الْأَلِفُ الْمَقْصُورَةُ','الْأَلِفُ الْمَمْدُودَةُ','لا عَلامَةَ'],explain:why(n),cat:'gender'}},
+  real(){const n=pick(N.filter(x=>x.f));const ans=n.k==='fR'?'مُؤَنَّثٌ حَقِيقِيٌّ':'مُؤَنَّثٌ مَجازِيٌّ';
+    return{type:'mc',prompt:`${ar(n.d,'sm')} (${n.en}): which kind of feminine?`,answer:ans,options:['مُؤَنَّثٌ حَقِيقِيٌّ','مُؤَنَّثٌ مَجازِيٌّ','مُذَكَّرٌ'],explain:n.k==='fR'?`A female being: ${ar('حَقِيقِيٌّ','sm')} ("real").`:`A thing, feminine by grammar only: ${ar('مَجازِيٌّ','sm')}.`,cat:'gender'}},
+  dem(){const n=pick(N);const right=n.f?'هٰذِهِ':'هٰذا';return{type:'mc',prompt:`Which word fits? ___ ${ar(n.d,'sm')} (this ${n.en})`,answer:right,options:['هٰذا','هٰذِهِ','هٰؤُلاءِ'],explain:why(n)+` So ${ar(right,'sm')}.`,cat:'gender'}},
+  sent(){const n=pick(N),a=pick(ADJ);const s=sent(n,a);return{type:'type',prompt:`Translate: <b>The ${n.en} is ${a[2]}.</b>`,answers:[s],hint:`Is ${ar(n.d,'sm')} feminine? Then the ${ar('خَبَرٌ','sm')} takes ${ar('ة','sm')}.`,explain:`${ar(s,'sm')}. ${why(n)} The ${ar('خَبَرٌ','sm')} agrees with the ${ar('مُبْتَدَأٌ','sm')} (${ar('الْمُطابَقَةُ','sm')}).`,cat:'agree'}},
+  trap(){const n=pick(N.filter(x=>['fS','fR','fA','fM'].includes(x.k)||['الْمُسْتَشْفَى','الْمَعْنَى','الْماءُ'].includes(x.d))),a=pick(ADJ);const s=sent(n,a);const bad=`${n.d} ${n.f?a[0]:a[1]}`;
+    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>The ${n.en} is ${a[2]}.</b> Write it correctly.`,answers:[s],explain:`${ar(s,'sm')}. ${why(n)}`,cat:'agree'}}
+};
+
+JW.build({
+  id:'U3L19',unit:3,n:19,title:'الْمُذَكَّرُ وَالْمُؤَنَّثُ: gender (2)',short:'Gender (2)',
+  prev:{href:'l18.html',title:'Lesson 18 · Noun, verb, particle'},next:{href:'l20.html',title:'Lesson 20 · Sound plurals'},
+  cats:{gender:'التَّذْكِيرُ وَالتَّأْنِيثُ (gender)',agree:'الْمُطابَقَةُ (agreement)'},
+  donowLead:'Five minutes, four questions: from Lesson 18, Lesson 15 (four lessons back), Lesson 5 (fourteen back) and Lesson 1.',
+  donow:[
+   {label:'Q1 · Lesson 18',q:{type:'mc',prompt:`Which sign proves that ${ar('كانَ','sm')} is a ${ar('فِعْلٌ','sm')}? (${ar('كانَتْ','sm')})`,answer:'تاءُ التَّأْنِيثِ السّاكِنَةُ',options:['تاءُ التَّأْنِيثِ السّاكِنَةُ','التَّنْوِينُ','أَلْ'],explain:`${ar('كانَتْ','sm')}: only verbs take the silent feminine ${ar('تْ','sm')}.`,cat:'sign'}},
+   {label:'Q2 · Lesson 15',q:{type:'mc',arOpts:false,prompt:`Tense and person: ${ar('يَعْمَلْنَ','sm')}`,answer:'present · they (f.)',options:['present · they (f.)','past · they (f.)','present · you (f. pl.)','present · they (m.)'],explain:'يَـ … ـْنَ: present, they (f.).',cat:'other'}},
+   {label:'Q3 · Lesson 5',q:{type:'type',prompt:'Translate: <b>That car is new.</b>',answers:['تِلْكَ السَّيّارَةُ جَدِيدَةٌ'],explain:`${ar('تِلْكَ السَّيّارَةُ جَدِيدَةٌ','sm')}: ${ar('تِلْكَ','sm')} for a feminine noun, and the ${ar('خَبَرٌ','sm')} takes ${ar('ة','sm')}.`,cat:'agree'}},
+   {label:'Q4 · Lesson 1',q:{type:'type',prompt:'Translate: <b>She is a manager.</b>',answers:['هِيَ مُدِيرَةٌ'],explain:ar('هِيَ مُدِيرَةٌ','sm'),cat:'other'}}],
+  why:`Since Lesson 4 you have spotted feminine nouns by their ${ar('ة','sm')}. Most are, but not all: ${ar('الشَّمْسُ','sm')} and ${ar('الْأَرْضُ','sm')} are feminine with no ending at all. Every adjective, verb and demonstrative must agree, so getting gender right matters in every sentence you write.`,
+  prereq:[`<b>1. ${ar('ة','sm')} marks most feminine nouns</b> (Lesson 4): ${ar('مُدِيرَةٌ','sm')}.`,`<b>2. Agreement</b> (Lesson 6): ${ar('الْبَيْتُ كَبِيرٌ، السَّيّارَةُ كَبِيرَةٌ','sm')}.`,`<b>3. This and that</b> (Lessons 4–5): ${ar('هٰذا، هٰذِهِ، ذٰلِكَ، تِلْكَ','sm')}.`],
+  keywords:[
+   {ar:'عَلامَةُ التَّأْنِيثِ',en:'Feminine ending',def:'The ending that marks a noun as feminine: ة, ـى or ـاء.',ex:'مَدِينَةٌ'},
+   {ar:'التّاءُ الْمَرْبُوطَةُ',en:'Tāʾ marbūṭa',def:'ة: the commonest feminine ending.',ex:'سَيّارَةٌ'},
+   {ar:'الْأَلِفُ الْمَقْصُورَةُ',en:'Short alif (ـى)',def:'A feminine ending in ـى on some nouns and adjectives.',ex:'شَكْوَى'},
+   {ar:'الْأَلِفُ الْمَمْدُودَةُ',en:'Long alif + hamza (ـاء)',def:'A feminine ending in ـاءُ; such nouns take no tanwīn.',ex:'صَحْراءُ'},
+   {ar:'مُؤَنَّثٌ حَقِيقِيٌّ',en:'"Real" feminine',def:'A female person or animal.',ex:'أُمٌّ'},
+   {ar:'مُؤَنَّثٌ مَجازِيٌّ',en:'Grammatical feminine',def:'A thing that is feminine in grammar only.',ex:'شَمْسٌ'},
+   {ar:'مُؤَنَّثٌ لَفْظِيٌّ',en:'Feminine by form',def:'Feminine because it has a feminine ending.',ex:'مَدِينَةٌ'},
+   {ar:'مُؤَنَّثٌ مَعْنَوِيٌّ',en:'Feminine by meaning',def:'Feminine with no ending: by meaning (أُمٌّ) or by usage you learn (أَرْضٌ).',ex:'أَرْضٌ'}],
+  vocabLead:'Lesson words: feminine nouns with no ة, and three masculine nouns that only look feminine.',
+  vocab:[{ar:'عَيْنٌ',pl:'عُيُونٌ',en:'eye (f.)',root:'ع ي ن'},{ar:'نارٌ',pl:'نِيرانٌ',en:'fire (f.)',root:'ن و ر'},{ar:'حَرْبٌ',pl:'حُرُوبٌ',en:'war (f.)',root:'ح ر ب'},{ar:'دارٌ',pl:'دُورٌ',en:'house (f.)',root:'د و ر'},
+         {ar:'أُمٌّ',pl:'أُمَّهاتٌ',en:'mother',root:'أ م م'},{ar:'بِنْتٌ',pl:'بَناتٌ',en:'girl; daughter',root:'ب ن ي'},{ar:'أُخْتٌ',pl:'أَخَواتٌ',en:'sister',root:'أ خ و'},
+         {ar:'صَحْراءُ',pl:'صَحارٍ',en:'desert (f.)',root:'ص ح ر'},{ar:'شَكْوَى',pl:'شَكاوَى',en:'complaint (f.)',root:'ش ك و'},{ar:'حَلْوَى',pl:null,en:'dessert; sweets (f.)',root:'ح ل و'}],
+  vocabSource:'every form checked by morphological analysis (CAMeL Tools, MSA database); gender from Hans Wehr.',
+  wordlist:LEX[19],
+  explore:{lead:'Tap a noun: masculine or feminine, and why.',init(host,done){
+    const row=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px;min-height:70px'});host.append(row,out);out.textContent='Pick a noun.';
+    shuffle(N).forEach(n=>{const b=h('button',{html:ar(n.d,'sm')});b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      out.innerHTML=`<b>${n.f?'مُؤَنَّثٌ':'مُذَكَّرٌ'}</b> · ${why(n)}<div style="margin-top:6px">${ar(sent(n,ADJ[0]),'sm')} (The ${n.en} is big.)</div>`;done()};row.append(b)})}},
+  los:[
+   {objective:'Recognise feminine nouns ending in ـى or ـاء, and nouns feminine by meaning.',title:'Three endings, and meaning',
+    exitText:'Which group is <b>all feminine</b>?',
+    exitA:{type:'mc',prompt:'Which group is <b>all feminine</b>?',answer:'أُمٌّ، صَحْراءُ، شَكْوَى',options:['أُمٌّ، صَحْراءُ، شَكْوَى','أُمٌّ، ماءٌ، شَكْوَى','بِنْتٌ، مُسْتَشْفًى، صَحْراءُ','مَعْنًى، أُخْتٌ، مَدِينَةٌ'],explain:`${ar('ماءٌ، مُسْتَشْفًى، مَعْنًى','sm')} are masculine: their ${ar('ء','sm')} or ${ar('ى','sm')} is part of the root.`,cat:'gender'},
+    exitB:{type:'mc',prompt:'Second chance. Which group is <b>all feminine</b>?',answer:'بِنْتٌ، حَلْوَى، مَدِينَةٌ',options:['بِنْتٌ، حَلْوَى، مَدِينَةٌ','بِنْتٌ، مَعْنًى، مَدِينَةٌ','أُخْتٌ، ماءٌ، صُورَةٌ','بَيْتٌ، حَلْوَى، أُمٌّ'],explain:`${ar('مَعْنًى','sm')} and ${ar('ماءٌ','sm')} are masculine; so is ${ar('بَيْتٌ','sm')}.`,cat:'gender'},
+    lead:`A noun is feminine (${ar('مُؤَنَّثٌ لَفْظِيٌّ','sm')}) if it ends in one of three feminine endings, or feminine by meaning (${ar('مُؤَنَّثٌ مَعْنَوِيٌّ','sm')}) if it names a female.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Ending'),h('th',{},'Name'),h('th',{},'Examples')));
+      [['ـَة','التّاءُ الْمَرْبُوطَةُ','مَدِينَةٌ، سَيّارَةٌ، صُورَةٌ'],['ـَى','الْأَلِفُ الْمَقْصُورَةُ','شَكْوَى، حَلْوَى، كُبْرَى'],['ـاءُ','الْأَلِفُ الْمَمْدُودَةُ','صَحْراءُ'],['—','by meaning','أُمٌّ، بِنْتٌ، أُخْتٌ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
+    notes:[`<b>Look-alikes.</b> ${ar('مُسْتَشْفًى','sm')} (hospital) and ${ar('مَعْنًى','sm')} (meaning) end in ${ar('ى','sm')}, and ${ar('ماءٌ','sm')} (water) ends in ${ar('ـاءٌ','sm')}, but all three are masculine: the letter belongs to the root. A real feminine ending is added on top of a full root: ${ar('صَحْراءُ','sm')} is ${ar('ص ح ر','sm')} + ${ar('ـاءُ','sm')}.`,
+           `<b>${ar('صَحْراءُ','sm')} takes no tanwīn.</b> Nouns with the feminine ${ar('ـاءُ','sm')} are ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}: "a desert" is ${ar('صَحْراءُ','sm')}, not ${ar('صَحْراءٌ','sm')}. You will meet this group properly in Units 5 and 12.`],
+    small:`${ar('حَقِيقِيٌّ','sm')} or ${ar('مَجازِيٌّ','sm')}? A female being is a "real" feminine (${ar('أُمٌّ','sm')}); a thing is feminine by grammar only (${ar('سَيّارَةٌ','sm')}). It matters later, in Unit 6, for when a verb may skip its ${ar('تْ','sm')}.`,
+    steps:['Does it end in ة, ـى or ـاءُ added to a full root? → feminine.','Does it name a female? → feminine.','Otherwise, check the list of feminines with no ending (L.O.2), or call it masculine.'],
+    pairs:[{ex:{prompt:`Is ${ar('الصَّحْراءُ','sm')} masculine or feminine?`,steps:[`Root ${ar('ص ح ر','sm')}, then ${ar('ـاءُ','sm')} added.`,`That is ${ar('الْأَلِفُ الْمَمْدُودَةُ','sm')}.`,`Answer: ${ar('مُؤَنَّثٌ','sm')}`]},yt:{...G.mf(),gen:G.mf}},
+           {ex:{prompt:`Which ending does ${ar('الشَّكْوَى','sm')} have?`,steps:[`Root ${ar('ش ك و','sm')}, then ${ar('ـى','sm')}.`,`Answer: ${ar('الْأَلِفُ الْمَقْصُورَةُ','sm')}`]},yt:{...G.marker(),gen:G.marker}}],
+    mis:[{en:'The hospital is big.',tokens:['الْمُسْتَشْفَى','كَبِيرَةٌ'],bad:1,right:'الْمُسْتَشْفَى كَبِيرٌ',why:`${ar('مُسْتَشْفًى','sm')} is masculine: the ${ar('ى','sm')} is part of the root ${ar('ش ف ي','sm')}.`}],
+    cloze:{parts:[ar('مَدِينَةٌ','sm'),' ends in ',{a:'التّاءُ الْمَرْبُوطَةُ'},'. ',ar('شَكْوَى','sm'),' ends in ',{a:'الْأَلِفُ الْمَقْصُورَةُ'},'. ',ar('صَحْراءُ','sm'),' ends in ',{a:'الْأَلِفُ الْمَمْدُودَةُ'},'. ',ar('أُمٌّ','sm'),' is a ',{a:'مُؤَنَّثٌ حَقِيقِيٌّ'},'.'],
+           chips:['التّاءُ الْمَرْبُوطَةُ','الْأَلِفُ الْمَقْصُورَةُ','الْأَلِفُ الْمَمْدُودَةُ','مُؤَنَّثٌ حَقِيقِيٌّ','مُؤَنَّثٌ مَجازِيٌّ']},
+    mc:[{type:'mc',prompt:`Which noun is <b>masculine</b>?`,answer:'مَعْنًى',options:['مَعْنًى','شَكْوَى','حَلْوَى','صَحْراءُ'],explain:`${ar('مَعْنًى','sm')}: root ${ar('ع ن ي','sm')}; the ${ar('ى','sm')} belongs to it.`,cat:'gender'},
+        {type:'mc',prompt:`${ar('الْبِنْتُ','sm')} is …`,answer:'مُؤَنَّثٌ حَقِيقِيٌّ',options:['مُؤَنَّثٌ حَقِيقِيٌّ','مُؤَنَّثٌ مَجازِيٌّ','مُذَكَّرٌ'],explain:'A female person.',cat:'gender'}]},
+   {objective:'Use the common feminine nouns that have no ending.',title:'Feminine with no ending',
+    exitText:'Translate, with full vowels: <b>The sun is big.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>The sun is big.</b>',answers:['الشَّمْسُ كَبِيرَةٌ'],explain:`${ar('الشَّمْسُ كَبِيرَةٌ','sm')}: ${ar('الشَّمْسُ','sm')} is feminine.`,cat:'agree'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The house (دار) is small.</b>',answers:['الدّارُ صَغِيرَةٌ'],explain:`${ar('الدّارُ صَغِيرَةٌ','sm')}: ${ar('دارٌ','sm')} is feminine; ${ar('بَيْتٌ','sm')} is masculine.`,cat:'agree'},
+    lead:`Some nouns are feminine by usage, with no ending (${ar('مُؤَنَّثٌ سَماعِيٌّ','sm')}: "known by hearing"). They have to be learned. Many are paired parts of the body, and a few are basic words of nature.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Group'),h('th',{},'Feminine, no ending')));
+      [['Nature','شَمْسٌ، أَرْضٌ، نارٌ، رِيحٌ'],['Body (paired parts)','يَدٌ، عَيْنٌ، قَدَمٌ، أُذُنٌ'],['Others','دارٌ، حَرْبٌ، نَفْسٌ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]))));host.append(t)},
+    notes:[`<b>Two words for "house".</b> ${ar('بَيْتٌ','sm')} is masculine; ${ar('دارٌ','sm')} is feminine. Gender belongs to the word, not the thing.`,
+           `<b>Either gender.</b> A few nouns, such as ${ar('طَرِيقٌ','sm')} (road) and ${ar('سُوقٌ','sm')} (market), can be either. Masculine is the safe choice in modern writing.`],
+    steps:['Find the noun.','Is it on the feminine list? Then the adjective, demonstrative and verb are feminine.','Write the adjective with ة.'],
+    pairs:[{ex:{prompt:'Translate: <b>The hand is small.</b>',steps:[`${ar('الْيَدُ','sm')}: feminine, no ending.`,`${ar('صَغِيرٌ','sm')} → ${ar('صَغِيرَةٌ','sm')}`,`Answer: ${ar('الْيَدُ صَغِيرَةٌ','sm')}`]},yt:{...G.sent(),gen:G.sent}},
+           {ex:{prompt:'Which word fits? ___ الْأَرْضُ',steps:[`${ar('الْأَرْضُ','sm')}: feminine.`,`Answer: ${ar('هٰذِهِ','sm')}`]},yt:{...G.dem(),gen:G.dem}}],
+    mis:[{en:'This is the sun.',tokens:['هٰذا','الشَّمْسُ'],bad:0,right:'هٰذِهِ الشَّمْسُ',why:`${ar('الشَّمْسُ','sm')} is feminine, so ${ar('هٰذِهِ','sm')}.`}],
+    cloze:{parts:[ar('شَمْسٌ','sm'),' has no feminine ending, so it is a ',{a:'مُؤَنَّثٌ مَعْنَوِيٌّ'},'. It is a thing, so it is also a ',{a:'مُؤَنَّثٌ مَجازِيٌّ'},'. ',ar('مَدِينَةٌ','sm'),' has ة, so it is a ',{a:'مُؤَنَّثٌ لَفْظِيٌّ'},'.'],
+           chips:['مُؤَنَّثٌ مَعْنَوِيٌّ','مُؤَنَّثٌ مَجازِيٌّ','مُؤَنَّثٌ لَفْظِيٌّ','مُؤَنَّثٌ حَقِيقِيٌّ']},
+    mc:[{type:'mc',prompt:`Which noun is <b>feminine</b>?`,answer:'نارٌ',options:['نارٌ','بَيْتٌ','ماءٌ','كِتابٌ'],explain:`${ar('نارٌ','sm')} (fire) is feminine with no ending.`,cat:'gender'},
+        {type:'mc',prompt:`Which means <b>The war is long</b>? (${ar('طَوِيلٌ','sm')} long)`,answer:'الْحَرْبُ طَوِيلَةٌ',options:['الْحَرْبُ طَوِيلَةٌ','الْحَرْبُ طَوِيلٌ','الْحَرْبَةُ طَوِيلَةٌ'],explain:`${ar('حَرْبٌ','sm')} is feminine.`,cat:'agree'}]}],
+  practice:{
+    green:[['G1',G.mf],['G2',G.marker],['G3',G.dem]],
+    yellow:[['Y1',G.sent],['Y2',G.real],['Y3',G.sent]],
+    red:[['R1',G.trap],['R2',G.trap],['R3',G.marker]],
+    ext:{easy:[G.mf,G.dem],medium:[G.sent,G.real,G.marker],hard:[G.trap]},
+    extDesc:'Easy: name the gender, pick the demonstrative. Medium: write the sentence. Hard: fix the agreement on the tricky nouns.'},
+  deck:[{id:'w:عَيْنٌ',front:'عَيْنٌ',back:'eye (f.)',extra:'pl. عُيُونٌ'},{id:'w:نارٌ',front:'نارٌ',back:'fire (f.)',extra:'pl. نِيرانٌ'},{id:'w:حَرْبٌ',front:'حَرْبٌ',back:'war (f.)',extra:'pl. حُرُوبٌ'},{id:'w:دارٌ',front:'دارٌ',back:'house (f.)',extra:'pl. دُورٌ'},
+        {id:'w:أُمٌّ',front:'أُمٌّ',back:'mother',extra:'pl. أُمَّهاتٌ'},{id:'w:بِنْتٌ',front:'بِنْتٌ',back:'girl; daughter',extra:'pl. بَناتٌ'},{id:'w:أُخْتٌ',front:'أُخْتٌ',back:'sister',extra:'pl. أَخَواتٌ'},
+        {id:'w:صَحْراءُ',front:'صَحْراءُ',back:'desert (f.)',extra:'no tanwīn · pl. صَحارٍ'},{id:'w:شَكْوَى',front:'شَكْوَى',back:'complaint (f.)',extra:'pl. شَكاوَى'},{id:'w:حَلْوَى',front:'حَلْوَى',back:'dessert; sweets (f.)',extra:''},
+        {id:'g:عَلاماتُ التَّأْنِيثِ',front:'عَلاماتُ التَّأْنِيثِ',back:'the feminine endings',extra:'ة · ـى · ـاءُ'},{id:'g:مُؤَنَّثٌ مَجازِيٌّ',front:'مُؤَنَّثٌ مَجازِيٌّ',back:'feminine by grammar only (a thing)',extra:'شَمْسٌ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
