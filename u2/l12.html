@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 2 Lesson 12 · Kana: was</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const cap=V.cap;
+const fix=s=>VB.wasl(s.normalize('NFC'));
+const K=V.KANA;const SUN='تثدذرزسشصضطظلن';
+const art=stem=>fix(SUN.includes(stem[0])?'ال'+stem[0]+'ّ'+stem.slice(1):'الْ'+stem);
+const was=k=>['ana','huwa','hiya'].includes(k)?'was':'were';
+const PERS=V.PERS.filter(p=>!['antuma','humam','humaf'].includes(p.k));
+const TR={ana:'kuntu',nahnu:'kunnā',anta:'kunta',anti:'kunti',antuma:'kuntumā',antum:'kuntum',antunna:'kuntunna',huwa:'kāna',hiya:'kānat',humam:'kānā',humaf:'kānatā',hum:'kānū',hunna:'kunna'};
+// jobs: accusative by gender/number (same data as Lesson 8)
+const JOBS=[{en:'manager',enpl:'managers',acc:{m:'مُدِيرًا',f:'مُدِيرَةً',mpl:'مُدِيرِينَ',fpl:'مُدِيراتٍ'},nom:{m:'مُدِيرٌ',f:'مُدِيرَةٌ',mpl:'مُدِيرُونَ',fpl:'مُدِيراتٌ'}},
+ {en:'student',enpl:'students',acc:{m:'طالِبًا',f:'طالِبَةً',mpl:'طُلّابًا',fpl:'طالِباتٍ'},nom:{m:'طالِبٌ',f:'طالِبَةٌ',mpl:'طُلّابٌ',fpl:'طالِباتٌ'}},
+ {en:'worker',enpl:'workers',acc:{m:'عامِلًا',f:'عامِلَةً',mpl:'عُمّالًا',fpl:'عامِلاتٍ'},nom:{m:'عامِلٌ',f:'عامِلَةٌ',mpl:'عُمّالٌ',fpl:'عامِلاتٌ'}},
+ {en:'writer',enpl:'writers',acc:{m:'كاتِبًا',f:'كاتِبَةً',mpl:'كُتّابًا',fpl:'كاتِباتٍ'},nom:{m:'كاتِبٌ',f:'كاتِبَةٌ',mpl:'كُتّابٌ',fpl:'كاتِباتٌ'}}];
+const PG=[{k:'huwa',g:'m',en:'He'},{k:'hiya',g:'f',en:'She'},{k:'ana',g:'m',en:'I (a man)'},{k:'ana',g:'f',en:'I (a woman)'},{k:'anta',g:'m',en:'You (m. sing.)'},{k:'anti',g:'f',en:'You (f. sing.)'},
+ {k:'nahnu',g:'mpl',en:'We (men)'},{k:'antum',g:'mpl',en:'You (m. pl.)'},{k:'antunna',g:'fpl',en:'You (f. pl.)'},{k:'hum',g:'mpl',en:'They (m.)'},{k:'hunna',g:'fpl',en:'They (f.)'}];
+const ADJ={'كَبِير':'big','صَغِير':'small','جَدِيد':'new','قَدِيم':'old','جَمِيل':'beautiful','صَعْب':'difficult','سَهْل':'easy'};
+const NOUNS=[{s:'بَيْت',f:0,en:'house',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},{s:'دَرْس',f:0,en:'lesson',a:['صَعْب','سَهْل','جَدِيد']},{s:'كِتاب',f:0,en:'book',a:['صَعْب','سَهْل','جَدِيد','قَدِيم']},
+ {s:'عَمَل',f:0,en:'job',a:['صَعْب','سَهْل','جَدِيد']},{s:'سَيّارَة',f:1,en:'car',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},{s:'مَكْتَبَة',f:1,en:'library',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']}];
+const PLACES=[['فِي الْبَيْتِ','at home'],['فِي الْمَكْتَبِ','in the office'],['فِي الْمَكْتَبَةِ','in the library'],['هُنا','here'],['هُناكَ','there']];
+const accWhy=w=>/ِينَ$/.test(w)?`${ar('ـُونَ','sm')} → ${ar('ـِينَ','sm')}.`:/اتٍ$/.test(w)?`${ar('ـاتٌ','sm')} → ${ar('ـاتٍ','sm')} (kasra).`:/ةً$/.test(w)?`${ar('ـَةً','sm')}, no extra alif.`:`${ar('ـًا','sm')}.`;
+function pron(type){const p=pick(type==='place'?PG.filter(x=>!(x.k==='ana'&&x.g==='f')):PG);const k=p.k;
+  if(type==='place'){const pl=pick(PLACES);const a=fix(K[k]+' '+pl[0]);return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${p.en.replace(' (a man)','')} ${was(k)} ${pl[1]}.`,why:`${ar(K[k],'sm')} = ${V.P[k].en} ${was(k)}. A place has no ending to change.`}}
+  const j=pick(JOBS);const w=j.acc[p.g];const a=fix(K[k]+' '+w);const enJ=p.g==='m'||p.g==='f'?(/^[aeiou]/.test(j.en)?'an ':'a ')+j.en:j.enpl;
+  return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${p.en} ${was(k)} ${enJ}.`,why:`${ar(K[k],'sm')}, then the predicate in the accusative: ${accWhy(w)}`,w,nom:j.nom[p.g],k}}
+function noun(){const n=pick(NOUNS),a=pick(n.a);const subj=art(n.s)+'ُ';const pr=fix(a+(n.f?'َةً':'ًا'));const kv=n.f?'كانَتْ':'كانَ';const kv1=n.f?'كانَتِ':'كانَ';
+  return{answers:[fix(kv1+' '+subj+' '+pr),fix(subj+' '+kv+' '+pr)],en:`The ${n.en} was ${ADJ[a]}.`,why:`${ar(kv,'sm')} agrees with ${ar(subj,'sm')}; the predicate is accusative: ${ar(pr,'sm')}.`,pr,nomPr:fix(a+(n.f?'َةٌ':'ٌ')),kv,n,a,subj}}
+function plural(){const s=pick(V.SUBJ.filter(x=>x.n==='pl'));const pl=pick(PLACES.slice(0,3));const kv=s.g==='m'?'كانَ':'كانَتِ';const full=s.g==='m'?K.hum:K.hunna;
+  return{answers:[fix(kv+' '+s.ar+' '+pl[0]),fix(s.ar+' '+full+' '+pl[0])],en:`${cap(s.en)} were ${pl[1]}.`,why:`Verb first: singular ${ar(kv,'sm')}, as in Lesson 10. Subject first: ${ar(full,'sm')}.`}}
+const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
+
+const G={
+  formMC(){const p=pick(PERS);return{type:'mc',prompt:`Which form of ${ar('كانَ','sm')} means <b>${V.P[p.k].en} ${was(p.k)}</b>?`,answer:K[p.k],options:[K[p.k],...shuffle(PERS.filter(x=>K[x.k]!==K[p.k]).map(x=>K[x.k])).slice(0,3)],explain:`${ar(K[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>).`,cat:'kana'}},
+  form(){const p=pick(PERS);return{type:'type',prompt:`Write <b>${V.P[p.k].en} ${was(p.k)}</b> with one form of ${ar('كانَ','sm')}.`,answers:[K[p.k]],hint:['ana','nahnu','anta','anti','antum','antunna','hunna'].includes(p.k)?`The stem shortens to ${ar('كُنْـ','sm')}.`:`The stem stays ${ar('كانـ','sm')}.`,explain:`${ar(K[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>).`,cat:'kana'}},
+  place:()=>tq(pron('place'),'kana'),
+  job:()=>tq(pron('job'),'acc'),
+  adj:()=>tq(noun(),'acc'),
+  accMC(){const it=pron('job');return{type:'mc',prompt:`After ${ar(K[it.k],'sm')}, what does ${ar(it.nom,'sm')} become?`,answer:it.w,options:[...new Set([it.w,it.nom,fix(it.nom.replace(/ٌ$/,'ٍ')),fix(it.nom.replace(/ٌ$/,'ًا').replace(/ُونَ$/,'ُونًا').replace(/ةًا$/,'ةً'))])],explain:accWhy(it.w),cat:'acc'}},
+  plural:()=>tq(plural(),'kana'),
+  contrast(){const it=noun();const {n,a,subj,pr,nomPr}=it;const ng=n.f?'لَيْسَتْ':'لَيْسَ',ng1=n.f?'لَيْسَتِ':'لَيْسَ';
+    const opts=[{en:`The ${n.en} is ${ADJ[a]}.`,ans:[fix(subj+' '+nomPr)],w:'Now: no verb, and the predicate is nominative.'},
+      {en:`The ${n.en} is not ${ADJ[a]}.`,ans:[fix(subj+' '+ng+' '+pr),fix(ng1+' '+subj+' '+pr)],w:`${ar(ng,'sm')}: predicate accusative.`},
+      {en:it.en,ans:it.answers,w:`${ar(it.kv,'sm')}: predicate accusative.`}];const o=pick(opts);
+    return{type:'type',prompt:`Translate: <b>${o.en}</b>`,answers:o.ans,hint:'Now: nominative predicate. With لَيْسَ or كانَ: accusative.',explain:`${ar(o.ans[0],'sm')}. ${o.w}`,cat:'acc'}},
+  fix(){const it=Math.random()<.5?noun():pron('job');const bad=it.pr?it.answers[1].replace(it.pr,it.nomPr):it.answers[0].replace(it.w,it.nom);
+    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct sentence.`,answers:it.answers,hint:`What happens to the predicate after ${ar('كانَ','sm')}?`,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat:'acc'}}
+};
+
+JW.build({
+  id:'U2L12',unit:2,n:12,title:'كانَ: "was"',short:'Kana',
+  prev:{href:'l11.html',title:'Lesson 11 · Past tense (2)'},next:{href:'l13.html',title:'Lesson 13 · Present tense (1)'},
+  cats:{kana:'Form of كانَ',acc:'Accusative after كانَ'},
+  donowLead:'Five minutes, four questions: from Lesson 11, Lesson 8 (four lessons back), Lesson 10 and Lesson 6.',
+  donow:[
+   {label:'Q1 · Lesson 11',q:{type:'type',prompt:'Translate: <b>We understood the lesson.</b>',answers:['فَهِمْنا الدَّرْسَ','نَحْنُ فَهِمْنا الدَّرْسَ'],explain:ar('فَهِمْنا الدَّرْسَ','sm'),cat:'past'}},
+   {label:'Q2 · Lesson 8',q:{type:'type',prompt:'Translate: <b>She is not a manager.</b>',answers:['لَيْسَتْ مُدِيرَةً','هِيَ لَيْسَتْ مُدِيرَةً'],explain:`${ar('لَيْسَتْ مُدِيرَةً','sm')}: hold on to this pattern, كانَ copies it.`,cat:'acc'}},
+   {label:'Q3 · Lesson 10',q:{type:'type',prompt:'Translate: <b>The manager (f.) opened the door.</b>',answers:['فَتَحَتِ الْمُدِيرَةُ الْبابَ','الْمُدِيرَةُ فَتَحَتِ الْبابَ'],explain:ar('فَتَحَتِ الْمُدِيرَةُ الْبابَ','sm'),cat:'vso'}},
+   {label:'Q4 · Lesson 6',q:{type:'type',prompt:'Translate: <b>The big house is new.</b>',answers:['الْبَيْتُ الْكَبِيرُ جَدِيدٌ'],explain:ar('الْبَيْتُ الْكَبِيرُ جَدِيدٌ','sm'),cat:'def'}}],
+  why:`Unit 1 sentences had no "is": ${ar('الْبَيْتُ كَبِيرٌ','sm')}. To put them in the past you need ${ar('كانَ','sm')}, "was". It works exactly like ${ar('لَيْسَ','sm')}: a form for each person, and an accusative predicate.`,
+  prereq:[`<b>1. لَيْسَ</b> (Lesson 8): ${ar('لَسْتُ مُدِيرًا','sm')}, ${ar('الْبَيْتُ لَيْسَ كَبِيرًا','sm')}.`,`<b>2. Past endings</b> (Lessons 10 and 11): ${ar('ـْتُ، ـْنا، ـْتَ، ـْتِ، ـَتْ، ـُوا، ـْنَ','sm')}.`,`<b>3. Verb-first agreement</b> (Lesson 10): ${ar('ذَهَبَ الْعُمّالُ','sm')}.`],
+  keywords:[
+   {ar:'كانَ وَأَخَواتُها',en:'Kāna and its sisters',def:'Verbs like كانَ and لَيْسَ that make the predicate accusative.',ex:'كانَ، لَيْسَ'},
+   {ar:'فِعْلٌ ناقِصٌ',en:'Incomplete verb',def:'A verb that needs a predicate to make sense.',ex:'كانَ'},
+   {ar:'اسْمُ كانَ',en:'Subject of kāna',def:'The subject; it stays nominative.',ex:'الْبَيْتُ'},
+   {ar:'خَبَرُ كانَ',en:'Predicate of kāna',def:'The predicate; it becomes accusative.',ex:'كَبِيرًا'},
+   {ar:'مَرْفُوعٌ',en:'Nominative',def:'The case of subjects: ـُ or ـٌ.',ex:'الْبَيْتُ'},
+   {ar:'مَنْصُوبٌ',en:'Accusative',def:'The case after كانَ and لَيْسَ: ـَ or ـًا.',ex:'مُدِيرًا'}],
+  vocabLead:`One verb, thirteen forms. The middle letter of ${ar('كانَ','sm')} is weak, so it drops before consonant endings: ${ar('كُنْتُ','sm')}, not "kāntu".`,
+  vocab:V.PERS.map(p=>({ar:K[p.k],en:V.P[p.k].en+' '+was(p.k),pl:null,root:p.k==='huwa'?'ك و ن':null})),
+  vocabSource:'standard paradigm of كانَ; every form checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
+  explore:{lead:'Take a present sentence and turn it into the past, or into the negative. Watch the predicate change.',init(host,done){
+    let n=NOUNS[0],a='كَبِير',mode='kana';const nb=h('div',{class:'nouns'}),mb=h('div',{class:'nouns'});
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Arabic'),h('div',{class:'ar xl',id:'exA'})),h('div',{class:'box'},h('div',{class:'lbl'},'Meaning'),h('div',{style:'font-size:1.3rem;margin:14px 0;font-weight:600',id:'exE'}),h('div',{class:'muted',id:'exW'})));
+    host.append(h('div',{class:'row'},h('b',{},'Noun:'),nb),h('div',{class:'row',style:'margin:8px 0'},h('b',{},'Time:'),mb),out);
+    NOUNS.forEach(x=>{const b=h('button',{html:ar(x.s+'ٌ','sm')});b._n=x;b.onclick=()=>{n=x;a=x.a[0];draw()};nb.append(b)});
+    [['now','is'],['neg','is not'],['kana','was']].forEach(([m,l])=>{const b=h('button',{},l);b._m=m;b.onclick=()=>{mode=m;draw()};mb.append(b)});
+    function draw(){nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._n===n));mb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._m===mode));
+      const subj=art(n.s)+'ُ',nom=fix(a+(n.f?'َةٌ':'ٌ')),acc=fix(a+(n.f?'َةً':'ًا'));
+      const A=mode==='now'?fix(subj+' '+nom):mode==='neg'?fix(subj+' '+(n.f?'لَيْسَتْ':'لَيْسَ')+' '+acc):fix(subj+' '+(n.f?'كانَتْ':'كانَ')+' '+acc);
+      host.querySelector('#exA').textContent=A;host.querySelector('#exE').textContent=`The ${n.en} ${mode==='now'?'is':mode==='neg'?'is not':'was'} ${ADJ[a]}.`;
+      host.querySelector('#exW').innerHTML=mode==='now'?'No verb: the predicate is nominative.':`The predicate is accusative: ${ar(acc,'sm')}.`;done()}
+    draw()}},
+  los:[
+   {objective:`Use ${ar('كانَ','sm')} in every person as the past of "to be" (${ar('كُنْتُ، كانَتْ، كانُوا','sm')}).`,title:`The forms of ${ar('كانَ','sm')}`,
+    exitText:'Translate, with full vowels: <b>We were in the library.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>We were in the library.</b>',answers:['كُنّا فِي الْمَكْتَبَةِ','نَحْنُ كُنّا فِي الْمَكْتَبَةِ'],explain:ar('كُنّا فِي الْمَكْتَبَةِ','sm'),cat:'kana'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>She was at home.</b>',answers:['كانَتْ فِي الْبَيْتِ','هِيَ كانَتْ فِي الْبَيْتِ'],explain:ar('كانَتْ فِي الْبَيْتِ','sm'),cat:'kana'},
+    lead:`${ar('كانَ','sm')} takes the past endings you know. Before an ending that starts with a consonant, the long ā drops and the vowel becomes u: ${ar('كانَ','sm')} → ${ar('كُنْتُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Form'),h('th',{},'Said'),h('th',{},'Compare لَيْسَ')));
+      const L={ana:'لَسْتُ',nahnu:'لَسْنا',anta:'لَسْتَ',anti:'لَسْتِ',antuma:'لَسْتُما',antum:'لَسْتُمْ',antunna:'لَسْتُنَّ',huwa:'لَيْسَ',hiya:'لَيْسَتْ',humam:'لَيْسا',humaf:'لَيْسَتا',hum:'لَيْسُوا',hunna:'لَسْنَ'};
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en+' '+was(p.k)),h('td',{class:'ar'},K[p.k]),h('td',{class:'translit'},TR[p.k]),h('td',{class:'ar sm'},L[p.k]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Same pattern as لَيْسَ.</b> Long stem (${ar('كانَ، كانَتْ، كانُوا','sm')}) before a vowel ending; short stem (${ar('كُنْـ','sm')}) before a consonant ending. ${ar('كُنّا','sm')} has a shadda because ${ar('كُنْ','sm')} + ${ar('نا','sm')} puts two ${ar('ن','sm')} together.`],
+    small:`Verb first, ${ar('كانَ','sm')} is singular like any verb: ${ar('كانَ الطُّلّابُ فِي الْمَكْتَبَةِ','sm')} = The students were in the library.`,
+    steps:['Find the person.','Vowel ending (he, she, they m., dual)? كانَ، كانَتْ، كانُوا، كانا.','Consonant ending? كُنْـ + ending: كُنْتُ، كُنّا، كُنْتَ، كُنَّ …'],
+    pairs:[{ex:{prompt:'Translate: <b>They (m.) were here.</b>',steps:[`"They (m.)": a vowel ending, ${ar('ـُوا','sm')}`,`${ar('كانُوا','sm')}`,`Answer: ${ar('كانُوا هُنا','sm')}`]},
+            yt:{...G.place(),gen:G.place}},
+           {ex:{prompt:'Translate: <b>The students were in the library.</b>',steps:[`Verb first, so singular: ${ar('كانَ','sm')}`,`${ar('الطُّلّابُ','sm')}`,`${ar('فِي الْمَكْتَبَةِ','sm')}`,`Answer: ${ar('كانَ الطُّلّابُ فِي الْمَكْتَبَةِ','sm')}`]},
+            yt:{...G.plural(),gen:G.plural}}],
+    mis:[{en:'I was in the office.',tokens:['كانْتُ','فِي','الْمَكْتَبِ'],bad:0,right:'كُنْتُ فِي الْمَكْتَبِ',why:`Before ${ar('ـتُ','sm')} the stem is ${ar('كُنْـ','sm')}: ${ar('كُنْتُ','sm')}.`}],
+    cloze:{parts:[ar('كانَ','sm'),' and ',ar('لَيْسَ','sm'),' belong to ',{a:'كانَ وَأَخَواتُها'},'. ',ar('كانَ','sm'),' is a ',{a:'فِعْلٌ ناقِصٌ'},': ',ar('كانَ الْبَيْتُ','sm'),' alone says nothing.'],
+           chips:['كانَ وَأَخَواتُها','فِعْلٌ ناقِصٌ','اسْمُ كانَ','خَبَرُ كانَ']},
+    mc:[{...G.formMC()},{type:'mc',prompt:'Which means <b>they (f.) were</b>?',answer:'كُنَّ',options:['كُنَّ','كانُوا','كُنّا','كانَتْ'],explain:`${ar('كُنَّ','sm')} (<span class="translit">kunna</span>); ${ar('كُنّا','sm')} is "we were".`,cat:'kana'}]},
+   {objective:`Put its predicate in the accusative, as with ${ar('لَيْسَ','sm')} (${ar('كانَ مُدِيرًا','sm')}).`,title:'The predicate goes accusative',
+    exitText:'Translate, with full vowels: <b>I (a man) was a manager.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>I (a man) was a manager.</b>',answers:['كُنْتُ مُدِيرًا','أَنا كُنْتُ مُدِيرًا'],explain:ar('كُنْتُ مُدِيرًا','sm'),cat:'acc'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The house was big.</b>',answers:['كانَ الْبَيْتُ كَبِيرًا','الْبَيْتُ كانَ كَبِيرًا'],explain:ar('كانَ الْبَيْتُ كَبِيرًا','sm'),cat:'acc'},
+    lead:`After ${ar('كانَ','sm')} the subject (${ar('اسْمُ كانَ','sm')}) stays nominative and the predicate (${ar('خَبَرُ كانَ','sm')}) becomes accusative. Every ending from Lesson 8 applies.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Now'),h('th',{},'Not now'),h('th',{},'Then')));
+      [['هُوَ مُدِيرٌ','لَيْسَ مُدِيرًا','كانَ مُدِيرًا'],['هِيَ مُدِيرَةٌ','لَيْسَتْ مُدِيرَةً','كانَتْ مُدِيرَةً'],['هُمْ مُدِيرُونَ','لَيْسُوا مُدِيرِينَ','كانُوا مُدِيرِينَ'],['هُنَّ طالِباتٌ','لَسْنَ طالِباتٍ','كُنَّ طالِباتٍ'],['الْبَيْتُ كَبِيرٌ','الْبَيْتُ لَيْسَ كَبِيرًا','الْبَيْتُ كانَ كَبِيرًا']]
+        .forEach(r=>t.append(h('tr',{},...r.map(x=>h('td',{class:'ar sm'},x)))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Word order.</b> ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')} and ${ar('الْبَيْتُ كانَ كَبِيرًا','sm')} both mean "The house was big". ${ar('كانَتْ','sm')} before ${ar('الـ','sm')} takes the joining kasra: ${ar('كانَتِ السَّيّارَةُ جَدِيدَةً','sm')}.`],
+    steps:['Choose the form of كانَ for the subject.','Keep the subject nominative.','Put the predicate in the accusative: ـًا, ـَةً, ـِينَ or ـاتٍ. A place phrase does not change.'],
+    pairs:[{ex:{prompt:'Translate: <b>You (f. sing.) were a student.</b>',steps:[`${ar('كُنْتِ','sm')}`,`${ar('طالِبَةٌ','sm')} → ${ar('طالِبَةً','sm')}`,`Answer: ${ar('كُنْتِ طالِبَةً','sm')}`]},
+            yt:{...G.job(),gen:G.job}},
+           {ex:{prompt:'Translate: <b>The lesson was easy.</b>',steps:[`${ar('كانَ','sm')} (the lesson is masculine)`,`${ar('الدَّرْسُ','sm')}`,`${ar('سَهْلٌ','sm')} → ${ar('سَهْلًا','sm')}`,`Answer: ${ar('كانَ الدَّرْسُ سَهْلًا','sm')}`]},
+            yt:{...G.adj(),gen:G.adj}}],
+    mis:[{en:'The car was new.',tokens:['كانَتِ','السَّيّارَةُ','جَدِيدَةٌ'],bad:2,right:'كانَتِ السَّيّارَةُ جَدِيدَةً',why:`After ${ar('كانَ','sm')} the predicate is accusative: ${ar('جَدِيدَةً','sm')}.`},
+         {en:'They (m.) were managers.',tokens:['كانُوا','مُدِيرُونَ'],bad:1,right:'كانُوا مُدِيرِينَ',why:`${ar('ـُونَ','sm')} becomes ${ar('ـِينَ','sm')} in the accusative.`}],
+    cloze:{parts:['In ',ar('كانَ الْبَيْتُ كَبِيرًا','sm'),', ',ar('الْبَيْتُ','sm'),' is the ',{a:'اسْمُ كانَ'},' and stays ',{a:'مَرْفُوعٌ'},'. ',ar('كَبِيرًا','sm'),' is the ',{a:'خَبَرُ كانَ'},' and is ',{a:'مَنْصُوبٌ'},'.'],
+           chips:['اسْمُ كانَ','مَرْفُوعٌ','خَبَرُ كانَ','مَنْصُوبٌ','فِعْلٌ ناقِصٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>We (men) were workers</b>?',answer:'كُنّا عُمّالًا',options:['كُنّا عُمّالًا','كُنّا عُمّالٌ','كانُوا عُمّالًا','كُنْتُمْ عُمّالًا'],explain:'كُنّا + accusative.',cat:'acc'},
+        {type:'mc',prompt:'Which means <b>The library was old</b>?',answer:'كانَتِ الْمَكْتَبَةُ قَدِيمَةً',options:['كانَتِ الْمَكْتَبَةُ قَدِيمَةً','كانَ الْمَكْتَبَةُ قَدِيمَةً','كانَتِ الْمَكْتَبَةُ قَدِيمَةٌ','كانَتِ الْمَكْتَبَةُ قَدِيمًا'],explain:'Feminine كانَتِ, feminine accusative predicate.',cat:'acc'}]}],
+  practice:{
+    green:[['G1',G.formMC],['G2',G.form],['G3',G.place]],
+    yellow:[['Y1',G.job],['Y2',G.adj],['Y3',G.accMC]],
+    red:[['R1',G.plural],['R2',G.contrast],['R3',G.fix]],
+    ext:{easy:[G.formMC,G.form,G.place],medium:[G.job,G.adj,G.accMC],hard:[G.plural,G.contrast,G.fix]},
+    extDesc:'Easy: the forms of كانَ. Medium: the accusative predicate. Hard: plural subjects, is / is not / was, corrections.'},
+  deck:[{id:'v:كانَ',front:'كانَ',back:'he / it was',extra:'+ accusative: كانَ مُدِيرًا'},{id:'f:كُنْتُ',front:'كُنْتُ',back:'I was',extra:'kuntu'},{id:'f:كانَتْ',front:'كانَتْ',back:'she / it was',extra:'kānat'},
+        {id:'f:كُنّا',front:'كُنّا',back:'we were',extra:'kunnā'},{id:'f:كانُوا',front:'كانُوا',back:'they (m.) were',extra:'kānū'},{id:'f:كُنَّ',front:'كُنَّ',back:'they (f.) were',extra:'kunna'}]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>

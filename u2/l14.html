@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 2 Lesson 14 · Present tense (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const cap=V.cap;
+const fix=s=>VB.wasl(s.normalize('NFC'));
+const VERBS=V.VERBS;
+const PLUR=['hum','hunna'],YOU=['anta','anti','antum','antunna'],DUAL=['antuma','humam','humaf'];
+const ALL=V.PERS.map(p=>p.k);
+const END={hum:'ـُونَ',hunna:'ـْنَ',anta:'ـُ',anti:'ـِينَ',antum:'ـُونَ',antunna:'ـْنَ',antuma:'ـانِ',humam:'ـانِ',humaf:'ـانِ',huwa:'ـُ',hiya:'ـُ',ana:'ـُ',nahnu:'ـُ'};
+const PRE={hum:'يَـ',hunna:'يَـ',anta:'تَـ',anti:'تَـ',antum:'تَـ',antunna:'تَـ',antuma:'تَـ',humam:'يَـ',humaf:'تَـ',huwa:'يَـ',hiya:'تَـ',ana:'أَـ',nahnu:'نَـ'};
+const why=(v,k)=>`${ar(PRE[k],'sm')} … ${ar(END[k],'sm')}: ${ar(V.pres(v,k),'sm')}.`;
+const enS=(v,k,cont)=>{const p=V.P[k];return `${cap(p.en)} ${cont?(V.isThird(k)?'is ':'are ')+v.en[3]:(V.isThird(k)?v.en[1]:v.en[0])}`};
+function sent(v,k,withComp=true,cont=false){const c=withComp?V.comp(v):null;const a=fix(V.pres(v,k)+(c?' '+c[0]:''));return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${enS(v,k,cont)}${c?' '+c[1]:''}.`,why:why(v,k)}}
+const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${why2(it)}`,cat,...extra});
+const why2=it=>it.why;
+const strip=f=>f.replace(/(ُونَ|ِينَ|ْنَ|انِ)$/,'ُ');
+
+const G={
+  plForm(){const v=pick(VERBS),k=pick(PLUR);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[0]}</b>. Present of ${ar(v.p,'sm')}: ${ar(v.i,'sm')}.`,answers:V.pronAns(V.pres(v,k),k),hint:`${ar(END[k],'sm')} replaces the final ${ar('ـُ','sm')}.`,explain:why(v,k),cat:'pres'}},
+  plSent:()=>{const k=pick(PLUR);return tq(sent(pick(VERBS),k,true,Math.random()<.5),'pres')},
+  nounPl(){const v=pick(VERBS),s=pick(V.SUBJ.filter(x=>x.n==='pl'));const c=V.comp(v);const svo=fix(s.ar+' '+V.pres(v,V.subjPerson(s))+(c?' '+c[0]:''));const vso=fix(V.pres(v,s.g==='m'?'huwa':'hiya')+' '+s.ar+(c?' '+c[0]:''));
+    return{type:'type',prompt:`Translate, <b>subject first</b>: <b>${cap(s.en)} ${v.en[0]}${c?' '+c[1]:''}.</b>`,answers:[svo],hint:'Subject first: the verb agrees fully, ـُونَ or ـْنَ.',explain:`${ar(svo,'sm')}. Verb first it would be singular: ${ar(vso,'sm')}.`,cat:'vso'}},
+  youForm(){const v=pick(VERBS),k=pick(YOU);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[0]}</b> (${ar(v.i,'sm')}).`,answers:V.pronAns(V.pres(v,k),k),hint:`All "you" forms start ${ar('تَـ','sm')}; the ending tells them apart.`,explain:why(v,k),cat:'you'}},
+  youQ(){const v=pick(VERBS.filter(x=>x.obj||x.prep)),k=pick(YOU);const cont=Math.random()<.5;const c=V.comp(v);const body=fix(V.pres(v,k)+' '+c[0]);const q=fix('هَلْ '+body+'؟');
+    const en=cont?`Are ${V.P[k].en} ${v.en[3]} ${c[1]}?`:`Do ${V.P[k].en} ${v.en[0]} ${c[1]}?`;
+    return{type:'type',prompt:`Translate: <b>${en}</b>`,answers:[q,fix('هَلْ '+V.P[k].ar+' '+body+'؟')],hint:`${ar('هَلْ','sm')} + the present verb.`,explain:`${ar(q,'sm')}. ${why(v,k)}`,cat:'you'}},
+  whoMC(){const v=pick(VERBS),k=pick(ALL.filter(x=>!['hiya','humaf'].includes(x)));const f=V.pres(v,k);const right=V.P[k].en;
+    const others=shuffle(ALL.filter(x=>V.pres(v,x)!==f).map(x=>V.P[x].en)).slice(0,3);
+    return{type:'mc',arOpts:false,prompt:`Who is doing it? ${ar(f,'sm')}`,answer:right,options:[right,...others],explain:why(v,k)+(k==='anta'?` (${ar(f,'sm')} can also mean "she": context decides.)`:''),cat:'pres'}},
+  dual(){const v=pick(VERBS),k=pick(DUAL);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[0]}</b> (${ar(v.i,'sm')}).`,answers:V.pronAns(V.pres(v,k),k),hint:`Dual: ${ar('ـانِ','sm')}. Prefix ${ar(PRE[k],'sm')}.`,explain:why(v,k),cat:'dual'}},
+  table(){const v=pick(VERBS),k=pick(ALL);const f=V.pres(v,k);const opts=[f,...shuffle([...new Set(ALL.map(x=>V.pres(v,x)))].filter(x=>x!==f)).slice(0,3)];
+    return{type:'mc',prompt:`Which form of ${ar(v.i,'sm')} means <b>${V.P[k].en} ${V.isThird(k)?v.en[1]:v.en[0]}</b>?`,answer:f,options:opts,explain:why(v,k),cat:'pres'}},
+  fix(){const v=pick(VERBS),k=pick(['hum','anti','antum','hunna','antunna','humam','antuma']);const f=V.pres(v,k);
+    const bads={hum:fix(f.replace(/ُونَ$/,'ُوا')),anti:fix(f.replace(/ِينَ$/,'ِي')),antum:fix(f.replace(/ُونَ$/,'ُوا')),hunna:fix(f.replace(/ْنَ$/,'ُنَ')),antunna:fix(f.replace(/ْنَ$/,'ُنَ')),humam:fix(f.replace(/انِ$/,'ا')),antuma:fix(f.replace(/انِ$/,'ا'))};
+    return{type:'type',prompt:`A learner wrote ${ar(bads[k],'sm')} for <b>${V.P[k].en} ${v.en[0]}</b>. Type the correct form.`,answers:V.pronAns(f,k),hint:'On their own, present endings keep their nūn: ـُونَ, ـِينَ, ـْنَ, ـانِ.',explain:why(v,k)+(['hum','anti','antum','humam','antuma'].includes(k)?' The form without nūn exists only after particles such as لَنْ and لَمْ (Unit 5).':''),cat:'pres'}}
+};
+
+JW.build({
+  id:'U2L14',unit:2,n:14,title:'Present tense (2): every person',short:'Present tense (2)',
+  prev:{href:'l13.html',title:'Lesson 13 · Present tense (1)'},next:{href:'l15.html',title:'Lesson 15 · Reading tense'},
+  cats:{pres:'Present-tense form',you:'"You" forms',dual:'Dual ending',vso:'Verb and subject agreement'},
+  donowLead:'Five minutes, four questions: from Lesson 13, Lesson 10 (four lessons back), Lesson 12 and Lesson 11.',
+  donow:[
+   {label:'Q1 · Lesson 13',q:{type:'type',prompt:'Write: <b>I study</b>',answers:['أَدْرُسُ','أَنا أَدْرُسُ'],explain:ar('أَدْرُسُ','sm'),cat:'pres'}},
+   {label:'Q2 · Lesson 10',q:{type:'type',prompt:'Translate: <b>The workers went to the office.</b>',answers:['ذَهَبَ الْعُمّالُ إِلَى الْمَكْتَبِ','الْعُمّالُ ذَهَبُوا إِلَى الْمَكْتَبِ'],explain:ar('ذَهَبَ الْعُمّالُ إِلَى الْمَكْتَبِ','sm'),cat:'vso'}},
+   {label:'Q3 · Lesson 12',q:{type:'type',prompt:'Translate: <b>The car was new.</b>',answers:['كانَتِ السَّيّارَةُ جَدِيدَةً','السَّيّارَةُ كانَتْ جَدِيدَةً'],explain:ar('كانَتِ السَّيّارَةُ جَدِيدَةً','sm'),cat:'acc'}},
+   {label:'Q4 · Lesson 11',q:{type:'type',prompt:'Translate: <b>You two went home.</b>',answers:['ذَهَبْتُما إِلَى الْبَيْتِ','أَنْتُما ذَهَبْتُما إِلَى الْبَيْتِ'],explain:ar('ذَهَبْتُما إِلَى الْبَيْتِ','sm'),cat:'dual'}}],
+  why:`Lesson 13 used only the ${ar('ـُ','sm')} ending. Nine more forms use the same prefixes with an ending added. After this lesson you can conjugate any sound verb in two tenses, for all thirteen persons.`,
+  prereq:[`<b>1. The four prefixes</b> (Lesson 13): ${ar('يَـ تَـ أَـ نَـ','sm')}.`,`<b>2. Each verb's present vowel</b>: ${ar('يَكْتُبُ، يَجْلِسُ، يَفْتَحُ','sm')}.`,`<b>3. The past plural endings</b> (Lessons 10 and 11): ${ar('ـُوا، ـْنَ، ـْتُمْ','sm')}.`],
+  keywords:[
+   {ar:'واوُ الْجَماعَةِ',en:'The plural wāw',def:'The و of ـُونَ (and ـُوا) for a group of men.',ex:'يَكْتُبُونَ'},
+   {ar:'نُونُ النِّسْوَةِ',en:'The feminine-plural nūn',def:'The ن of ـْنَ for a group of women.',ex:'يَكْتُبْنَ'},
+   {ar:'ياءُ الْمُخاطَبَةِ',en:'The yā\' of "you (f.)"',def:'The ي of ـِينَ, for one woman.',ex:'تَكْتُبِينَ'},
+   {ar:'أَلِفُ الِاثْنَيْنِ',en:'The dual alif',def:'The ا of ـانِ, for two.',ex:'يَكْتُبانِ'},
+   {ar:'الْأَفْعالُ الْخَمْسَةُ',en:'The five verbs',def:'The present forms ending in ـانِ، ـُونَ، ـِينَ, which keep a nūn.',ex:'تَكْتُبُونَ'},
+   {ar:'فِعْلٌ مُضارِعٌ',en:'Present verb',def:'A verb for now, or for what usually happens.',ex:'يَكْتُبُ'}],
+  vocabLead:'No new words today: the whole lesson uses the thirteen verbs you know. Review their present vowels in the deck.',
+  vocab:[],
+  explore:{lead:'The full present table for any verb. Pick one and read down the column.',init(host,done){
+    let v=VERBS[0];const vb=h('div',{class:'nouns'});const tb=h('div');host.append(h('div',{class:'row'},h('b',{},'Verb:'),vb),tb);
+    VERBS.forEach(x=>{const b=h('button',{html:ar(x.i,'sm')});b._v=x;b.onclick=()=>{v=x;draw();done()};vb.append(b)});
+    function draw(){vb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._v===v));tb.innerHTML='';const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Prefix'),h('th',{},'Form'),h('th',{},'Ending'),h('th',{},'Past')));
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en),h('td',{class:'ar sm'},PRE[p.k]),h('td',{class:'ar'},V.pres(v,p.k)),h('td',{class:'ar sm suffix'},END[p.k]),h('td',{class:'ar sm muted'},V.past(v,p.k)))));tb.append(h('div',{style:'overflow-x:auto'},t))}
+    draw();done()}},
+  los:[
+   {objective:`Add the plural endings ${ar('ـُونَ','sm')} and ${ar('ـْنَ','sm')}.`,title:'They: ـُونَ and ـْنَ',
+    exitText:'Translate, with full vowels: <b>They (f.) are writing.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>They (f.) are writing.</b>',answers:['يَكْتُبْنَ','هُنَّ يَكْتُبْنَ'],explain:why(VERBS[0],'hunna'),cat:'pres'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>They (m.) work in the office.</b>',answers:['يَعْمَلُونَ فِي الْمَكْتَبِ','هُمْ يَعْمَلُونَ فِي الْمَكْتَبِ'],explain:ar('يَعْمَلُونَ فِي الْمَكْتَبِ','sm'),cat:'pres'},
+    lead:`"They" keeps the prefix ${ar('يَـ','sm')} and swaps the final ${ar('ـُ','sm')} for an ending: ${ar('ـُونَ','sm')} for men (${ar('واوُ الْجَماعَةِ','sm')}), ${ar('ـْنَ','sm')} for women (${ar('نُونُ النِّسْوَةِ','sm')}).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...VERBS.slice(0,4).map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
+      ['huwa','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},END[k]),...VERBS.slice(0,4).map(v=>h('td',{class:'ar c'},V.pres(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Past and present plurals compared.</b> ${ar('كَتَبُوا','sm')} → ${ar('يَكْتُبُونَ','sm')} (the alif becomes ${ar('نَ','sm')}); ${ar('كَتَبْنَ','sm')} → ${ar('يَكْتُبْنَ','sm')} (same ending).`,
+           `<b>Verb first, still singular:</b> ${ar('يَكْتُبُ الطُّلّابُ','sm')}. <b>Subject first, full agreement:</b> ${ar('الطُّلّابُ يَكْتُبُونَ','sm')}.`],
+    steps:['Prefix يَـ.','Middle vowel as for the verb.','Men: ـُونَ. Women: sukūn, then ـنَ.'],
+    pairs:[{ex:{prompt:'Write: <b>they (m.) study</b>',steps:[`${ar('يَدْرُسُ','sm')}`,`${ar('ـُ','sm')} → ${ar('ـُونَ','sm')}`,`Answer: ${ar('يَدْرُسُونَ','sm')}`]},
+            yt:{...G.plForm(),gen:G.plForm}},
+           {ex:{prompt:'Translate, subject first: <b>The students (f.) drink coffee.</b>',steps:[`${ar('الطّالِباتُ','sm')}`,`Subject first, so "they (f.)": ${ar('يَشْرَبْنَ','sm')}`,`Answer: ${ar('الطّالِباتُ يَشْرَبْنَ قَهْوَةً','sm')}`]},
+            yt:{...G.nounPl(),gen:G.nounPl}}],
+    mis:[{en:'They (m.) understand.',tokens:['يَفْهَمُوا'],bad:0,right:'يَفْهَمُونَ',why:`On its own, the present plural ends in ${ar('ـُونَ','sm')}. (${ar('يَفْهَمُوا','sm')} does exist, but only after particles such as ${ar('لَنْ','sm')} and ${ar('لَمْ','sm')}, which you meet in Unit 5.)`}],
+    cloze:{parts:['In ',ar('يَكْتُبُونَ','sm'),' the ',ar('و','sm'),' is the ',{a:'واوُ الْجَماعَةِ'},'. In ',ar('يَكْتُبْنَ','sm'),' the ',ar('ن','sm'),' is the ',{a:'نُونُ النِّسْوَةِ'},'. Both are forms of the ',{a:'فِعْلٌ مُضارِعٌ'},'.'],
+           chips:['واوُ الْجَماعَةِ','نُونُ النِّسْوَةِ','فِعْلٌ مُضارِعٌ','ياءُ الْمُخاطَبَةِ','أَلِفُ الِاثْنَيْنِ']},
+    mc:[{type:'mc',prompt:'Which means <b>they (f.) go out</b>?',answer:'يَخْرُجْنَ',options:['يَخْرُجْنَ','يَخْرُجُونَ','خَرَجْنَ','تَخْرُجْنَ'],explain:`${ar('يَـ','sm')} … ${ar('ـْنَ','sm')}. ${ar('خَرَجْنَ','sm')} is past.`,cat:'pres'},{...G.whoMC()}]},
+   {objective:`Form the "you" forms, including ${ar('تَكْتُبِينَ','sm')}.`,title:'You: four forms',
+    exitText:'Translate, with full vowels: <b>Are you (f. sing.) working?</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>Are you (f. sing.) working?</b>',answers:['هَلْ تَعْمَلِينَ؟','هَلْ أَنْتِ تَعْمَلِينَ؟'],explain:ar('هَلْ تَعْمَلِينَ؟','sm'),cat:'you'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>Do you (m. pl.) understand the lesson?</b>',answers:['هَلْ تَفْهَمُونَ الدَّرْسَ؟','هَلْ أَنْتُمْ تَفْهَمُونَ الدَّرْسَ؟'],explain:ar('هَلْ تَفْهَمُونَ الدَّرْسَ؟','sm'),cat:'you'},
+    lead:`Every "you" form starts with ${ar('تَـ','sm')}. The ending tells you which "you": nothing extra for one man, ${ar('ـِينَ','sm')} for one woman (${ar('ياءُ الْمُخاطَبَةِ','sm')}), ${ar('ـُونَ','sm')} for men, ${ar('ـْنَ','sm')} for women.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...VERBS.slice(0,4).map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
+      YOU.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},END[k]),...VERBS.slice(0,4).map(v=>h('td',{class:'ar c'},V.pres(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>The same as the plural, with ${ar('تَـ','sm')}.</b> ${ar('يَكْتُبُونَ','sm')} (they) ↔ ${ar('تَكْتُبُونَ','sm')} (you, m. pl.); ${ar('يَكْتُبْنَ','sm')} ↔ ${ar('تَكْتُبْنَ','sm')}. Only ${ar('تَكْتُبِينَ','sm')} is new.`,
+           `<b>${ar('تَكْتُبُ','sm')} has two meanings:</b> "you (m.) write" and "she writes". Context or the pronoun decides.`],
+    steps:['Prefix تَـ.','One man: ـُ. One woman: ـِينَ. Men: ـُونَ. Women: ـْنَ.'],
+    pairs:[{ex:{prompt:'Write: <b>you (f. sing.) return</b>',steps:[`${ar('يَرْجِعُ','sm')} → ${ar('تَرْجِعُ','sm')}`,`One woman: ${ar('ـُ','sm')} → ${ar('ـِينَ','sm')}`,`Answer: ${ar('تَرْجِعِينَ','sm')}`]},
+            yt:{...G.youForm(),gen:G.youForm}},
+           {ex:{prompt:'Translate: <b>Do you (f. pl.) know the manager?</b>',steps:[`${ar('هَلْ','sm')}`,`${ar('تَعْرِفْنَ','sm')}`,`Object: ${ar('الْمُدِيرَ','sm')}`,`Answer: ${ar('هَلْ تَعْرِفْنَ الْمُدِيرَ؟','sm')}`]},
+            yt:{...G.youQ(),gen:G.youQ}}],
+    mis:[{en:'Do you (f. sing.) drink coffee?',tokens:['هَلْ','تَشْرَبِي','قَهْوَةً؟'],bad:1,right:'هَلْ تَشْرَبِينَ قَهْوَةً؟',why:`The ending is ${ar('ـِينَ','sm')}, with its nūn: ${ar('تَشْرَبِينَ','sm')}. (The form without nūn exists, after certain particles; you meet it in Unit 5.)`}],
+    cloze:{parts:['In ',ar('تَكْتُبِينَ','sm'),' the ',ar('ي','sm'),' is the ',{a:'ياءُ الْمُخاطَبَةِ'},'. ',ar('تَكْتُبِينَ','sm'),' and ',ar('تَكْتُبُونَ','sm'),' are two of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},', which end in a nūn.'],
+           chips:['ياءُ الْمُخاطَبَةِ','الْأَفْعالُ الْخَمْسَةُ','واوُ الْجَماعَةِ','نُونُ النِّسْوَةِ']},
+    mc:[{type:'mc',prompt:'Which means <b>you (m. pl.) sit</b>?',answer:'تَجْلِسُونَ',options:['تَجْلِسُونَ','يَجْلِسُونَ','تَجْلِسْنَ','جَلَسْتُمْ'],explain:'تَـ … ـُونَ.',cat:'you'},{...G.table()}]},
+   {objective:`Form the dual with ${ar('ـانِ','sm')}.`,title:'The dual: ـانِ',
+    exitText:'Translate, with full vowels: <b>You two write.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>You two write.</b>',answers:['تَكْتُبانِ','أَنْتُما تَكْتُبانِ'],explain:why(VERBS[0],'antuma'),cat:'dual'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>They two (m.) go home.</b>',answers:['يَذْهَبانِ إِلَى الْبَيْتِ','هُما يَذْهَبانِ إِلَى الْبَيْتِ'],explain:ar('يَذْهَبانِ إِلَى الْبَيْتِ','sm'),cat:'dual'},
+    lead:`The dual adds ${ar('ـانِ','sm')} (${ar('أَلِفُ الِاثْنَيْنِ','sm')} + nūn). The prefix shows who: ${ar('يَـ','sm')} for two men, ${ar('تَـ','sm')} for two women and for "you two".`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Form'),h('th',{},'Past')));
+      DUAL.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar'},V.pres(VERBS[0],k)),h('td',{class:'ar sm muted'},V.past(VERBS[0],k)))));host.append(t)},
+    notes:[`<b>Three persons, two shapes.</b> ${ar('تَكْتُبانِ','sm')} means both "you two write" and "they two (f.) write". ${ar('يَكْتُبانِ','sm')} is "they two (m.) write".`],
+    steps:['Prefix: يَـ for two men, تَـ for two women or you two.','Ending ـانِ.'],
+    pairs:[{ex:{prompt:'Write: <b>they two (f.) open</b>',steps:[`Two women: ${ar('تَـ','sm')}`,`${ar('تَفْتَحـ','sm')} + ${ar('ـانِ','sm')}`,`Answer: ${ar('تَفْتَحانِ','sm')}`]},
+            yt:{...G.dual(),gen:G.dual}},
+           {ex:{prompt:'Write: <b>they two (m.) hear</b>',steps:[`Two men: ${ar('يَـ','sm')}`,`Answer: ${ar('يَسْمَعانِ','sm')}`]},
+            yt:{...G.dual(),gen:G.dual}}],
+    mis:[{en:'You two understand.',tokens:['تَفْهَما'],bad:0,right:'تَفْهَمانِ',why:`On its own, the present dual keeps its nūn: ${ar('تَفْهَمانِ','sm')}. (${ar('تَفْهَما','sm')} only appears after particles such as ${ar('لَنْ','sm')} and ${ar('لَمْ','sm')}, in Unit 5.)`}],
+    cloze:{parts:['In ',ar('يَكْتُبانِ','sm'),', the ',ar('ا','sm'),' is the ',{a:'أَلِفُ الِاثْنَيْنِ'},'. With ',ar('يَكْتُبُونَ','sm'),' and ',ar('تَكْتُبِينَ','sm'),' it is one of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},'.'],chips:['أَلِفُ الِاثْنَيْنِ','الْأَفْعالُ الْخَمْسَةُ','واوُ الْجَماعَةِ','نُونُ النِّسْوَةِ']},
+    mc:[{type:'mc',prompt:'Which means <b>they two (m.) work</b>?',answer:'يَعْمَلانِ',options:['يَعْمَلانِ','تَعْمَلانِ','عَمِلا','يَعْمَلُونَ'],explain:'يَـ … ـانِ.',cat:'dual'},{type:'mc',arOpts:false,prompt:`${ar('تَدْخُلانِ','sm')} can mean…`,answer:'you two enter, or they two (f.) enter',options:['you two enter, or they two (f.) enter','they two (m.) enter','you (m. pl.) enter','they two entered'],explain:'تَـ + ـانِ serves both.',cat:'dual'}]}],
+  practice:{
+    green:[['G1',G.plForm],['G2',G.youForm],['G3',G.dual]],
+    yellow:[['Y1',G.plSent],['Y2',G.youQ],['Y3',G.table]],
+    red:[['R1',G.whoMC],['R2',G.nounPl],['R3',G.fix]],
+    ext:{easy:[G.plForm,G.youForm,G.dual],medium:[G.plSent,G.youQ,G.table],hard:[G.whoMC,G.nounPl,G.fix]},
+    extDesc:'Easy: one form at a time. Medium: sentences, questions, the whole table. Hard: who is it, agreement, corrections.'},
+  deck:[{id:'f:يَكْتُبُونَ',front:'يَكْتُبُونَ',back:'they (m.) write',extra:'ـُونَ'},{id:'f:يَكْتُبْنَ',front:'يَكْتُبْنَ',back:'they (f.) write',extra:'ـْنَ'},{id:'f:تَكْتُبِينَ',front:'تَكْتُبِينَ',back:'you (f. sing.) write',extra:'ـِينَ'},
+        {id:'f:تَكْتُبُونَ',front:'تَكْتُبُونَ',back:'you (m. pl.) write',extra:''},{id:'f:يَكْتُبانِ',front:'يَكْتُبانِ',back:'they two (m.) write',extra:'ـانِ'}]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>

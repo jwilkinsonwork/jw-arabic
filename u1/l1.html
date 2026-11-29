@@ -355,9 +355,9 @@ function norm(s){
   s=(s||'').normalize('NFD').replace(/ـ/g,'').replace(/\?/g,'؟').replace(/,/g,'،');
   s=s.replace(/[.،؟!:؛"'()]/g,' ');
   s=s.replace(/ْ/g,'');                 // sukun optional
-  s=s.replace(/َ(?=ا|ى)/g,''); // fatha before alif optional
-  s=s.replace(/ِ(?=ي)/g,'');        // kasra before ya optional
-  s=s.replace(/ُ(?=و)/g,'');        // damma before waw optional
+  s=s.replace(/َ(?=ّ?(ا|ى))/g,''); // fatha before alif optional
+  s=s.replace(/ِ(?=ّ?ي)/g,'');        // kasra before ya optional
+  s=s.replace(/ُ(?=ّ?و)/g,'');        // damma before waw optional
   s=s.replace(/[آأإٱ]/g,m=>m); // hamza seats kept as typed
   s=s.replace(/\s+/g,' ').trim();
   s=s.replace(/(^| )(و[ً-ٟ]*) /g,'$1$2'); // و joins the next word

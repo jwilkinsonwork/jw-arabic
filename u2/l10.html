@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 2 Lesson 10 · Past tense (1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script>
+(function(){
+const {ar,arx,pick,shuffle,h}=JW;const V=VB;const cap=V.cap;
+const fix=s=>VB.wasl(s.normalize('NFC'));
+const NEW=['كَتَبَ','ذَهَبَ','عَمِلَ','جَلَسَ','فَتَحَ','دَرَسَ','دَخَلَ','خَرَجَ'];
+const VERBS=V.VERBS.filter(v=>NEW.includes(v.p));
+const THIRD=['huwa','hiya','hum','hunna'];
+const pEn={huwa:'He',hiya:'She',hum:'They (m.)',hunna:'They (f.)'};
+const endWhy=k=>({huwa:`"he" has the plain form, ending in ${ar('ـَ','sm')}`,hiya:`"she" adds ${ar('ـَتْ','sm')}`,hum:`"they (m.)" adds ${ar('ـُوا','sm')}; the alif is written but not said`,hunna:`"they (f.)" adds ${ar('ـْنَ','sm')}, with a sukūn before it`})[k];
+const vEx=v=>`${ar(v.p,'sm')} (${v.en[2]})`;
+// sentences
+function pronSent(v,k,withComp){const f=V.past(v,k);const c=withComp?V.comp(v):null;const ar1=fix(f+(c?' '+c[0]:''));
+  return{answers:[ar1,fix(V.P[k].ar+' '+ar1)],en:`${pEn[k]} ${v.en[2]}${c?' '+c[1]:''}.`,why:`${endWhy(k)}.`+(c&&v.obj?` The object ${ar(c[0],'sm')} is accusative.`:'')}}
+function nounSent(v,s){const c=V.comp(v);const vf=V.vsoVerb(V.past(v,s.g==='m'?'huwa':'hiya'),s);const vso=fix(vf+' '+s.ar+(c?' '+c[0]:''));
+  const svo=fix(s.ar+' '+V.past(v,V.subjPerson(s))+(c?' '+c[0]:''));
+  return{answers:[vso,svo],en:`${cap(s.en)} ${v.en[2]}${c?' '+c[1]:''}.`,why:`Verb first, and singular: ${ar(vf,'sm')}${s.n==='pl'?' even though '+ar(s.ar,'sm')+' is plural':''}. (Subject first is also correct: ${ar(svo,'sm')}.)`,vso,svo,s,v,c}}
+const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
+
+const G={
+  formMC(){const v=pick(VERBS),k=pick(THIRD);const f=V.past(v,k);return{type:'mc',prompt:`Which form of ${vEx(v)} means <b>${pEn[k].toLowerCase()} ${v.en[2]}</b>?`,answer:f,options:THIRD.map(x=>V.past(v,x)),explain:`${ar(f,'sm')}: ${endWhy(k)}.`,cat:'past'}},
+  form(){const v=pick(VERBS),k=pick(['hiya','hum','hunna']);return{type:'type',prompt:`Write <b>${pEn[k].toLowerCase()} ${v.en[2]}</b>. The verb is ${vEx(v)}.`,answers:V.pronAns(V.past(v,k),k),hint:endWhy(k),explain:`${ar(V.past(v,k),'sm')}: ${endWhy(k)}.`,cat:'past'}},
+  they(){const v=pick(VERBS),k=pick(['hum','hunna']);return tq(pronSent(v,k,false),'past',{hint:endWhy(k)})},
+  obj(){const v=pick(VERBS.filter(x=>x.obj)),k=pick(THIRD);return tq(pronSent(v,k,true),'acc',{hint:'The object goes after the verb, in the accusative: ـًا, ـَةً or ـَ.'})},
+  place(){const v=pick(VERBS.filter(x=>x.prep)),k=pick(THIRD);return tq(pronSent(v,k,true),'past')},
+  noun(){const v=pick(VERBS),s=pick(V.SUBJ.filter(x=>x.n==='sg'));return tq(nounSent(v,s),'vso',{hint:'Verb first, then the subject.'})},
+  pluralMC(){const v=pick(VERBS),s=pick(V.SUBJ.filter(x=>x.n==='pl'));const it=nounSent(v,s);const c=it.c?' '+it.c[0]:'';
+    const wrong1=fix(V.past(v,V.subjPerson(s))+' '+s.ar+c),wrong2=fix(V.vsoVerb(V.past(v,s.g==='m'?'hiya':'huwa'),s)+' '+s.ar+c);
+    return{type:'mc',prompt:`Which means <b>${it.en}</b>?`,answer:it.vso,options:[...new Set([it.vso,wrong1,wrong2])],explain:it.why,cat:'vso'}},
+  plural(){const v=pick(VERBS),s=pick(V.SUBJ.filter(x=>x.n==='pl'));return tq(nounSent(v,s),'vso',{hint:'Verb first: singular. Subject first: full agreement.'})},
+  fix(){if(Math.random()<.5){const v=pick(VERBS.filter(x=>x.obj&&V.OBJN[x.p])),k=pick(THIRD);const c=pick(V.OBJN[v.p]);const right=fix(V.past(v,k)+' '+c[0]);
+      const nom=c[0].replace(/ًا$/,'ٌ').replace(/َةً$/,'َةٌ').replace(/َ$/,'ُ');const bad=fix(V.past(v,k)+' '+nom);
+      return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${pEn[k]} ${v.en[2]} ${c[1]}.</b> Type the correct sentence.`,answers:V.pronAns(right,k),hint:'What case is the object in?',explain:`${ar(right,'sm')}. The object is accusative.`,cat:'acc'}}
+    const v=pick(VERBS),s=pick(V.SUBJ.filter(x=>x.n==='pl'));const it=nounSent(v,s);const bad=fix(V.past(v,V.subjPerson(s))+' '+s.ar+(it.c?' '+it.c[0]:''));
+    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type a correct version.`,answers:it.answers,hint:'Before its subject, the verb stays singular.',explain:it.why,cat:'vso'}}
+};
+
+JW.build({
+  id:'U2L10',unit:2,n:10,title:'Past tense (1): he, she, they',short:'Past tense (1)',
+  prev:{href:'../u1/l9.html',title:'Lesson 9 · Unit 1 test'},next:{href:'l11.html',title:'Lesson 11 · Past tense (2)'},
+  cats:{past:'Past-tense ending',acc:'Object not accusative',vso:'Verb before a plural subject'},
+  donowLead:'Five minutes, four questions from Unit 1: Lessons 8, 6, 7 and 2.',
+  donow:[
+   {label:'Q1 · Lesson 8',q:{type:'type',prompt:'Translate: <b>He is not a manager.</b>',answers:['لَيْسَ مُدِيرًا','هُوَ لَيْسَ مُدِيرًا'],explain:`${ar('لَيْسَ مُدِيرًا','sm')}: the predicate is accusative. You need that ending again today.`,cat:'acc'}},
+   {label:'Q2 · Lesson 6',q:{type:'type',prompt:'Translate: <b>the new car</b>',answers:['السَّيّارَةُ الْجَدِيدَةُ'],explain:ar('السَّيّارَةُ الْجَدِيدَةُ','sm'),cat:'def'}},
+   {label:'Q3 · Lesson 7',q:{type:'type',prompt:'Write: <b>to the office</b>',answers:['إِلَى الْمَكْتَبِ'],explain:ar('إِلَى الْمَكْتَبِ','sm'),cat:'gen'}},
+   {label:'Q4 · Lesson 2',q:{type:'type',prompt:`Write: <b>with her</b> (use ${ar('مَعَ','sm')})`,answers:['مَعَها'],explain:ar('مَعَها','sm'),cat:'other'}}],
+  why:`Unit 1 had no verbs: every sentence was "X is Y". Now Arabic sentences can do things. In your placement test you translated ${ar('ذَهَبَ','sm')} as "he went" and ${ar('عَمِلَ','sm')} as "he worked". That plain form is the root of every past tense.`,
+  prereq:[`<b>1. Roots</b>: ${ar('كِتابٌ، كاتِبٌ، مَكْتَبٌ','sm')} all come from ${ar('ك ت ب','sm')}. Verbs come from roots too.`,`<b>2. The accusative</b> (Lesson 8): ${ar('ـًا','sm')}, ${ar('ـَةً','sm')}, and ${ar('ـَ','sm')} with ${ar('الـ','sm')}.`,`<b>3. Place phrases</b> (Lesson 7): ${ar('إِلَى الْمَكْتَبِ، فِي الْبَيْتِ','sm')}.`],
+  keywords:[
+   {ar:'فِعْلٌ ماضٍ',en:'Past verb',def:'A verb for a finished action.',ex:'كَتَبَ'},
+   {ar:'جَذْرٌ',en:'Root',def:'The three letters that carry a word\'s meaning.',ex:'ك ت ب'},
+   {ar:'جُمْلَةٌ فِعْلِيَّةٌ',en:'Verbal sentence',def:'A sentence that starts with a verb.',ex:'ذَهَبَ الْمُدِيرُ'},
+   {ar:'فاعِلٌ',en:'Doer (subject of a verb)',def:'Who does the action; nominative.',ex:'الْمُدِيرُ'},
+   {ar:'مَفْعُولٌ بِهِ',en:'Object',def:'What the action is done to; accusative.',ex:'الْبابَ'},
+   {ar:'مَنْصُوبٌ',en:'Accusative',def:'The case of objects: ـَ or ـًا.',ex:'كِتابًا'}],
+  vocabLead:'Eight verbs, given as "he did". Learn each with its root. Present tenses come in Lesson 13.',
+  vocab:[...VERBS.map(v=>({ar:v.p,en:v.en[2].replace(/^/,'he ')+' ('+v.en[0]+')',root:v.root})),
+         {ar:'بابٌ',pl:'أَبْوابٌ',en:'door',root:'ب و ب'},{ar:'رِسالَةٌ',pl:'رَسائِلُ',en:'letter',root:'ر س ل'},{ar:'كُرْسِيٌّ',pl:'كَراسِيُّ',en:'chair',root:'ك ر س'}],
+  vocabSource:'every verb form and noun on this page checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
+  explore:{lead:'Pick a verb and a person. Watch the ending change and the root stay put.',init(host,done){
+    let v=VERBS[0],k='huwa';const vb=h('div',{class:'nouns'}),pb=h('div',{class:'nouns'});
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Form'),h('div',{class:'ar xl',id:'exF'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'Root + ending'),h('div',{id:'exH',style:'margin-top:12px'})));
+    host.append(h('div',{class:'row'},h('b',{},'Verb:'),vb),h('div',{class:'row',style:'margin-top:8px'},h('b',{},'Who:'),pb),out);
+    VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._v=x;b.onclick=()=>{v=x;draw()};vb.append(b)});
+    THIRD.forEach(x=>{const b=h('button',{html:ar(V.P[x].ar,'sm')+' <span class="muted" style="font-size:.8rem">'+pEn[x]+'</span>'});b._k=x;b.onclick=()=>{k=x;draw()};pb.append(b)});
+    function draw(){vb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._v===v));pb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._k===k));
+      const f=V.past(v,k);host.querySelector('#exF').textContent=f;host.querySelector('#exE').textContent=pEn[k]+' '+v.en[2];
+      host.querySelector('#exH').innerHTML=`Root ${ar(v.root,'sm')} · ${endWhy(k)}.`;done()}
+    draw()}},
+  los:[
+   {objective:'Form the past of a Form I verb for he, she and they.',title:'Past tense: he, she, they',
+    exitText:'Translate, with full vowels: <b>They (f.) went.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>They (f.) went.</b>',answers:['ذَهَبْنَ','هُنَّ ذَهَبْنَ'],explain:`${ar('ذَهَبْنَ','sm')}: ${endWhy('hunna')}.`,cat:'past'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>They (m.) studied.</b>',answers:['دَرَسُوا','هُمْ دَرَسُوا'],explain:`${ar('دَرَسُوا','sm')}: ${endWhy('hum')}.`,cat:'past'},
+    lead:`A past verb (${ar('فِعْلٌ ماضٍ','sm')}) is the "he did" form plus an ending for the person. The "he" form has no ending at all: ${ar('كَتَبَ','sm')} = he wrote.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...VERBS.slice(0,3).map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
+      THIRD.forEach(k=>t.append(h('tr',{},h('td',{},pEn[k]),h('td',{class:'ar sm suffix'},({huwa:'ـَ',hiya:'ـَتْ',hum:'ـُوا',hunna:'ـْنَ'})[k]),...VERBS.slice(0,3).map(v=>h('td',{class:'ar c'},V.past(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>The pronoun is optional.</b> ${ar('ذَهَبَتْ','sm')} already means "she went": the ending shows the person. ${ar('هِيَ ذَهَبَتْ','sm')} adds emphasis.`,
+           `<b>The middle vowel belongs to the verb.</b> Most verbs have ${ar('ـَ','sm')} there (${ar('كَتَبَ','sm')}); some have ${ar('ـِ','sm')} (${ar('عَمِلَ','sm')}). Learn it with the verb; the endings are the same either way.`],
+    small:`${ar('ذَهَبُوا','sm')} ends in an alif that is written but not said: <span class="translit">dhahabū</span>. It is the same alif you saw on ${ar('لَيْسُوا','sm')}.`,
+    steps:['Start from the "he" form: كَتَبَ.','Choose the ending: she ـَتْ, they (m.) ـُوا, they (f.) ـْنَ.','For they (f.), the last root letter takes a sukūn: كَتَبْنَ.'],
+    pairs:[{ex:{prompt:'Write: <b>she worked</b>',steps:[`"He worked": ${ar('عَمِلَ','sm')}`,`"She" ending: ${ar('ـَتْ','sm')}`,`Answer: ${ar('عَمِلَتْ','sm')}`]},
+            yt:{...G.form(),gen:G.form}},
+           {ex:{prompt:'Write: <b>they (f.) sat</b>',steps:[`"He sat": ${ar('جَلَسَ','sm')}`,`"They (f.)": sukūn, then ${ar('ـنَ','sm')}`,`Answer: ${ar('جَلَسْنَ','sm')}`]},
+            yt:{...G.they(),gen:G.they}}],
+    mis:[{en:'They (m.) wrote.',tokens:['كَتَبُو'],bad:0,right:'كَتَبُوا',why:`The "they (m.)" ending is written with an alif: ${ar('كَتَبُوا','sm')}.`},
+         {en:'They (f.) entered.',tokens:['دَخَلَنَ'],bad:0,right:'دَخَلْنَ',why:`Before ${ar('ـنَ','sm')} the last root letter takes a sukūn: ${ar('دَخَلْنَ','sm')}.`}],
+    cloze:{parts:[ar('كَتَبَ','sm'),' is a ',{a:'فِعْلٌ ماضٍ'},'. Its three letters ',ar('ك ت ب','sm'),' are the ',{a:'جَذْرٌ'},'. A sentence that starts with a verb is a ',{a:'جُمْلَةٌ فِعْلِيَّةٌ'},'.'],
+           chips:['فِعْلٌ ماضٍ','جَذْرٌ','جُمْلَةٌ فِعْلِيَّةٌ','جُمْلَةٌ اسْمِيَّةٌ','فاعِلٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>she opened</b>?',answer:'فَتَحَتْ',options:['فَتَحَتْ','فَتَحَ','فَتَحُوا','فَتَحْنَ'],explain:endWhy('hiya')+'.',cat:'past'},
+        {type:'mc',arOpts:false,prompt:`What does ${ar('خَرَجُوا','sm')} mean?`,answer:'they (m.) went out',options:['they (m.) went out','they (f.) went out','he went out','she went out'],explain:endWhy('hum')+'.',cat:'past'}]},
+   {objective:`Put the object in the accusative, as after ${ar('لَيْسَ','sm')} (${ar('كَتَبَتْ كِتابًا','sm')}).`,title:'The object is accusative',
+    exitText:'Translate, with full vowels: <b>She wrote a book.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>She wrote a book.</b>',answers:['كَتَبَتْ كِتابًا','هِيَ كَتَبَتْ كِتابًا'],explain:`${ar('كَتَبَتْ كِتابًا','sm')}: the object takes ${ar('ـًا','sm')}.`,cat:'acc'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>He opened the door.</b>',answers:['فَتَحَ الْبابَ','هُوَ فَتَحَ الْبابَ'],explain:ar('فَتَحَ الْبابَ','sm'),cat:'acc'},
+    lead:`The object (${ar('مَفْعُولٌ بِهِ','sm')}) of a verb takes the same accusative ending you learned with ${ar('لَيْسَ','sm')}: ${ar('ـًا','sm')} without ${ar('الـ','sm')}, ${ar('ـَ','sm')} with it.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic'),h('th',{},'Object')));
+      [['He wrote a book.','كَتَبَ كِتابًا','ـًا'],['She wrote a letter.','كَتَبَتْ رِسالَةً','ـَةً, no extra alif'],['They (m.) opened the door.','فَتَحُوا الْبابَ','ـَ with الـ'],['They (f.) entered the house.','دَخَلْنَ الْبَيْتَ','ـَ with الـ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{},r[2]))));host.append(t)},
+    notes:[`<b>Object or place?</b> Some verbs take an object directly (${ar('دَخَلَ الْبَيْتَ','sm')}, entered the house). Others need a preposition, and then the noun is genitive: ${ar('ذَهَبَ إِلَى الْبَيْتِ','sm')} (went to the house), ${ar('خَرَجَ مِنَ الْبَيْتِ','sm')} (went out of the house). The vocabulary list tells you which.`,
+           `<b>Joining vowel.</b> A final sukūn cannot run into ${ar('الـ','sm')}, so it takes a vowel: ${ar('فَتَحَتْ','sm')} + ${ar('الْبابَ','sm')} → ${ar('فَتَحَتِ الْبابَ','sm')}. You have seen this already in ${ar('مِنَ الْبَيْتِ','sm')} and ${ar('لَيْسَتِ','sm')}.`],
+    steps:['Verb.','Object straight after it, accusative: ـًا, ـَةً, or ـَ with الـ.','If the verb needs a preposition, use it, and put the noun in the genitive instead.'],
+    pairs:[{ex:{prompt:'Translate: <b>They (m.) studied the lesson.</b>',steps:[`"They (m.) studied": ${ar('دَرَسُوا','sm')}`,`Object with ${ar('الـ','sm')}: ${ar('الدَّرْسَ','sm')}`,`Answer: ${ar('دَرَسُوا الدَّرْسَ','sm')}`]},
+            yt:{...G.obj(),gen:G.obj}},
+           {ex:{prompt:'Translate: <b>She went out of the office.</b>',steps:[`${ar('خَرَجَتْ','sm')}`,`${ar('خَرَجَ','sm')} needs ${ar('مِنْ','sm')} (out of), which joins on as ${ar('مِنَ','sm')} before ${ar('الـ','sm')}`,`Genitive: ${ar('مِنَ الْمَكْتَبِ','sm')}`,`Answer: ${ar('خَرَجَتْ مِنَ الْمَكْتَبِ','sm')}`]},
+            yt:{...G.place(),gen:G.place}}],
+    mis:[{en:'He opened the door.',tokens:['فَتَحَ','الْبابُ'],bad:1,right:'فَتَحَ الْبابَ',why:`The door is the object: accusative ${ar('الْبابَ','sm')}.`},
+         {en:'She wrote a letter.',tokens:['كَتَبَتْ','رِسالَةًا'],bad:1,right:'كَتَبَتْ رِسالَةً',why:`After ${ar('ة','sm')}, tanwīn with fatḥa takes no extra alif.`}],
+    cloze:{parts:['In ',ar('فَتَحَ الْبابَ','sm'),', ',ar('الْبابَ','sm'),' is the ',{a:'مَفْعُولٌ بِهِ'},', so it is ',{a:'مَنْصُوبٌ'},'. The one who opened it is the ',{a:'فاعِلٌ'},'.'],
+           chips:['مَفْعُولٌ بِهِ','مَنْصُوبٌ','فاعِلٌ','جَذْرٌ','مَرْفُوعٌ']},
+    mc:[{type:'mc',prompt:'Which means <b>They (f.) wrote a letter</b>?',answer:'كَتَبْنَ رِسالَةً',options:['كَتَبْنَ رِسالَةً','كَتَبْنَ رِسالَةٌ','كَتَبُوا رِسالَةً','كَتَبَتْ رِسالَةً'],explain:'They (f.) + accusative object.',cat:'acc'},
+        {type:'mc',prompt:'Which means <b>He went home</b>?',answer:'ذَهَبَ إِلَى الْبَيْتِ',options:['ذَهَبَ إِلَى الْبَيْتِ','ذَهَبَ الْبَيْتَ','ذَهَبَ إِلَى الْبَيْتَ','ذَهَبَ إِلَى الْبَيْتُ'],explain:`${ar('ذَهَبَ','sm')} needs ${ar('إِلى','sm')}, then the genitive.`,cat:'gen'}]},
+   {objective:`Use verb-first order, with a singular verb before a plural subject (${ar('ذَهَبَ الْعُمّالُ','sm')}).`,title:'Verb first',
+    exitText:'Translate, with full vowels: <b>The workers went to the office.</b>',
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>The workers went to the office.</b>',answers:['ذَهَبَ الْعُمّالُ إِلَى الْمَكْتَبِ','الْعُمّالُ ذَهَبُوا إِلَى الْمَكْتَبِ'],explain:`${ar('ذَهَبَ الْعُمّالُ إِلَى الْمَكْتَبِ','sm')}: the verb comes first and stays singular.`,cat:'vso'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The students (f.) entered the library.</b>',answers:['دَخَلَتِ الطّالِباتُ الْمَكْتَبَةَ','الطّالِباتُ دَخَلْنَ الْمَكْتَبَةَ'],explain:`${ar('دَخَلَتِ الطّالِباتُ الْمَكْتَبَةَ','sm')}: feminine singular verb, with a kasra to join on to ${ar('الـ','sm')}.`,cat:'vso'},
+    lead:`The usual Arabic order is verb, subject (${ar('فاعِلٌ','sm')}), then object: a verbal sentence (${ar('جُمْلَةٌ فِعْلِيَّةٌ','sm')}). When the verb comes first it shows only gender, never plural: ${ar('ذَهَبَ الْعُمّالُ','sm')} = the workers went.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Subject'),h('th',{},'Verb first'),h('th',{},'Subject first')));
+      [V.SUBJ[0],V.SUBJ[1],V.SUBJ[5],V.SUBJ[8]].forEach(s=>{const v=V.VERBS[1];t.append(h('tr',{},h('td',{},s.en),h('td',{class:'ar sm'},fix(V.vsoVerb(V.past(v,s.g==='m'?'huwa':'hiya'),s)+' '+s.ar)),h('td',{class:'ar sm'},fix(s.ar+' '+V.past(v,V.subjPerson(s))))))});host.append(t)},
+    notes:[`<b>Verb first: singular. Subject first: full agreement.</b> ${ar('ذَهَبَ الْعُمّالُ','sm')} and ${ar('الْعُمّالُ ذَهَبُوا','sm')} mean the same. Verb first is the normal order in writing and in the Qur'an.`,
+           `<b>Joining kasra.</b> ${ar('ـَتْ','sm')} before ${ar('الـ','sm')} becomes ${ar('ـَتِ','sm')}, just like ${ar('لَيْسَتِ','sm')} in Lesson 8: ${ar('ذَهَبَتِ الْمُدِيرَةُ','sm')}.`],
+    steps:['Verb first, in the "he" or "she" form only, to match the subject\'s gender.','Then the subject, nominative.','Then the object (accusative) or the place.'],
+    pairs:[{ex:{prompt:'Translate: <b>The manager (f.) opened the door.</b>',steps:[`Subject feminine → ${ar('فَتَحَتْ','sm')}`,`Before ${ar('الـ','sm')}: ${ar('فَتَحَتِ','sm')}`,`Then ${ar('الْمُدِيرَةُ','sm')}, then ${ar('الْبابَ','sm')}`,`Answer: ${ar('فَتَحَتِ الْمُدِيرَةُ الْبابَ','sm')}`]},
+            yt:{...G.noun(),gen:G.noun}},
+           {ex:{prompt:'Translate: <b>The students went out of the house.</b>',steps:[`Plural masculine subject, but verb first → singular ${ar('خَرَجَ','sm')}`,`${ar('الطُّلّابُ','sm')}`,`${ar('مِنَ الْبَيْتِ','sm')}`,`Answer: ${ar('خَرَجَ الطُّلّابُ مِنَ الْبَيْتِ','sm')}`]},
+            yt:{...G.plural(),gen:G.plural}}],
+    mis:[{en:'The workers worked in the office.',tokens:['عَمِلُوا','الْعُمّالُ','فِي','الْمَكْتَبِ'],bad:0,right:'عَمِلَ الْعُمّالُ فِي الْمَكْتَبِ',why:'Before its subject, the verb stays singular: عَمِلَ.'}],
+    cloze:{parts:['In ',ar('ذَهَبَ الْعُمّالُ','sm'),', ',ar('ذَهَبَ','sm'),' comes first, so this is a ',{a:'جُمْلَةٌ فِعْلِيَّةٌ'},'. ',ar('الْعُمّالُ','sm'),' is the ',{a:'فاعِلٌ'},', and it is ',{a:'مَرْفُوعٌ'},'.'],
+           chips:['جُمْلَةٌ فِعْلِيَّةٌ','فاعِلٌ','مَرْفُوعٌ','مَنْصُوبٌ','مَفْعُولٌ بِهِ']},
+    mc:[{...G.pluralMC()},{type:'mc',prompt:'Which means <b>The managers (f.) sat</b>?',answer:'جَلَسَتِ الْمُدِيراتُ',options:['جَلَسَتِ الْمُدِيراتُ','جَلَسْنَ الْمُدِيراتُ','جَلَسَ الْمُدِيراتُ','جَلَسَتْ الْمُدِيراتُ'],explain:'Feminine singular verb first, with the joining kasra.',cat:'vso'}]}],
+  practice:{
+    green:[['G1',G.formMC],['G2',G.form],['G3',G.they]],
+    yellow:[['Y1',G.obj],['Y2',G.place],['Y3',G.noun]],
+    red:[['R1',G.pluralMC],['R2',G.plural],['R3',G.fix]],
+    ext:{easy:[G.formMC,G.form,G.they],medium:[G.obj,G.place,G.noun],hard:[G.pluralMC,G.plural,G.fix]},
+    extDesc:'Easy: the four endings. Medium: objects, places and noun subjects. Hard: plural subjects and corrections.'},
+  deck:[...VERBS.map(v=>({id:'v:'+v.p,front:v.p,back:'he '+v.en[2],extra:'root '+v.root+(v.prep?' · + '+v.prep:'')})),
+        {id:'v:بابٌ',front:'بابٌ',back:'door',extra:'Plural: أَبْوابٌ'},{id:'v:رِسالَةٌ',front:'رِسالَةٌ',back:'letter',extra:'Plural: رَسائِلُ'},{id:'v:كُرْسِيٌّ',front:'كُرْسِيٌّ',back:'chair',extra:'Plural: كَراسِيُّ'}]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>

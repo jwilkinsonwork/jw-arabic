@@ -28,9 +28,9 @@ function norm(s){
   s=s.replace(/اً/g,'ًا');                          // tanwin fath before or after the alif
   s=s.replace(/[.،؟!:؛"'()]/g,' ');
   s=s.replace(/ْ/g,'');                        // sukun optional
-  s=s.replace(/َ(?=ا|ى)/g,'');                 // fatha before alif optional
-  s=s.replace(/ِ(?=ي)/g,'');                   // kasra before ya optional
-  s=s.replace(/ُ(?=و)/g,'');                   // damma before waw optional
+  s=s.replace(/َ(?=ّ?(ا|ى))/g,'');                 // fatha before alif optional
+  s=s.replace(/ِ(?=ّ?ي)/g,'');                   // kasra before ya optional
+  s=s.replace(/ُ(?=ّ?و)/g,'');                   // damma before waw optional
   s=s.replace(/\s+/g,' ').trim();
   s=s.replace(/(^| )([وف][ً-ٟ]*) /g,'$1$2'); // و and فـ join the next word
   return s.normalize('NFC');

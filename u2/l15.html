@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 2 Lesson 15 · Reading tense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script>
+(function(){
+const {ar,pick,shuffle,h}=JW;const V=VB;const cap=V.cap;
+const fix=s=>VB.wasl(s.normalize('NFC'));
+const VERBS=V.VERBS;
+// every person that shares a form: "present · she, or you (m. sing.)"
+function label(v,tense,k){const f=tense==='past'?V.past(v,k):V.pres(v,k);const who=V.PERS.filter(p=>(tense==='past'?V.past(v,p.k):V.pres(v,p.k))===f).map(p=>p.en);return `${tense} · ${who.join(', or ')}`}
+function parse(v,tense,k){const f=tense==='past'?V.past(v,k):V.pres(v,k);
+  return tense==='past'?`No prefix, so past. The ending ${ar(V.PAST_END[k]==='َ'?'ـَ':'ـ'+V.PAST_END[k],'sm')} shows the person.`:`The prefix ${ar(V.PRE[k]+'ـ','sm')} shows present; with the ending ${ar('ـ'+V.PRES_END[k],'sm')} it points to the person.`}
+const TIME=[['أَمْسِ','Yesterday','past'],['الْيَوْمَ','Today','pres'],['الْآنَ','Now','pres'],['كُلَّ يَوْمٍ','Every day','pres'],['فِي الصَّباحِ','In the morning','pres']];
+// fixed reading paragraphs: Arabic, correct English, three wrong English versions
+const PARA=[
+ {ar:'ذَهَبَ الْمُدِيرُ إِلَى الْمَكْتَبِ فِي الصَّباحِ. الْآنَ يَجْلِسُ عَلَى الْكُرْسِيِّ وَيَكْتُبُ رِسالَةً.',en:'The manager went to the office in the morning. Now he is sitting on the chair and writing a letter.',
+  x:['The manager goes to the office in the morning. Now he sat on the chair and wrote a letter.','The manager (f.) went to the office in the morning. Now she is sitting on the chair and writing a letter.','The managers went to the office in the morning. Now they are sitting on the chairs and writing letters.']},
+ {ar:'أَمْسِ دَرَسْنا الدَّرْسَ فِي الْبَيْتِ. الْيَوْمَ نَدْرُسُ فِي الْمَكْتَبَةِ.',en:'Yesterday we studied the lesson at home. Today we are studying in the library.',
+  x:['Yesterday they studied the lesson at home. Today they are studying in the library.','Yesterday we study the lesson at home. Today we studied in the library.','Yesterday I studied the lesson at home. Today I am studying in the library.']},
+ {ar:'الطّالِباتُ يَعْمَلْنَ فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ. أَمْسِ خَرَجْنَ مِنَ الْمَكْتَبَةِ وَرَجَعْنَ إِلَى الْبَيْتِ.',en:'The students (f.) work in the library every day. Yesterday they went out of the library and returned home.',
+  x:['The students (f.) worked in the library every day. Yesterday they go out of the library and return home.','The students work in the library every day. Yesterday he went out of the library and returned home.','The student (f.) works in the library every day. Yesterday she went out of the library and returned home.']},
+ {ar:'هَلْ تَعْرِفِينَ الْمُدِيرَ؟ نَعَمْ، كانَ مُدِيرِي فِي الْعَمَلِ.',en:'Do you (f. sing.) know the manager? Yes, he was my manager at work.',
+  x:['Did you (f. sing.) know the manager? Yes, he is my manager at work.','Do you (m. sing.) know the manager? Yes, I was his manager at work.','Does she know the manager? Yes, he was her manager at work.']},
+ {ar:'كُنّا فِي الْمَكْتَبِ أَمْسِ. الْيَوْمَ نَعْمَلُ فِي الْبَيْتِ وَنَشْرَبُ قَهْوَةً.',en:'We were in the office yesterday. Today we are working at home and drinking coffee.',
+  x:['We are in the office today. Yesterday we worked at home and drank coffee.','They were in the office yesterday. Today they are working at home and drinking coffee.','We were in the office yesterday. Today we worked at home and drank coffee.']}];
+const READ=PARA;
+const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why||''}`,cat,...extra});
+
+const G={
+  tense(){const v=pick(VERBS),tense=pick(['past','present']),k=pick(V.PERS).k;const f=tense==='past'?V.past(v,k):V.pres(v,k);
+    return{type:'mc',arOpts:false,prompt:`Past or present? ${ar(f,'sm')}`,answer:tense,options:['past','present','neither: it is a noun'],explain:parse(v,tense,k),cat:'tense'}},
+  parse(){const v=pick(VERBS),tense=pick(['past','present']),k=pick(V.PERS).k;const f=tense==='past'?V.past(v,k):V.pres(v,k);const right=label(v,tense,k);
+    const pool=[...new Set([...V.PERS.map(p=>label(v,'past',p.k)),...V.PERS.map(p=>label(v,'present',p.k))])].filter(x=>x!==right);
+    return{type:'mc',arOpts:false,prompt:`Tense and person: ${ar(f,'sm')}`,answer:right,options:[right,...shuffle(pool).slice(0,3)],explain:parse(v,tense,k),cat:'tense'}},
+  build(){const v=pick(VERBS),tense=pick(['past','present']),k=pick(V.PERS).k;const f=tense==='past'?V.past(v,k):V.pres(v,k);
+    return{type:'type',prompt:`Write the <b>${tense}</b> of ${ar(v.p+' – '+v.i,'sm')} for <b>${V.P[k].en}</b>.`,answers:[f],hint:tense==='past'?'Past: an ending only.':'Present: a prefix, and for some persons an ending.',explain:`${ar(f,'sm')}. ${parse(v,tense,k)}`,cat:'tense'}},
+  timeSent(){const t=pick(TIME);const v=pick(VERBS.filter(x=>x.obj||x.prep)),k=pick(V.PERS.filter(p=>!['humam','humaf','antuma'].includes(p.k))).k;const c=V.comp(v);
+    if(t[1]==='In the morning'&&c[0].includes('فِي'))return G.timeSent();
+    const f=t[2]==='past'?V.past(v,k):V.pres(v,k);const body=fix(f+' '+c[0]);const third=V.isThird(k);
+    const enV=t[2]==='past'?v.en[2]:(t[1]==='Now'?(k==='ana'?'am ':third?'is ':'are ')+v.en[3]:(third?v.en[1]:v.en[0]));
+    return{type:'type',prompt:`Translate: <b>${t[1]} ${V.P[k].en==='I'?'I':V.P[k].en} ${enV} ${c[1]}.</b>`,answers:[fix(t[0]+' '+body),fix(body+' '+t[0]),fix(t[0]+' '+V.P[k].ar+' '+body)],hint:`${ar(t[0],'sm')} = ${t[1].toLowerCase()}. ${t[2]==='past'?'Past tense.':'Present tense.'}`,explain:`${ar(fix(t[0]+' '+body),'sm')}. The time word can go first or last.`,cat:'tense'}},
+  read(){const p=pick(READ);return{type:'mc',arOpts:false,prompt:`Read, then choose the translation:<div class="ar" style="margin-top:8px">${p.ar}</div>`,answer:p.en,options:[p.en,...p.x],explain:'Check each verb: prefix or no prefix (tense), then the prefix and ending (person).',cat:'tense'}},
+  swap(){const v=pick(VERBS),k=pick(V.PERS.filter(p=>!['humam','humaf','antuma'].includes(p.k))).k;const toPres=Math.random()<.5;const from=toPres?V.past(v,k):V.pres(v,k),to=toPres?V.pres(v,k):V.past(v,k);
+    return{type:'type',prompt:`Change to the <b>${toPres?'present':'past'}</b>, same person: ${ar(from,'sm')}`,answers:[to],hint:`${ar(v.p+' – '+v.i,'sm')}.`,explain:`${ar(from,'sm')} → ${ar(to,'sm')} (${V.P[k].en}).`,cat:'tense'}},
+  odd(){const v=pick(VERBS);const k=pick(V.PERS.filter(p=>!['hiya','humaf','anta','antuma'].includes(p.k))).k;const odd=V.past(v,k);const pres=shuffle([...new Set(V.PERS.map(p=>V.pres(v,p.k)))].filter(x=>x!==odd)).slice(0,3);
+    return{type:'mc',prompt:'Which one is <b>past</b>?',answer:odd,options:[odd,...pres],explain:`${ar(odd,'sm')} has no prefix: ${label(v,'past',k)}.`,cat:'tense'}}
+};
+
+JW.build({
+  id:'U2L15',unit:2,n:15,title:'Reading tense',short:'Reading tense',
+  prev:{href:'l14.html',title:'Lesson 14 · Present tense (2)'},next:{href:'l16.html',title:'Lesson 16 · Object pronouns'},
+  cats:{tense:'Tense and person'},
+  donowLead:'Five minutes, four questions: from Lesson 14, Lesson 11 (four lessons back), Lesson 1 (fourteen back) and Lesson 12.',
+  donow:[
+   {label:'Q1 · Lesson 14',q:{type:'type',prompt:'Write: <b>you (m. pl.) sit</b>',answers:['تَجْلِسُونَ','أَنْتُمْ تَجْلِسُونَ'],explain:ar('تَجْلِسُونَ','sm'),cat:'you'}},
+   {label:'Q2 · Lesson 11',q:{type:'type',prompt:'Translate: <b>I wrote a letter.</b>',answers:['كَتَبْتُ رِسالَةً','أَنا كَتَبْتُ رِسالَةً'],explain:ar('كَتَبْتُ رِسالَةً','sm'),cat:'past'}},
+   {label:'Q3 · Lesson 1',q:{type:'type',prompt:'Write: <b>their (m.) houses</b>',answers:['بُيُوتُهُمْ'],explain:ar('بُيُوتُهُمْ','sm'),cat:'vocab'}},
+   {label:'Q4 · Lesson 12',q:{type:'type',prompt:'Translate: <b>We were in the library.</b>',answers:['كُنّا فِي الْمَكْتَبَةِ','نَحْنُ كُنّا فِي الْمَكْتَبَةِ'],explain:ar('كُنّا فِي الْمَكْتَبَةِ','sm'),cat:'kana'}}],
+  why:`You can now build 26 forms of every verb. Reading means running that in reverse: see a form, and know at once its tense and person. Two questions do it: is there a prefix, and what is the ending?`,
+  prereq:[`<b>1. Past endings</b> (Lessons 10 and 11).`,`<b>2. Present prefixes and endings</b> (Lessons 13 and 14).`,`<b>3. كانَ</b> (Lesson 12).`],
+  keywords:[
+   {ar:'الزَّمَنُ',en:'Tense',def:'When an action happens: past or present.',ex:'كَتَبَ / يَكْتُبُ'},
+   {ar:'الْماضِي',en:'The past',def:'Endings only, no prefix.',ex:'كَتَبْنا'},
+   {ar:'الْمُضارِعُ',en:'The present',def:'A prefix, sometimes with an ending.',ex:'نَكْتُبُ'},
+   {ar:'ظَرْفُ زَمانٍ',en:'Time word',def:'A word for when: yesterday, today, now.',ex:'أَمْسِ'},
+   {ar:'الْمُفْرَدُ',en:'Singular',def:'One person.',ex:'كَتَبَتْ'},
+   {ar:'الْجَمْعُ',en:'Plural',def:'Three or more.',ex:'كَتَبُوا'}],
+  vocabLead:'Time words, which often tell you the tense before you reach the verb.',
+  vocab:[{ar:'أَمْسِ',en:'yesterday'},{ar:'الْيَوْمَ',en:'today'},{ar:'الْآنَ',en:'now'},{ar:'كُلَّ يَوْمٍ',en:'every day'},{ar:'نَعَمْ',en:'yes'}],
+  vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
+  explore:{lead:'Decode any form. Pick a verb, a tense and a person; the decoder shows how you would recognise it.',init(host,done){
+    let v=VERBS[0],tense='past',k='ana';const vb=h('div',{class:'nouns'}),tb=h('div',{class:'nouns'}),pg=h('div',{class:'pgrid'});
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Form'),h('div',{class:'ar xl',id:'exF'})),h('div',{class:'box'},h('div',{class:'lbl'},'Reading it'),h('div',{id:'exW',style:'margin-top:12px;text-align:left'})));
+    host.append(h('div',{class:'row'},h('b',{},'Verb:'),vb),h('div',{class:'row',style:'margin-top:8px'},h('b',{},'Tense:'),tb),h('div',{style:'margin-top:8px'},pg),out);
+    VERBS.forEach(x=>{const b=h('button',{html:ar(x.p,'sm')});b._v=x;b.onclick=()=>{v=x;draw()};vb.append(b)});
+    ['past','present'].forEach(x=>{const b=h('button',{},x);b._t=x;b.onclick=()=>{tense=x;draw()};tb.append(b)});
+    V.PERS.forEach(x=>{const b=h('button',{html:ar(x.ar,'sm')+'<span class="e">'+x.en+'</span>'});b._k=x.k;b.onclick=()=>{k=x.k;draw()};pg.append(b)});
+    function draw(){vb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._v===v));tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._t===tense));pg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._k===k));
+      host.querySelector('#exF').textContent=tense==='past'?V.past(v,k):V.pres(v,k);host.querySelector('#exW').innerHTML=`<b>${label(v,tense,k)}</b><br>${parse(v,tense,k)}`;done()}
+    draw()}},
+  los:[
+   {objective:'Name the tense, person and number of any Form I verb from its prefix and ending.',title:'Decode the form',
+    exitText:`Give the tense and person of ${ar('تَعْمَلِينَ','sm')} and ${ar('عَمِلْتُمْ','sm')}.`,
+    exitA:{type:'mc',arOpts:false,prompt:`Give the tense and person of ${ar('تَعْمَلِينَ','sm')} and ${ar('عَمِلْتُمْ','sm')}.`,answer:'present, you (f. sing.) · past, you (m. pl.)',options:['present, you (f. sing.) · past, you (m. pl.)','present, she · past, they (m.)','past, you (f. sing.) · present, you (m. pl.)','present, you (f. pl.) · past, we'],explain:`${ar('تَـ … ـِينَ','sm')} = present, you (f. sing.); no prefix + ${ar('ـْتُمْ','sm')} = past, you (m. pl.).`,cat:'tense'},
+    exitB:{type:'mc',arOpts:false,prompt:`Second chance. Give the tense and person of ${ar('يَدْرُسْنَ','sm')} and ${ar('دَرَسْتِ','sm')}.`,answer:'present, they (f.) · past, you (f. sing.)',options:['present, they (f.) · past, you (f. sing.)','past, they (f.) · past, she','present, you (f. pl.) · past, I','present, they (m.) · present, you (f. sing.)'],explain:`${ar('يَـ … ـْنَ','sm')} = present, they (f.); ${ar('ـْتِ','sm')} = past, you (f. sing.).`,cat:'tense'},
+    lead:`Two questions decode any sound verb. <b>1. Is there a prefix</b> (${ar('أَ نَ يَ تَ','sm')}) before the root? Then it is present; otherwise past. <b>2. What is the ending?</b> Together with the prefix it gives the person.`,
+    table:host=>{const v=VERBS[0];const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Past'),h('th',{},'Present')));
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en),h('td',{class:'ar'},V.past(v,p.k)),h('td',{class:'ar'},V.pres(v,p.k)))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Watch the first letter.</b> A root can itself start with ${ar('ن','sm')} or ${ar('ت','sm')} (later verbs such as ${ar('نَزَلَ','sm')}). So check: is the letter followed by the full root? ${ar('نَزَلْنا','sm')} has no prefix; ${ar('نَنْزِلُ','sm')} does.`,
+           `<b>Some forms have two readings.</b> ${ar('تَكْتُبُ','sm')}: she, or you (m.). ${ar('تَكْتُبانِ','sm')}: you two, or they two (f.). Context decides.`],
+    steps:['Prefix before the root? Yes → present. No → past.','Read the ending: it narrows the person.','If two persons share the form, use the context.'],
+    pairs:[{ex:{prompt:`Decode: ${ar('رَجَعْنا','sm')}`,steps:[`No prefix: past`,`Ending ${ar('ـْنا','sm')}: we`,`<b>past · we</b> (we returned)`]},yt:{...G.parse(),gen:G.parse}},
+           {ex:{prompt:`Decode: ${ar('تَسْمَعِينَ','sm')}`,steps:[`Prefix ${ar('تَـ','sm')}: present`,`Ending ${ar('ـِينَ','sm')}: you (f. sing.)`,`<b>present · you (f. sing.)</b>`]},yt:{...G.parse(),gen:G.parse}}],
+    mis:[{intro:`A learner said ${ar('كَتَبَتْ','sm')} means "I wrote". Tap the part that shows the real person.`,tokens:['كَتَبَ','ـتْ'],bad:1,right:'كَتَبَتْ',why:`${ar('ـَتْ','sm')} (sukūn on the ت) is "she". "I wrote" is ${ar('كَتَبْتُ','sm')}: sukūn on the ب, ḍamma on the ت.`}],
+    cloze:{parts:['A verb with a prefix is in ',{a:'الْمُضارِعُ'},'; a verb with only an ending is in ',{a:'الْماضِي'},'. ',ar('أَمْسِ','sm'),' is a ',{a:'ظَرْفُ زَمانٍ'},'.'],chips:['الْمُضارِعُ','الْماضِي','ظَرْفُ زَمانٍ','الزَّمَنُ']},
+    mc:[{...G.parse()},{...G.odd()}]},
+   {objective:'Translate a short paragraph that mixes past and present.',title:'Reading a paragraph',
+    exitText:'Translate a three-sentence paragraph.',
+    exitA:{type:'mc',arOpts:false,prompt:`Choose the translation:<div class="ar" style="margin-top:8px">أَمْسِ ذَهَبَ الطُّلّابُ إِلَى الْمَكْتَبَةِ. كانُوا هُناكَ فِي الصَّباحِ. الْيَوْمَ يَدْرُسُونَ فِي الْبَيْتِ.</div>`,answer:'Yesterday the students went to the library. They were there in the morning. Today they are studying at home.',
+      options:['Yesterday the students went to the library. They were there in the morning. Today they are studying at home.','Yesterday the students go to the library. They are there in the morning. Today they studied at home.','Yesterday the student went to the library. He was there in the morning. Today he is studying at home.','Yesterday the students went to the library. They were here in the morning. Today we are studying at home.'],explain:'ذَهَبَ before a plural subject is still past and plural in meaning; كانُوا = they were; يَدْرُسُونَ = they are studying.',cat:'tense'},
+    exitB:{type:'mc',arOpts:false,prompt:`Second chance. Choose the translation:<div class="ar" style="margin-top:8px">كُنْتُ فِي الْمَكْتَبِ أَمْسِ. كَتَبْتُ رِسالَةً. الْآنَ أَشْرَبُ قَهْوَةً.</div>`,answer:'I was in the office yesterday. I wrote a letter. Now I am drinking coffee.',
+      options:['I was in the office yesterday. I wrote a letter. Now I am drinking coffee.','She was in the office yesterday. She wrote a letter. Now she is drinking coffee.','I am in the office today. I am writing a letter. Then I drank coffee.','You were in the office yesterday. You wrote a letter. Now you are drinking coffee.'],explain:'كُنْتُ, كَتَبْتُ: past, I. أَشْرَبُ: present, I.',cat:'tense'},
+    lead:`A time word (${ar('ظَرْفُ زَمانٍ','sm')}) often signals the tense early. Then decode each verb as in L.O.1, and follow ${ar('وَ','sm')} to see which verbs share a subject.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Time word'),h('th',{},'Meaning'),h('th',{},'Usual tense')));
+      TIME.forEach(x=>t.append(h('tr',{},h('td',{class:'ar'},x[0]),h('td',{},x[1].toLowerCase()),h('td',{},x[2]==='past'?'past':'present (fi ṣ-ṣabāḥ: either)'))));host.append(t)},
+    notes:[`<b>Verbs joined by ${ar('وَ','sm')} share the subject.</b> ${ar('يَجْلِسُ عَلَى الْكُرْسِيِّ وَيَكْتُبُ رِسالَةً','sm')}: he is sitting on the chair and writing a letter.`],
+    steps:['Find the time word.','Decode every verb: tense, then person.','Translate sentence by sentence; join with "and" where Arabic has وَ.'],
+    pairs:[{ex:{prompt:`Read: ${ar('أَمْسِ دَرَسْنا الدَّرْسَ فِي الْبَيْتِ.','sm')}`,steps:[`${ar('أَمْسِ','sm')} = yesterday`,`${ar('دَرَسْنا','sm')}: no prefix, ${ar('ـْنا','sm')}: past, we`,`Yesterday we studied the lesson at home.`]},yt:{...G.timeSent(),gen:G.timeSent}},
+           {ex:{prompt:`Read: ${ar('الْآنَ يَعْمَلُونَ فِي الْمَكْتَبِ.','sm')}`,steps:[`${ar('الْآنَ','sm')} = now`,`${ar('يَعْمَلُونَ','sm')}: ${ar('يَـ … ـُونَ','sm')}, present, they (m.)`,`Now they are working in the office.`]},yt:{...G.read(),gen:G.read}}],
+    mis:[{intro:'A learner translated <b>Yesterday we went home</b> and wrote this. Tap the word with the mistake.',tokens:['أَمْسِ','نَذْهَبُ','إِلَى','الْبَيْتِ'],bad:1,right:'أَمْسِ ذَهَبْنا إِلَى الْبَيْتِ',why:`"Yesterday" needs the past: ${ar('ذَهَبْنا','sm')}. ${ar('نَذْهَبُ','sm')} is present.`}],
+    cloze:{parts:['In ',ar('أَمْسِ دَرَسْنا','sm'),', ',ar('أَمْسِ','sm'),' is a ',{a:'ظَرْفُ زَمانٍ'},' and the verb is in ',{a:'الْماضِي'},'. In ',ar('الْيَوْمَ نَدْرُسُ','sm'),' the verb is in ',{a:'الْمُضارِعُ'},'.'],chips:['ظَرْفُ زَمانٍ','الْماضِي','الْمُضارِعُ','الْجَمْعُ']},
+    mc:[{...G.read()},{...G.read()}]}],
+  practice:{
+    green:[['G1',G.tense],['G2',G.odd],['G3',G.parse]],
+    yellow:[['Y1',G.build],['Y2',G.swap],['Y3',G.timeSent]],
+    red:[['R1',G.read],['R2',G.read],['R3',G.timeSent]],
+    ext:{easy:[G.tense,G.odd,G.parse],medium:[G.build,G.swap,G.timeSent],hard:[G.read,G.timeSent,G.parse]},
+    extDesc:'Easy: past or present, and which person. Medium: build and switch forms, time sentences. Hard: paragraphs.'},
+  deck:[{id:'v:أَمْسِ',front:'أَمْسِ',back:'yesterday',extra:''},{id:'v:الْيَوْمَ',front:'الْيَوْمَ',back:'today',extra:'يَوْمٌ = day'},{id:'v:الْآنَ',front:'الْآنَ',back:'now',extra:''},
+        {id:'v:كُلَّ يَوْمٍ',front:'كُلَّ يَوْمٍ',back:'every day',extra:''},{id:'v:نَعَمْ',front:'نَعَمْ',back:'yes',extra:''}]
+});
+window.__jw={G};
+})();
+</script>
+</body>
+</html>
