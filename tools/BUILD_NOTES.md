@@ -76,3 +76,11 @@
 ## Bilingual lessons (example: L69)
 - A lesson that calls `const T=JW.bilingual('ar')` before JW.build gets a header button that switches between the Arabic version and an English (Phase 1 style) version. Every string is written T(arabic, english); `titleEn` gives the English title. The choice is saved course-wide (store 'uilang'); `?lang=en|ar` sets it.
 - WK.kit, WK.table and WK.explore follow the switch. Grammar terms stay Arabic in both versions; answers and iʿrāb lines are identical.
+
+## Added in Units 11–12
+- Lexicon: keys 89–105 (425 words, scratch u11.txt / u12.txt, plurals checked against Hans Wehr; vlex OVR extended). Known analyser gap: اضْطُرَّ (passive headword).
+- Unit 11 kit (scratch b11/kit.js): VP verb-phrase bank built on VB.VERBS (sound) and WK (weak), with cl()/clP() for subjunctive, jussive and past clauses; nasbSign/jazmSign per person; CP condition/result pairs and condAns (accepts jussive–jussive, past–past and past–jussive, with or without a comma). G.cond lives in the kit for reuse.
+- Unit 12 kit (scratch b12/kit.js): sound-root passive engine (PF/AF) for Forms I, II, III, IV, VIII, X; pPast/pPres. The analyser has no passives, so passive forms are rule-checked, not CAMeL-checked. rv.js (L104–105) holds the review helpers T/M/P and the UNITS table.
+- L103 numbers: numPh(n, noun) covers 3–10 (reverse gender + gen. pl.), 11–19, tens, 21–99 (unit + وَ + tens) and 100, nominative only.
+- L104 reads the unit-test records (U7L57 … U11L97, store key UxLy:test → best).
+- L105 Gate 1: 30-item test (5 on an original reading text, 25 grammar), pass 24; writing 130–140 words on the long scheme (choice of formal letter or article). Next link → index Phase 3.
