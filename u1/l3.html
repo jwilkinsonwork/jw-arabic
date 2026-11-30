@@ -72,7 +72,7 @@ JW.build({
   why:`You already write ${ar('الْبَيْتُ','sm')}. Half the alphabet behaves differently after ${ar('الـ','sm')}: in ${ar('الشَّمْسُ','sm')} you write the ${ar('ل','sm')} but do not say it. And in ${ar('وَالْبَيْتُ','sm')} the أَلِف is written but not said. Both rules matter for reading aloud, and for the Qur'an.`,
   prereq:[`<b>1. Definite nouns have no تَنْوِين.</b> ${ar('بَيْتٌ','sm')} = a house; ${ar('الْبَيْتُ','sm')} = the house.`,
     `<b>2. Transliteration on this page.</b> ā ī ū are long vowels; ʿ is ${ar('ع','sm')}; ṭ ṣ ḍ ẓ ḥ are ${ar('ط ص ض ظ ح','sm')}; sh is ${ar('ش','sm')}; q is ${ar('ق','sm')}. A hyphen joins the article to its noun.`,
-    `<b>3. شَدَّة doubles a letter.</b> ${ar('الشَّمْسُ','sm')} = <i>ash-shamsu</i>: the sh is said twice as long.`],
+    `<b>3. شَدَّة doubles a letter.</b> ${ar('الشَّمْسُ','sm')} = <i>ash-shamsu</i>: the ش is said twice as long.`],
   keywords:[
    {ar:'أَداةُ التَّعْرِيفِ',en:'Definite article',def:'The prefix الـ, meaning "the".',ex:'الْبَيْتُ'},
    {ar:'الْحُرُوفُ الشَّمْسِيَّةُ',en:'Sun letters',def:'Letters that swallow the ل of الـ and take a شَدَّة.',ex:'الشَّمْسُ'},
@@ -130,8 +130,8 @@ JW.build({
     mis:[{en:'the man and the house',tokens:['الرَّجُلُ','وَلْبَيْتُ'],bad:1,right:'الرَّجُلُ وَالْبَيْتُ',why:`The أَلِف of ${ar('الـ','sm')} is silent after ${ar('وَ','sm')}, but it is still written.`}],
     cloze:{parts:['In ',ar('وَالْبَيْتُ','sm'),', the أَلِف is a ',{a:'هَمْزَةُ الْوَصْلِ'},': written, but not said after a vowel. The prefix ',ar('الـ','sm'),' is the ',{a:'أَداةُ التَّعْرِيفِ'},'. ',ar('بَيْتٌ','sm'),', with تَنْوِين and no ',ar('الـ','sm'),', is a ',{a:'نَكِرَةٌ'},'.'],
            chips:['هَمْزَةُ الْوَصْلِ','أَداةُ التَّعْرِيفِ','نَكِرَةٌ','مَعْرِفَةٌ','شَدَّةٌ']},
-    mc:[{type:'mc',arOpts:false,prompt:`How is ${ar('وَالْكِتابُ','sm')} read?`,answer:'wal-kitābu',options:['wal-kitābu','wa-al-kitābu','wak-kitābu','wa-l-kitābun'],explain:'The أَلِف is silent after wa; ك is a moon letter, so the l is said.',cat:'wasl'},
-        {type:'mc',arOpts:false,prompt:`How is ${ar('هُوَ الْمُدِيرُ','sm')} (he is the manager) read?`,answer:'huwa l-mudīru',options:['huwa l-mudīru','huwa al-mudīru','huwa m-mudīru','huwal mudīrun'],explain:'huwa ends in a vowel, so the أَلِف drops; م is a moon letter, so the l stays.',cat:'wasl'}]}],
+    mc:[{type:'mc',arOpts:false,prompt:`How is ${ar('وَالْكِتابُ','sm')} read?`,answer:'wal-kitābu',options:['wal-kitābu','wa-al-kitābu','wak-kitābu','wa-l-kitābun'],explain:'The أَلِف is silent after وَ; ك is a moon letter, so the ل is said.',cat:'wasl'},
+        {type:'mc',arOpts:false,prompt:`How is ${ar('هُوَ الْمُدِيرُ','sm')} (he is the manager) read?`,answer:'huwa l-mudīru',options:['huwa l-mudīru','huwa al-mudīru','huwa m-mudīru','huwal mudīrun'],explain:'هُوَ ends in a vowel, so the أَلِف drops; م is a moon letter, so the ل stays.',cat:'wasl'}]}],
   practice:{
     green:[['G1',G.classify],['G2',G.moon],['G3',G.sun]],
     yellow:[['Y1',G.any],['Y2',G.wa],['Y3',G.read]],

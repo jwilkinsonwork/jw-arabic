@@ -104,7 +104,7 @@ JW.build({
     exitText:'Translate, with full vowels: <b>We were in the library.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>We were in the library.</b>',answers:['كُنّا فِي الْمَكْتَبَةِ','نَحْنُ كُنّا فِي الْمَكْتَبَةِ'],explain:ar('كُنّا فِي الْمَكْتَبَةِ','sm'),cat:'kana'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>She was at home.</b>',answers:['كانَتْ فِي الْبَيْتِ','هِيَ كانَتْ فِي الْبَيْتِ'],explain:ar('كانَتْ فِي الْبَيْتِ','sm'),cat:'kana'},
-    lead:`${ar('كانَ','sm')} takes the past endings you know. Before an ending that starts with a consonant, the long ā drops and the vowel becomes u: ${ar('كانَ','sm')} → ${ar('كُنْتُ','sm')}.`,
+    lead:`${ar('كانَ','sm')} takes the past endings you know. Before an ending that starts with a consonant, the ا drops and the vowel becomes ضَمَّة: ${ar('كانَ','sm')} → ${ar('كُنْتُ','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Form'),h('th',{},'Said'),h('th',{},'Compare لَيْسَ')));
       const L={ana:'لَسْتُ',nahnu:'لَسْنا',anta:'لَسْتَ',anti:'لَسْتِ',antuma:'لَسْتُما',antum:'لَسْتُمْ',antunna:'لَسْتُنَّ',huwa:'لَيْسَ',hiya:'لَيْسَتْ',humam:'لَيْسا',humaf:'لَيْسَتا',hum:'لَيْسُوا',hunna:'لَسْنَ'};
       V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en+' '+was(p.k)),h('td',{class:'ar'},K[p.k]),h('td',{class:'translit'},TR[p.k]),h('td',{class:'ar sm'},L[p.k]))));host.append(h('div',{style:'overflow-x:auto'},t))},
