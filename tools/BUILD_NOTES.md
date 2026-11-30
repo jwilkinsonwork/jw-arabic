@@ -1,5 +1,11 @@
 # Build notes (for whoever builds the next lessons)
 
+## Which model to use (read before building)
+- Fable for the grammatical core: explanations, iʿrāb answers and feedback, vowelling of authentic texts, the classical track, and any statement of what a grammarian or school held. This covers all lesson writing from Phase 4 (Unit 18) on.
+- Opus is fine for page building, generators, the English layer, build scripts and checks.
+- The session must tell J "Switch to Fable now" before starting grammatical writing, and tell him when Opus is enough again. The session cannot switch models itself, and only knows the configured model, so J confirms the switch in the model picker.
+- Either way, the checks stay: quote only fetched OpenITI text, CAMeL on vowelling, iʿrāb cards against the source.
+
 ## Lesson numbering (after Unit 3 grew to 8 lessons)
 - Unit 1: L1–9 · Unit 2: L10–17 · Unit 3: L18–25 (built) · Unit 4: L26–32 (built) · Unit 5: L33–38 (built) · Unit 6: L39–47 (built) · Unit 7: L48–57 (built, Arabic-medium)
 - Unit 8: L58–67 (built). Shared generators in assets/fkit.js: FKIT(form,{pairs,obj,persons,impK,impR,upto}) for conjugation drills, MKIT(forms) for maṣdars and participles (CAMeL-confirmed only). VB.wasl now also drops the vowel of a mid-sentence hamzat al-waṣl (هُمُ انْسَحَبُوا، مِنِ اسْتَخْدَمَ).
