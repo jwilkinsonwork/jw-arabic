@@ -44,8 +44,6 @@ const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِ
 const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
 const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
 const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
-const G={};
-
 const PR={anta:'you',anti:'you',antum:'you',huwa:'he',hiya:'she',hum:'they',nahnu:'we'};
 const CK=[['anta','you (m.)'],['anti','you (f.)'],['antum','you (m. pl.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
 const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['الْأَخْبارَ','the news']}],[{v:V.qra,o:['الْكِتابَ','the book']},{v:V.arf,o:['الْجَوابَ','the answer']}],
@@ -53,7 +51,9 @@ const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['
   [{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.rj,o:['إِلَى الْبَيْتِ فِي اللَّيْلِ','home at night']}],[{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.akhdh,o:['الْقِطارَ الْأَوَّلَ','the first train']}]];
 const condAns=(c,r,k)=>{const C=[cl(c,k,'j'),clP(c,k)],R=[cl(r,k,'j'),clP(r,k)];const out=[];
   [[0,0],[1,1],[1,0]].forEach(([i,j])=>['',' ،'].forEach(sep=>{const s=N('إِنْ '+C[i]+(sep?'،':'')+' '+R[j]);out.push(s,s+'.')}));return[...new Set(out)]};
+const G={};
 G.cond=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=condAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} ${enOf(c,k,'pres')} ${c.o[1]}, ${PR[k]} will ${r.v.b} ${r.o[1]}.</b>`,answers:a,hint:'إِنْ + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a[0],'sm')+irJ(c,k,'بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ')+irJ(r,k,'بِإِنْ، وَهُوَ جَوابُ الشَّرْطِ'),cat:'mood'}};
+
 G.jazm=()=>{const x=pick(VP),[k]=pick(CK);const f=N('إِنْ '+cl(x,k,'j'));return{type:'type',prompt:`اُكْتُبْ مَعَ «إِنْ»: ${ar(cl(x,k,'i'),'sm')}`,answers:[f],hint:NOON.includes(k)?'حَذْفُ النُّونِ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ (وَيَقْصُرُ الْأَجْوَفُ)',explain:ar(f,'sm')+irJ(x,k,'بِإِنْ'),cat:'mood'}};
 const FB=[{en:'If you (m.) arrive at the airport, call me!',a:['إِنْ تَصِلْ إِلَى الْمَطارِ فَاتَّصِلْ بِي','إِنْ وَصَلْتَ إِلَى الْمَطارِ فَاتَّصِلْ بِي'],w:'أَمْرٌ'},
  {en:'If you (f.) arrive at the airport, call me!',a:['إِنْ تَصِلِي إِلَى الْمَطارِ فَاتَّصِلِي بِي','إِنْ وَصَلْتِ إِلَى الْمَطارِ فَاتَّصِلِي بِي'],w:'أَمْرٌ'},

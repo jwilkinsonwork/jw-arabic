@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 93 · law and lawla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const PR={anta:'you',anti:'you',antum:'you',huwa:'he',hiya:'she',hum:'they',nahnu:'we'};
+const CK=[['anta','you (m.)'],['anti','you (f.)'],['antum','you (m. pl.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
+const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['الْأَخْبارَ','the news']}],[{v:V.qra,o:['الْكِتابَ','the book']},{v:V.arf,o:['الْجَوابَ','the answer']}],
+  [{v:V.khrj,o:['الْآنَ','now']},{v:V.wsl,o:['فِي الْوَقْتِ','on time']}],[{v:V.smc,o:['الْأَخْبارَ','the news']},{v:V.fahm,o:['الْقِصَّةَ','the story']}],
+  [{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.rj,o:['إِلَى الْبَيْتِ فِي اللَّيْلِ','home at night']}],[{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.akhdh,o:['الْقِطارَ الْأَوَّلَ','the first train']}]];
+const condAns=(c,r,k)=>{const C=[cl(c,k,'j'),clP(c,k)],R=[cl(r,k,'j'),clP(r,k)];const out=[];
+  [[0,0],[1,1],[1,0]].forEach(([i,j])=>['',' ،'].forEach(sep=>{const s=N('إِنْ '+C[i]+(sep?'،':'')+' '+R[j]);out.push(s,s+'.')}));return[...new Set(out)]};
+const G={};
+G.cond=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=condAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} ${enOf(c,k,'pres')} ${c.o[1]}, ${PR[k]} will ${r.v.b} ${r.o[1]}.</b>`,answers:a,hint:'إِنْ + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a[0],'sm')+irJ(c,k,'بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ')+irJ(r,k,'بِإِنْ، وَهُوَ جَوابُ الشَّرْطِ'),cat:'mood'}};
+
+const lawAns=(c,r,k)=>{const C=clP(c,k),R=clP(r,k);const ks={anta:'كُنْتَ',anti:'كُنْتِ',antum:'كُنْتُمْ',huwa:'كانَ',hiya:'كانَتْ',hum:'كانُوا',nahnu:'كُنّا'}[k];const out=[];
+  [C,N(ks+' '+C)].forEach(c1=>[N('لَ'+R),R].forEach(r1=>['',' ،'].forEach(sep=>{const s=W('لَوْ '+c1+(sep?'،':'')+' '+r1);out.push(s,s+'.')})));return[...new Set(out)]};
+G.law=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=lawAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} had ${c.v.pt==='read'?'read':pp(c.v)} ${c.o[1]}, ${PR[k]} would have ${pp(r.v)} ${r.o[1]}.</b>`,answers:a,hint:'لَوْ + الْماضِي … لَـ + الْماضِي',explain:ar(a[0],'sm')+JW.irab('لَوْ','حَرْفُ امْتِناعٍ لِامْتِناعٍ، غَيْرُ جازِمٍ')+JW.irab('لَ','اللّامُ واقِعَةٌ فِي جَوابِ لَوْ'),cat:'cond'}};
+const PPX={study:'studied',understand:'understood',read:'read',know:'known',leave:'left','go out':'gone out',arrive:'arrived',hear:'heard',work:'worked',return:'returned',sleep:'slept',take:'taken'};
+const pp=v=>PPX[v.b]||v.pt;
+const RICH=[{k:'ana',m:'لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا',en:'If I (m.) were rich, I would buy a house.'},{k:'ana',m:'لَوْ كُنْتُ غَنِيَّةً لَاشْتَرَيْتُ بَيْتًا',en:'If I (f.) were rich, I would buy a house.'},
+  {k:'nahnu',m:'لَوْ كُنّا أَغْنِياءَ لَسافَرْنا حَوْلَ الْعالَمِ',en:'If we were rich, we would travel around the world.'},{k:'huwa',m:'لَوْ كانَ الْجَوُّ جَمِيلًا لَخَرَجْنا',en:'If the weather were nice, we would go out.'},
+  {k:'anta',m:'لَوْ كُنْتَ مَكانِي لَفَهِمْتَ',en:'If you (m.) were in my place, you would understand.'},{k:'hum',m:'لَوْ كانُوا هُنا لَساعَدُونا',en:'If they were here, they would help us.'}];
+G.rich=()=>{const r=pick(RICH);const cm=r.m.replace(/ (لَ\S+)/,'، $1');return{type:'type',prompt:`تَرْجِمْ: <b>${r.en}</b>`,answers:[...new Set([r.m,r.m+'.',cm,cm+'.'].map(N))],hint:'لَوْ + كانَ (الْماضِي) … لَـ + الْماضِي',explain:ar(r.m,'sm')+': الْخَبَرُ بَعْدَ كانَ مَنْصُوبٌ، وَالْجَوابُ بِاللّامِ.',cat:'cond'}};
+const LAWLA=[['الْمَطَرُ','the rain',['لَخَرَجْنا','we would have gone out'],['لَخَرَجْتُ','I would have gone out']],['الزِّحامُ','the traffic',['لَوَصَلْنا فِي الْوَقْتِ','we would have arrived on time'],['لَوَصَلْتُ فِي الْوَقْتِ','I would have arrived on time']],
+  ['مُساعَدَتُكَ','your (m.) help',['لَما نَجَحْنا','we would not have succeeded'],['لَما نَجَحْتُ','I would not have succeeded']],['الْبَرْدُ','the cold',['لَسَبَحْنا فِي الْبَحْرِ','we would have swum in the sea'],['لَسَبَحْتُ فِي الْبَحْرِ','I would have swum in the sea']],
+  ['الْعَمَلُ','work',['لَسافَرْنا مَعَكُمْ','we would have travelled with you'],['لَسافَرْتُ مَعَكُمْ','I would have travelled with you']]];
+G.lawla=()=>{const l=pick(LAWLA),r=pick([l[2],l[3]]);const f=N('لَوْلا '+l[0]+' '+r[0]);return{type:'type',prompt:`تَرْجِمْ: <b>Were it not for ${l[1]}, ${r[1]}.</b>`,answers:[f,f+'.',N('لَوْلا '+l[0]+'، '+r[0]),N('لَوْلا '+l[0]+'، '+r[0]+'.')],hint:'لَوْلا + اسْمٌ مَرْفُوعٌ … لَـ + الْماضِي',explain:ar(f,'sm')+JW.irab(l[0].split(' ')[0],'مُبْتَدَأٌ مَرْفُوعٌ، وَخَبَرُهُ مَحْذُوفٌ وُجُوبًا (مَوْجُودٌ)'),cat:'cond'}};
+const LM=[['____ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا.','لَوْ','الْجَوابُ بِاللّامِ، وَالشَّرْطُ مُسْتَحِيلٌ الْآنَ.'],['____ تَدْرُسْ تَنْجَحْ.','إِنْ','الْفِعْلُ مَجْزُومٌ.'],['____ جاءَ الصَّيْفُ سافَرْنا.','إِذا','الصَّيْفُ سَيَأْتِي حَتْمًا.'],['____ الْمَطَرُ لَخَرَجْنا.','لَوْلا','بَعْدَها اسْمٌ.'],
+  ['____ دَرَسْتَ لَنَجَحْتَ.','لَوْ','الْجَوابُ بِاللّامِ: الشَّرْطُ لَمْ يَحْدُثْ.'],['____ مُساعَدَتُكُمْ لَما نَجَحْنا.','لَوْلا','بَعْدَها اسْمٌ.']];
+G.lawMC=()=>{const m=pick(LM);return{type:'mc',prompt:`اِخْتَرْ: ${ar(m[0],'sm')}`,answer:m[1],options:['لَوْ','لَوْلا','إِنْ','إِذا'],explain:ar(N(m[0].replace('____',m[1])),'sm')+': '+m[2],cat:'cond'}};
+JW.build({
+  lang:'ar',id:'U11L93',unit:11,n:93,title:'لَوْ وَلَوْلا',short:'law … la-, lawlā (unreal conditions)',
+  prev:{href:'l92.html',title:'الدَّرْسُ ٩٢ · إِذا'},next:{href:'l94.html',title:'الدَّرْسُ ٩٤ · أَسْماءُ الشَّرْطِ'},
+  cats:{cond:'الشَّرْطُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٢ وَ٨٩ وَ٧٩ وَ٦٨.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٢',q:{type:'type',prompt:`اُكْتُبْها بِـ«إِذا»: ${ar('إِنْ تَدْرُسْ تَنْجَحْ','sm')}`,answers:['إِذا دَرَسْتَ نَجَحْتَ','إِذا دَرَسْتَ تَنْجَحُ','إِذا دَرَسْتَ فَسَتَنْجَحُ'],explain:ar('إِذا دَرَسْتَ نَجَحْتَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٨٩',q:{type:'type',prompt:'تَرْجِمْ: <b>so that I don’t forget the appointment</b>',answers:['لِئَلّا أَنْسَى الْمَوْعِدَ','لِكَيْ لا أَنْسَى الْمَوْعِدَ','كَيْ لا أَنْسَى الْمَوْعِدَ','حَتَّى لا أَنْسَى الْمَوْعِدَ'],explain:ar('لِئَلّا أَنْسَى الْمَوْعِدَ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٧٩',q:{type:'type',prompt:`أَدْخِلْ ${ar('كانَ','sm')} عَلَى: ${ar('الطُّلّابُ مُتْعَبُونَ','sm')}`,answers:['كانَ الطُّلّابُ مُتْعَبِينَ'],explain:ar('كانَ الطُّلّابُ مُتْعَبِينَ','sm')+JW.irab('مُتْعَبِينَ','khabarK',{num:'pm'}),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٦٨',q:{type:'type',prompt:'تَرْجِمْ: <b>We arrive at the airport.</b>',answers:['نَصِلُ إِلَى الْمَطارِ','نَحْنُ نَصِلُ إِلَى الْمَطارِ'],explain:ar('نَصِلُ إِلَى الْمَطارِ','sm'),cat:'other'}}],
+  why:`<i>If I had known…</i>، <i>If I were rich…</i>، <i>Were it not for…</i>: هٰذِهِ شُرُوطٌ لَمْ تَحْدُثْ وَلَنْ تَحْدُثَ. الْعَرَبِيَّةُ تَسْتَعْمِلُ لَها ${ar('لَوْ','sm')} وَ${ar('لَوْلا','sm')}، وَجَوابُهُما بِلامٍ: ${ar('لَوْ عَرَفْتُ لَأَخْبَرْتُكَ','sm')}.`,
+  prereq:[`<b>١. إِنْ وَإِذا</b> (الدَّرْسانِ ٩١ وَ٩٢).`,`<b>٢. كانَ وَخَبَرُها</b> (الدَّرْسُ ٧٩).`],
+  keywords:[
+   {ar:'لَوِ الشَّرْطِيَّةُ',en:'law (unreal if)',def:'حَرْفُ امْتِناعٍ لِامْتِناعٍ: الْجَوابُ لَمْ يَحْدُثْ لِأَنَّ الشَّرْطَ لَمْ يَحْدُثْ.',ex:'لَوْ دَرَسْتَ لَنَجَحْتَ'},
+   {ar:'اللّامُ الْواقِعَةُ فِي جَوابِ لَوْ',en:'la- in the answer of law',def:'تَدْخُلُ عَلَى الْماضِي الْمُثْبَتِ؛ وَمَعَ النَّفْيِ: لَما.',ex:'لَنَجَحْتَ / لَما رَسَبْتَ'},
+   {ar:'لَوْلا',en:'lawlā (were it not for)',def:'حَرْفُ امْتِناعٍ لِوُجُودٍ؛ بَعْدَها اسْمٌ مَرْفُوعٌ (مُبْتَدَأٌ خَبَرُهُ مَحْذُوفٌ).',ex:'لَوْلا الْمَطَرُ لَخَرَجْنا'},
+   {ar:'الشَّرْطُ الْمُمْتَنِعُ',en:'Unreal condition',def:'شَرْطٌ لَمْ يَحْدُثْ، أَوْ مُسْتَحِيلٌ.',ex:'لَوْ كُنْتُ طائِرًا لَطِرْتُ إِلَيْكِ'}],
+  vocabLead:'',
+  vocab:[['لَوْ','','if (unreal)'],['لَوْلا','','were it not for'],['غَنِيٌّ','أَغْنِياءُ','rich'],['رَسَبَ','يَرْسُبُ','to fail (an exam)'],['سَبَحَ','يَسْبَحُ','to swim'],['زِحامٌ','','crowd; traffic']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[93],
+  explore:{lead:'اِخْتَرْ جُمْلَةً وَضَمِيرًا: إِنْ وَلَوْ.',init(host,done){let i=0,j=0;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    CP.forEach((p,k)=>{const b=h('button',{html:ar(p[0].v.p+' / '+p[1].v.p,'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});CK.forEach((p,k)=>{const b=h('button',{html:ar(VB.P[p[0]].ar,'sm')});b._y=k;b.onclick=()=>{j=k;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._y===j));const [c,r]=CP[i],k=CK[j][0];
+      out.innerHTML=`<div><span class="muted">إِنْ (مُمْكِنٌ):</span> ${ar(N('إِنْ '+cl(c,k,'j')+' '+cl(r,k,'j')),'sm')}</div><div style="margin-top:4px"><span class="muted">لَوْ (لَمْ يَحْدُثْ):</span> ${ar(W('لَوْ '+clP(c,k)+' لَ'+clP(r,k)),'sm')}</div>`;done()}draw()}},
+  los:[
+   {objective:'أُعَبِّرُ عَنِ الشَّرْطِ الْمُمْتَنِعِ بِـ لَوْ + الْماضِي … لَـ + الْماضِي.',title:'لَوْ دَرَسْتَ لَنَجَحْتَ',
+    exitText:'تَرْجِمْ: <b>If you (m.) had read the book, you would have known the answer.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>If you (m.) had read the book, you would have known the answer.</b>',answers:lawAns(CP[1][0],CP[1][1],'anta'),explain:ar('لَوْ قَرَأْتَ الْكِتابَ لَعَرَفْتَ الْجَوابَ','sm'),cat:'cond'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>If I (m.) were rich, I would buy a house.</b>',answers:['لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا','لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا.','لَوْ كُنْتُ غَنِيًّا، لَاشْتَرَيْتُ بَيْتًا','لَوْ كُنْتُ غَنِيًّا، لَاشْتَرَيْتُ بَيْتًا.'],explain:ar('لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا','sm'),cat:'cond'},
+    lead:`${ar('لَوْ','sm')} لِشَرْطٍ لَمْ يَحْدُثْ (أَوْ لا يُمْكِنُ). بَعْدَها الْماضِي، وَفِي الْجَوابِ لامٌ عَلَى الْماضِي: ${ar('لَوْ دَرَسْتَ لَنَجَحْتَ','sm')} (<i>If you had studied, you would have passed</i>). وَلِلْحاضِرِ نَسْتَعْمِلُ ${ar('كانَ','sm')}: ${ar('لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا','sm')} (<i>If I were rich…</i>). وَمَعَ النَّفْيِ: ${ar('لَما','sm')} + الْماضِي: ${ar('لَوْ دَرَسْتَ لَما رَسَبْتَ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مِثالٌ'),h('th',{},'')));[['إِنْ','إِنْ تَدْرُسْ تَنْجَحْ','if you study (possible)'],['إِذا','إِذا دَرَسْتَ نَجَحْتَ','when you study (expected)'],['لَوْ','لَوْ دَرَسْتَ لَنَجَحْتَ','if you had studied (it didn’t happen)'],['لَوْ + لَما','لَوْ دَرَسْتَ لَما رَسَبْتَ','you would not have failed']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('لَوْ كُنْتَ دَرَسْتَ','sm')}</b> أَيْضًا صَحِيحَةٌ فِي الْعَرَبِيَّةِ الْمُعاصِرَةِ (had studied)؛ وَاللّامُ فِي الْجَوابِ قَدْ تُحْذَفُ: ${ar('لَوْ دَرَسْتَ نَجَحْتَ','sm')}.`,`<b>${ar('لَاشْتَرَيْتُ','sm')}</b>: اللّامُ + هَمْزَةُ الْوَصْلِ، تُكْتَبُ الْأَلِفُ وَلا تُلْفَظُ.`],
+    steps:['لَمْ يَحْدُثْ؟ ← لَوْ.','لَوْ + الْماضِي (أَوْ كانَ + خَبَرٌ مَنْصُوبٌ).','الْجَوابُ: لَـ + الْماضِي؛ أَوْ لَما + الْماضِي لِلنَّفْيِ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>If they had left now, they would have arrived on time.</b>',steps:['لَوْ خَرَجُوا الْآنَ','لَوَصَلُوا فِي الْوَقْتِ',`${ar('لَوْ خَرَجُوا الْآنَ لَوَصَلُوا فِي الْوَقْتِ','sm')}`]},yt:{...G.law(),gen:G.law}},
+           {ex:{prompt:'تَرْجِمْ: <b>If they were here, they would help us.</b>',steps:['لَوْ كانُوا هُنا','لَساعَدُونا',`${ar('لَوْ كانُوا هُنا لَساعَدُونا','sm')}`]},yt:{...G.rich(),gen:G.rich}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "If I had known, I would have told you":',tokens:['لَوْ','عَرَفْتُ','أَخْبَرْتُكَ'],bad:2,right:'لَأَخْبَرْتُكَ',why:'جَوابُ لَوْ الْمُثْبَتُ بِاللّامِ غالِبًا.'}],
+    cloze:{parts:['',ar('لَوْ','sm'),' ',{a:'كانَ'},' ',ar('الْجَوُّ جَمِيلًا','sm'),' ',{a:'لَخَرَجْنا'},' ',ar('إِلَى الْحَدِيقَةِ.','sm')],chips:['كانَ','لَخَرَجْنا','يَكُونُ','نَخْرُجُ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>If you (m.) had studied, you would not have failed.</b>',answer:'لَوْ دَرَسْتَ لَما رَسَبْتَ.',options:['لَوْ دَرَسْتَ لَما رَسَبْتَ.','لَوْ دَرَسْتَ لَمْ تَرْسُبُ.','لَوْ تَدْرُسْ لا تَرْسُبْ.','إِنْ دَرَسْتَ لَما رَسَبْتَ.'],explain:'النَّفْيُ فِي جَوابِ لَوْ: لَما + الْماضِي.',cat:'cond'},
+        {type:'mc',prompt:`${ar('لَوْ','sm')}: هَلْ تَجْزِمُ؟`,answer:'لا، هِيَ غَيْرُ جازِمَةٍ',options:['لا، هِيَ غَيْرُ جازِمَةٍ','نَعَمْ، تَجْزِمُ فِعْلَيْنِ','تَجْزِمُ فِعْلًا واحِدًا'],explain:'لَوْ حَرْفُ امْتِناعٍ لِامْتِناعٍ غَيْرُ جازِمٍ.',cat:'cond'}]},
+   {objective:'أَسْتَعْمِلُ لَوْلا + الِاسْمُ الْمَرْفُوعُ … لَـ + الْماضِي.',title:'لَوْلا الْمَطَرُ لَخَرَجْنا',
+    exitText:'تَرْجِمْ: <b>Were it not for the traffic, we would have arrived on time.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>Were it not for the traffic, we would have arrived on time.</b>',answers:['لَوْلا الزِّحامُ لَوَصَلْنا فِي الْوَقْتِ','لَوْلا الزِّحامُ لَوَصَلْنا فِي الْوَقْتِ.','لَوْلا الزِّحامُ، لَوَصَلْنا فِي الْوَقْتِ','لَوْلا الزِّحامُ، لَوَصَلْنا فِي الْوَقْتِ.'],explain:ar('لَوْلا الزِّحامُ لَوَصَلْنا فِي الْوَقْتِ','sm')+JW.irab('الزِّحامُ','مُبْتَدَأٌ مَرْفُوعٌ، وَخَبَرُهُ مَحْذُوفٌ وُجُوبًا'),cat:'cond'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اِخْتَرْ: ${ar('____ مُساعَدَتُكُمْ لَما نَجَحْنا.','sm')}`,answer:'لَوْلا',options:['لَوْ','لَوْلا','إِنْ','إِذا'],explain:'بَعْدَها اسْمٌ مَرْفُوعٌ ← لَوْلا.',cat:'cond'},
+    lead:`${ar('لَوْلا','sm')} = <i>were it not for</i>. بَعْدَها اسْمٌ مَرْفُوعٌ (مُبْتَدَأٌ خَبَرُهُ مَحْذُوفٌ)، ثُمَّ جَوابٌ بِاللّامِ: ${ar('لَوْلا الْمَطَرُ لَخَرَجْنا','sm')}. وَمَعَ الضَّمِيرِ: ${ar('لَوْلاكَ','sm')} أَوْ ${ar('لَوْلا أَنْتَ','sm')}: ${ar('لَوْلاكَ لَما نَجَحْتُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'لَوْلا + اسْمٌ'),h('th',{},'الْجَوابُ')));LAWLA.forEach(l=>t.append(h('tr',{},h('td',{class:'ar sm'},'لَوْلا '+l[0]),h('td',{class:'ar sm'},l[2][0]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>لا تَخْلِطْ:</b> ${ar('لَوْ','sm')} + فِعْلٌ (if)، وَ${ar('لَوْلا','sm')} + اسْمٌ (were it not for).`,`<b>الْإِعْرابُ:</b> ${ar('لَوْلا','sm')} حَرْفُ امْتِناعٍ لِوُجُودٍ؛ ${ar('الْمَطَرُ','sm')} مُبْتَدَأٌ مَرْفُوعٌ وَالْخَبَرُ مَحْذُوفٌ وُجُوبًا تَقْدِيرُهُ «مَوْجُودٌ».`],
+    steps:['were it not for + اسْمٌ ← لَوْلا.','الِاسْمُ مَرْفُوعٌ.','الْجَوابُ: لَـ + الْماضِي (أَوْ لَما لِلنَّفْيِ).'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>Were it not for the cold, I would have swum in the sea.</b>',steps:['لَوْلا الْبَرْدُ','لَسَبَحْتُ فِي الْبَحْرِ',`${ar('لَوْلا الْبَرْدُ لَسَبَحْتُ فِي الْبَحْرِ','sm')}`]},yt:{...G.lawla(),gen:G.lawla}},
+           {ex:{prompt:`اِخْتَرْ: ${ar('____ دَرَسْتَ لَنَجَحْتَ.','sm')}`,steps:['بَعْدَها فِعْلٌ ماضٍ، وَفِي الْجَوابِ لامٌ.','لَوْ']},yt:{...G.lawMC(),gen:G.lawMC}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Were it not for the rain…":',tokens:['لَوْلا','الْمَطَرَ','لَخَرَجْنا'],bad:1,right:'الْمَطَرُ',why:'الِاسْمُ بَعْدَ لَوْلا مُبْتَدَأٌ مَرْفُوعٌ.'}],
+    cloze:{parts:['',ar('لَوْلا','sm'),' ',{a:'مُساعَدَتُكَ'},' ',{a:'لَما'},' ',ar('نَجَحْتُ.','sm')],chips:['مُساعَدَتُكَ','لَما','مُساعَدَتَكَ','لَمْ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>Were it not for you (m.), I would not have succeeded.</b>',answer:'لَوْلاكَ لَما نَجَحْتُ.',options:['لَوْلاكَ لَما نَجَحْتُ.','لَوْ أَنْتَ لَما نَجَحْتُ.','لَوْلاكَ لَمْ أَنْجَحُ.'],explain:'لَوْلا + كَ، وَلَما + الْماضِي.',cat:'cond'},
+        {type:'mc',prompt:`${ar('لَوْلا الْمَطَرُ لَخَرَجْنا','sm')}: هَلْ خَرَجْنا؟`,answer:'لا، لِأَنَّ الْمَطَرَ نَزَلَ',options:['لا، لِأَنَّ الْمَطَرَ نَزَلَ','نَعَمْ، خَرَجْنا','لا نَعْرِفُ'],explain:'لَوْلا: امْتِناعُ الْجَوابِ لِوُجُودِ الشَّرْطِ.',cat:'cond'}]}],
+  practice:{
+    green:[['أ١',G.lawMC],['أ٢',G.lawMC],['أ٣',G.lawla]],
+    yellow:[['ب١',G.law],['ب٢',G.rich],['ب٣',G.lawla]],
+    red:[['ج١',G.law],['ج٢',G.cond],['ج٣',G.law]],
+    ext:{easy:[G.lawMC],medium:[G.lawla,G.rich],hard:[G.law,G.cond]},
+    extDesc:'سَهْلٌ: لَوْ، لَوْلا، إِنْ، إِذا. مُتَوَسِّطٌ: لَوْلا وَلَوْ كانَ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً): لَوْ كُنْتَ وَزِيرَ التَّعْلِيمِ، ماذا كُنْتَ سَتُغَيِّرُ؟ وَاذْكُرْ شَيْئًا ما كانَ لِيَحْدُثَ لَوْلا شَخْصٌ ساعَدَكَ.</p>`,words:[40,60],scheme:'short',
+    checks:['ثَلاثُ جُمَلٍ بِـ لَوْ + الْماضِي','اللّامُ فِي الْجَوابِ (أَوْ لَما لِلنَّفْيِ)','لَوْ كانَ + خَبَرٌ مَنْصُوبٌ','لَوْلا + اسْمٌ مَرْفُوعٌ']},
+  deck:[{id:'g:لو',front:'لَوْ دَرَسْتَ لَنَجَحْتَ · لَوْلا الْمَطَرُ لَخَرَجْنا',back:'law + past … la- + past (unreal); lawlā + nominative noun (were it not for)',extra:'لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
