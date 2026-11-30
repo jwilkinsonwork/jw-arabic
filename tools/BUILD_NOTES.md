@@ -165,3 +165,10 @@
 - Recall: the lessons 1, 4, 14 and 25 places after it each gain a fifth Do Now question on it (label «٥ · الدَّرْسُ ٨٩أ»). It also goes into the unit review test and the phase gate.
 - Phase 2 lettered lessons need English-layer entries (en2.tsv); check with coverage.js against the saved baseline.
 - Built: 89a (فاء السببية، واو المعية، «أو»، «إذن»), recalled in 90, 93, 103, 114. Lesson 150's prerequisite now points to 89a.
+- All ten lettered lessons are built (in course order): 63a (one act, manner, verbal nouns in مَـ), 65a (place, time, instrument), 80a (several predicates; dropped كانَ), 81a (ضمير الفصل), 85a (meanings of الـ), 89a, 91a (جزم in the answer to a command), 120a (المخففات), 151a (العطف على الضمير), 182a (المصدر الصناعي). 63a and 65a are hand-built HTML like the rest of Unit 8.
+- Ten topics went into existing lessons as one note plus one multiple-choice question: 79 (لم يعد), 94 (حيثما، أيّ، أنّى، أيّان، إذما، كيفما), 95 (طالما، ريثما), 103 (بضع), 129 (كذا، كأيّن), 137 (كان الزائدة), 157 (ها أنا ذا), 166 (بحيث), 187 (ثالث ثلاثة), 214 (اسم الجمع واسم الجنس الجمعي).
+- Tests: each unit test now has an item and a revision row per lettered lesson of its unit, and the pass mark is 80% of the new total (Unit 8: 18/22; Unit 10: 18/23; Units 13, 15, 16: 17/21; Unit 11 already had them). Gate 1 is 27/34 and Gate 3 is 25/31. Gate 2 is unchanged because it tests the Ajurrumiyya only.
+- Homepage: a learner who is already past a lettered lesson sees it in a "Catch-up" panel, and "Next" skips those lessons so it stays at the learner's real place (catchUp() in index.html).
+- u9/l69.html is a hand-edited bilingual page (T(arabic, english)); edit the HTML directly, never rebuild it from the scratch source.
+- English layer: a value must not repeat the punctuation at the edges of its key (the key's edge colon stays in the page); enadd.py strips it.
+- A total renumbering is left for later (J's decision): it would mean renaming files and ids, which also resets saved progress unless the storage keys are migrated.

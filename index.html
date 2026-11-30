@@ -355,9 +355,12 @@ const prog=list=>{const d=list.filter(x=>status(x.u,x.l.n)==='done').length;retu
 const lessonsOf=(p,u)=>allLessons.filter(x=>x.p===p&&(u==null||x.u===u));
 const uLabel=u=>typeof u==='number'?'Unit '+u:'Unit '+u;
 const row=(x)=>`<a class="lesson" href="${x.l.href}"><span><b>Lesson ${x.l.n}</b> · ${x.l.t}${x.l.ex?'<span class="ar ex">'+x.l.ex+'</span>':''}</span>${TAG[status(x.u,x.l.n)]}</a>`;
-function next(){return allLessons.find(x=>status(x.u,x.l.n)!=='done')}
+// Lettered lessons (63a, 89a…) were added after the course was numbered. A learner who is already past one sees it in a catch-up list; "Next" stays at their real place.
+function catchUp(){let last=-1;allLessons.forEach((x,i)=>{if(typeof x.l.n==='number'&&status(x.u,x.l.n)==='done')last=i});return allLessons.filter((x,i)=>typeof x.l.n==='string'&&i<last&&status(x.u,x.l.n)!=='done')}
+function next(){const cu=catchUp();return allLessons.find(x=>status(x.u,x.l.n)!=='done'&&!cu.includes(x))}
 function home(){const nx=next();let h='';
   if(nx)h+=`<a class="cont" href="${nx.l.href}"><span><b>Next:</b> Lesson ${nx.l.n} · ${nx.l.t}<br><span style="color:var(--muted);font-size:.85rem">Phase ${nx.p} · ${uLabel(nx.u)}</span></span><span class="tag prog">Continue</span></a>`;
+  const cu=catchUp();if(cu.length)h+=`<section class="unit"><h2>Catch-up: ${cu.length} lesson${cu.length>1?'s':''} added behind you</h2><p class="sub">These were added to earlier units after you had passed them. Take them in this order; each one is recalled in later Do Nows.</p>${cu.map(row).join('')}</section>`;
   h+='<h2 class="page">Choose a phase</h2><p class="page">Phase → unit → lesson.</p><div class="grid">';
   COURSE.forEach(p=>{const ls=lessonsOf(p.p),g=prog(ls),built=p.units.filter(u=>u.lessons.length).length;
     const inner=`<div class="k">Phase ${p.p} · ${p.weeks}</div><h3>${p.words[0].toUpperCase()+p.words.slice(1)}</h3><p>${esc(p.about)}</p>`+
