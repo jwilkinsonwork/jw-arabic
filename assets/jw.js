@@ -604,7 +604,7 @@ function wireSettings(){
 
 /* ---------- build ---------- */
 JW.build=function(config){
-  C=config;LESSON=C.id;if(C.unit>=7&&C.unit<=12)JW.BI=true;if(JW.BI){C.lang=JW.MODE==='en'?'en':'ar';if(JW.MODE==='en'&&C.titleEn)C.title=C.titleEn}Object.assign(CATS,C.cats||{});
+  C=config;LESSON=C.id;if(C.unit>=7&&C.unit<=15)JW.BI=true;if(JW.BI){C.lang=JW.MODE==='en'?'en':'ar';if(JW.MODE==='en'&&C.titleEn)C.title=C.titleEn}Object.assign(CATS,C.cats||{});
   C.deck=[...(C.deck||[]),...wordCards()];store.set('deck:'+LESSON,C.deck);
   skeleton();if(C.lang==='ar')document.body.classList.add('armed');KB=makeKB();tabsEl=$('#tabs');panels=null;
   doneTabs=new Set(store.get(LESSON+':done',[]));

@@ -4,7 +4,7 @@ import re,sys,glob,os
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));out=sys.argv[1];os.makedirs(out,exist_ok=True)
 asset=lambda n:open(os.path.join(root,'assets',n),encoding='utf8').read()
 import json
-# English for Phase 2: each standalone lesson carries only the entries it uses (tools/en2)
+# English for Phases 2–3 (units 7–15): each standalone lesson carries only the entries it uses (tools/en2)
 EN={};ENR=[]
 if os.path.exists(os.path.join(root,'tools','en2','en2.tsv')):
   for l in open(os.path.join(root,'tools','en2','en2.tsv'),encoding='utf8'):
@@ -25,7 +25,7 @@ for f in sorted(glob.glob(os.path.join(root,'u*','l*.html'))):
   h=h.replace('<link rel="stylesheet" href="../assets/jw.css">','<style>\n'+asset('jw.css')+'\n</style>')
   h=re.sub(r'<script src="\.\./assets/([\w.]+)"></script>',lambda m:'<script>\n'+asset(m.group(1)).replace('</script>','<\\/script>')+'\n</script>',h)
   key=f'u{unit}/l{n}.html'
-  if EN and 7<=int(unit)<=12 and not bil:
+  if EN and 7<=int(unit)<=15 and not bil:
     i=h.index('</script>',h.index('/* ---------- helpers'))+len('</script>');h=h[:i]+'\n'+en_script(key)+h[i:]
   open(os.path.join(out,f'JW-Arabic-U{unit}-L{n}.html'),'w',encoding='utf8').write(links(h,unit))
 idx=open(os.path.join(root,'index.html'),encoding='utf8').read()
