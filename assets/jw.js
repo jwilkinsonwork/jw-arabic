@@ -365,7 +365,7 @@ function buildWords(){const s=panel('words',tx('Words'));const W=C.wordlist;
     toAr(){const r=pick(W);const others=shuffle(W.filter(x=>x[0]!==r[0]&&x[2]!==r[2])).slice(0,3).map(x=>x[0]);return{type:'mc',prompt:C.lang==='ar'?`أَيُّ كَلِمَةٍ مَعْناها <b>${r[2]}</b>؟`:`Which word means <b>${r[2]}</b>?`,answer:r[0],options:[r[0],...others],explain:`${ar(r[0],'sm')}: ${r[2]}.`,cat:'vocab'}},
     pl(){const r=pick(W.filter(x=>x[1]&&x[4]!=='v'&&!/انِ$/.test(x[1])));return{type:'type',prompt:C.lang==='ar'?`اُكْتُبْ جَمْعَ ${ar(r[0],'sm')} (${r[2]}).`:`Write the plural of ${ar(r[0],'sm')} (${r[2]}).`,answers:[r[1]],explain:`${ar(r[0],'sm')} → ${ar(r[1],'sm')}.`,cat:'vocab'}}};
   s.append(h('h3',{},tx('Test yourself')));const host=h('div');s.append(host);let n=0;
-  [['W1',G.toEn],['W2',G.toAr],['W3',W.some(x=>x[1]&&x[4]!=='v')?G.pl:G.toEn]].forEach(([lab,gen])=>Question({label:lab,gen,level:'yellow',onDone:ok=>{if(ok&&++n===3)markDone('words')}},host));
+  [['W1',G.toEn],['W2',G.toAr],['W3',W.some(x=>x[1]&&x[4]!=='v'&&!/انِ$/.test(x[1]))?G.pl:G.toEn]].forEach(([lab,gen])=>Question({label:lab,gen,level:'yellow',onDone:ok=>{if(ok&&++n===3)markDone('words')}},host));
   (window.__jw=window.__jw||{}).WG=G;
 }
 function buildExplore(){const s=panel('explore',tx('Explore'));
