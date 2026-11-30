@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 12 Lesson 99 · The passive (2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+// passive of sound roots: r = root letters, f = form; returns he / she / they (m.) in past and present
+const PF={1:(a,b,c)=>[a+'ُ'+b+'ِ'+c,'ُ'+a+'ْ'+b+'َ'+c],2:(a,b,c)=>[a+'ُ'+b+'ِّ'+c,'ُ'+a+'َ'+b+'َّ'+c],3:(a,b,c)=>[a+'ُو'+b+'ِ'+c,'ُ'+a+'ا'+b+'َ'+c],4:(a,b,c)=>['أُ'+a+'ْ'+b+'ِ'+c,'ُ'+a+'ْ'+b+'َ'+c],
+  8:(a,b,c)=>['اُ'+a+'ْتُ'+b+'ِ'+c,'ُ'+a+'ْتَ'+b+'َ'+c],10:(a,b,c)=>['اُسْتُ'+a+'ْ'+b+'ِ'+c,'ُسْتَ'+a+'ْ'+b+'َ'+c]};
+const AF={1:null,2:(a,b,c)=>[a+'َ'+b+'َّ'+c+'َ','يُ'+a+'َ'+b+'ِّ'+c+'ُ'],3:(a,b,c)=>[a+'ا'+b+'َ'+c+'َ','يُ'+a+'ا'+b+'ِ'+c+'ُ'],4:(a,b,c)=>['أَ'+a+'ْ'+b+'َ'+c+'َ','يُ'+a+'ْ'+b+'ِ'+c+'ُ'],8:(a,b,c)=>['اِ'+a+'ْتَ'+b+'َ'+c+'َ','يَ'+a+'ْتَ'+b+'ِ'+c+'ُ'],10:(a,b,c)=>['اِسْتَ'+a+'ْ'+b+'َ'+c+'َ','يَسْتَ'+a+'ْ'+b+'ِ'+c+'ُ']};
+const PV=[{r:'كتب',f:1,act:['كَتَبَ','يَكْتُبُ'],en:'write',pp:'written'},{r:'فتح',f:1,act:['فَتَحَ','يَفْتَحُ'],en:'open',pp:'opened'},{r:'سرق',f:1,act:['سَرَقَ','يَسْرِقُ'],en:'steal',pp:'stolen'},{r:'نشر',f:1,act:['نَشَرَ','يَنْشُرُ'],en:'publish',pp:'published'},
+  {r:'شرب',f:1,act:['شَرِبَ','يَشْرَبُ'],en:'drink',pp:'drunk'},{r:'طلب',f:1,act:['طَلَبَ','يَطْلُبُ'],en:'request',pp:'requested'},{r:'عرف',f:1,act:['عَرَفَ','يَعْرِفُ'],en:'know',pp:'known'},{r:'سمع',f:1,act:['سَمِعَ','يَسْمَعُ'],en:'hear',pp:'heard'},
+  {r:'ترك',f:1,act:['تَرَكَ','يَتْرُكُ'],en:'leave',pp:'left'},{r:'نظم',f:2,en:'organise',pp:'organised'},{r:'قدم',f:2,en:'present, serve',pp:'served'},{r:'علم',f:2,en:'teach',pp:'taught'},
+  {r:'شهد',f:3,en:'watch',pp:'watched'},{r:'نقش',f:3,en:'discuss',pp:'discussed'},{r:'تبع',f:3,en:'follow',pp:'followed'},{r:'رسل',f:4,en:'send',pp:'sent'},{r:'علن',f:4,en:'announce',pp:'announced'},{r:'غلق',f:4,en:'close',pp:'closed'},{r:'نتج',f:4,en:'produce',pp:'produced'},
+  {r:'نخب',f:8,en:'elect',pp:'elected'},{r:'كشف',f:8,en:'discover',pp:'discovered'},{r:'خدم',f:10,en:'use',pp:'used'},{r:'قبل',f:10,en:'receive',pp:'received'},{r:'عمل',f:10,en:'use',pp:'used'}];
+PV.forEach(v=>{const [a,b,c]=[...v.r];if(!v.act)v.act=AF[v.f](a,b,c);const [p,q]=PF[v.f](a,b,c);v.pp_=p;v.pq=q});
+const pPast=(v,k)=>N(v.pp_+{huwa:'َ',hiya:'َتْ',hum:'ُوا',hunna:'ْنَ',ana:'ْتُ',nahnu:'ْنا',anta:'ْتَ',anti:'ْتِ',antum:'ْتُمْ'}[k]);
+const pPres=(v,k)=>N({huwa:'ي',hiya:'ت',hum:'ي',hunna:'ي',ana:'أ',nahnu:'ن',anta:'ت',anti:'ت',antum:'ت'}[k]+v.pq+{huwa:'ُ',hiya:'ُ',hum:'ُونَ',hunna:'ْنَ',ana:'ُ',nahnu:'ُ',anta:'ُ',anti:'ِينَ',antum:'ُونَ'}[k]);
+const ROMAN={1:'فَعَلَ',2:'فَعَّلَ',3:'فاعَلَ',4:'أَفْعَلَ',8:'اِفْتَعَلَ',10:'اِسْتَفْعَلَ'};
+const G={};
+
+const dot=x=>[N(x),N(x).replace(/\.$/,'')];
+const PK3=[['huwa','هُوَ'],['hiya','هِيَ'],['hum','هُمْ']];
+const ACTP=(v,k)=>{const p=v.act[1];return N(k==='hiya'?p.replace(/^يَ/,'تَ').replace(/^يُ/,'تُ'):k==='hum'?p.replace(/ُ$/,'ُونَ'):p)};
+G.ppres=()=>{const v=pick(PV),[k,p]=pick(PK3);const f=pPres(v,k);return{type:'type',prompt:`ما الْمُضارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar(ACTP(v,k),'sm')}؟`,answers:[f],hint:'يُفْعَلُ: ضَمَّةٌ عَلَى حَرْفِ الْمُضارَعَةِ، وَفَتْحَةٌ قَبْلَ الْآخِرِ.',explain:ar(f,'sm')+` (<i>is ${v.pp}</i>)`,cat:'pass'}};
+const PR=[['تُكْتَبُ الْعَرَبِيَّةُ مِنَ الْيَمِينِ إِلَى الْيَسارِ.','Arabic is written from right to left.'],['تُسْتَخْدَمُ هٰذِهِ الْكَلِمَةُ كَثِيرًا.','This word is used a lot.'],['تُفْتَحُ الْمَكْتَبَةُ فِي التّاسِعَةِ.','The library is opened at nine.'],['يُغْلَقُ الْمَتْحَفُ يَوْمَ الْجُمُعَةِ.','The museum is closed on Friday.'],
+  ['تُنْتَجُ السَّيّاراتُ فِي هٰذا الْمَصْنَعِ.','Cars are produced in this factory.'],['يُقَدَّمُ الْفُطُورُ مِنَ السّابِعَةِ.','Breakfast is served from seven.'],['يُعْرَفُ هٰذا الْمَكانُ بِجَمالِهِ.','This place is known for its beauty.'],['يُقالُ إِنَّ الْمَدِينَةَ جَمِيلَةٌ.','It is said that the city is beautiful.'],['تُباعُ الْكُتُبُ فِي هٰذا الشّارِعِ.','Books are sold in this street.'],['يُبْنَى جِسْرٌ جَدِيدٌ.','A new bridge is being built.']];
+G.presTr=()=>{const p=pick(PR);return{type:'type',prompt:`تَرْجِمْ: <b>${p[1]}</b>`,answers:dot(p[0]),hint:'الْمُضارِعُ الْمَجْهُولُ: يُفْعَلُ / تُفْعَلُ',explain:ar(p[0],'sm'),cat:'pass'}};
+const WP=[['قالَ','قِيلَ','يُقالُ','said'],['باعَ','بِيعَ','يُباعُ','sold'],['بَنَى','بُنِيَ','يُبْنَى','built'],['دَعا','دُعِيَ','يُدْعَى','invited'],['رَدَّ','رُدَّ','يُرَدُّ','returned'],['أَخَذَ','أُخِذَ','يُؤْخَذُ','taken'],['وَجَدَ','وُجِدَ','يُوجَدُ','found'],['أَرادَ','أُرِيدَ','يُرادُ','wanted'],['اِخْتارَ','اُخْتِيرَ','يُخْتارُ','chosen'],['أَعْطَى','أُعْطِيَ','يُعْطَى','given'],['رَأَى','رُئِيَ','يُرَى','seen']];
+G.weakP=()=>{const w=pick(WP),past=Math.random()<.5;const f=past?w[1]:w[2];return{type:'type',prompt:`ما ${past?'الْماضِي':'الْمُضارِعُ'} الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar(w[0],'sm')}؟ (هُوَ)`,answers:[f],hint:past?'الْأَجْوَفُ ← فِيلَ؛ النّاقِصُ ← فُعِيَ؛ الْمُضَعَّفُ ← فُعَّ':'الْأَجْوَفُ ← يُفالُ؛ النّاقِصُ ← يُفْعَى؛ الْمُضَعَّفُ ← يُفَعُّ',explain:`${ar(w[0],'sm')} ← ${ar(w[1],'sm')} / ${ar(w[2],'sm')} (<i>was / is ${w[3]}</i>)`,cat:'pass'}};
+const TM=[['بُنِيَ الْجِسْرُ.','تَمَّ بِناءُ الْجِسْرِ.'],['أُغْلِقَ الطَّرِيقُ.','تَمَّ إِغْلاقُ الطَّرِيقِ.'],['اُنْتُخِبَ الرَّئِيسُ.','تَمَّ انْتِخابُ الرَّئِيسِ.'],['نُشِرَ الْخَبَرُ.','تَمَّ نَشْرُ الْخَبَرِ.'],['أُعْلِنَتِ النَّتائِجُ.','تَمَّ إِعْلانُ النَّتائِجِ.'],['تُنْتَجُ السَّيّاراتُ هُنا.','يَتِمُّ إِنْتاجُ السَّيّاراتِ هُنا.'],['نُوقِشَ الْقانُونُ.','تَمَّتْ مُناقَشَةُ الْقانُونِ.'],['اُكْتُشِفَ دَواءٌ جَدِيدٌ.','تَمَّ اكْتِشافُ دَواءٍ جَدِيدٍ.']];
+G.tamma=()=>{const t=pick(TM);const alt=t[1].replace('تَمَّتْ','تَمَّ');return{type:'type',prompt:`اُكْتُبْها بِـ«تَمَّ / يَتِمُّ» + الْمَصْدَرِ: ${ar(t[0],'sm')}`,answers:[...new Set([...dot(t[1]),...dot(alt)])],hint:'تَمَّ + الْمَصْدَرُ (فاعِلٌ مَرْفُوعٌ) + مُضافٌ إِلَيْهِ',explain:ar(t[1],'sm')+JW.irab(N(t[1]).split(' ')[1],'فاعِلٌ مَرْفُوعٌ، وَهُوَ مُضافٌ'),cat:'pass'}};
+JW.build({
+  lang:'ar',id:'U12L99',unit:12,n:99,title:'الْمَبْنِيُّ لِلْمَجْهُولِ (٢): الْمُضارِعُ وَالْمُعْتَلُّ',short:'The passive (2): present, weak verbs, tamma',
+  prev:{href:'l98.html',title:'الدَّرْسُ ٩٨ · الْمَبْنِيُّ لِلْمَجْهُولِ (١)'},next:{href:'l100.html',title:'الدَّرْسُ ١٠٠ · الْمَمْنُوعُ مِنَ الصَّرْفِ'},
+  cats:{pass:'الْمَبْنِيُّ لِلْمَجْهُولِ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٨ وَ٩٥ وَ٨٥ وَ٧٤.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٨',q:{type:'type',prompt:`اُكْتُبْها بِالْمَبْنِيِّ لِلْمَجْهُولِ: ${ar('فَتَحَ الْمُدِيرُ الْبابَ.','sm')}`,answers:dot('فُتِحَ الْبابُ.'),explain:ar('فُتِحَ الْبابُ.','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٩٥',q:{type:'type',prompt:'تَرْجِمْ: <b>I have been studying Arabic for two years.</b>',answers:dot('أَدْرُسُ الْعَرَبِيَّةَ مُنْذُ سَنَتَيْنِ.'),explain:ar('أَدْرُسُ الْعَرَبِيَّةَ مُنْذُ سَنَتَيْنِ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٨٥',q:{type:'type',prompt:'تَرْجِمْ: <b>a city I lived in</b>',answers:['مَدِينَةٌ سَكَنْتُ فِيها'],explain:ar('مَدِينَةٌ سَكَنْتُ فِيها','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٧٤',q:{type:'type',prompt:'تَرْجِمْ: <b>I did not see the sea.</b>',answers:['لَمْ أَرَ الْبَحْرَ','أَنا لَمْ أَرَ الْبَحْرَ'],explain:ar('لَمْ أَرَ الْبَحْرَ','sm'),cat:'other'}}],
+  why:`${ar('يُقالُ إِنَّ','sm')} (<i>it is said that</i>)، ${ar('تُباعُ','sm')}، ${ar('يُبْنَى','sm')}: الْمَجْهُولُ فِي الْمُضارِعِ وَفِي الْمُعْتَلِّ كَثِيرٌ جِدًّا. وَفِي لُغَةِ الْأَخْبارِ تَجِدُ أَيْضًا ${ar('تَمَّ + الْمَصْدَرُ','sm')}: ${ar('تَمَّ افْتِتاحُ الْمَتْحَفِ','sm')}.`,
+  prereq:[`<b>١. الْماضِي الْمَجْهُولُ</b> (الدَّرْسُ ٩٨).`,`<b>٢. الْأَجْوَفُ وَالنّاقِصُ وَالْمُضَعَّفُ</b> (الْوَحْدَةُ ٩).`],
+  keywords:[
+   {ar:'يُفْعَلُ',en:'Present passive pattern',def:'ضَمَّةٌ عَلَى حَرْفِ الْمُضارَعَةِ، وَفَتْحَةٌ قَبْلَ الْآخِرِ.',ex:'يُكْتَبُ، يُسْتَخْدَمُ'},
+   {ar:'قِيلَ / يُقالُ',en:'Hollow passive',def:'الْماضِي بِالْياءِ، وَالْمُضارِعُ بِالْأَلِفِ.',ex:'يُقالُ إِنَّ…'},
+   {ar:'بُنِيَ / يُبْنَى',en:'Defective passive',def:'الْماضِي بِالْياءِ، وَالْمُضارِعُ بِالْأَلِفِ الْمَقْصُورَةِ.',ex:'يُبْنَى جِسْرٌ'},
+   {ar:'تَمَّ + الْمَصْدَرُ',en:'tamma + verbal noun',def:'أُسْلُوبٌ صَحَفِيٌّ بِمَعْنَى الْمَجْهُولِ؛ الْمَصْدَرُ فاعِلٌ.',ex:'تَمَّ بِناءُ الْجِسْرِ'}],
+  vocabLead:'',
+  vocab:[['يُقالُ إِنَّ','','it is said that'],['يُوجَدُ','','there is, is found'],['تَمَّ','يَتِمُّ','to be completed; (+ maṣdar) was done'],['جِسْرٌ','جُسُورٌ','bridge'],['مَصْنَعٌ','مَصانِعُ','factory'],['افْتِتاحٌ','','opening']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[99],
+  explore:{lead:'اِخْتَرْ فِعْلًا: الْمَعْلُومُ وَالْمَجْهُولُ فِي الْماضِي وَالْمُضارِعِ.',init(host,done){let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    const L=[...PV.map(v=>[v.act[0],v.act[1],pPast(v,'huwa'),pPres(v,'huwa'),v.pp]),...WP.map(w=>[w[0],'',w[1],w[2],w[3]])];
+    L.forEach((x,k)=>{const b=h('button',{html:ar(x[0],'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const x=L[i];
+      out.innerHTML=`<div style="margin:4px 0"><span class="muted">الْماضِي:</span> ${ar(x[0]+' ← '+x[2],'sm')}</div><div style="margin:4px 0"><span class="muted">الْمُضارِعُ:</span> ${ar((x[1]?x[1]+' ← ':'')+x[3],'sm')}</div><div class="muted" style="direction:ltr;text-align:left">was / is ${x[4]}</div>`;done()}draw()}},
+  los:[
+   {objective:'أَبْنِي الْمُضارِعَ لِلْمَجْهُولِ: يُفْعَلُ، يُفَعَّلُ، يُفاعَلُ، يُفْتَعَلُ، يُسْتَفْعَلُ.',title:'يَكْتُبُ ← يُكْتَبُ',
+    exitText:'تَرْجِمْ: <b>Arabic is written from right to left.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>Arabic is written from right to left.</b>',answers:dot(PR[0][0]),explain:ar(PR[0][0],'sm')+JW.irab('تُكْتَبُ','فِعْلٌ مُضارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ الضَّمَّةُ')+JW.irab('الْعَرَبِيَّةُ','نائِبُ فاعِلٍ مَرْفُوعٌ'),cat:'pass'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما الْمُضارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar('يَسْتَخْدِمُ','sm')}؟`,answers:['يُسْتَخْدَمُ'],explain:ar('يُسْتَخْدَمُ','sm'),cat:'pass'},
+    lead:`فِي الْمُضارِعِ: ضُمَّ حَرْفَ الْمُضارَعَةِ، وَافْتَحِ الْحَرْفَ قَبْلَ الْأَخِيرِ: ${ar('يَكْتُبُ ← يُكْتَبُ','sm')}، ${ar('يُنَظِّمُ ← يُنَظَّمُ','sm')}، ${ar('يَسْتَخْدِمُ ← يُسْتَخْدَمُ','sm')}. وَفِي أَفْعَلَ يَتَشابَهُ الْمَعْلُومُ وَالْمَجْهُولُ فِي الْكِتابَةِ بِلا تَشْكِيلٍ: ${ar('يُرْسِلُ / يُرْسَلُ','sm')}، وَالْحَرَكَةُ هِيَ الْفَرْقُ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الصِّيغَةُ'),h('th',{},'الْمَعْلُومُ'),h('th',{},'الْمَجْهُولُ')));[1,2,3,4,8,10].forEach(f=>{const v=PV.find(x=>x.f===f);t.append(h('tr',{},h('td',{class:'ar sm'},ROMAN[f]),h('td',{class:'ar sm'},v.act[1]),h('td',{class:'ar sm'},pPres(v,'huwa'))))});host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> ${ar('يُكْتَبُ','sm')} فِعْلٌ مُضارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ. وَيُنْصَبُ وَيُجْزَمُ كَغَيْرِهِ: ${ar('لَنْ يُغْلَقَ، لَمْ يُكْتَبْ','sm')}.`,`<b>جَمْعُ غَيْرِ الْعاقِلِ:</b> ${ar('تُنْتَجُ السَّيّاراتُ','sm')} (مُؤَنَّثٌ مُفْرَدٌ).`],
+    steps:['ضُمَّ حَرْفَ الْمُضارَعَةِ: يُـ / تُـ.','اِفْتَحْ ما قَبْلَ الْآخِرِ.','نائِبُ الْفاعِلِ مَرْفُوعٌ، وَالْفِعْلُ يُطابِقُهُ.'],
+    pairs:[{ex:{prompt:`ما الْمُضارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar('تُشاهِدُ','sm')}؟`,steps:['تُشاهِدُ ← تُشاهَدُ (الْفَتْحَةُ قَبْلَ الْآخِرِ)',`${ar('تُشاهَدُ','sm')}`]},yt:{...G.ppres(),gen:G.ppres}},
+           {ex:{prompt:'تَرْجِمْ: <b>Cars are produced in this factory.</b>',steps:['يُنْتِجُ ← يُنْتَجُ؛ السَّيّاراتُ ← تُنْتَجُ',`${ar(PR[4][0],'sm')}`]},yt:{...G.presTr(),gen:G.presTr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "This word is used a lot":',tokens:['تَسْتَخْدِمُ','هٰذِهِ','الْكَلِمَةُ','كَثِيرًا'],bad:0,right:'تُسْتَخْدَمُ',why:'الْمَجْهُولُ: ضَمَّةٌ عَلَى التّاءِ وَفَتْحَةٌ قَبْلَ الْآخِرِ.'}],
+    cloze:{parts:['',{a:'تُفْتَحُ'},' ',ar('الْمَكْتَبَةُ فِي التّاسِعَةِ، وَ','sm'),{a:'تُغْلَقُ'},' ',ar('فِي الْخامِسَةِ.','sm')],chips:['تُفْتَحُ','تُغْلَقُ','تَفْتَحُ','تُغْلِقُ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>The letters are sent today.</b>',answer:'تُرْسَلُ الرَّسائِلُ الْيَوْمَ.',options:['تُرْسَلُ الرَّسائِلُ الْيَوْمَ.','تُرْسِلُ الرَّسائِلُ الْيَوْمَ.','يُرْسَلُونَ الرَّسائِلُ الْيَوْمَ.'],explain:'يُرْسَلُ (مَجْهُولٌ)، وَجَمْعُ غَيْرِ الْعاقِلِ ← تُرْسَلُ.',cat:'pass'},
+        {type:'mc',prompt:'ما الْمَجْهُولُ مِنْ <b>لَمْ يَكْتُبْ</b>؟',answer:'لَمْ يُكْتَبْ',options:['لَمْ يُكْتَبْ','لَمْ يُكْتَبُ','لَمْ يُكْتِبْ'],explain:'يُجْزَمُ كَغَيْرِهِ.',cat:'pass'}]},
+   {objective:'أَبْنِي الْمُعْتَلَّ لِلْمَجْهُولِ (قِيلَ، بُنِيَ، رُدَّ)، وَأَسْتَعْمِلُ تَمَّ + الْمَصْدَرُ.',title:'قِيلَ · يُبْنَى · تَمَّ بِناءُ',
+    exitText:'تَرْجِمْ: <b>It is said that the city is beautiful.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>It is said that the city is beautiful.</b>',answers:dot(PR[7][0]),explain:ar(PR[7][0],'sm')+': يُقالُ مِنْ قالَ، وَبَعْدَ الْقَوْلِ ← إِنَّ.',cat:'pass'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْها بِـ«تَمَّ» + الْمَصْدَرِ: ${ar('أُغْلِقَ الطَّرِيقُ.','sm')}`,answers:dot('تَمَّ إِغْلاقُ الطَّرِيقِ.'),explain:ar('تَمَّ إِغْلاقُ الطَّرِيقِ.','sm'),cat:'pass'},
+    lead:`الْأَجْوَفُ: ${ar('قالَ ← قِيلَ / يُقالُ','sm')}، ${ar('باعَ ← بِيعَ / يُباعُ','sm')}. النّاقِصُ: ${ar('بَنَى ← بُنِيَ / يُبْنَى','sm')}، ${ar('دَعا ← دُعِيَ / يُدْعَى','sm')}. الْمُضَعَّفُ: ${ar('رَدَّ ← رُدَّ / يُرَدُّ','sm')}. وَفِي الصُّحُفِ: ${ar('تَمَّ / يَتِمُّ','sm')} + مَصْدَرٌ مَرْفُوعٌ + مُضافٌ إِلَيْهِ: ${ar('تَمَّ بِناءُ الْجِسْرِ','sm')} = ${ar('بُنِيَ الْجِسْرُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْمَعْلُومُ'),h('th',{},'الْماضِي الْمَجْهُولُ'),h('th',{},'الْمُضارِعُ الْمَجْهُولُ')));WP.forEach(w=>t.append(h('tr',{},h('td',{class:'ar sm'},w[0]),h('td',{class:'ar sm'},w[1]),h('td',{class:'ar sm'},w[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('يُوجَدُ','sm')}</b> (مِنْ وَجَدَ) = <i>there is / is found</i>: ${ar('يُوجَدُ مَتْحَفٌ فِي الْمَدِينَةِ','sm')}.`,`<b>الْأُسْلُوبُ:</b> ${ar('تَمَّ','sm')} مُفِيدٌ مَعَ الْمَصادِرِ الطَّوِيلَةِ، لٰكِنَّ الْمَجْهُولَ أَفْصَحُ وَأَقْصَرُ.`],
+    steps:['الْأَجْوَفُ: فِيلَ / يُفالُ.','النّاقِصُ: فُعِيَ / يُفْعَى؛ الْمُضَعَّفُ: فُعَّ / يُفَعُّ.','تَمَّ + الْمَصْدَرُ (فاعِلٌ) + الْمُضافُ إِلَيْهِ.'],
+    pairs:[{ex:{prompt:`ما الْماضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar('باعَ','sm')}؟ (هُوَ)`,steps:['الْأَجْوَفُ ← فِيلَ',`${ar('بِيعَ','sm')}`]},yt:{...G.weakP(),gen:G.weakP}},
+           {ex:{prompt:`اُكْتُبْها بِـ«تَمَّ» + الْمَصْدَرِ: ${ar('نُشِرَ الْخَبَرُ.','sm')}`,steps:['نَشَرَ ← نَشْرٌ','الْخَبَرُ ← الْخَبَرِ (مُضافٌ إِلَيْهِ)',`${ar('تَمَّ نَشْرُ الْخَبَرِ.','sm')}`]},yt:{...G.tamma(),gen:G.tamma}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "It is said that…":',tokens:['يُقالُ','أَنَّ','الْمَدِينَةَ','جَمِيلَةٌ'],bad:1,right:'إِنَّ',why:'بَعْدَ الْقَوْلِ (حَتَّى الْمَجْهُولِ) ← إِنَّ.'}],
+    cloze:{parts:['',{a:'بُنِيَ'},' ',ar('هٰذا الْجِسْرُ قَبْلَ مِئَةِ عامٍ، وَ','sm'),{a:'يُقالُ'},' ',ar('إِنَّهُ أَقْدَمُ جِسْرٍ فِي الْمَدِينَةِ.','sm')],chips:['بُنِيَ','يُقالُ','بَنَى','يَقُولُ']},
+    mc:[{type:'mc',prompt:'ما الْمُضارِعُ الْمَجْهُولُ مِنْ <b>رَأَى</b>؟',answer:'يُرَى',options:['يُرَى','يَرَى','يُرْأَى','يُرِي'],explain:'رَأَى ← يُرَى (is seen).',cat:'pass'},
+        {type:'mc',prompt:`${ar('تَمَّ بِناءُ الْجِسْرِ','sm')}: ما إِعْرابُ ${ar('بِناءُ','sm')}؟`,answer:'فاعِلٌ مَرْفُوعٌ، وَهُوَ مُضافٌ',options:['فاعِلٌ مَرْفُوعٌ، وَهُوَ مُضافٌ','نائِبُ فاعِلٍ','مَفْعُولٌ بِهِ'],explain:'تَمَّ فِعْلٌ لازِمٌ مَعْلُومٌ، وَالْمَصْدَرُ فاعِلُهُ.',cat:'pass'}]}],
+  practice:{
+    green:[['أ١',G.ppres],['أ٢',G.weakP],['أ٣',G.ppres]],
+    yellow:[['ب١',G.presTr],['ب٢',G.tamma],['ب٣',G.weakP]],
+    red:[['ج١',G.presTr],['ج٢',G.tamma],['ج٣',G.presTr]],
+    ext:{easy:[G.ppres],medium:[G.weakP,G.tamma],hard:[G.presTr]},
+    extDesc:'سَهْلٌ: يُفْعَلُ. مُتَوَسِّطٌ: الْمُعْتَلُّ وَتَمَّ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) تَصِفُ فِيها مَكانًا مَشْهُورًا فِي مَدِينَتِكَ: مَتَى بُنِيَ؟ ماذا يُقالُ عَنْهُ؟ ماذا يُباعُ أَوْ يُشاهَدُ هُناكَ؟ مَتَى يُفْتَحُ وَيُغْلَقُ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ مُضارِعَةٍ مَبْنِيَّةٍ لِلْمَجْهُولِ','فِعْلٌ مُعْتَلٌّ مَجْهُولٌ (بُنِيَ، يُقالُ، يُباعُ…)','تَمَّ + مَصْدَرٌ مَرَّةً','يُقالُ إِنَّ (بِالْكَسْرِ)']},
+  deck:[{id:'g:مجهول مضارع',front:'يُكْتَبُ · يُسْتَخْدَمُ · قِيلَ / يُقالُ · بُنِيَ / يُبْنَى · تَمَّ بِناءُ',back:'present passive yu-…-a-; hollow qīla/yuqālu; defective buniya/yubnā; tamma + maṣdar',extra:'يُقالُ إِنَّ…'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

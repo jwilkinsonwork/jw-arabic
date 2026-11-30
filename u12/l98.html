@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 12 Lesson 98 · The passive (1): past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+// passive of sound roots: r = root letters, f = form; returns he / she / they (m.) in past and present
+const PF={1:(a,b,c)=>[a+'ُ'+b+'ِ'+c,'ُ'+a+'ْ'+b+'َ'+c],2:(a,b,c)=>[a+'ُ'+b+'ِّ'+c,'ُ'+a+'َ'+b+'َّ'+c],3:(a,b,c)=>[a+'ُو'+b+'ِ'+c,'ُ'+a+'ا'+b+'َ'+c],4:(a,b,c)=>['أُ'+a+'ْ'+b+'ِ'+c,'ُ'+a+'ْ'+b+'َ'+c],
+  8:(a,b,c)=>['اُ'+a+'ْتُ'+b+'ِ'+c,'ُ'+a+'ْتَ'+b+'َ'+c],10:(a,b,c)=>['اُسْتُ'+a+'ْ'+b+'ِ'+c,'ُسْتَ'+a+'ْ'+b+'َ'+c]};
+const AF={1:null,2:(a,b,c)=>[a+'َ'+b+'َّ'+c+'َ','يُ'+a+'َ'+b+'ِّ'+c+'ُ'],3:(a,b,c)=>[a+'ا'+b+'َ'+c+'َ','يُ'+a+'ا'+b+'ِ'+c+'ُ'],4:(a,b,c)=>['أَ'+a+'ْ'+b+'َ'+c+'َ','يُ'+a+'ْ'+b+'ِ'+c+'ُ'],8:(a,b,c)=>['اِ'+a+'ْتَ'+b+'َ'+c+'َ','يَ'+a+'ْتَ'+b+'ِ'+c+'ُ'],10:(a,b,c)=>['اِسْتَ'+a+'ْ'+b+'َ'+c+'َ','يَسْتَ'+a+'ْ'+b+'ِ'+c+'ُ']};
+const PV=[{r:'كتب',f:1,act:['كَتَبَ','يَكْتُبُ'],en:'write',pp:'written'},{r:'فتح',f:1,act:['فَتَحَ','يَفْتَحُ'],en:'open',pp:'opened'},{r:'سرق',f:1,act:['سَرَقَ','يَسْرِقُ'],en:'steal',pp:'stolen'},{r:'نشر',f:1,act:['نَشَرَ','يَنْشُرُ'],en:'publish',pp:'published'},
+  {r:'شرب',f:1,act:['شَرِبَ','يَشْرَبُ'],en:'drink',pp:'drunk'},{r:'طلب',f:1,act:['طَلَبَ','يَطْلُبُ'],en:'request',pp:'requested'},{r:'عرف',f:1,act:['عَرَفَ','يَعْرِفُ'],en:'know',pp:'known'},{r:'سمع',f:1,act:['سَمِعَ','يَسْمَعُ'],en:'hear',pp:'heard'},
+  {r:'ترك',f:1,act:['تَرَكَ','يَتْرُكُ'],en:'leave',pp:'left'},{r:'نظم',f:2,en:'organise',pp:'organised'},{r:'قدم',f:2,en:'present, serve',pp:'served'},{r:'علم',f:2,en:'teach',pp:'taught'},
+  {r:'شهد',f:3,en:'watch',pp:'watched'},{r:'نقش',f:3,en:'discuss',pp:'discussed'},{r:'تبع',f:3,en:'follow',pp:'followed'},{r:'رسل',f:4,en:'send',pp:'sent'},{r:'علن',f:4,en:'announce',pp:'announced'},{r:'غلق',f:4,en:'close',pp:'closed'},{r:'نتج',f:4,en:'produce',pp:'produced'},
+  {r:'نخب',f:8,en:'elect',pp:'elected'},{r:'كشف',f:8,en:'discover',pp:'discovered'},{r:'خدم',f:10,en:'use',pp:'used'},{r:'قبل',f:10,en:'receive',pp:'received'},{r:'عمل',f:10,en:'use',pp:'used'}];
+PV.forEach(v=>{const [a,b,c]=[...v.r];if(!v.act)v.act=AF[v.f](a,b,c);const [p,q]=PF[v.f](a,b,c);v.pp_=p;v.pq=q});
+const pPast=(v,k)=>N(v.pp_+{huwa:'َ',hiya:'َتْ',hum:'ُوا',hunna:'ْنَ',ana:'ْتُ',nahnu:'ْنا',anta:'ْتَ',anti:'ْتِ',antum:'ْتُمْ'}[k]);
+const pPres=(v,k)=>N({huwa:'ي',hiya:'ت',hum:'ي',hunna:'ي',ana:'أ',nahnu:'ن',anta:'ت',anti:'ت',antum:'ت'}[k]+v.pq+{huwa:'ُ',hiya:'ُ',hum:'ُونَ',hunna:'ْنَ',ana:'ُ',nahnu:'ُ',anta:'ُ',anti:'ِينَ',antum:'ُونَ'}[k]);
+const ROMAN={1:'فَعَلَ',2:'فَعَّلَ',3:'فاعَلَ',4:'أَفْعَلَ',8:'اِفْتَعَلَ',10:'اِسْتَفْعَلَ'};
+const G={};
+
+const PB=[['كَتَبَ الطّالِبُ الرِّسالَةَ.','كُتِبَتِ الرِّسالَةُ.','The letter was written.','الرِّسالَةُ'],['فَتَحَ الْمُدِيرُ الْبابَ.','فُتِحَ الْبابُ.','The door was opened.','الْبابُ'],['سَرَقَ اللِّصُّ السَّيّارَةَ.','سُرِقَتِ السَّيّارَةُ.','The car was stolen.','السَّيّارَةُ'],
+  ['نَشَرَتِ الْجَرِيدَةُ الْخَبَرَ.','نُشِرَ الْخَبَرُ.','The news item was published.','الْخَبَرُ'],['شَرِبَ الْأَطْفالُ الْحَلِيبَ.','شُرِبَ الْحَلِيبُ.','The milk was drunk.','الْحَلِيبُ'],['نَظَّمَتِ الْجامِعَةُ الْمُؤْتَمَرَ.','نُظِّمَ الْمُؤْتَمَرُ.','The conference was organised.','الْمُؤْتَمَرُ'],
+  ['شاهَدَ النّاسُ الْمُباراةَ.','شُوهِدَتِ الْمُباراةُ.','The match was watched.','الْمُباراةُ'],['أَرْسَلَتِ الشَّرِكَةُ الرَّسائِلَ.','أُرْسِلَتِ الرَّسائِلُ.','The letters were sent.','الرَّسائِلُ'],['أَغْلَقَتِ الشُّرْطَةُ الطَّرِيقَ.','أُغْلِقَ الطَّرِيقُ.','The road was closed.','الطَّرِيقُ'],
+  ['اِنْتَخَبَ الشَّعْبُ الرَّئِيسَ.','اُنْتُخِبَ الرَّئِيسُ.','The president was elected.','الرَّئِيسُ'],['اِسْتَقْبَلَ الْوَزِيرُ الضُّيُوفَ.','اُسْتُقْبِلَ الضُّيُوفُ.','The guests were received.','الضُّيُوفُ'],['اِكْتَشَفَ الْعُلَماءُ دَواءً جَدِيدًا.','اُكْتُشِفَ دَواءٌ جَدِيدٌ.','A new medicine was discovered.','دَواءٌ'],
+  ['ناقَشَ الْبَرْلَمانُ الْقانُونَ.','نُوقِشَ الْقانُونُ.','The law was discussed.','الْقانُونُ'],['قَدَّمَ الْمَطْعَمُ الطَّعامَ.','قُدِّمَ الطَّعامُ.','The food was served.','الطَّعامُ'],['أَعْلَنَتِ الْوِزارَةُ النَّتائِجَ.','أُعْلِنَتِ النَّتائِجُ.','The results were announced.','النَّتائِجُ'],['اِسْتَخْدَمَ الطُّلّابُ الْحاسُوبَ.','اُسْتُخْدِمَ الْحاسُوبُ.','The computer was used.','الْحاسُوبُ']];
+const dot=x=>[N(x),N(x).replace(/\.$/,'')];
+const irP=p=>{const w=N(p[1]).split(' ');return JW.irab(w[0],'فِعْلٌ ماضٍ مَبْنِيٌّ لِلْمَجْهُولِ')+JW.irab(p[3],'نائِبُ فاعِلٍ مَرْفُوعٌ',{})};
+G.toPass=()=>{const p=pick(PB);return{type:'type',prompt:`اُكْتُبْها بِالْمَبْنِيِّ لِلْمَجْهُولِ (اِحْذِفِ الْفاعِلَ): ${ar(p[0],'sm')}`,answers:dot(p[1]),hint:'ضَمَّةٌ عَلَى الْأَوَّلِ وَكَسْرَةٌ قَبْلَ الْآخِرِ؛ الْمَفْعُولُ يَصِيرُ مَرْفُوعًا.',explain:ar(p[1],'sm')+irP(p),cat:'pass'}};
+G.passTr=()=>{const p=pick(PB);return{type:'type',prompt:`تَرْجِمْ: <b>${p[2]}</b>`,answers:dot(p[1]),hint:ar(p[0],'sm'),explain:ar(p[1],'sm')+irP(p),cat:'pass'}};
+const PK3=[['huwa','هُوَ'],['hiya','هِيَ'],['hum','هُمْ']];
+G.pform=()=>{const v=pick(PV.filter(x=>x.f===1)),[k,p]=pick(PK3);const f=pPast(v,k);return{type:'type',prompt:`ما الْماضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar(v.act[0],'sm')} مَعَ ${ar(p,'sm')}؟`,answers:[f],hint:'فُعِلَ',explain:ar(f,'sm')+` (${pPast(v,'huwa')}: <i>was ${v.pp}</i>)`,cat:'pass'}};
+G.pformD=()=>{const v=pick(PV.filter(x=>x.f>1)),[k,p]=pick(PK3);const f=pPast(v,k);return{type:'type',prompt:`ما الْماضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar(v.act[0],'sm')} مَعَ ${ar(p,'sm')}؟`,answers:[f],hint:{2:'فُعِّلَ',3:'فُوعِلَ',4:'أُفْعِلَ',8:'اُفْتُعِلَ',10:'اُسْتُفْعِلَ'}[v.f],explain:ar(f,'sm')+` (${ROMAN[v.f]} ← ${{2:'فُعِّلَ',3:'فُوعِلَ',4:'أُفْعِلَ',8:'اُفْتُعِلَ',10:'اُسْتُفْعِلَ'}[v.f]})`,cat:'pass'}};
+G.naib=()=>{const p=pick(PB);const w=p[3];return{type:'mc',prompt:`${ar(p[1],'sm')}: ما إِعْرابُ ${ar(w,'sm')}؟`,answer:'نائِبُ فاعِلٍ مَرْفُوعٌ',options:['نائِبُ فاعِلٍ مَرْفُوعٌ','فاعِلٌ مَرْفُوعٌ','مَفْعُولٌ بِهِ مَنْصُوبٌ','مُبْتَدَأٌ مَرْفُوعٌ'],explain:'الْفاعِلُ مَحْذُوفٌ، وَالْمَفْعُولُ بِهِ نابَ عَنْهُ فَصارَ مَرْفُوعًا.',cat:'pass'}};
+JW.build({
+  lang:'ar',id:'U12L98',unit:12,n:98,title:'الْمَبْنِيُّ لِلْمَجْهُولِ (١): الْماضِي',short:'The passive (1): past',
+  prev:{href:'../u11/l97.html',title:'الدَّرْسُ ٩٧ · مُراجَعَةُ الْوَحْدَةِ ١١'},next:{href:'l99.html',title:'الدَّرْسُ ٩٩ · الْمَبْنِيُّ لِلْمَجْهُولِ (٢)'},
+  cats:{pass:'الْمَبْنِيُّ لِلْمَجْهُولِ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٦ وَ٩٤ وَ٨٤ وَ٧٣.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٦',q:{type:'type',prompt:`اُكْتُبْها بِـ«أَمّا … فَـ»: ${ar('الشّارِعُ مُزْدَحِمٌ','sm')}`,answers:['أَمّا الشّارِعُ فَمُزْدَحِمٌ','أَمّا الشّارِعُ فَمُزْدَحِمٌ.'],explain:ar('أَمّا الشّارِعُ فَمُزْدَحِمٌ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٩٤',q:{type:'type',prompt:'تَرْجِمْ: <b>Whoever studies succeeds.</b>',answers:['مَنْ يَدْرُسْ يَنْجَحْ','مَنْ دَرَسَ نَجَحَ','مَنْ يَدْرُسْ يَنْجَحْ.'],explain:ar('مَنْ يَدْرُسْ يَنْجَحْ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٨٤',q:{type:'mc',prompt:`اِخْتَرْ: ${ar('الْكُتُبُ ____ عَلَى الطّاوِلَةِ جَدِيدَةٌ.','sm')}`,answer:'الَّتِي',options:['الَّتِي','الَّذِي','الَّذِينَ','اللّاتِي'],explain:'جَمْعُ غَيْرِ الْعاقِلِ ← الَّتِي.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٧٣',q:{type:'type',prompt:`صَرِّفْ ${ar('رَدَّ','sm')} مَعَ ${ar('نَحْنُ','sm')} فِي الْماضِي.`,answers:['رَدَدْنا','نَحْنُ رَدَدْنا'],explain:ar('رَدَدْنا','sm'),cat:'other'}}],
+  why:`فِي الْأَخْبارِ نَقْرَأُ: ${ar('اُنْتُخِبَ رَئِيسٌ جَدِيدٌ','sm')}، ${ar('أُغْلِقَ الطَّرِيقُ','sm')}، ${ar('سُرِقَتْ لَوْحَةٌ مِنَ الْمَتْحَفِ','sm')}. حِينَ لا نَعْرِفُ الْفاعِلَ أَوْ لا يُهِمُّنا، نَبْنِي الْفِعْلَ لِلْمَجْهُولِ. وَلِلْمَجْهُولِ وَزْنٌ واحِدٌ تَقْرِيبًا لِكُلِّ صِيغَةٍ: ضَمَّةٌ فِي الْأَوَّلِ وَكَسْرَةٌ قَبْلَ الْآخِرِ.`,
+  prereq:[`<b>١. الْفاعِلُ وَالْمَفْعُولُ بِهِ</b>.`,`<b>٢. صِيَغُ الْفِعْلِ الْمَزِيدِ</b> (الْوَحْدَتانِ ٧ وَ٨).`],
+  keywords:[
+   {ar:'الْمَبْنِيُّ لِلْمَعْلُومِ',en:'Active voice',def:'الْفِعْلُ الَّذِي يُذْكَرُ فاعِلُهُ.',ex:'كَتَبَ الطّالِبُ الرِّسالَةَ'},
+   {ar:'الْمَبْنِيُّ لِلْمَجْهُولِ',en:'Passive voice',def:'الْفِعْلُ الَّذِي يُحْذَفُ فاعِلُهُ؛ يُضَمُّ أَوَّلُهُ وَيُكْسَرُ ما قَبْلَ آخِرِهِ فِي الْماضِي.',ex:'كُتِبَتِ الرِّسالَةُ'},
+   {ar:'نائِبُ الْفاعِلِ',en:'Deputy subject',def:'الْمَفْعُولُ بِهِ بَعْدَ حَذْفِ الْفاعِلِ؛ يَصِيرُ مَرْفُوعًا.',ex:'فُتِحَ <u>الْبابُ</u>'},
+   {ar:'فُعِلَ',en:'Pattern of the Form I passive',def:'كَتَبَ ← كُتِبَ، فَتَحَ ← فُتِحَ، شَرِبَ ← شُرِبَ.',ex:'سُرِقَتِ السَّيّارَةُ'}],
+  vocabLead:'',
+  vocab:[['لِصٌّ','لُصُوصٌ','thief'],['مُؤْتَمَرٌ','مُؤْتَمَراتٌ','conference'],['مُباراةٌ','مُبارَياتٌ','match, game'],['نَتِيجَةٌ','نَتائِجُ','result'],['بَرْلَمانٌ','بَرْلَماناتٌ','parliament'],['دَواءٌ','أَدْوِيَةٌ','medicine'],['نائِبُ الْفاعِلِ','','deputy subject']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[98],
+  explore:{lead:'اِخْتَرْ فِعْلًا: الْمَعْلُومُ وَالْمَجْهُولُ.',init(host,done){let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    PV.forEach((v,k)=>{const b=h('button',{html:ar(v.act[0],'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const v=PV[i];
+      out.innerHTML=`<p class="muted">${ROMAN[v.f]} · <span style="direction:ltr;display:inline-block">${v.en} → was ${v.pp}</span></p><div style="margin:4px 0"><span class="muted">مَعْلُومٌ:</span> ${ar(v.act[0],'sm')}</div><div style="margin:4px 0"><span class="muted">مَجْهُولٌ:</span> ${ar([pPast(v,'huwa'),pPast(v,'hiya'),pPast(v,'hum')].join('، '),'sm')}</div>`;done()}draw()}},
+  los:[
+   {objective:'أَبْنِي الْماضِيَ الثُّلاثِيَّ لِلْمَجْهُولِ، وَأَرْفَعُ نائِبَ الْفاعِلِ.',title:'كَتَبَ ← كُتِبَ',
+    exitText:'اُكْتُبْها بِالْمَجْهُولِ: سَرَقَ اللِّصُّ السَّيّارَةَ.',
+    exitA:{type:'type',prompt:`اُكْتُبْها بِالْمَبْنِيِّ لِلْمَجْهُولِ: ${ar('سَرَقَ اللِّصُّ السَّيّارَةَ.','sm')}`,answers:dot('سُرِقَتِ السَّيّارَةُ.'),explain:ar('سُرِقَتِ السَّيّارَةُ.','sm')+irP(PB[2]),cat:'pass'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>The door was opened.</b>',answers:dot('فُتِحَ الْبابُ.'),explain:ar('فُتِحَ الْبابُ.','sm'),cat:'pass'},
+    lead:`لِتَبْنِيَ الْماضِيَ لِلْمَجْهُولِ: ضُمَّ الْحَرْفَ الْأَوَّلَ، وَاكْسِرِ الْحَرْفَ قَبْلَ الْأَخِيرِ: ${ar('كَتَبَ ← كُتِبَ','sm')}، ${ar('شَرِبَ ← شُرِبَ','sm')}. ثُمَّ احْذِفِ الْفاعِلَ، فَيَصِيرُ الْمَفْعُولُ بِهِ «نائِبَ فاعِلٍ» مَرْفُوعًا: ${ar('كَتَبَ الطّالِبُ الرِّسالَةَ ← كُتِبَتِ الرِّسالَةُ','sm')}. وَالْفِعْلُ يُطابِقُ نائِبَ الْفاعِلِ فِي التَّذْكِيرِ وَالتَّأْنِيثِ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْمَعْلُومُ'),h('th',{},'الْمَجْهُولُ'),h('th',{},'')));PB.slice(0,6).forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p[0]),h('td',{class:'ar sm'},p[1]),h('td',{},p[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> ${ar('كُتِبَتْ','sm')} فِعْلٌ ماضٍ مَبْنِيٌّ لِلْمَجْهُولِ، وَالتّاءُ لِلتَّأْنِيثِ. ${ar('الرِّسالَةُ','sm')} نائِبُ فاعِلٍ مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ الضَّمَّةُ.`,`<b>مَعَ الضَّمائِرِ:</b> ${ar('دُعِيتُ','sm')} (I was invited)، ${ar('سُئِلْنا','sm')} (we were asked)، ${ar('كُتِبْتُمْ','sm')}: نَفْسُ النِّهاياتِ.`],
+    steps:['ضُمَّ الْأَوَّلَ، وَاكْسِرْ ما قَبْلَ الْآخِرِ: فُعِلَ.','اِحْذِفِ الْفاعِلَ.','اِرْفَعِ الْمَفْعُولَ (نائِبُ الْفاعِلِ)، وَطابِقِ الْفِعْلَ مَعَهُ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْها بِالْمَجْهُولِ: ${ar('نَشَرَتِ الْجَرِيدَةُ الْخَبَرَ.','sm')}`,steps:['نَشَرَ ← نُشِرَ','الْخَبَرَ ← الْخَبَرُ (مُذَكَّرٌ ← نُشِرَ)',`${ar('نُشِرَ الْخَبَرُ.','sm')}`]},yt:{...G.pform(),gen:G.pform}},
+           {ex:{prompt:'تَرْجِمْ: <b>The milk was drunk.</b>',steps:['شَرِبَ ← شُرِبَ',`${ar('شُرِبَ الْحَلِيبُ.','sm')}`]},yt:{...G.passTr(),gen:G.passTr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The car was stolen":',tokens:['سُرِقَتِ','السَّيّارَةَ'],bad:1,right:'السَّيّارَةُ',why:'نائِبُ الْفاعِلِ مَرْفُوعٌ.'}],
+    cloze:{parts:['',{a:'فُتِحَ'},' ',ar('الْبابُ، وَ','sm'),{a:'كُتِبَتْ'},' ',ar('الرِّسالَةُ.','sm')],chips:['فُتِحَ','كُتِبَتْ','فَتَحَ','كَتَبَتْ']},
+    mc:[{type:'mc',prompt:'ما الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ <b>سَمِعَ</b>؟',answer:'سُمِعَ',options:['سُمِعَ','سَمِعَ','سُمَعَ','سِمِعَ'],explain:'فُعِلَ: ضَمَّةٌ ثُمَّ كَسْرَةٌ.',cat:'pass'},
+        {type:'mc',prompt:`${ar('فُتِحَ الْبابُ','sm')}: ما إِعْرابُ ${ar('الْبابُ','sm')}؟`,answer:'نائِبُ فاعِلٍ مَرْفُوعٌ',options:['نائِبُ فاعِلٍ مَرْفُوعٌ','فاعِلٌ مَرْفُوعٌ','مُبْتَدَأٌ مَرْفُوعٌ','مَفْعُولٌ بِهِ'],explain:'نائِبُ الْفاعِلِ.',cat:'pass'}]},
+   {objective:'أَبْنِي الْماضِيَ الْمَزِيدَ لِلْمَجْهُولِ: فُعِّلَ، فُوعِلَ، أُفْعِلَ، اُفْتُعِلَ، اُسْتُفْعِلَ.',title:'أُرْسِلَ · اُنْتُخِبَ · اُسْتُخْدِمَ',
+    exitText:'تَرْجِمْ: <b>The president was elected.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>The president was elected.</b>',answers:dot('اُنْتُخِبَ الرَّئِيسُ.'),explain:ar('اُنْتُخِبَ الرَّئِيسُ.','sm')+irP(PB[9]),cat:'pass'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما الْماضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar('أَرْسَلَ','sm')} مَعَ ${ar('هِيَ','sm')}؟`,answers:['أُرْسِلَتْ'],explain:ar('أُرْسِلَتْ','sm'),cat:'pass'},
+    lead:`الْقاعِدَةُ نَفْسُها فِي الْمَزِيدِ: ضَمٌّ فِي الْأَوَّلِ (وَفِي كُلِّ مُتَحَرِّكٍ قَبْلَ الْعَيْنِ)، وَكَسْرَةٌ قَبْلَ الْآخِرِ. وَأَلِفُ فاعَلَ تَصِيرُ واوًا: ${ar('شاهَدَ ← شُوهِدَ','sm')}. وَفِي «اِفْتَعَلَ» وَ«اِسْتَفْعَلَ» تُضَمُّ هَمْزَةُ الْوَصْلِ: ${ar('اُنْتُخِبَ، اُسْتُخْدِمَ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الصِّيغَةُ'),h('th',{},'الْمَعْلُومُ'),h('th',{},'الْمَجْهُولُ')));[2,3,4,8,10].forEach(f=>{const v=PV.find(x=>x.f===f);t.append(h('tr',{},h('td',{class:'ar sm'},ROMAN[f]),h('td',{class:'ar sm'},v.act[0]),h('td',{class:'ar sm'},pPast(v,'huwa'))))});host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>فِي وَسَطِ الْكَلامِ</b> تَسْقُطُ ضَمَّةُ هَمْزَةِ الْوَصْلِ فِي اللَّفْظِ: ${ar('ثُمَّ انْتُخِبَ الرَّئِيسُ','sm')}.`,`<b>«مِنْ قِبَلِ»:</b> فِي الصُّحُفِ تَقْرَأُ ${ar('اُنْتُخِبَ مِنْ قِبَلِ الشَّعْبِ','sm')}. الْأَفْصَحُ: ${ar('اِنْتَخَبَهُ الشَّعْبُ','sm')}.`],
+    steps:['ما الصِّيغَةُ؟ فَعَّلَ، فاعَلَ، أَفْعَلَ، اِفْتَعَلَ، اِسْتَفْعَلَ.','الْوَزْنُ: فُعِّلَ، فُوعِلَ، أُفْعِلَ، اُفْتُعِلَ، اُسْتُفْعِلَ.','طابِقْ نائِبَ الْفاعِلَ (جَمْعُ غَيْرِ الْعاقِلِ ← ـَتْ).'],
+    pairs:[{ex:{prompt:`ما الْماضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ ${ar('ناقَشَ','sm')} مَعَ ${ar('هُوَ','sm')}؟`,steps:['فاعَلَ ← فُوعِلَ',`${ar('نُوقِشَ','sm')}`]},yt:{...G.pformD(),gen:G.pformD}},
+           {ex:{prompt:`اُكْتُبْها بِالْمَجْهُولِ: ${ar('أَرْسَلَتِ الشَّرِكَةُ الرَّسائِلَ.','sm')}`,steps:['أَرْسَلَ ← أُرْسِلَ','الرَّسائِلُ (جَمْعُ غَيْرِ الْعاقِلِ) ← أُرْسِلَتْ',`${ar('أُرْسِلَتِ الرَّسائِلُ.','sm')}`]},yt:{...G.toPass(),gen:G.toPass}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The guests were received":',tokens:['اِسْتَقْبَلَ','الضُّيُوفُ'],bad:0,right:'اُسْتُقْبِلَ',why:'الْمَجْهُولُ مِنِ اسْتَفْعَلَ: اُسْتُفْعِلَ.'}],
+    cloze:{parts:['',{a:'أُعْلِنَتِ'},' ',ar('النَّتائِجُ، وَ','sm'),{a:'نُوقِشَ'},' ',ar('الْقانُونُ.','sm')],chips:['أُعْلِنَتِ','نُوقِشَ','أَعْلَنَتِ','ناقَشَ']},
+    mc:[{type:'mc',prompt:'ما الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ <b>شاهَدَ</b>؟',answer:'شُوهِدَ',options:['شُوهِدَ','شُاهِدَ','شاهِدَ','شُهِدَ'],explain:'أَلِفُ فاعَلَ تَصِيرُ واوًا: فُوعِلَ.',cat:'pass'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>A new medicine was discovered.</b>',answer:'اُكْتُشِفَ دَواءٌ جَدِيدٌ.',options:['اُكْتُشِفَ دَواءٌ جَدِيدٌ.','اِكْتَشَفَ دَواءً جَدِيدًا.','اُكْتُشِفَ دَواءً جَدِيدًا.'],explain:'اُفْتُعِلَ، وَنائِبُ الْفاعِلِ مَرْفُوعٌ.',cat:'pass'}]}],
+  practice:{
+    green:[['أ١',G.pform],['أ٢',G.naib],['أ٣',G.pformD]],
+    yellow:[['ب١',G.toPass],['ب٢',G.pformD],['ب٣',G.passTr]],
+    red:[['ج١',G.passTr],['ج٢',G.toPass],['ج٣',G.passTr]],
+    ext:{easy:[G.pform,G.naib],medium:[G.pformD,G.toPass],hard:[G.passTr]},
+    extDesc:'سَهْلٌ: فُعِلَ. مُتَوَسِّطٌ: الْمَزِيدُ وَالتَّحْوِيلُ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ خَبَرًا قَصِيرًا (٤٠–٦٠ كَلِمَةً) لِجَرِيدَةِ الْمَدْرَسَةِ عَنْ حَدَثٍ: مَهْرَجانٍ أَوْ مُباراةٍ أَوْ مُؤْتَمَرٍ. اِسْتَعْمِلْ خَمْسَةَ أَفْعالٍ مَبْنِيَّةٍ لِلْمَجْهُولِ.</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسَةُ أَفْعالٍ مَبْنِيَّةٍ لِلْمَجْهُولِ (ثُلاثِيٌّ وَمَزِيدٌ)','نائِبُ الْفاعِلِ مَرْفُوعٌ','الْفِعْلُ يُطابِقُ نائِبَ الْفاعِلِ (تَأْنِيثٌ مَعَ غَيْرِ الْعاقِلِ)','أُسْلُوبُ الْخَبَرِ: مَتَى؟ أَيْنَ؟ ماذا حَدَثَ؟']},
+  deck:[{id:'g:مجهول ماض',front:'كُتِبَ · نُظِّمَ · شُوهِدَ · أُرْسِلَ · اُنْتُخِبَ · اُسْتُخْدِمَ',back:'passive past: u … i; the object becomes nāʾib al-fāʿil (nominative)',extra:'سُرِقَتِ السَّيّارَةُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
