@@ -241,7 +241,18 @@ function misconception(host,m){
 /* ---------- concept check ---------- */
 function cloze(host,parts,chips){
   const c=h('div',{class:'card'});const p=h('div',{class:'cloze'});const gaps=[];let sel=null;
-  parts.forEach(x=>{if(typeof x==='string')p.append(h('span',{html:x}));else{const g=h('span',{class:'gap',tabindex:0});g._ans=x.a;g._val=null;g.onclick=()=>{if(g._val!=null){g._chip.classList.remove('used');g._val=null;g.innerHTML='';g.className='gap'}sel=g;gaps.forEach(z=>z.classList.toggle('sel',z===g))};gaps.push(g);p.append(g)}});
+  // Direction. An Arabic sentence runs right to left even on an English-language page; an English sentence that only
+  // mentions Arabic words stays left to right, and any Arabic stretch with gaps inside it is isolated as one right-to-left run.
+  const txt=x=>x.replace(/<[^>]*>/g,''),AL=/[ء-ي]/g,LA=/[A-Za-z]/g;
+  const all=parts.filter(x=>typeof x==='string').map(txt).join(' '),nA=(all.match(AL)||[]).length,nL=(all.match(LA)||[]).length;
+  const first=typeof parts.find(x=>typeof x!=='string'||/[ء-يA-Za-z]/.test(txt(x)))==='string'?(all.match(/[ء-يA-Za-z]/)||[''])[0]:'ا';
+  const rtl=nL===0||(/[ء-ي]/.test(first)&&nA>nL&&C.unit>6);if(rtl)p.setAttribute('dir','rtl');
+  const mk=x=>{if(typeof x==='string')return h('span',{html:x});const g=h('span',{class:'gap',tabindex:0});g._ans=x.a;g._val=null;g.onclick=()=>{if(g._val!=null){g._chip.classList.remove('used');g._val=null;g.innerHTML='';g.className='gap'}sel=g;gaps.forEach(z=>z.classList.toggle('sel',z===g))};gaps.push(g);return g};
+  const arOnly=x=>typeof x!=='string'||!LA.test(txt(x))&&(LA.lastIndex=0,true);
+  for(let i=0;i<parts.length;){LA.lastIndex=0;if(rtl||!arOnly(parts[i])){p.append(mk(parts[i++]));continue}
+    let j=i;while(j<parts.length&&arOnly(parts[j]))j++;const run=parts.slice(i,j);
+    const hasGap=run.some(x=>typeof x!=='string'),hasAr=run.some(x=>typeof x==='string'&&/[ء-ي]/.test(txt(x)))||run.filter(x=>typeof x!=='string').length>1;
+    if(hasGap&&hasAr){const sp=h('span',{dir:'rtl',style:'unicode-bidi:isolate'});run.forEach(x=>sp.append(mk(x)));p.append(sp)}else run.forEach(x=>p.append(mk(x)));i=j}
   const cb=h('div',{class:'chips'});
   shuffle(chips).forEach(t=>{const ch=h('button',{class:'chip',html:/[؀-ۿ]/.test(t)?ar(t,'sm'):t});ch.onclick=()=>{const g=sel&&sel._val==null?sel:gaps.find(z=>z._val==null);if(!g)return;g._val=t;g._chip=ch;g.innerHTML=ch.innerHTML;g.classList.remove('sel');ch.classList.add('used');sel=null};cb.append(ch)});
   const fb=h('div',{class:'fb'});
@@ -296,6 +307,9 @@ function irab(word,role,o={}){const w=(word||'').normalize('NFC');let t;
   if(o.mudaf)t+='، وَهُوَ مُضافٌ';if(o.tail)t+='، '+o.tail;
   return `<span class="irab" dir="rtl"><b>${w}</b>: ${t}.${o.amil?` الْعامِلُ: ${o.amil}.`:''}</span>`}
 JW.irab=irab;
+/* a wide table scrolls inside its own box instead of pushing the page sideways */
+if(typeof MutationObserver!=='undefined'&&typeof document!=='undefined'){const fit=()=>document.querySelectorAll('main table.pron').forEach(t=>{const p=t.parentElement;if(!p||getComputedStyle(p).overflowX!=='visible')return;const d=document.createElement('div');d.style.overflowX='auto';p.insertBefore(d,t);d.append(t)});
+  const go=()=>{fit();new MutationObserver(fit).observe(document.body,{childList:true,subtree:true})};if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
 
 
 /* ---------- tabs ---------- */
