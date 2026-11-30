@@ -113,7 +113,7 @@ JW.build({
     lead:`The أَلِف at the end of ${ar('كَتَبُوا','sm')} (${ar('الْأَلِفُ الْفارِقَةُ','sm')}) is only there to mark the end of the word. When an ending follows, the word has not ended, so the أَلِف goes: ${ar('كَتَبُوهُ، فَهِمُونا، عَرَفُوها','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Without مَفْعُولٌ بِهِ'),h('th',{},'+ ـهُ'),h('th',{},'+ ـنِي')));
       TV.slice(0,4).forEach(v=>{const f=V.past(v,'hum');t.append(h('tr',{},h('td',{class:'ar'},f),h('td',{class:'ar'},V.withObj(f,O.him)),h('td',{class:'ar'},V.withObj(f,O.me))))});host.append(t)},
-    notes:[`<b>Only the أَلِف goes.</b> The ${ar('و','sm')} stays and is still said: ${ar('كَتَبُوهُ','sm')}.`,`<b>The present is unaffected:</b> ${ar('يَكْتُبُونَهُ','sm')} keeps everything, because ${ar('ـُونَ','sm')} has no extra أَلِف.`],
+    notes:[`<b>Only the أَلِف goes.</b> The ${ar('و','sm')} stays and is still said: <span class="translit">katabūhu</span>.`,`<b>The present is unaffected:</b> ${ar('يَكْتُبُونَهُ','sm')} keeps everything, because ${ar('ـُونَ','sm')} has no extra أَلِف.`],
     steps:['They (m.), past: كَتَبُوا.','Remove the final أَلِف: كَتَبُو.','Add the ending: كَتَبُوهُ.'],
     pairs:[{ex:{prompt:'Translate: <b>They (m.) heard me.</b>',steps:[`${ar('سَمِعُوا','sm')}`,`Drop the أَلِف: ${ar('سَمِعُو','sm')}`,`+ ${ar('ـنِي','sm')}: ${ar('سَمِعُونِي','sm')}`]},yt:{...G.waw(),gen:G.waw}},
            {ex:{prompt:'Translate: <b>They (m.) know it (the book).</b>',steps:[`Present: ${ar('يَعْرِفُونَ','sm')}`,`No أَلِف to drop`,`+ ${ar('ـهُ','sm')}: ${ar('يَعْرِفُونَهُ','sm')}`]},yt:{...G.wawMC(),gen:G.wawMC}}],

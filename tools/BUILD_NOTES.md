@@ -138,7 +138,8 @@
 
 ## No transliteration in lessons (all units, both languages)
 - Arabic words, terms, names and particles are written in Arabic script only, in Arabic and in English mode (pages, index.html, en2.tsv, rules.tsv, lexicon glosses, jw.js/weak.js UI strings). The only exception is the English title of a keyword card (`{ar:'…',en:'…'}`); its `def` is not exempt.
-- Pronunciation is shown as Arabic written as said (الْكِتابَةُ الْعَرُوضِيَّةُ), never Latin: الشَّمْسُ → أَشْشَمْسُ, وَالْبَيْتُ → وَلْبَيْتُ, فِي الْبَيْتِ → فِلْبَيْتِ, pausal كِتابًا → كِتابا. Units 1–2 (L3, L4, L8, L9, L12) drill these forms; L3 introduces the convention.
+- Exception, Phase 1 only (Units 1–6, learning to read): pronunciation questions, tables and notes may compare the Arabic with a Latin reading (L3 sun/moon letters and the الـ drills; L1, L2, L4, L5, L6, L7, L8, L9; L10, L12, L16, L17; L42, L44, L45). Grammar terms there are still in Arabic (تَنْوِين, سُكُون, أَلِف…).
+- From Phase 2 on, pronunciation is shown in Arabic, written as said (الْكِتابَةُ الْعَرُوضِيَّةُ): وَاجْتَمَعَ → وَجْتَمَعَ, فَانْكَسَرَ → فَنْكَسَرَ (L54, L60, L63).
 - Material under analysis stays Arabic in English mode: a sentence the student must parse is shown in Arabic and only the instruction around it is translated (e.g. L123 Do Now: «لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ…»: «يُحِبَّ» is subjunctive because of…).
 - en2 keys are stored without edge punctuation (jw.js EDGE_RE strips it before lookup). Identity entries (key = value) mark Arabic that should stay Arabic; rules.tsv has a rule for spaced root letters (ر ت ب).
 - Check: coverage.js on Units 7–15 = 488 untranslated nodes (was 519 before this pass).

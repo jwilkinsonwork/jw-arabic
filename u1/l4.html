@@ -76,7 +76,7 @@ JW.build({
   donowLead:'Five minutes, four questions: two from Lesson 3, one from Lesson 2, one from your placement test.',
   donow:[
    {label:'Q1 · Lesson 3',q:{type:'type',prompt:'Write <b>the sun</b>, fully vowelled.',answers:['الشَّمْسُ'],hint:`${ar('ش','sm')} is a sun letter.`,explain:ar('الشَّمْسُ','sm'),cat:'sun'}},
-   {label:'Q2 · Lesson 3',q:{type:'mc',prompt:`How is ${ar('وَالرَّجُلُ','sm')} said? (written as said)`,answer:'وَرْرَجُلُ',options:['وَرْرَجُلُ','وَلْرَجُلُ','وَأَرْرَجُلُ','وَلْرَجُلٌ'],explain:'The أَلِف is silent after وَ, and ر swallows the ل.',cat:'wasl'}},
+   {label:'Q2 · Lesson 3',q:{type:'mc',arOpts:false,prompt:`How is ${ar('وَالرَّجُلُ','sm')} read?`,answer:'war-rajulu',options:['war-rajulu','wal-rajulu','wa-ar-rajulu','wa-l-rajulun'],explain:'The أَلِف is silent after wa, and ر swallows the l.',cat:'wasl'}},
    {label:'Q3 · Lesson 2',q:{type:'type',prompt:'Write <b>on her</b>.',answers:['عَلَيْها'],explain:ar('عَلَيْها','sm'),cat:'maqsura'}},
    {label:'Q4 · placement',q:{type:'mc',arOpts:false,prompt:`In your placement test you met ${ar(HADHIHI,'sm')}. What does it mean?`,answer:'this (f.)',options:['this (f.)','these (people)','that (f.)','here'],explain:`${ar(HADHIHI,'sm')} = this (feminine). Today you learn its other use: plurals of things.`,cat:'dem'}}],
   why:`In your placement test you translated ${ar(HADHIHI,'sm')} as "this (female or non-living thing)". That instinct is right, and this lesson makes it exact: ${ar(HADHIHI,'sm')} also means "these" for things.`,
@@ -91,7 +91,7 @@ JW.build({
    {ar:'مُؤَنَّثٌ',en:'Feminine',def:'Grammatically female; usually ends in ة.',ex:'مُدِيرَةٌ'},
    {ar:'عاقِلٌ',en:'Human (rational)',def:'The grammar word for people.',ex:'طُلّابٌ'},
    {ar:'غَيْرُ عاقِلٍ',en:'Non-human',def:'The grammar word for things, animals and ideas.',ex:'سَيّاراتٌ'}],
-  vocabLead:`The three demonstratives, the question word for people, and the plurals of things you will use today. ${ar('هٰذا','sm')} is written with a small "dagger" أَلِف: say <i>هٰذا</i>. You may type it as ${ar('هَذا','sm')}.`,
+  vocabLead:`The three demonstratives, the question word for people, and the plurals of things you will use today. ${ar('هٰذا','sm')} is written with a small "dagger" أَلِف: say <i>hādhā</i>. You may type it as ${ar('هَذا','sm')}.`,
   vocab:[{ar:'هٰذا',en:'this (m.)'},{ar:'هٰذِهِ',en:'this (f.); these (things)'},{ar:'هٰؤُلاءِ',en:'these (people)'},{ar:'مَنْ',en:'who?'},{ar:'ما',en:'what?'},
          {ar:'سَيّارَةٌ',pl:'سَيّاراتٌ',en:'car',root:'س ي ر'},{ar:'دَرْسٌ',pl:'دُرُوسٌ',en:'lesson',root:'د ر س'},{ar:'طالِبَةٌ',pl:'طالِباتٌ',en:'student (f.)',root:'ط ل ب'}],
   vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
@@ -109,7 +109,7 @@ JW.build({
     exitB:{type:'type',prompt:'Second chance. Translate: <b>This is a library.</b>',answers:['هٰذِهِ مَكْتَبَةٌ'],explain:`${ar('هٰذِهِ مَكْتَبَةٌ','sm')}: ${ar('مَكْتَبَةٌ','sm')} is feminine.`,cat:'dem'},
     lead:`A demonstrative (${ar('اسْمُ إِشارَةٍ','sm')}) points. Put it first, then an indefinite noun, and you have a sentence: ${ar('هٰذا كِتابٌ','sm')} = This is a book.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Use it for'),h('th',{},'Word'),h('th',{},'Said'),h('th',{},'Example')));
-      [['one masculine person or thing',HADHA,'هاذا','هٰذا مُدِيرٌ'],['one feminine person or thing',HADHIHI,'هاذِهِ','هٰذِهِ طالِبَةٌ'],['several people, men or women',HA_ULA,'هاؤُلاءِ','هٰؤُلاءِ طُلّابٌ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{class:'ar'},r[2]),h('td',{class:'ar sm'},r[3]))));host.append(t)},
+      [['one masculine person or thing',HADHA,'hādhā','هٰذا مُدِيرٌ'],['one feminine person or thing',HADHIHI,'hādhihi','هٰذِهِ طالِبَةٌ'],['several people, men or women',HA_ULA,'hāʾulāʾi','هٰؤُلاءِ طُلّابٌ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{class:'translit'},r[2]),h('td',{class:'ar sm'},r[3]))));host.append(t)},
     notes:[`<b>One word for "these" people.</b> ${ar(HA_ULA,'sm')} is the same for men and for women: ${ar('هٰؤُلاءِ مُدِيرُونَ','sm')}, ${ar('هٰؤُلاءِ مُدِيراتٌ','sm')}. It never changes its ending.`,
            `<b>Questions.</b> ${ar('مَنْ هٰذا؟','sm')} = Who is this? ${ar('ما هٰذا؟','sm')} = What is this? ${ar('هَلْ هٰذا كِتابٌ؟','sm')} = Is this a book?`],
     small:`"These two" has its own forms (${ar('هٰذانِ، هاتانِ','sm')}); they come with the dual in Unit 3.`,
@@ -149,8 +149,8 @@ JW.build({
     red:[['R1',G.spot],['R2',G.ask],['R3',G.fix]],
     ext:{easy:[G.choose,G.sg,G.person],medium:[G.people,G.things,G.any],hard:[G.spot,G.ask,G.fix]},
     extDesc:'Easy: one person or thing. Medium: plurals and yes/no questions. Hard: choose, ask and answer, correct.'},
-  deck:[{id:'v:هٰذا',front:'هٰذا',back:'this (m.)',extra:'هٰذا'},{id:'v:هٰذِهِ',front:'هٰذِهِ',back:'this (f.); these (things)',extra:'هٰذِهِ · هٰذِهِ كُتُبٌ'},
-        {id:'v:هٰؤُلاءِ',front:'هٰؤُلاءِ',back:'these (people)',extra:'هٰؤُلاءِ'},{id:'v:مَنْ',front:'مَنْ',back:'who?',extra:'مَنْ هٰذا؟'},{id:'v:ما',front:'ما',back:'what?',extra:'ما هٰذا؟'},
+  deck:[{id:'v:هٰذا',front:'هٰذا',back:'this (m.)',extra:'hādhā'},{id:'v:هٰذِهِ',front:'هٰذِهِ',back:'this (f.); these (things)',extra:'hādhihi · هٰذِهِ كُتُبٌ'},
+        {id:'v:هٰؤُلاءِ',front:'هٰؤُلاءِ',back:'these (people)',extra:'hāʾulāʾi'},{id:'v:مَنْ',front:'مَنْ',back:'who?',extra:'مَنْ هٰذا؟'},{id:'v:ما',front:'ما',back:'what?',extra:'ما هٰذا؟'},
         {id:'v:سَيّارَةٌ',front:'سَيّارَةٌ',back:'car',extra:'Plural: سَيّاراتٌ'}]
 });
 window.__jw={G};

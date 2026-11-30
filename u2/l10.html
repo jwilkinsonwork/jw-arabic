@@ -100,7 +100,7 @@ JW.build({
       THIRD.forEach(k=>t.append(h('tr',{},h('td',{},pEn[k]),h('td',{class:'ar sm suffix'},({huwa:'ـَ',hiya:'ـَتْ',hum:'ـُوا',hunna:'ـْنَ'})[k]),...VERBS.slice(0,3).map(v=>h('td',{class:'ar c'},V.past(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>The pronoun is optional.</b> ${ar('ذَهَبَتْ','sm')} already means "she went": the ending shows the person. ${ar('هِيَ ذَهَبَتْ','sm')} adds emphasis.`,
            `<b>The middle vowel belongs to the verb.</b> Most verbs have ${ar('ـَ','sm')} there (${ar('كَتَبَ','sm')}); some have ${ar('ـِ','sm')} (${ar('عَمِلَ','sm')}). Learn it with the verb; the endings are the same either way.`],
-    small:`${ar('ذَهَبُوا','sm')} ends in an أَلِف that is written but not said: ${ar('ذَهَبُو','sm')}. It is the same أَلِف you saw on ${ar('لَيْسُوا','sm')}.`,
+    small:`${ar('ذَهَبُوا','sm')} ends in an أَلِف that is written but not said: <span class="translit">dhahabū</span>. It is the same أَلِف you saw on ${ar('لَيْسُوا','sm')}.`,
     steps:['Start from the "he" form: كَتَبَ.','Choose the ending: she ـَتْ, they (m.) ـُوا, they (f.) ـْنَ.','For they (f.), the last root letter takes a سُكُون: كَتَبْنَ.'],
     pairs:[{ex:{prompt:'Write: <b>she worked</b>',steps:[`"He worked": ${ar('عَمِلَ','sm')}`,`"She" ending: ${ar('ـَتْ','sm')}`,`Answer: ${ar('عَمِلَتْ','sm')}`]},
             yt:{...G.form(),gen:G.form}},

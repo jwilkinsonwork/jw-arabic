@@ -24,6 +24,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- data: every form written out ---------- */
 const L={ana:'لَسْتُ',nahnu:'لَسْنا',anta:'لَسْتَ',anti:'لَسْتِ',antuma:'لَسْتُما',antum:'لَسْتُمْ',antunna:'لَسْتُنَّ',huwa:'لَيْسَ',hiya:'لَيْسَتْ',huma:'لَيْسا',hum:'لَيْسُوا',hunna:'لَسْنَ'};
+const TR={ana:'lastu',nahnu:'lasnā',anta:'lasta',anti:'lasti',antuma:'lastumā',antum:'lastum',antunna:'lastunna',huwa:'laysa',hiya:'laysat',huma:'laysā',hum:'laysū',hunna:'lasna'};
 const notEn=k=>({ana:'I am not',nahnu:'we are not',anta:'you (m. sing.) are not',anti:'you (f. sing.) are not',antuma:'you two are not',antum:'you (m. pl.) are not',antunna:'you (f. pl.) are not',huwa:'he is not',hiya:'she is not',huma:'they two (m.) are not',hum:'they (m.) are not',hunna:'they (f.) are not'})[k];
 // jobs: nominative and accusative for m / f / m pl / f pl
 const JOBS=[
@@ -49,8 +50,8 @@ function persSent(){const p=pick(PERS),j=pick(JOBS);const w=j.acc[p.g];const neg
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
 
 const G={
-  formMC(){const p=pick(PR.filter(x=>x.k!=='huma'));return{type:'mc',prompt:`Which form of ${ar('لَيْسَ','sm')} means <b>${notEn(p.k)}</b>?`,answer:L[p.k],options:shuffle(Object.entries(L).filter(([k])=>k!==p.k&&k!=='huma').map(([,v])=>v)).slice(0,3).concat(L[p.k]),explain:`${ar(L[p.k],'sm')}.`,cat:'laysa'}},
-  form(){const p=pick(PR.filter(x=>x.k!=='huma'));return{type:'type',prompt:`Write <b>${notEn(p.k)}</b> with one form of ${ar('لَيْسَ','sm')}.`,answers:[L[p.k]],hint:['ana','nahnu','anta','anti','antuma','antum','antunna','hunna'].includes(p.k)?`The stem is ${ar('لَسْـ','sm')} here.`:`The stem is ${ar('لَيْسـ','sm')} here.`,explain:`${ar(L[p.k],'sm')}.`,cat:'laysa'}},
+  formMC(){const p=pick(PR.filter(x=>x.k!=='huma'));return{type:'mc',prompt:`Which form of ${ar('لَيْسَ','sm')} means <b>${notEn(p.k)}</b>?`,answer:L[p.k],options:shuffle(Object.entries(L).filter(([k])=>k!==p.k&&k!=='huma').map(([,v])=>v)).slice(0,3).concat(L[p.k]),explain:`${ar(L[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>).`,cat:'laysa'}},
+  form(){const p=pick(PR.filter(x=>x.k!=='huma'));return{type:'type',prompt:`Write <b>${notEn(p.k)}</b> with one form of ${ar('لَيْسَ','sm')}.`,answers:[L[p.k]],hint:['ana','nahnu','anta','anti','antuma','antum','antunna','hunna'].includes(p.k)?`The stem is ${ar('لَسْـ','sm')} here.`:`The stem is ${ar('لَيْسـ','sm')} here.`,explain:`${ar(L[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>).`,cat:'laysa'}},
   accMC(){const r=Math.random()<.5;if(r){const n=pick(NOUNS);const a=pick(n.a);const it=adjSent(n,a);const fem=n.g!=='m';
       return{type:'mc',prompt:`After ${ar(fem?'لَيْسَتْ':'لَيْسَ','sm')}, what does ${ar(it.nomPr,'sm')} become?`,answer:it.pr,options:[...new Set([it.pr,it.nomPr,fix(a+(fem?'َةِ':'ِ')),fix(a+(fem?'ًا':'َةً'))])],explain:it.why,cat:'acc'}}
     const it=persSent();return{type:'mc',prompt:`After ${ar(L[it.p.k],'sm')}, what does ${ar(it.nomW,'sm')} become?`,answer:it.w,options:[...new Set([it.w,it.nomW,fix(it.nomW.replace(/ٌ$/,'ٍ')),fix(it.nomW.replace(/ٌ$/,'ًا').replace(/ُونَ$/,'ُونًا'))])],explain:accWhy(it.w,it.p.g),cat:'acc'}},
@@ -70,7 +71,7 @@ const G={
 };
 
 JW.build({
-  id:'U1L8',unit:1,n:8,title:'Negation with لَيْسَ',short:'Negation with لَيْسَ',
+  id:'U1L8',unit:1,n:8,title:'Negation with لَيْسَ',short:'Negation with laysa',
   prev:{href:'l7.html',title:'Lesson 7 · Where things are'},next:{href:'l9.html',title:'Lesson 9 · Review and test'},
   cats:{laysa:'Form of لَيْسَ',acc:'Accusative after لَيْسَ'},
   donowLead:'Five minutes, four questions: from Lesson 7, Lesson 4 (four lessons back), Lesson 6 and Lesson 1.',
@@ -101,7 +102,7 @@ JW.build({
     function draw(){pb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._p===p));jb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._j===j));
       host.querySelector('#exP').textContent=P[p.k].ar+' '+j.nom[p.g];host.querySelector('#exPE').textContent=p.en.replace(' not','')+' '+jobEn(j,p.g)+'.';
       host.querySelector('#exN').textContent=L[p.k]+' '+j.acc[p.g];host.querySelector('#exNE').textContent=p.en+' '+jobEn(j,p.g)+'.';
-      host.querySelector('#exW').innerHTML=`${ar(L[p.k],'sm')} replaces the pronoun, which becomes optional. ${ar(j.nom[p.g],'sm')} → ${ar(j.acc[p.g],'sm')}: ${accWhy(j.acc[p.g],p.g)}`;done()}
+      host.querySelector('#exW').innerHTML=`${ar(L[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>) replaces the pronoun, which becomes optional. ${ar(j.nom[p.g],'sm')} → ${ar(j.acc[p.g],'sm')}: ${accWhy(j.acc[p.g],p.g)}`;done()}
     draw()}},
   los:[
    {objective:`Conjugate ${ar('لَيْسَ','sm')} for every person (${ar('لَسْتُ، لَيْسَتْ','sm')} …).`,title:`The forms of ${ar('لَيْسَ','sm')}`,
@@ -110,7 +111,7 @@ JW.build({
     exitB:{type:'type',prompt:'Second chance. Write: <b>I am not, they (m.) are not</b>',answers:['لَسْتُ، لَيْسُوا'],explain:ar('لَسْتُ، لَيْسُوا','sm'),cat:'laysa'},
     lead:`${ar('لَيْسَ','sm')} means "is not". It takes endings for the person, the same endings that every past-tense verb uses (Unit 2), so learning it now is a head start.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Meaning'),h('th',{},'Form'),h('th',{},'Said')));
-      PR.forEach(p=>t.append(h('tr',{},h('td',{},notEn(p.k)),h('td',{class:'ar'},L[p.k]),h('td',{class:'ar'},L[p.k].replace(/وا$/,'و')))));
+      PR.forEach(p=>t.append(h('tr',{},h('td',{},notEn(p.k)),h('td',{class:'ar'},L[p.k]),h('td',{class:'translit'},TR[p.k]))));
       host.append(t,h('p',{class:'muted',style:'font-size:.85rem',html:`"They two (f.) are not" is ${ar('لَيْسَتا','sm')}. The dual comes in Unit 3.`}))},
     notes:[`<b>Two stems.</b> Before an ending that starts with a consonant (${ar('ـتُ، ـنا، ـتَ، ـنَ','sm')} …), ${ar('لَيْسَ','sm')} shortens to ${ar('لَسْـ','sm')}: ${ar('لَسْتُ، لَسْنا، لَسْنَ','sm')}. Otherwise it keeps ${ar('لَيْسـ','sm')}: ${ar('لَيْسَ، لَيْسَتْ، لَيْسُوا','sm')}.`,
            `<b>The pronoun is optional.</b> ${ar('لَسْتُ','sm')} already means "I am not", so ${ar('أَنا لَسْتُ','sm')} only adds emphasis.`],
@@ -152,8 +153,8 @@ JW.build({
     red:[['R1',G.plural],['R2',G.things],['R3',G.fix]],
     ext:{easy:[G.formMC,G.form,G.accMC],medium:[G.pers,G.adj,G.place],hard:[G.plural,G.things,G.fix]},
     extDesc:'Easy: the forms and the accusative ending. Medium: people, things and places. Hard: plurals, plurals of things, corrections.'},
-  deck:[{id:'v:لَيْسَ',front:'لَيْسَ',back:'he / it is not',extra:'+ accusative: لَيْسَ كَبِيرًا'},{id:'f:لَسْتُ',front:'لَسْتُ',back:'I am not',extra:''},{id:'f:لَيْسَتْ',front:'لَيْسَتْ',back:'she / it is not',extra:''},
-        {id:'f:لَسْنا',front:'لَسْنا',back:'we are not',extra:''},{id:'f:لَيْسُوا',front:'لَيْسُوا',back:'they (m.) are not',extra:'said لَيْسُو: the أَلِف is silent'},{id:'f:لَسْنَ',front:'لَسْنَ',back:'they (f.) are not',extra:''},
+  deck:[{id:'v:لَيْسَ',front:'لَيْسَ',back:'he / it is not',extra:'+ accusative: لَيْسَ كَبِيرًا'},{id:'f:لَسْتُ',front:'لَسْتُ',back:'I am not',extra:'lastu'},{id:'f:لَيْسَتْ',front:'لَيْسَتْ',back:'she / it is not',extra:'laysat'},
+        {id:'f:لَسْنا',front:'لَسْنا',back:'we are not',extra:'lasnā'},{id:'f:لَيْسُوا',front:'لَيْسُوا',back:'they (m.) are not',extra:'laysū'},{id:'f:لَسْنَ',front:'لَسْنَ',back:'they (f.) are not',extra:'lasna'},
         {id:'v:قَدِيمٌ',front:'قَدِيمٌ',back:'old',extra:'f. قَدِيمَةٌ'}]
 });
 window.__jw={G};

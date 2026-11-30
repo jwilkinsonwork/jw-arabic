@@ -64,7 +64,7 @@ JW.build({
    {ar:'الْمَنْصُوباتُ',en:'Accusative jobs',def:'مَفْعُولٌ بِهِ، خَبَرُ كانَ، ظَرْفٌ، تَمْيِيزٌ (so far).',ex:'رَأَيْتُ الْمُدِيرَ'},
    {ar:'الْمَجْرُوراتُ',en:'Genitive jobs',def:'اسْمٌ مَجْرُورٌ بِحَرْفِ جَرٍّ، مُضافٌ إِلَيْهِ.',ex:'عَنِ الْمُدِيرِ'},
    {ar:'الْعَلامَةُ الْأَصْلِيَّةُ',en:'Original sign',def:'ضَمَّة, فَتْحَة, كَسْرَة (and سُكُون): the signs of the singular.',ex:'ـُ ـَ ـِ'},
-   {ar:'الْوَقْفُ',en:'The pause',def:'At the end of a phrase the final short vowel is not said; ـًا is said as ا.',ex:'كِتابًا → كِتابا'}],
+   {ar:'الْوَقْفُ',en:'The pause',def:'At the end of a phrase the final short vowel is not said; ـًا is said "-ā".',ex:'كِتابًا → kitābā'}],
   vocabLead:'No new words: the nouns are ones you know.',
   vocab:[],
   wordlist:LEX[44],
@@ -101,13 +101,13 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'With الـ'),h('th',{},'تَنْوِين'),h('th',{},'تَنْوِين, ـة')));
       ['raf','nasb','jarr'].forEach(c=>t.append(h('tr',{},h('td',{class:'ar sm'},CASE[c]),h('td',{class:'ar sm'},F(NB.by('كِتابٌ'),c,'def')),h('td',{class:'ar sm'},F(NB.by('كِتابٌ'),c,'ind')),h('td',{class:'ar sm'},F(NB.by('سَيّارَةٌ'),c,'ind')))));host.append(t)},
     notes:[`<b>The أَلِف of ${ar('ـًا','sm')}</b> is written after most nouns (${ar('كِتابًا','sm')}) but not after ${ar('ـة','sm')} (${ar('سَيّارَةً','sm')}) or after ${ar('ـاء','sm')} (${ar('سَماءً','sm')}).`,
-           `<b>Reading aloud: the pause (${ar('الْوَقْفُ','sm')}).</b> At the end of a sentence drop the final short vowel: ${ar('رَجَعَ الْمُدِيرُ','sm')} is said ${ar('رَجَعَلْمُدِيرْ','sm')}. ${ar('ـًا','sm')} is said as ${ar('ا','sm')}: ${ar('رَأَيْتُ كِتابًا','sm')} ends ${ar('كِتابا','sm')}. ${ar('ـة','sm')} is said as ${ar('ـهْ','sm')}. Inside the sentence, say every ending.`,
+           `<b>Reading aloud: the pause (${ar('الْوَقْفُ','sm')}).</b> At the end of a sentence drop the final short vowel: ${ar('رَجَعَ الْمُدِيرُ','sm')} → "rajaʿa l-mudīr". ${ar('ـًا','sm')} is said "-ā": ${ar('رَأَيْتُ كِتابًا','sm')} → "kitābā". ${ar('ـة','sm')} is said "-ah". Inside the sentence, say every ending.`,
            `<b>Diptotes</b> (${ar('الْمَمْنُوعُ مِنَ الصَّرْفِ','sm')}, Lesson 35) have no تَنْوِين and take فَتْحَة for كَسْرَة: ${ar('مِنْ أَكْبَرَ','sm')}, ${ar('فِي مَدارِسَ','sm')}.`],
     steps:['Find the job → the case.','With الـ or as first word of an إِضافَة: ـُ ـَ ـِ.','Without: ـٌ ـًا ـٍ (ـةً، ـاءً without أَلِف).'],
     pairs:[{ex:{prompt:`Complete with ${ar('مُعَلِّمٌ','sm')} (with الـ): ${ar('رَجَعَ ____','sm')}`,steps:[`فاعِلٌ → ${ar('مَرْفُوعٌ','sm')}`,`Answer: ${ar('الْمُعَلِّمُ','sm')}`]},yt:{...G.fillR(),gen:G.fillR}},
            {ex:{prompt:`Complete with ${ar('دَرْسٌ','sm')}: ${ar('كَمْ ____ عِنْدَكَ؟','sm')}`,steps:[`تَمْيِيزٌ → ${ar('مَنْصُوبٌ','sm')}, indefinite`,`Answer: ${ar('دَرْسًا','sm')}`]},yt:{...G.fillN(),gen:G.fillN}}],
     mis:[{en:'I saw a car.',tokens:['رَأَيْتُ','سَيّارَةًا'],bad:1,right:'سَيّارَةً',why:'No أَلِف after ـةً.'},{en:'the name of the house',tokens:['اسْمُ','الْبَيْتُ'],bad:1,right:'الْبَيْتِ',why:'مُضافٌ إِلَيْهِ: مَجْرُورٌ.'}],
-    cloze:{parts:['In ',ar('رَأَيْتُ كِتابًا','sm'),' the sign of نَصْب is ',{a:'الْفَتْحَةُ'},'. At ',{a:'الْوَقْفُ'},' it is said ',ar('كِتابا','sm'),'.'],chips:['الْفَتْحَةُ','الْوَقْفُ','الْكَسْرَةُ','الضَّمَّةُ']},
+    cloze:{parts:['In ',ar('رَأَيْتُ كِتابًا','sm'),' the sign of نَصْب is ',{a:'الْفَتْحَةُ'},'. At ',{a:'الْوَقْفُ'},' it is said "kitābā".'],chips:['الْفَتْحَةُ','الْوَقْفُ','الْكَسْرَةُ','الضَّمَّةُ']},
     mc:[{type:'mc',prompt:'Which is correct: <b>I wrote about a company.</b>',answer:'كَتَبْتُ عَنْ شَرِكَةٍ',options:['كَتَبْتُ عَنْ شَرِكَةٍ','كَتَبْتُ عَنْ شَرِكَةً','كَتَبْتُ عَنْ شَرِكَةٌ','كَتَبْتُ عَنِ شَرِكَةٍ'],explain:'After عَنْ: مَجْرُورٌ; عَنْ only takes كَسْرَة before الـ.',cat:'jarr'},
         {type:'mc',prompt:'Which is correct: <b>My sister was a teacher.</b>',answer:'كانَتْ أُخْتِي مُعَلِّمَةً',options:['كانَتْ أُخْتِي مُعَلِّمَةً','كانَتْ أُخْتِي مُعَلِّمَةٌ','كانَتْ أُخْتِي مُعَلِّمَةًا'],explain:'خَبَرُ كانَ: مَنْصُوبٌ.',cat:'nasb'}]}],
   practice:{
@@ -117,7 +117,7 @@ JW.build({
     ext:{easy:[G.caseOf1,G.role],medium:[G.fillR,G.fillN,G.fillJ],hard:[G.sent]},
     extDesc:'Easy: name the case and job. Medium: write the ending. Hard: whole sentences.'},
   deck:[{id:'g:مرفوعات',front:'الْمَرْفُوعاتُ',back:'مُبْتَدَأٌ، خَبَرٌ، فاعِلٌ، اسْمُ كانَ',extra:''},{id:'g:منصوبات',front:'الْمَنْصُوباتُ',back:'مَفْعُولٌ بِهِ، خَبَرُ كانَ، ظَرْفٌ، تَمْيِيزٌ',extra:''},
-        {id:'g:مجرورات',front:'الْمَجْرُوراتُ',back:'بَعْدَ حَرْفِ جَرٍّ، مُضافٌ إِلَيْهِ',extra:''},{id:'g:وقف',front:'الْوَقْفُ',back:'the pause: drop the last short vowel; ـًا → ا',extra:''}]
+        {id:'g:مجرورات',front:'الْمَجْرُوراتُ',back:'بَعْدَ حَرْفِ جَرٍّ، مُضافٌ إِلَيْهِ',extra:''},{id:'g:وقف',front:'الْوَقْفُ',back:'the pause: drop the last short vowel; ـًا → -ā',extra:''}]
 });
 window.__jw=Object.assign(window.__jw||{},{G});
 })();
