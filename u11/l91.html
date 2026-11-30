@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 91 · Conditionals with in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const G={};
+
+const PR={anta:'you',anti:'you',antum:'you',huwa:'he',hiya:'she',hum:'they',nahnu:'we'};
+const CK=[['anta','you (m.)'],['anti','you (f.)'],['antum','you (m. pl.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
+const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['الْأَخْبارَ','the news']}],[{v:V.qra,o:['الْكِتابَ','the book']},{v:V.arf,o:['الْجَوابَ','the answer']}],
+  [{v:V.khrj,o:['الْآنَ','now']},{v:V.wsl,o:['فِي الْوَقْتِ','on time']}],[{v:V.smc,o:['الْأَخْبارَ','the news']},{v:V.fahm,o:['الْقِصَّةَ','the story']}],
+  [{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.rj,o:['إِلَى الْبَيْتِ فِي اللَّيْلِ','home at night']}],[{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.akhdh,o:['الْقِطارَ الْأَوَّلَ','the first train']}]];
+const condAns=(c,r,k)=>{const C=[cl(c,k,'j'),clP(c,k)],R=[cl(r,k,'j'),clP(r,k)];const out=[];
+  [[0,0],[1,1],[1,0]].forEach(([i,j])=>['',' ،'].forEach(sep=>{const s=N('إِنْ '+C[i]+(sep?'،':'')+' '+R[j]);out.push(s,s+'.')}));return[...new Set(out)]};
+G.cond=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=condAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} ${enOf(c,k,'pres')} ${c.o[1]}, ${PR[k]} will ${r.v.b} ${r.o[1]}.</b>`,answers:a,hint:'إِنْ + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a[0],'sm')+irJ(c,k,'بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ')+irJ(r,k,'بِإِنْ، وَهُوَ جَوابُ الشَّرْطِ'),cat:'mood'}};
+G.jazm=()=>{const x=pick(VP),[k]=pick(CK);const f=N('إِنْ '+cl(x,k,'j'));return{type:'type',prompt:`اُكْتُبْ مَعَ «إِنْ»: ${ar(cl(x,k,'i'),'sm')}`,answers:[f],hint:NOON.includes(k)?'حَذْفُ النُّونِ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ (وَيَقْصُرُ الْأَجْوَفُ)',explain:ar(f,'sm')+irJ(x,k,'بِإِنْ'),cat:'mood'}};
+const FB=[{en:'If you (m.) arrive at the airport, call me!',a:['إِنْ تَصِلْ إِلَى الْمَطارِ فَاتَّصِلْ بِي','إِنْ وَصَلْتَ إِلَى الْمَطارِ فَاتَّصِلْ بِي'],w:'أَمْرٌ'},
+ {en:'If you (f.) arrive at the airport, call me!',a:['إِنْ تَصِلِي إِلَى الْمَطارِ فَاتَّصِلِي بِي','إِنْ وَصَلْتِ إِلَى الْمَطارِ فَاتَّصِلِي بِي'],w:'أَمْرٌ'},
+ {en:'If you (m.) study, you will succeed.',a:['إِنْ تَدْرُسْ فَسَتَنْجَحُ','إِنْ دَرَسْتَ فَسَتَنْجَحُ'],w:'السِّينُ'},
+ {en:'If you (m. pl.) study, you will succeed.',a:['إِنْ تَدْرُسُوا فَسَتَنْجَحُونَ','إِنْ دَرَسْتُمْ فَسَتَنْجَحُونَ'],w:'السِّينُ'},
+ {en:'If you (m.) come, I am at home.',a:['إِنْ تَأْتِ فَأَنا فِي الْبَيْتِ','إِنْ أَتَيْتَ فَأَنا فِي الْبَيْتِ'],w:'جُمْلَةٌ اسْمِيَّةٌ'},
+ {en:'If you (m.) are late, we will not wait for you.',a:['إِنْ تَتَأَخَّرْ فَلَنْ نَنْتَظِرَكَ','إِنْ تَأَخَّرْتَ فَلَنْ نَنْتَظِرَكَ'],w:'لَنْ'},
+ {en:'If you (m.) go out, don’t forget the key!',a:['إِنْ تَخْرُجْ فَلا تَنْسَ الْمِفْتاحَ','إِنْ خَرَجْتَ فَلا تَنْسَ الْمِفْتاحَ'],w:'لا النّاهِيَةُ'},
+ {en:'If they read the book, they will understand.',a:['إِنْ يَقْرَؤُوا الْكِتابَ فَسَيَفْهَمُونَ','إِنْ قَرَؤُوا الْكِتابَ فَسَيَفْهَمُونَ'],w:'السِّينُ'}];
+G.fa=()=>{const f=pick(FB);const a=f.a.flatMap(x=>[x,x+'.',x+'!',x.replace(' فَ','، فَ'),x.replace(' فَ','، فَ')+'.',x.replace(' فَ','، فَ')+'!']);return{type:'type',prompt:`تَرْجِمْ: <b>${f.en}</b>`,answers:[...new Set(a.map(N))],hint:`الْجَوابُ ${f.w} ← فَـ`,explain:ar(f.a[0],'sm')+`: الْجَوابُ ${f.w}، فَاقْتَرَنَ بِالْفاءِ، وَهُوَ فِي مَحَلِّ جَزْمٍ.`,cat:'mood'}};
+const FM2=[['إِنْ تَدْرُسْ ____ تَنْجَحْ.','بِلا فاءٍ','الْجَوابُ مُضارِعٌ مَجْزُومٌ.'],['إِنْ تَصِلْ ____ اتَّصِلْ بِي.','فَـ','الْجَوابُ أَمْرٌ.'],['إِنْ تَأْتِ ____ أَنا فِي الْبَيْتِ.','فَـ','الْجَوابُ جُمْلَةٌ اسْمِيَّةٌ.'],['إِنْ تَقْرَأِ الْكِتابَ ____ تَعْرِفِ الْجَوابَ.','بِلا فاءٍ','الْجَوابُ مُضارِعٌ مَجْزُومٌ.'],
+  ['إِنْ تَخْرُجْ ____ سَأَخْرُجُ مَعَكَ.','فَـ','فِي الْجَوابِ السِّينُ.'],['إِنْ تَتَأَخَّرْ ____ لَنْ نَنْتَظِرَكَ.','فَـ','فِي الْجَوابِ لَنْ.'],['إِنْ تَعْمَلْ كَثِيرًا ____ تَتْعَبْ.','بِلا فاءٍ','الْجَوابُ مُضارِعٌ مَجْزُومٌ.'],['إِنْ تَخْرُجْ ____ لا تَنْسَ الْمِفْتاحَ.','فَـ','الْجَوابُ نَهْيٌ.']];
+G.faMC=()=>{const m=pick(FM2);return{type:'mc',prompt:`${ar(m[0],'sm')}: ماذا تَضَعُ مَكانَ ____؟`,answer:m[1],options:['فَـ','بِلا فاءٍ','وَ'],explain:m[2],cat:'mood'}};
+JW.build({
+  lang:'ar',id:'U11L91',unit:11,n:91,title:'إِنْ وَجَوابُ الشَّرْطِ',short:'in + jussive; the fāʾ of the answer',
+  prev:{href:'l90.html',title:'الدَّرْسُ ٩٠ · أَنْ أَمْ أَنَّ؟'},next:{href:'l92.html',title:'الدَّرْسُ ٩٢ · إِذا'},
+  cats:{mood:'الْمَنْصُوبُ وَالْمَجْزُومُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٠ وَ٨٧ وَ٧٧ وَ٦٦.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٠',q:{type:'type',prompt:'تَرْجِمْ: <b>I want to understand the lesson.</b>',answers:['أُرِيدُ أَنْ أَفْهَمَ الدَّرْسَ','أُرِيدُ أَنْ أَفْهَمَ الدَّرْسَ.'],explain:ar('أُرِيدُ أَنْ أَفْهَمَ الدَّرْسَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٨٧',q:{type:'type',prompt:`اُكْتُبْها بِضَمِيرِ الِاحْتِرامِ: ${ar('شُكْرًا عَلَى رِسالَتِكَ.','sm')}`,answers:['شُكْرًا عَلَى رِسالَتِكُمْ.','شُكْرًا عَلَى رِسالَتِكُمْ'],explain:ar('شُكْرًا عَلَى رِسالَتِكُمْ.','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٧٧',q:{type:'type',prompt:`اُكْتُبِ الْماضِيَ مِنْ ${ar('يَمْشِي','sm')} مَعَ ${ar('هُوَ','sm')}.`,answers:['مَشَى','هُوَ مَشَى'],explain:ar('مَشَى','sm')+': الْأَلِفُ مَقْصُورَةٌ لِأَنَّ أَصْلَها ياءٌ.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٦٦',q:{type:'type',prompt:`ما جَذْرُ ${ar('اِسْتَخْدَمَ','sm')}؟`,answers:['خ د م','خدم'],explain:'خ د م (اسْتَفْعَلَ).',cat:'other'}}],
+  why:`الشَّرْطُ مِنْ أَهَمِّ أَبْوابِ النَّحْوِ: ${ar('إِنْ تَدْرُسْ تَنْجَحْ','sm')}. ${ar('إِنْ','sm')} تَجْزِمُ فِعْلَيْنِ، وَالْجَوابُ يَحْتاجُ أَحْيانًا إِلَى فاءٍ. سَتَجِدُ الشَّرْطَ فِي الْقُرْآنِ وَالشِّعْرِ وَالْأَخْبارِ وَالْقَوانِينِ.`,
+  prereq:[`<b>١. الْمُضارِعُ الْمَجْزُومُ</b>: لَمْ يَدْرُسْ، لَمْ يَقُلْ، لَمْ يَنْسَ، لَمْ يَدْرُسُوا (الْوَحْدَتانِ ٦ وَ٩).`],
+  keywords:[
+   {ar:'أَداةُ الشَّرْطِ',en:'Conditional particle',def:'إِنْ: حَرْفُ شَرْطٍ جازِمٌ يَجْزِمُ فِعْلَيْنِ.',ex:'إِنْ تَدْرُسْ تَنْجَحْ'},
+   {ar:'فِعْلُ الشَّرْطِ',en:'The condition (protasis)',def:'الْفِعْلُ الْأَوَّلُ بَعْدَ الْأَداةِ.',ex:'إِنْ <u>تَدْرُسْ</u>'},
+   {ar:'جَوابُ الشَّرْطِ',en:'The result (apodosis)',def:'الْفِعْلُ الثّانِي، أَوِ الْجُمْلَةُ الْمُقْتَرِنَةُ بِالْفاءِ.',ex:'<u>تَنْجَحْ</u> / <u>فَسَتَنْجَحُ</u>'},
+   {ar:'الْفاءُ الرّابِطَةُ',en:'The fa that links the answer',def:'تَدْخُلُ عَلَى الْجَوابِ إِذا لَمْ يَصْلُحْ أَنْ يَكُونَ فِعْلًا مَجْزُومًا.',ex:'إِنْ وَصَلْتَ فَاتَّصِلْ بِي'}],
+  vocabLead:'',
+  vocab:[['إِنْ','','if (+ jussive)'],['نَجَحَ','يَنْجَحُ','to succeed, to pass'],['اِتَّصَلَ بِـ','يَتَّصِلُ','to call, contact'],['تَأَخَّرَ','يَتَأَخَّرُ','to be late'],['مِفْتاحٌ','مَفاتِيحُ','key'],['شَرْطٌ','شُرُوطٌ','condition']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[91],
+  explore:{lead:'اِخْتَرْ جُمْلَةً وَضَمِيرًا: فِعْلُ الشَّرْطِ وَجَوابُهُ.',init(host,done){let i=0,j=0;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    CP.forEach((p,k)=>{const b=h('button',{html:ar(p[0].v.p+' / '+p[1].v.p,'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});CK.forEach((p,k)=>{const b=h('button',{html:ar(VB.P[p[0]].ar,'sm')});b._y=k;b.onclick=()=>{j=k;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._y===j));const [c,r]=CP[i],k=CK[j][0];
+      out.innerHTML=`<div>${ar(N('إِنْ '+cl(c,k,'j')+' '+cl(r,k,'j')),'sm')}</div><div style="margin-top:4px">${ar(N('إِنْ '+clP(c,k)+' '+clP(r,k)),'sm')}</div><div class="muted">${jazmSign(c,k)}</div>`;done()}draw()}},
+  los:[
+   {objective:'أَجْزِمُ فِعْلَ الشَّرْطِ وَجَوابَهُ بَعْدَ إِنْ.',title:'إِنْ تَدْرُسْ تَنْجَحْ',
+    exitText:'تَرْجِمْ: <b>If you (m.) read the book, you will know the answer.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>If you (m.) read the book, you will know the answer.</b>',answers:condAns(CP[1][0],CP[1][1],'anta'),explain:ar('إِنْ تَقْرَأِ الْكِتابَ تَعْرِفِ الْجَوابَ','sm')+irJ(CP[1][0],'anta','بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ'),cat:'mood'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْ مَعَ «إِنْ»: ${ar('تَدْرُسُونَ الْعَرَبِيَّةَ','sm')}`,answers:['إِنْ تَدْرُسُوا الْعَرَبِيَّةَ'],explain:ar('إِنْ تَدْرُسُوا الْعَرَبِيَّةَ','sm'),cat:'mood'},
+    lead:`${ar('إِنْ','sm')} حَرْفُ شَرْطٍ يَجْزِمُ فِعْلَيْنِ: فِعْلَ الشَّرْطِ وَجَوابَهُ: ${ar('إِنْ تَدْرُسْ تَنْجَحْ','sm')}. وَفِي الْعَرَبِيَّةِ الْمُعاصِرَةِ يَأْتِي الْماضِي كَثِيرًا بَعْدَ ${ar('إِنْ','sm')} بِمَعْنَى الْمُسْتَقْبَلِ: ${ar('إِنْ دَرَسْتَ نَجَحْتَ','sm')}، وَالْماضِي هُنا مَبْنِيٌّ فِي مَحَلِّ جَزْمٍ. وَتَذَكَّرْ: الْأَجْوَفُ يَقْصُرُ (${ar('إِنْ تَزُرْنِي','sm')})، وَالنّاقِصُ يَحْذِفُ حَرْفَ الْعِلَّةِ (${ar('إِنْ تَنْسَ','sm')}).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'إِنْ + الْمَجْزُومُ'),h('th',{},'إِنْ + الْماضِي')));const [c,r]=CP[0];CK.forEach(([k])=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),h('td',{class:'ar sm'},N('إِنْ '+c.v.pres(k,'j')+' '+r.v.pres(k,'j'))),h('td',{class:'ar sm'},N('إِنْ '+c.v.past(k)+' '+r.v.past(k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> ${ar('إِنْ','sm')} حَرْفُ شَرْطٍ جازِمٌ. ${ar('تَدْرُسْ','sm')} فِعْلُ الشَّرْطِ مَجْزُومٌ وَعَلامَةُ جَزْمِهِ السُّكُونُ. ${ar('تَنْجَحْ','sm')} جَوابُ الشَّرْطِ مَجْزُومٌ.`,`<b>الْكَسْرَةُ قَبْلَ الْ:</b> ${ar('إِنْ تَدْرُسِ الْعَرَبِيَّةَ تَفْهَمِ الْأَخْبارَ','sm')}.`],
+    steps:['إِنْ + فِعْلُ الشَّرْطِ مَجْزُومًا.','الْجَوابُ مَجْزُومًا (أَوْ كِلاهُما ماضِيانِ).','سُكُونٌ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ الْعِلَّةِ؛ وَكَسْرَةٌ قَبْلَ الْ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>If they leave now, they will arrive on time.</b>',steps:['هُمْ ← يَخْرُجُوا، يَصِلُوا (حَذْفُ النُّونِ)',`${ar('إِنْ يَخْرُجُوا الْآنَ يَصِلُوا فِي الْوَقْتِ','sm')}`]},yt:{...G.cond(),gen:G.cond}},
+           {ex:{prompt:`اُكْتُبْ مَعَ «إِنْ»: ${ar('تَزُورُ جَدَّتِي','sm')}`,steps:['الْأَجْوَفُ يَقْصُرُ: تَزُورُ ← تَزُرْ',`${ar('إِنْ تَزُرْ جَدَّتِي','sm')}`]},yt:{...G.jazm(),gen:G.jazm}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "If you study, you understand":',tokens:['إِنْ','تَدْرُسُ','تَفْهَمْ'],bad:1,right:'تَدْرُسْ',why:'فِعْلُ الشَّرْطِ بَعْدَ إِنْ مَجْزُومٌ.'}],
+    cloze:{parts:['',ar('إِنْ','sm'),' ',{a:'تَزُرْنا'},' ',ar('فِي الصَّيْفِ','sm'),' ',{a:'نَذْهَبْ'},' ',ar('مَعًا إِلَى الْبَحْرِ.','sm')],chips:['تَزُرْنا','نَذْهَبْ','تَزُورُنا','نَذْهَبُ']},
+    mc:[{type:'mc',prompt:`${ar('إِنْ تَنْسَ الْمَوْعِدَ','sm')}: ما عَلامَةُ جَزْمِ ${ar('تَنْسَ','sm')}؟`,answer:'حَذْفُ حَرْفِ الْعِلَّةِ',options:['حَذْفُ حَرْفِ الْعِلَّةِ','السُّكُونُ','حَذْفُ النُّونِ'],explain:'تَنْسَى ← تَنْسَ.',cat:'mood'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'إِنْ تَعْمَلُوا تَرْبَحُوا.',options:['إِنْ تَعْمَلُوا تَرْبَحُوا.','إِنْ تَعْمَلُونَ تَرْبَحُونَ.','إِنْ تَعْمَلُوا تَرْبَحُونَ.'],explain:'الْفِعْلانِ مَجْزُومانِ بِحَذْفِ النُّونِ.',cat:'mood'}]},
+   {objective:'أُدْخِلُ الْفاءَ عَلَى جَوابِ الشَّرْطِ حِينَ يَلْزَمُ.',title:'… فَاتَّصِلْ بِي · … فَسَتَنْجَحُ',
+    exitText:'تَرْجِمْ: <b>If you (m.) arrive at the airport, call me!</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>If you (m.) arrive at the airport, call me!</b>',answers:[...new Set(FB[0].a.flatMap(x=>[x,x+'!',x+'.',x.replace(' فَ','، فَ'),x.replace(' فَ','، فَ')+'!']))],explain:ar(FB[0].a[0],'sm')+': الْجَوابُ أَمْرٌ ← فَـ.',cat:'mood'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ${ar('إِنْ تَأْتِ ____ أَنا فِي الْبَيْتِ.','sm')}`,answer:'فَـ',options:['فَـ','بِلا فاءٍ','وَ'],explain:'الْجَوابُ جُمْلَةٌ اسْمِيَّةٌ.',cat:'mood'},
+    lead:`إِذا لَمْ يَصْلُحِ الْجَوابُ أَنْ يَكُونَ فِعْلًا مَجْزُومًا وَجَبَتِ الْفاءُ: الْأَمْرُ (${ar('فَاتَّصِلْ بِي','sm')})، وَالنَّهْيُ (${ar('فَلا تَنْسَ','sm')})، وَالْجُمْلَةُ الِاسْمِيَّةُ (${ar('فَأَنا فِي الْبَيْتِ','sm')})، وَالسِّينُ وَسَوْفَ (${ar('فَسَتَنْجَحُ','sm')})، وَلَنْ (${ar('فَلَنْ نَنْتَظِرَكَ','sm')})، وَقَدْ وَما وَلَيْسَ. وَالْجَوابُ مَعَ الْفاءِ جُمْلَةٌ فِي مَحَلِّ جَزْمٍ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْجَوابُ'),h('th',{},'مِثالٌ')));[['مُضارِعٌ مَجْزُومٌ (بِلا فاءٍ)','إِنْ تَدْرُسْ تَنْجَحْ'],['أَمْرٌ','إِنْ وَصَلْتَ فَاتَّصِلْ بِي'],['نَهْيٌ','إِنْ خَرَجْتَ فَلا تَنْسَ الْمِفْتاحَ'],['جُمْلَةٌ اسْمِيَّةٌ','إِنْ تَأْتِ فَأَنا فِي الْبَيْتِ'],['السِّينُ / سَوْفَ','إِنْ تَدْرُسْ فَسَتَنْجَحُ'],['لَنْ','إِنْ تَتَأَخَّرْ فَلَنْ نَنْتَظِرَكَ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('فَسَتَنْجَحُ','sm')}</b> مَرْفُوعٌ: بَعْدَ الْفاءِ لا جَزْمَ فِي الْفِعْلِ نَفْسِهِ؛ الْجُمْلَةُ كُلُّها فِي مَحَلِّ جَزْمٍ.`,`<b>${ar('فَاتَّصِلْ','sm')}</b>: هَمْزَةُ الْوَصْلِ لا تُلْفَظُ بَعْدَ الْفاءِ.`],
+    steps:['هَلِ الْجَوابُ فِعْلٌ مُضارِعٌ يُجْزَمُ؟ ← بِلا فاءٍ.','أَمْرٌ، نَهْيٌ، اسْمِيَّةٌ، سَـ، لَنْ، قَدْ، ما، لَيْسَ؟ ← فَـ.','بَعْدَ الْفاءِ: الْفِعْلُ عَلَى حالِهِ (مَرْفُوعٌ أَوْ مَنْصُوبٌ بِلَنْ).'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>If you (m.) go out, don’t forget the key!</b>',steps:['الْجَوابُ نَهْيٌ ← فَلا',`${ar('إِنْ خَرَجْتَ فَلا تَنْسَ الْمِفْتاحَ','sm')}`]},yt:{...G.fa(),gen:G.fa}},
+           {ex:{prompt:`${ar('إِنْ تَتَأَخَّرْ ____ لَنْ نَنْتَظِرَكَ.','sm')}`,steps:['فِي الْجَوابِ لَنْ.','فَـ']},yt:{...G.faMC(),gen:G.faMC}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "If you study, you will succeed":',tokens:['إِنْ','تَدْرُسْ','سَتَنْجَحُ'],bad:2,right:'فَسَتَنْجَحُ',why:'الْجَوابُ فِيهِ السِّينُ ← فَـ.'}],
+    cloze:{parts:['',ar('إِنْ وَصَلْتُمْ','sm'),' ',{a:'فَاتَّصِلُوا'},' ',ar('بِنا، وَإِنْ تَأَخَّرْتُمْ','sm'),' ',{a:'فَلَنْ'},' ',ar('نَنْتَظِرَكُمْ.','sm')],chips:['فَاتَّصِلُوا','فَلَنْ','اتَّصِلُوا','لَنْ']},
+    mc:[{type:'mc',prompt:`${ar('إِنْ تَدْرُسْ فَسَتَنْجَحُ','sm')}: لِماذا ${ar('تَنْجَحُ','sm')} مَرْفُوعٌ؟`,answer:'لِأَنَّ الْجَوابَ جُمْلَةٌ مُقْتَرِنَةٌ بِالْفاءِ فِي مَحَلِّ جَزْمٍ',options:['لِأَنَّ الْجَوابَ جُمْلَةٌ مُقْتَرِنَةٌ بِالْفاءِ فِي مَحَلِّ جَزْمٍ','لِأَنَّ إِنْ لا تَجْزِمُ','لِأَنَّهُ خَطَأٌ'],explain:'الْفاءُ تَقْطَعُ الْجَزْمَ عَنِ الْفِعْلِ نَفْسِهِ.',cat:'mood'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'إِنْ خَرَجْتِ فَلا تَنْسَيِ الْمِفْتاحَ.',options:['إِنْ خَرَجْتِ فَلا تَنْسَيِ الْمِفْتاحَ.','إِنْ خَرَجْتِ لا تَنْسَيِ الْمِفْتاحَ.','إِنْ خَرَجْتِ فَلا تَنْسَيْنَ الْمِفْتاحَ.'],explain:'نَهْيٌ ← فَلا، وَتَنْسَيْ مَجْزُومٌ بِحَذْفِ النُّونِ.',cat:'mood'}]}],
+  practice:{
+    green:[['أ١',G.jazm],['أ٢',G.faMC],['أ٣',G.jazm]],
+    yellow:[['ب١',G.cond],['ب٢',G.faMC],['ب٣',G.fa]],
+    red:[['ج١',G.cond],['ج٢',G.fa],['ج٣',G.cond]],
+    ext:{easy:[G.jazm,G.faMC],medium:[G.cond],hard:[G.fa,G.cond]},
+    extDesc:'سَهْلٌ: الْجَزْمُ وَالْفاءُ. مُتَوَسِّطٌ: إِنْ + فِعْلانِ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً): نَصائِحُ لِطالِبٍ جَدِيدٍ يَدْرُسُ الْعَرَبِيَّةَ. اُكْتُبْ خَمْسَ جُمَلٍ شَرْطِيَّةً بِـ إِنْ.</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسُ جُمَلٍ بِـ إِنْ','الْفِعْلانِ مَجْزُومانِ (أَوْ ماضِيانِ)','الْفاءُ مَعَ الْأَمْرِ وَالسِّينِ وَالِاسْمِيَّةِ مَرَّتَيْنِ عَلَى الْأَقَلِّ','الْكَسْرَةُ قَبْلَ الْ، وَحَذْفُ حَرْفِ الْعِلَّةِ']},
+  deck:[{id:'g:إن الشرطية',front:'إِنْ تَدْرُسْ تَنْجَحْ · إِنْ وَصَلْتَ فَاتَّصِلْ بِي',back:'in + two jussives; fa before an imperative, nominal, sa-/lan answer',extra:'إِنْ تَدْرُسْ فَسَتَنْجَحُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

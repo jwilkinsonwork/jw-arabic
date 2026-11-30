@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 90 · an or anna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const G={};
+
+const WANT={ana:'I want',nahnu:'We want',anta:'You (m.) want',anti:'You (f.) want',huwa:'He wants',hiya:'She wants',hum:'They (m.) want',antum:'You (m. pl.) want'};
+G.want=()=>{const x=pick(VP.filter(y=>y.o)),[k]=pick(PK);const f=W(V.rad.pres(k)+' أَنْ '+cl(x,k,'s'));return{type:'type',prompt:`تَرْجِمْ: <b>${WANT[k]} to ${x.v.b} ${x.o[1]}.</b>`,answers:[f,f+'.'],hint:'يُرِيدُ + أَنْ + الْمُضارِعُ الْمَنْصُوبُ (وَالْفاعِلُ نَفْسُهُ فِي الْفِعْلَيْنِ)',explain:ar(f,'sm')+irN(x,k,'بِأَنْ'),cat:'mood'}};
+const AF=[['أُرِيدُ ____ أَزُورَ جَدَّتِي.','أَنْ'],['أَعْرِفُ ____ الدَّرْسَ صَعْبٌ.','أَنَّ'],['قَرَّرَتْ ____ تَعْمَلَ فِي الْمَساءِ.','أَنْ'],['سَمِعْتُ ____ الْقِطارَ مُتَأَخِّرٌ.','أَنَّ'],['أَرْجُو ____ تَفْهَمُوا الدَّرْسَ.','أَنْ'],
+  ['يَبْدُو ____ الْجَوَّ بارِدٌ.','أَنَّ'],['حاوَلْتُ ____ أَفْهَمَ الْأَخْبارَ.','أَنْ'],['أَظُنُّ ____ الِامْتِحانَ سَهْلٌ.','أَنَّ'],['نُحِبُّ ____ نَشْرَبَ الْقَهْوَةَ مَعًا.','أَنْ'],['لاحَظْتُ ____ ـكَ مُتْعَبٌ.','أَنَّ']];
+G.anAnna=()=>{const a=pick(AF);const full=N(a[0].replace(/____ ـ?/,a[1]+(a[0].includes('____ ـ')?'':' ')).replace('  ',' '));return{type:'mc',prompt:`اِخْتَرْ: ${ar(a[0],'sm')}`,answer:a[1],options:['أَنْ','أَنَّ','إِنَّ'],explain:ar(full,'sm')+': '+(a[1]==='أَنْ'?'بَعْدَها فِعْلٌ مُضارِعٌ ← أَنْ (تَنْصِبُهُ).':'بَعْدَها اسْمٌ أَوْ ضَمِيرٌ ← أَنَّ (تَنْصِبُ الِاسْمَ وَتَرْفَعُ الْخَبَرَ).'),cat:'mood'}};
+const TB=[['I know that the lesson is easy.','أَعْرِفُ أَنَّ الدَّرْسَ سَهْلٌ'],['I want to understand the lesson.','أُرِيدُ أَنْ أَفْهَمَ الدَّرْسَ'],['She heard that the train is late.','سَمِعَتْ أَنَّ الْقِطارَ مُتَأَخِّرٌ'],['She wants to take the train.','تُرِيدُ أَنْ تَأْخُذَ الْقِطارَ'],
+  ['We think that the weather is cold.','نَظُنُّ أَنَّ الْجَوَّ بارِدٌ'],['We tried to read the book.','حاوَلْنا أَنْ نَقْرَأَ الْكِتابَ'],['They know that we are busy.','يَعْرِفُونَ أَنَّنا مَشْغُولُونَ'],['They decided to return home.','قَرَّرُوا أَنْ يَرْجِعُوا إِلَى الْبَيْتِ']];
+G.that=()=>{const t=pick(TB);return{type:'type',prompt:`تَرْجِمْ: <b>${t[0]}</b>`,answers:[t[1],t[1]+'.'],hint:'that + جُمْلَةٌ اسْمِيَّةٌ ← أَنَّ؛ to + فِعْلٌ ← أَنْ',explain:ar(t[1],'sm'),cat:'mood'}};
+const DEC=[['قَرَّرْتُ','I decided','ana'],['قَرَّرْنا','We decided','nahnu'],['قَرَّرَتْ','She decided','hiya'],['قَرَّرُوا','They decided','hum'],['قَرَّرَ','He decided','huwa']];
+G.alla=()=>{const x=pick(VP.filter(y=>y.v!==V.nsi)),d=pick(DEC);const c=cl(x,d[2],'s');return{type:'type',prompt:`تَرْجِمْ: <b>${d[1]} not to ${x.v.b} ${x.o[1]}.</b>`,answers:[...new Set([N(d[0]+' أَلّا '+c),N(d[0]+' أَنْ لا '+c)].flatMap(y=>[y,y+'.']))],hint:'أَنْ + لا = أَلّا',explain:ar(N(d[0]+' أَلّا '+c),'sm')+irN(x,d[2],'بِأَنْ (أَلّا = أَنْ + لا)'),cat:'mood'}};
+const QK=[['huwa','he'],['hiya','she'],['hum','they'],['nahnu','we'],['ana','I']];
+G.qabl=()=>{const x=pick(HVP),[k,e]=pick(QK);const before=Math.random()<.5;const f=before?N('قَبْلَ أَنْ '+cl(x,k,'s')):N('بَعْدَ أَنْ '+clP(x,k));
+  return{type:'type',prompt:`تَرْجِمْ: <b>${before?'before':'after'} ${e} ${before?enOf(x,k,'pres'):x.v.pt} ${x.o[1]}</b>`,answers:[f],hint:before?'قَبْلَ أَنْ + الْمُضارِعُ الْمَنْصُوبُ':'بَعْدَ أَنْ + الْماضِي (أَوِ الْمُضارِعُ)',explain:ar(f,'sm')+(before?irN(x,k,'بِأَنْ'):''),cat:'mood'}};
+const HVP=[VP.find(x=>x.v===V.wsl),VP.find(x=>x.v===V.rj),VP.find(x=>x.v===V.akhdh),VP.find(x=>x.v===V.qra)];
+JW.build({
+  lang:'ar',id:'U11L90',unit:11,n:90,title:'أَنْ أَمْ أَنَّ؟ أَلّا، قَبْلَ أَنْ، بَعْدَ أَنْ',short:'an or anna? allā, qabla an, baʿda an',
+  prev:{href:'l89.html',title:'الدَّرْسُ ٨٩ · لامُ التَّعْلِيلِ وَكَيْ وَحَتَّى'},next:{href:'l91.html',title:'الدَّرْسُ ٩١ · إِنْ وَجَوابُ الشَّرْطِ'},
+  cats:{mood:'الْمَنْصُوبُ وَالْمَجْزُومُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٨٩ وَ٨٦ وَ٧٦ وَ٦٥.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٨٩',q:{type:'type',prompt:`اُكْتُبْ مَعَ «لِكَيْ»: ${ar('تَشْرَبُونَ الْقَهْوَةَ','sm')}`,answers:['لِكَيْ تَشْرَبُوا الْقَهْوَةَ'],explain:ar('لِكَيْ تَشْرَبُوا الْقَهْوَةَ','sm')+': حَذْفُ النُّونِ.',cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٨٦',q:{type:'type',prompt:'تَكْتُبُ إِلَى صَدِيقٍ. تَرْجِمْ: <b>Thank you for your letter.</b>',answers:['شُكْرًا عَلَى رِسالَتِكَ','شُكْرًا عَلَى رِسالَتِكَ.','شُكْرًا لَكَ عَلَى رِسالَتِكَ','شُكْرًا لَكَ عَلَى رِسالَتِكَ.'],explain:ar('شُكْرًا عَلَى رِسالَتِكَ.','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٧٦',q:{type:'type',prompt:`اُكْتُبِ الْكَلِمَةَ بِالْهَمْزَةِ الصَّحِيحَةِ: ${ar('مَسْءُولٌ','sm')}`,answers:['مَسْؤُولٌ'],explain:ar('مَسْؤُولٌ','sm')+': الضَّمَّةُ أَقْوَى مِنَ السُّكُونِ ← واوٌ.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٦٥',q:{type:'type',prompt:`ما اسْمُ الْمَفْعُولِ مِنْ ${ar('نَشَرَ','sm')}؟`,answers:['مَنْشُورٌ','مَنْشُور'],explain:ar('مَنْشُورٌ','sm'),cat:'other'}}],
+  why:`${ar('أَنْ','sm')} وَ${ar('أَنَّ','sm')}: شَدَّةٌ واحِدَةٌ تُغَيِّرُ كُلَّ شَيْءٍ. ${ar('أُرِيدُ أَنْ أَفْهَمَ','sm')} (to understand)، ${ar('أَعْرِفُ أَنَّكَ فَهِمْتَ','sm')} (that you understood). وَمَعَها ${ar('أَلّا','sm')} وَ${ar('قَبْلَ أَنْ','sm')} وَ${ar('بَعْدَ أَنْ','sm')}، وَهِيَ مِنْ أَكْثَرِ ما تَقْرَأُ فِي الصُّحُفِ.`,
+  prereq:[`<b>١. أَنْ + الْمَنْصُوبُ</b> (الْوَحْدَةُ ٦).`,`<b>٢. أَنَّ وَأَخَواتُها</b> (الدَّرْسانِ ٨١ وَ٨٣).`],
+  keywords:[
+   {ar:'أَنِ الْمَصْدَرِيَّةُ',en:'an + verb',def:'حَرْفُ نَصْبٍ وَمَصْدَرٍ: بَعْدَها فِعْلٌ مُضارِعٌ مَنْصُوبٌ (أَوْ ماضٍ).',ex:'أُرِيدُ أَنْ أَدْرُسَ'},
+   {ar:'أَنَّ الْمُشَبَّهَةُ بِالْفِعْلِ',en:'anna + noun',def:'بَعْدَها اسْمٌ مَنْصُوبٌ وَخَبَرٌ مَرْفُوعٌ.',ex:'أَعْرِفُ أَنَّ الدَّرْسَ سَهْلٌ'},
+   {ar:'أَلّا',en:'allā (that … not)',def:'أَنْ + لا، وَالْمُضارِعُ بَعْدَها مَنْصُوبٌ.',ex:'قَرَّرْتُ أَلّا أَخْرُجَ'},
+   {ar:'الْمَصْدَرُ الْمُؤَوَّلُ',en:'an + verb = maṣdar',def:'أَنْ أَدْرُسَ = دِراسَتِي.',ex:'أُرِيدُ أَنْ أَدْرُسَ = أُرِيدُ الدِّراسَةَ'}],
+  vocabLead:'',
+  vocab:[['قَرَّرَ','يُقَرِّرُ','to decide (أَنْ)'],['حاوَلَ','يُحاوِلُ','to try (أَنْ)'],['أَلّا','','that … not'],['قَبْلَ أَنْ','','before (+ verb)'],['بَعْدَ أَنْ','','after (+ verb)'],['لاحَظَ','يُلاحِظُ','to notice (أَنَّ)']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[90],
+  explore:{lead:'اِضْغَطْ عَلَى الْجُمْلَةِ: أَنْ أَمْ أَنَّ؟',init(host,done){let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    AF.forEach((a,k)=>{const b=h('button',{},String(k+1));b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const a=AF[i];out.innerHTML=`<div>${ar(a[0],'sm')}</div><div style="margin-top:6px"><b>${ar(a[1],'sm')}</b> <span class="muted">${a[1]==='أَنْ'?'بَعْدَها فِعْلٌ':'بَعْدَها اسْمٌ أَوْ ضَمِيرٌ'}</span></div>`;done()}draw()}},
+  los:[
+   {objective:'أُفَرِّقُ بَيْنَ أَنْ (+ فِعْلٌ مَنْصُوبٌ) وَأَنَّ (+ اسْمٌ مَنْصُوبٌ وَخَبَرٌ مَرْفُوعٌ).',title:'أُرِيدُ أَنْ… · أَعْرِفُ أَنَّ…',
+    exitText:'تَرْجِمْ: <b>She heard that the train is late.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>She heard that the train is late.</b>',answers:['سَمِعَتْ أَنَّ الْقِطارَ مُتَأَخِّرٌ','سَمِعَتْ أَنَّ الْقِطارَ مُتَأَخِّرٌ.'],explain:ar('سَمِعَتْ أَنَّ الْقِطارَ مُتَأَخِّرٌ','sm')+JW.irab('الْقِطارَ','اسْمُ أَنَّ مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ'),cat:'mood'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>They want to take the train.</b>',answers:['يُرِيدُونَ أَنْ يَأْخُذُوا الْقِطارَ','يُرِيدُونَ أَنْ يَأْخُذُوا الْقِطارَ.'],explain:ar('يُرِيدُونَ أَنْ يَأْخُذُوا الْقِطارَ','sm'),cat:'mood'},
+    lead:`اُنْظُرْ إِلَى ما بَعْدَها: فِعْلٌ ← ${ar('أَنْ','sm')} (سُكُونٌ عَلَى النُّونِ)، وَالْفِعْلُ مَنْصُوبٌ: ${ar('أُرِيدُ أَنْ أَزُورَ جَدَّتِي','sm')}. اسْمٌ أَوْ ضَمِيرٌ ← ${ar('أَنَّ','sm')} (شَدَّةٌ)، وَالِاسْمُ مَنْصُوبٌ وَالْخَبَرُ مَرْفُوعٌ: ${ar('أَعْرِفُ أَنَّ جَدَّتِي مَرِيضَةٌ','sm')}. بِالْإِنْجِلِيزِيَّةِ: <i>to</i> + verb ← ${ar('أَنْ','sm')}؛ <i>that</i> + sentence ← ${ar('أَنَّ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'أَنْ + فِعْلٌ'),h('th',{},'أَنَّ + اسْمٌ')));[['أُرِيدُ أَنْ أَدْرُسَ','أَعْرِفُ أَنَّ الدَّرْسَ سَهْلٌ'],['حاوَلْنا أَنْ نَفْهَمَ','لاحَظْنا أَنَّ الطُّلّابَ مُتْعَبُونَ'],['قَرَّرُوا أَنْ يَرْجِعُوا','سَمِعُوا أَنَّنا مَشْغُولُونَ'],['يَجِبُ أَنْ تَنامَ','يَبْدُو أَنَّكَ مُتْعَبٌ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْفاعِلُ:</b> <i>I want <u>him</u> to study</i> = ${ar('أُرِيدُ أَنْ يَدْرُسَ','sm')} (الْفِعْلُ بَعْدَ أَنْ يُصَرَّفُ مَعَ فاعِلِهِ هُوَ).`,`<b>الْمَصْدَرُ:</b> ${ar('أُرِيدُ أَنْ أَدْرُسَ','sm')} = ${ar('أُرِيدُ الدِّراسَةَ','sm')}؛ أَنْ وَالْفِعْلُ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ.`],
+    steps:['ما بَعْدَها؟ فِعْلٌ أَمِ اسْمٌ؟','فِعْلٌ ← أَنْ + الْمُضارِعُ الْمَنْصُوبُ.','اسْمٌ ← أَنَّ + الِاسْمُ الْمَنْصُوبُ + الْخَبَرُ الْمَرْفُوعُ.'],
+    pairs:[{ex:{prompt:`اِخْتَرْ: ${ar('أَظُنُّ ____ الِامْتِحانَ سَهْلٌ.','sm')}`,steps:['بَعْدَها اسْمٌ (الِامْتِحانَ)',`${ar('أَنَّ','sm')}`]},yt:{...G.anAnna(),gen:G.anAnna}},
+           {ex:{prompt:'تَرْجِمْ: <b>He wants to visit my grandmother.</b>',steps:['يُرِيدُ + أَنْ + يَزُورَ',`${ar('يُرِيدُ أَنْ يَزُورَ جَدَّتِي','sm')}`]},yt:{...G.want(),gen:G.want}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I know that the lesson is easy":',tokens:['أَعْرِفُ','أَنْ','الدَّرْسَ','سَهْلٌ'],bad:1,right:'أَنَّ',why:'بَعْدَها اسْمٌ ← أَنَّ.'}],
+    cloze:{parts:['',ar('حاوَلْتُ','sm'),' ',{a:'أَنْ'},' ',ar('أَفْهَمَ، لٰكِنِّي لاحَظْتُ','sm'),' ',{a:'أَنَّ'},' ',ar('الدَّرْسَ صَعْبٌ.','sm')],chips:['أَنْ','أَنَّ','إِنَّ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>We tried to read the book.</b>',answer:'حاوَلْنا أَنْ نَقْرَأَ الْكِتابَ.',options:['حاوَلْنا أَنْ نَقْرَأَ الْكِتابَ.','حاوَلْنا أَنَّ نَقْرَأَ الْكِتابَ.','حاوَلْنا أَنْ نَقْرَأُ الْكِتابَ.','حاوَلْنا أَنْ يَقْرَأَ الْكِتابَ.'],explain:'أَنْ + نَقْرَأَ (مَنْصُوبٌ).',cat:'mood'},
+        {type:'mc',prompt:`${ar('أُرِيدُ أَنْ أَدْرُسَ','sm')}: ما إِعْرابُ ${ar('أَنْ أَدْرُسَ','sm')}؟`,answer:'مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ',options:['مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ','فِي مَحَلِّ رَفْعٍ خَبَرٌ','فِي مَحَلِّ رَفْعٍ فاعِلٌ','لا مَحَلَّ لَهُ'],explain:'= أُرِيدُ الدِّراسَةَ.',cat:'mood'}]},
+   {objective:'أَسْتَعْمِلُ أَلّا، وَقَبْلَ أَنْ (+ الْمَنْصُوبُ)، وَبَعْدَ أَنْ (+ الْماضِي).',title:'أَلّا · قَبْلَ أَنْ · بَعْدَ أَنْ',
+    exitText:'تَرْجِمْ: <b>before they arrive at the airport</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>before they arrive at the airport</b>',answers:['قَبْلَ أَنْ يَصِلُوا إِلَى الْمَطارِ'],explain:ar('قَبْلَ أَنْ يَصِلُوا إِلَى الْمَطارِ','sm')+JW.irab('يَصِلُوا','فِعْلٌ مُضارِعٌ مَنْصُوبٌ بِأَنْ، وَعَلامَةُ نَصْبِهِ حَذْفُ النُّونِ'),cat:'mood'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>I decided not to buy a car.</b>',answers:['قَرَّرْتُ أَلّا أَشْتَرِيَ سَيّارَةً','قَرَّرْتُ أَلّا أَشْتَرِيَ سَيّارَةً.','قَرَّرْتُ أَنْ لا أَشْتَرِيَ سَيّارَةً','قَرَّرْتُ أَنْ لا أَشْتَرِيَ سَيّارَةً.'],explain:ar('قَرَّرْتُ أَلّا أَشْتَرِيَ سَيّارَةً','sm'),cat:'mood'},
+    lead:`${ar('أَنْ + لا','sm')} تُكْتَبُ ${ar('أَلّا','sm')}: ${ar('قَرَّرْتُ أَلّا أَخْرُجَ','sm')}. وَمَعَ الظُّرُوفِ: ${ar('قَبْلَ أَنْ','sm')} + الْمُضارِعُ الْمَنْصُوبُ (${ar('قَبْلَ أَنْ يَصِلَ','sm')})، وَ${ar('بَعْدَ أَنْ','sm')} + الْماضِي غالِبًا (${ar('بَعْدَ أَنْ وَصَلَ','sm')}). بَعْدَ الْماضِي لا نَصْبَ، لِأَنَّ الْماضِيَ مَبْنِيٌّ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مِثالٌ')));[['أَلّا','طَلَبَ مِنِّي أَلّا أَتَأَخَّرَ'],['قَبْلَ أَنْ + الْمَنْصُوبُ','اِتَّصِلْ بِي قَبْلَ أَنْ تَخْرُجَ'],['بَعْدَ أَنْ + الْماضِي','رَجَعْنا بَعْدَ أَنْ أَكَلْنا'],['قَبْلَ + اسْمٌ','قَبْلَ الْخُرُوجِ'],['بَعْدَ + اسْمٌ','بَعْدَ الْأَكْلِ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('قَبْلَ أَنْ تَخْرُجَ','sm')}</b> = ${ar('قَبْلَ خُرُوجِكَ','sm')}: الْمَصْدَرُ الْمُؤَوَّلُ مُضافٌ إِلَيْهِ.`,`<b>لا تَخْلِطْ:</b> ${ar('أَلّا','sm')} (أَنْ + لا) وَ${ar('إِلّا','sm')} (except).`],
+    steps:['before ← قَبْلَ أَنْ + الْمُضارِعُ الْمَنْصُوبُ.','after ← بَعْدَ أَنْ + الْماضِي.','not to ← أَلّا + الْمُضارِعُ الْمَنْصُوبُ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>after she returned home</b>',steps:['بَعْدَ أَنْ + رَجَعَتْ',`${ar('بَعْدَ أَنْ رَجَعَتْ إِلَى الْبَيْتِ','sm')}`]},yt:{...G.qabl(),gen:G.qabl}},
+           {ex:{prompt:'تَرْجِمْ: <b>They decided not to drink coffee.</b>',steps:['قَرَّرُوا + أَلّا + يَشْرَبُوا',`${ar('قَرَّرُوا أَلّا يَشْرَبُوا الْقَهْوَةَ','sm')}`]},yt:{...G.alla(),gen:G.alla}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "before he takes the train":',tokens:['قَبْلَ','أَنْ','يَأْخُذُ','الْقِطارَ'],bad:2,right:'يَأْخُذَ',why:'بَعْدَ أَنْ الْمُضارِعُ مَنْصُوبٌ.'}],
+    cloze:{parts:['',ar('طَلَبَتْ مِنّا الْمُعَلِّمَةُ','sm'),' ',{a:'أَلّا'},' ',ar('نَتَأَخَّرَ، فَخَرَجْنا','sm'),' ',{a:'قَبْلَ'},' ',ar('أَنْ يَبْدَأَ الْمَطَرُ.','sm')],chips:['أَلّا','قَبْلَ','إِلّا','بَعْدَ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>after we ate</b>',answer:'بَعْدَ أَنْ أَكَلْنا',options:['بَعْدَ أَنْ أَكَلْنا','بَعْدَ أَنْ نَأْكُلُ','بَعْدَ أَنَّ أَكَلْنا','بَعْدَ أَكَلْنا'],explain:'بَعْدَ أَنْ + الْماضِي.',cat:'mood'},
+        {type:'mc',prompt:'أَيُّ كِتابَةٍ صَحِيحَةٌ؟',answer:'قَرَّرْتُ أَلّا أُسافِرَ.',options:['قَرَّرْتُ أَلّا أُسافِرَ.','قَرَّرْتُ إِلّا أُسافِرَ.','قَرَّرْتُ أَلّا أُسافِرُ.'],explain:'أَلّا (أَنْ + لا) + الْمَنْصُوبُ.',cat:'mood'}]}],
+  practice:{
+    green:[['أ١',G.anAnna],['أ٢',G.anAnna],['أ٣',G.want]],
+    yellow:[['ب١',G.that],['ب٢',G.alla],['ب٣',G.qabl]],
+    red:[['ج١',G.that],['ج٢',G.qabl],['ج٣',G.alla]],
+    ext:{easy:[G.anAnna],medium:[G.want,G.alla,G.qabl],hard:[G.that]},
+    extDesc:'سَهْلٌ: أَنْ أَمْ أَنَّ؟ مُتَوَسِّطٌ: أَنْ وَأَلّا وَقَبْلَ أَنْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ قَرارٍ مُهِمٍّ اتَّخَذْتَهُ: ماذا أَرَدْتَ أَنْ تَفْعَلَ؟ ماذا عَرَفْتَ أَوْ سَمِعْتَ؟ ماذا قَرَّرْتَ أَلّا تَفْعَلَ؟ ماذا فَعَلْتَ قَبْلَ أَنْ تُقَرِّرَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَنْ + الْمُضارِعُ الْمَنْصُوبُ مَرَّتَيْنِ','أَنَّ + الِاسْمُ الْمَنْصُوبُ وَالْخَبَرُ الْمَرْفُوعُ مَرَّةً','أَلّا، وَقَبْلَ أَنْ أَوْ بَعْدَ أَنْ','الْأَفْعالُ تُطابِقُ فاعِلِيها']},
+  deck:[{id:'g:أن أن',front:'أُرِيدُ أَنْ أَدْرُسَ · أَعْرِفُ أَنَّ الدَّرْسَ سَهْلٌ',back:'an + verb (to …) · anna + noun (that …)',extra:'أَلّا · قَبْلَ أَنْ · بَعْدَ أَنْ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

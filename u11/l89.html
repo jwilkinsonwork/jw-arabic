@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 89 · li-, kay, hatta + subjunctive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const G={};
+
+const GOVP=VP.filter(x=>x.go),DHB=sv('ذَهَبَ');
+const ansP=(pre,f)=>[...new Set(pre.map(p=>N(p+f)).flatMap(x=>[x,x+'.']))];
+G.purp=()=>{const x=pick(GOVP),[k,e]=pick(PK);const main=W(DHB.past(k)+' '+x.go[0]);const c=cl(x,k,'s');const f=N(main+' لِ'+c);
+  return{type:'type',prompt:`تَرْجِمْ: <b>${cap(e)} went ${x.go[1]} to ${x.v.b} ${x.o[1]}.</b>`,answers:ansP([main+' لِ',main+' لِكَيْ ',main+' كَيْ '],c),hint:'… لِـ + الْمُضارِعُ الْمَنْصُوبُ',explain:ar(f,'sm')+irN(x,k,'بِأَنْ مُضْمَرَةٍ بَعْدَ لامِ التَّعْلِيلِ'),cat:'mood'}};
+G.kay=()=>{const x=pick(VP),[k]=pick(PK);const f=N('لِكَيْ '+cl(x,k,'s'));return{type:'type',prompt:`اُكْتُبْ مَعَ «لِكَيْ»: ${ar(cl(x,k,'i'),'sm')}`,answers:[f],hint:NOON.includes(k)?'ـونَ / ـينَ ← حَذْفُ النُّونِ':'الضَّمَّةُ ← الْفَتْحَةُ',explain:ar(f,'sm')+irN(x,k,'بِكَيْ'),cat:'mood'}};
+const HV=[VP.find(x=>x.v===V.wsl),VP.find(x=>x.v===V.rj),VP.find(x=>x.v===V.fahm)];
+const HK=[['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
+G.hatta=()=>{const x=pick(HV),[k,e]=pick(HK);const imp=pick([['اِنْتَظِرْ','Wait'],['اِنْتَظِرِي','Wait (f.)'],['اِنْتَظِرُوا','Wait (pl.)']]);const f=N(imp[0]+' حَتَّى '+cl(x,k,'s'));
+  return{type:'type',prompt:`تَرْجِمْ: <b>${imp[1]} until ${e} ${enOf(x,k,'pres')} ${x.o[1]}.</b>`,answers:[f,f+'.'],hint:'حَتَّى + الْمُضارِعُ الْمَنْصُوبُ',explain:ar(f,'sm')+irN(x,k,'بِأَنْ مُضْمَرَةٍ وُجُوبًا بَعْدَ حَتَّى'),cat:'mood'}};
+const LK=[['ana','I'],['nahnu','we'],['huwa','he'],['hum','they']];
+G.lialla=()=>{const x=pick([VP.find(y=>y.v===V.nsi)]),[k,e]=pick(LK);const c=cl(x,k,'s');const neg=e==='he'?'doesn’t':'don’t';
+  return{type:'type',prompt:`تَرْجِمْ: <b>so that ${e} ${neg} forget the appointment</b>`,answers:ansP(['لِئَلّا ','لِكَيْ لا ','كَيْ لا ','حَتَّى لا '],c),hint:'لِـ + أَنْ + لا = لِئَلّا',explain:ar(N('لِئَلّا '+c),'sm')+irN(x,k,'بِأَنْ (لِئَلّا = لِـ + أَنْ + لا)'),cat:'mood'}};
+G.sign=()=>{const x=pick(VP),[k]=pick(PK);const pre=pick(['لِ','كَيْ ','حَتَّى ']);const f=N(pre+x.v.pres(k,'s'));const a=nasbSign(x,k).split('،')[0];
+  return{type:'mc',prompt:`${ar(f,'sm')}: ما عَلامَةُ النَّصْبِ؟`,answer:a,options:['الْفَتْحَةُ','حَذْفُ النُّونِ','الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ','السُّكُونُ'],explain:irN(x,k,pre.trim()==='لِ'?'بِأَنْ مُضْمَرَةٍ بَعْدَ لامِ التَّعْلِيلِ':pre.trim()==='كَيْ'?'بِكَيْ':'بِأَنْ مُضْمَرَةٍ بَعْدَ حَتَّى'),cat:'mood'}};
+JW.build({
+  lang:'ar',id:'U11L89',unit:11,n:89,title:'لامُ التَّعْلِيلِ وَكَيْ وَحَتَّى',short:'li-, kay, ḥattā + subjunctive',
+  prev:{href:'../u10/l88.html',title:'الدَّرْسُ ٨٨ · مُراجَعَةُ الْوَحْدَةِ الْعاشِرَةِ'},next:{href:'l90.html',title:'الدَّرْسُ ٩٠ · أَنْ أَمْ أَنَّ؟'},
+  cats:{mood:'الْمَنْصُوبُ وَالْمَجْزُومُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٨٨ وَ٨٥ وَ٧٥ وَ٦٤.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٨٨',q:{type:'type',prompt:'تَرْجِمْ: <b>She said that she is busy.</b>',answers:['قالَتْ إِنَّها مَشْغُولَةٌ'],explain:ar('قالَتْ إِنَّها مَشْغُولَةٌ','sm')+': بَعْدَ الْقَوْلِ ← إِنَّ.',cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٨٥',q:{type:'type',prompt:'تَرْجِمْ: <b>a book I read</b>',answers:['كِتابٌ قَرَأْتُهُ'],explain:ar('كِتابٌ قَرَأْتُهُ','sm')+': نَكِرَةٌ ← بِلا اسْمٍ مَوْصُولٍ.',cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٧٥',q:{type:'type',prompt:`ما مَصْدَرُ ${ar('تَرْجَمَ','sm')}؟`,answers:['تَرْجَمَةٌ','تَرْجَمَة'],explain:ar('تَرْجَمَةٌ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٦٤',q:{type:'type',prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar('دَرَّسَ','sm')}؟`,answers:['مُدَرِّسٌ','مُدَرِّس'],explain:ar('مُدَرِّسٌ','sm'),cat:'other'}}],
+  why:`لِماذا تَدْرُسُ الْعَرَبِيَّةَ؟ ${ar('لِأَفْهَمَ الْأَخْبارَ','sm')}، ${ar('كَيْ أَقْرَأَ الْأَدَبَ','sm')}. الْغَرَضُ فِي الْعَرَبِيَّةِ يُعَبَّرُ عَنْهُ بِحُرُوفٍ تَنْصِبُ الْمُضارِعَ. عَرَفْتَ ${ar('أَنْ','sm')} وَ${ar('لَنْ','sm')} (الْوَحْدَةُ ٦)؛ الْيَوْمَ ${ar('لِـ، كَيْ، حَتَّى، لِئَلّا','sm')}.`,
+  prereq:[`<b>١. الْمُضارِعُ الْمَنْصُوبُ</b>: أَدْرُسَ، تَدْرُسِي، يَدْرُسُوا (الْوَحْدَةُ ٦).`,`<b>٢. الْمُعْتَلُّ فِي النَّصْبِ</b>: يَزُورَ، يَنْسَى، يَشْتَرِيَ (الدَّرْسانِ ٧٠ وَ٧٢).`],
+  keywords:[
+   {ar:'لامُ التَّعْلِيلِ',en:'li- of purpose',def:'لِـ بِمَعْنَى «لِكَيْ»؛ الْمُضارِعُ بَعْدَها مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ.',ex:'جِئْتُ لِأَدْرُسَ'},
+   {ar:'كَيْ وَلِكَيْ',en:'kay, li-kay (so that)',def:'حَرْفُ نَصْبٍ لِلتَّعْلِيلِ.',ex:'لِكَيْ تَفْهَمَ'},
+   {ar:'حَتَّى',en:'ḥattā (until; so that)',def:'الْمُضارِعُ بَعْدَها مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ وُجُوبًا.',ex:'اِنْتَظِرْ حَتَّى يَصِلَ'},
+   {ar:'لِئَلّا',en:'so that … not',def:'لِـ + أَنْ + لا، تُكْتَبُ كَلِمَةً واحِدَةً.',ex:'لِئَلّا أَنْسَى'}],
+  vocabLead:'',
+  vocab:[['لِـ','','to, in order to (+ subjunctive)'],['كَيْ / لِكَيْ','','so that, in order to'],['حَتَّى','','until; so that'],['لِئَلّا','','so that … not'],['اِنْتَظَرَ','يَنْتَظِرُ','to wait (for)'],['غَرَضٌ','أَغْراضٌ','purpose, aim']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[89],
+  explore:{lead:'اِخْتَرْ فِعْلًا وَضَمِيرًا: الْمَرْفُوعُ وَالْمَنْصُوبُ.',init(host,done){let i=0,j=0;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    VP.slice(0,10).forEach((x,k)=>{const b=h('button',{html:ar(x.v.p,'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});PK.forEach((p,k)=>{const b=h('button',{html:ar(VB.P[p[0]].ar,'sm')});b._y=k;b.onclick=()=>{j=k;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._y===j));const x=VP[i],k=PK[j][0];
+      out.innerHTML=`<div style="margin:4px 0"><span class="muted">مَرْفُوعٌ:</span> ${ar(cl(x,k,'i'),'sm')}</div><div style="margin:4px 0"><span class="muted">لِـ:</span> ${ar(N('لِ'+cl(x,k,'s')),'sm')}</div><div style="margin:4px 0"><span class="muted">لِئَلّا:</span> ${ar(N('لِئَلّا '+cl(x,k,'s')),'sm')}</div><div class="muted">${nasbSign(x,k)}</div>`;done()}draw()}},
+  los:[
+   {objective:'أُعَبِّرُ عَنِ الْغَرَضِ بِـ لِـ وَكَيْ وَلِكَيْ، وَأَنْصِبُ الْمُضارِعَ بَعْدَها.',title:'جِئْتُ لِأَدْرُسَ',
+    exitText:'تَرْجِمْ: <b>We went to the library to read the book.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>We went to the library to read the book.</b>',answers:ansP(['ذَهَبْنا إِلَى الْمَكْتَبَةِ لِ','ذَهَبْنا إِلَى الْمَكْتَبَةِ لِكَيْ ','ذَهَبْنا إِلَى الْمَكْتَبَةِ كَيْ '],'نَقْرَأَ الْكِتابَ'),explain:ar('ذَهَبْنا إِلَى الْمَكْتَبَةِ لِنَقْرَأَ الْكِتابَ','sm')+JW.irab('نَقْرَأَ','فِعْلٌ مُضارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ بَعْدَ لامِ التَّعْلِيلِ، وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ'),cat:'mood'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْ مَعَ «لِكَيْ»: ${ar('يَزُورُونَ جَدَّتِي','sm')}`,answers:['لِكَيْ يَزُورُوا جَدَّتِي'],explain:ar('لِكَيْ يَزُورُوا جَدَّتِي','sm'),cat:'mood'},
+    lead:`${ar('لِـ','sm')} (لامُ التَّعْلِيلِ) وَ${ar('كَيْ','sm')} وَ${ar('لِكَيْ','sm')} كُلُّها بِمَعْنَى <i>in order to</i>، وَبَعْدَها الْمُضارِعُ مَنْصُوبٌ: ${ar('ذَهَبْتُ إِلَى السُّوقِ لِأَشْتَرِيَ سَيّارَةً','sm')}. لاحِظْ أَنَّ الْعَرَبِيَّةَ تُصَرِّفُ الْفِعْلَ بَعْدَها: <i>They went to study</i> = ${ar('ذَهَبُوا لِيَدْرُسُوا','sm')}، لا «لِيَدْرُسَ».`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مَرْفُوعٌ'),h('th',{},'بَعْدَ لِـ / كَيْ')));const x=VP[0];['ana','anta','anti','huwa','nahnu','antum','hum'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),h('td',{class:'ar sm'},x.v.pres(k)),h('td',{class:'ar sm'},N('لِ'+x.v.pres(k,'s'))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> ${ar('لِأَدْرُسَ','sm')}: اللّامُ لامُ التَّعْلِيلِ، وَ${ar('أَدْرُسَ','sm')} فِعْلٌ مُضارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ جَوازًا. وَبَعْدَ ${ar('كَيْ','sm')} الْعامِلُ ${ar('كَيْ','sm')} نَفْسُها.`,
+           `<b>لا تَخْلِطْ:</b> ${ar('لِـ + اسْمٌ','sm')} = حَرْفُ جَرٍّ (${ar('لِلْعَمَلِ','sm')})؛ ${ar('لِـ + فِعْلٌ','sm')} = لامُ التَّعْلِيلِ (${ar('لِأَعْمَلَ','sm')}).`],
+    steps:['الْغَرَضُ ← لِـ أَوْ كَيْ أَوْ لِكَيْ.','صَرِّفِ الْفِعْلَ مَعَ الْفاعِلِ (أَنا ← أَ…، هُمْ ← يَ…ـوا).','اِنْصِبْهُ: الْفَتْحَةُ، أَوْ حَذْفُ النُّونِ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>She went to the market to buy a car.</b>',steps:['ذَهَبَتْ إِلَى السُّوقِ','هِيَ ← تَشْتَرِيَ (النّاقِصُ بِالْياءِ يَظْهَرُ عَلَيْهِ النَّصْبُ)',`${ar('ذَهَبَتْ إِلَى السُّوقِ لِتَشْتَرِيَ سَيّارَةً','sm')}`]},yt:{...G.purp(),gen:G.purp}},
+           {ex:{prompt:`اُكْتُبْ مَعَ «لِكَيْ»: ${ar('تَأْخُذُونَ الْقِطارَ','sm')}`,steps:['ـونَ ← ـوا',`${ar('لِكَيْ تَأْخُذُوا الْقِطارَ','sm')}`]},yt:{...G.kay(),gen:G.kay}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "They went to the café to drink coffee":',tokens:['ذَهَبُوا','إِلَى','الْمَقْهَى','لِيَشْرَبُونَ','الْقَهْوَةَ'],bad:3,right:'لِيَشْرَبُوا',why:'بَعْدَ لامِ التَّعْلِيلِ الْمُضارِعُ مَنْصُوبٌ: تُحْذَفُ النُّونُ.'}],
+    cloze:{parts:['',ar('جِئْتُ','sm'),' ',{a:'لِأَزُورَ'},' ',ar('جَدَّتِي، وَجاؤُوا','sm'),' ',{a:'لِيَزُورُوا'},' ',ar('عَمَّهُمْ.','sm')],chips:['لِأَزُورَ','لِيَزُورُوا','لِأَزُورُ','لِيَزُورُونَ']},
+    mc:[{type:'mc',prompt:`${ar('لِيَشْتَرِيَ','sm')}: ما عَلامَةُ النَّصْبِ؟`,answer:'الْفَتْحَةُ',options:['الْفَتْحَةُ','الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ','حَذْفُ النُّونِ','السُّكُونُ'],explain:'النّاقِصُ بِالْياءِ تَظْهَرُ عَلَيْهِ الْفَتْحَةُ: يَشْتَرِيَ.',cat:'mood'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'ذَهَبْنا إِلَى الْجامِعَةِ لِنَدْرُسَ.',options:['ذَهَبْنا إِلَى الْجامِعَةِ لِنَدْرُسَ.','ذَهَبْنا إِلَى الْجامِعَةِ لِنَدْرُسُ.','ذَهَبْنا إِلَى الْجامِعَةِ لِلدِّراسَةُ.','ذَهَبْنا إِلَى الْجامِعَةِ لِيَدْرُسَ.'],explain:'نَحْنُ ← نَدْرُسَ، مَنْصُوبٌ.',cat:'mood'}]},
+   {objective:'أَسْتَعْمِلُ حَتَّى (until) وَلِئَلّا (so that … not) مَعَ الْمُضارِعِ الْمَنْصُوبِ.',title:'حَتَّى يَصِلَ · لِئَلّا أَنْسَى',
+    exitText:'تَرْجِمْ: <b>Wait until she returns home.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>Wait until she returns home.</b>',answers:['اِنْتَظِرْ حَتَّى تَرْجِعَ إِلَى الْبَيْتِ','اِنْتَظِرِي حَتَّى تَرْجِعَ إِلَى الْبَيْتِ','اِنْتَظِرُوا حَتَّى تَرْجِعَ إِلَى الْبَيْتِ'],explain:ar('اِنْتَظِرْ حَتَّى تَرْجِعَ إِلَى الْبَيْتِ','sm')+JW.irab('تَرْجِعَ','فِعْلٌ مُضارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ وُجُوبًا بَعْدَ حَتَّى، وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ'),cat:'mood'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>so that we don’t forget the appointment</b>',answers:ansP(['لِئَلّا ','لِكَيْ لا ','كَيْ لا ','حَتَّى لا '],'نَنْسَى الْمَوْعِدَ'),explain:ar('لِئَلّا نَنْسَى الْمَوْعِدَ','sm'),cat:'mood'},
+    lead:`${ar('حَتَّى','sm')} + الْمُضارِعُ الْمَنْصُوبُ = <i>until</i> (أَوْ <i>so that</i>): ${ar('اِنْتَظِرْ حَتَّى يَصِلَ','sm')}. وَلِلنَّفْيِ: ${ar('لِـ + أَنْ + لا','sm')} ← ${ar('لِئَلّا','sm')} (كَلِمَةً واحِدَةً): ${ar('كَتَبْتُ الْمَوْعِدَ لِئَلّا أَنْساهُ','sm')}. وَيَصِحُّ: ${ar('كَيْ لا، لِكَيْ لا، حَتَّى لا','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْحَرْفُ'),h('th',{},'مِثالٌ'),h('th',{},'')));[['لِـ','ذَهَبَ لِيَدْرُسَ','to study'],['كَيْ / لِكَيْ','ذَهَبَ لِكَيْ يَدْرُسَ','so that he studies'],['حَتَّى','اِنْتَظِرْ حَتَّى يَرْجِعَ','until he returns'],['لِئَلّا','كَتَبَهُ لِئَلّا يَنْسَى','so that he doesn’t forget'],['كَيْ لا','كَتَبَهُ كَيْ لا يَنْسَى','so that he doesn’t forget']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>حَتَّى + الْماضِي</b> لا نَصْبَ فِيهِ: ${ar('دَرَسْتُ حَتَّى فَهِمْتُ','sm')} (I studied until I understood). وَ${ar('حَتَّى + اسْمٌ','sm')} حَرْفُ جَرٍّ: ${ar('حَتَّى الصَّباحِ','sm')}.`,
+           `<b>الْإِمْلاءُ:</b> ${ar('لِئَلّا','sm')}: الْهَمْزَةُ عَلَى نَبْرَةٍ، وَالنُّونُ تُدْغَمُ فِي اللّامِ.`],
+    steps:['until / so that … not؟','حَتَّى أَوْ لِئَلّا (كَيْ لا).','الْمُضارِعُ الْمَنْصُوبُ مَعَ فاعِلِهِ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>Wait until they arrive at the airport.</b>',steps:['حَتَّى + يَصِلُوا (حَذْفُ النُّونِ)',`${ar('اِنْتَظِرْ حَتَّى يَصِلُوا إِلَى الْمَطارِ','sm')}`]},yt:{...G.hatta(),gen:G.hatta}},
+           {ex:{prompt:'تَرْجِمْ: <b>so that he doesn’t forget the appointment</b>',steps:['لِئَلّا + يَنْسَى (الْفَتْحَةُ مُقَدَّرَةٌ)',`${ar('لِئَلّا يَنْسَى الْمَوْعِدَ','sm')}`]},yt:{...G.lialla(),gen:G.lialla}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "so that I don’t forget":',tokens:['لِأَنْ','لا','أَنْسَى'],bad:0,right:'لِئَلّا',why:'لِـ + أَنْ + لا تُكْتَبُ: لِئَلّا أَنْسَى.'}],
+    cloze:{parts:['',ar('اِنْتَظَرْنا','sm'),' ',{a:'حَتَّى'},' ',ar('وَصَلَ الْقِطارُ، ثُمَّ رَكِبْناهُ. وَسَنَنْتَظِرُ حَتَّى','sm'),' ',{a:'يَصِلَ'},' ',ar('أَخِي.','sm')],chips:['حَتَّى','يَصِلَ','يَصِلُ','لِئَلّا']},
+    mc:[{type:'mc',prompt:`${ar('دَرَسْتُ حَتَّى فَهِمْتُ الدَّرْسَ','sm')}: لِماذا ${ar('فَهِمْتُ','sm')} لَيْسَ مَنْصُوبًا؟`,answer:'لِأَنَّهُ ماضٍ',options:['لِأَنَّهُ ماضٍ','لِأَنَّ حَتَّى لا تَنْصِبُ','لِأَنَّهُ خَطَأٌ'],explain:'حَتَّى تَنْصِبُ الْمُضارِعَ فَقَطْ.',cat:'mood'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>so that you (m. pl.) don’t forget</b>',answer:'لِئَلّا تَنْسَوْا',options:['لِئَلّا تَنْسَوْا','لِئَلّا تَنْسَوْنَ','لِأَنْ لا تَنْسَوْا','لِئَلّا تَنْسُوا'],explain:'أَنْتُمْ ← تَنْسَوْا (حَذْفُ النُّونِ).',cat:'mood'}]}],
+  practice:{
+    green:[['أ١',G.sign],['أ٢',G.kay],['أ٣',G.kay]],
+    yellow:[['ب١',G.purp],['ب٢',G.hatta],['ب٣',G.lialla]],
+    red:[['ج١',G.purp],['ج٢',G.purp],['ج٣',G.hatta]],
+    ext:{easy:[G.sign,G.kay],medium:[G.hatta,G.lialla],hard:[G.purp]},
+    extDesc:'سَهْلٌ: النَّصْبُ. مُتَوَسِّطٌ: حَتَّى وَلِئَلّا. صَعْبٌ: تَرْجِمْ جُمَلَ الْغَرَضِ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً): لِماذا تَدْرُسُ الْعَرَبِيَّةَ؟ ماذا تَفْعَلُ كُلَّ يَوْمٍ لِكَيْ تَتَقَدَّمَ، وَماذا تَفْعَلُ لِئَلّا تَنْسَى الْكَلِماتِ؟</p>`,words:[40,60],scheme:'short',
+    checks:['لِـ وَكَيْ (أَوْ لِكَيْ) مَرَّتَيْنِ عَلَى الْأَقَلِّ','حَتَّى أَوْ لِئَلّا مَرَّةً','الْمُضارِعُ بَعْدَها مَنْصُوبٌ (الْفَتْحَةُ أَوْ حَذْفُ النُّونِ)','الْفِعْلُ يُطابِقُ فاعِلَهُ']},
+  deck:[{id:'g:لام التعليل',front:'لِأَدْرُسَ · كَيْ تَفْهَمَ · حَتَّى يَصِلَ · لِئَلّا أَنْسَى',back:'in order to · so that · until · so that … not (+ subjunctive)',extra:'ذَهَبُوا لِيَدْرُسُوا'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
