@@ -158,3 +158,10 @@
 - Kit: scratch b18/kit.js = b17 kit + b18/u18part.js (consts prefixed Y…). qb18.sh, b18.sh (CAMeL verify), mk18.py, titles18.txt. L221's next link now goes to u18/l222.html. YLAST in u18part.js is the last built lesson (its next link goes to the index).
 - Built: 222–224 (المنفلوطي, «الغني والفقير», whole essay, 572 words). LEX 222–224 holds only words not already in the lexicon.
 
+
+## Gap lessons: lettered inserts (from 2026-11-30)
+- A grammar audit against the whole of قطر الندى plus common modern structures found about 20 untaught topics (list and proposed homes: scratch plan18.md). J's decision: teach each where it belongs, as a lettered lesson after its neighbour (89a after 89), with no renumbering. Small gaps become a section inside the existing lesson.
+- A lettered lesson: file l89a.html, id 'U11L89a', n:'89a', homepage entry n:'89a'. Its neighbours' prev/next links point to it. Its own Do Now follows the usual rule counted in course order.
+- Recall: the lessons 1, 4, 14 and 25 places after it each gain a fifth Do Now question on it (label «٥ · الدَّرْسُ ٨٩أ»). It also goes into the unit review test and the phase gate.
+- Phase 2 lettered lessons need English-layer entries (en2.tsv); check with coverage.js against the saved baseline.
+- Built: 89a (فاء السببية، واو المعية، «أو»، «إذن»), recalled in 90, 93, 103, 114. Lesson 150's prerequisite now points to 89a.
