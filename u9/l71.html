@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 71 · Defective verbs: past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const OBJ={'naqis:1:دعو':['أَصْدِقائِي','my friends'],'naqis:1:شكو':['مِنَ الضَّجِيجِ','about the noise'],'naqis:1:مشي':['إِلَى الْمَدْرَسَةِ','to school'],'naqis:1:جري':['فِي الْحَدِيقَةِ','in the park'],
+  'naqis:1:رمي':['الْكُرَةَ','the ball'],'naqis:1:بني':['بَيْتًا','a house'],'naqis:1:قضي':['الْعُطْلَةَ عَلَى الْبَحْرِ','the holiday at the seaside'],'naqis:1:نسي':['الْمِفْتاحَ','the key'],'naqis:1:بقي':['فِي الْبَيْتِ','at home'],
+  'naqis:1:لقي':['صَدِيقًا قَدِيمًا','an old friend'],'naqis:1:خشي':['الْبَرْدَ','the cold'],'naqis:3:ندي':['الْمُعَلِّمَ','the teacher'],'naqis:4:عطي':['الطّالِبَ كِتابًا','the student a book'],'naqis:4:لقي':['كَلِمَةً','a speech'],
+  'naqis:8:شري':['سَيّارَةً جَدِيدَةً','a new car'],'naqis:8:نهي':['مِنَ الْعَمَلِ','work'],'naqis:8:لقي':['بِالْوَزِيرِ','the minister'],'naqis:10:دعي':['الطَّبِيبَ','the doctor']};
+const SPECIAL=['رءي','ءتي','وفي','وقي','روي','نوي'];
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const NQ=WK.of('naqis').filter(v=>!SPECIAL.includes(v.r.join(''))),N1=NQ.filter(v=>v.f===1),ND=NQ.filter(v=>v.f>1),F=(r,f=1)=>WK.find('naqis',r,f);
+const G=WK.kit(N1,{obj:OBJ}),GD=WK.kit(ND,{obj:OBJ});
+const TY={aw:'دَعا (و)',ay:'مَشَى (ي)',iy:'نَسِيَ'};
+G.type=()=>{const v=pick(N1);return{type:'mc',prompt:`${ar(v.p,'sm')}، ${ar(v.i,'sm')}: مِثْلُ أَيِّ فِعْلٍ؟`,answer:TY[v.t],options:Object.values(TY),explain:`${ar(v.p,'sm')} (${v.root}) مِثْلُ ${TY[v.t]}.`,cat:'naqis'}};
+G.alif=()=>{const v=pick(N1.filter(x=>x.t!=='iy'));return{type:'mc',prompt:`كَيْفَ نَكْتُبُ الْماضِيَ مِنْ ${v.root} (${ar(v.i,'sm')})؟`,answer:v.p,options:shuffle([v.p,v.t==='aw'?v.p.replace(/ا$/,'َى'):v.p.replace(/َى$/,'ا'),v.p.replace(/(َ?ا|َى)$/,'َ'+v.r[2]+'َ')]),explain:v.t==='aw'?'أَصْلُهُ واوٌ ← أَلِفٌ قائِمَةٌ: ا.':'أَصْلُهُ ياءٌ ← أَلِفٌ مَقْصُورَةٌ: ى.',cat:'naqis'}};
+JW.build({
+  lang:'ar',id:'U9L71',unit:9,n:71,title:'النّاقِصُ (١): الْماضِي',short:'Defective verbs: past',
+  prev:{href:'l70.html',title:'الدَّرْسُ ٧٠ · الْأَجْوَفُ: الْمُضارِعُ وَالْأَمْرُ'},next:{href:'l72.html',title:'الدَّرْسُ ٧٢ · النّاقِصُ: الْمُضارِعُ وَالْجَزْمُ'},
+  cats:{naqis:'النّاقِصُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٠ وَ٦٧ وَ٥٧ وَ٤٦.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٧٠',q:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Don\'t say that!</b>',answers:['لا تَقُلْ ذٰلِكَ','لا تَقُلْ هٰذا'],explain:ar('لا تَقُلْ ذٰلِكَ','sm')+JW.irab('تَقُلْ','majzum',{by:'لا النّاهِيَةِ',k:'anta'}),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٧',q:{type:'type',prompt:`ما مَصْدَرُ ${ar('اِسْتَعْمَلَ','sm')}؟`,answers:['اِسْتِعْمالٌ','اِسْتِعْمال'],explain:`${ar('اِسْتِعْمالٌ','sm')}: اِسْتِفْعالٌ.`,cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٧',q:{type:'type',prompt:`ما مَصْدَرُ ${ar('ساعَدَ','sm')}؟`,answers:['مُساعَدَةٌ','مُساعَدَة'],explain:`${ar('مُساعَدَةٌ','sm')}: مُفاعَلَةٌ.`,cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤٦',q:{type:'type',prompt:'تَرْجِمْ: <b>They (m.) will not go.</b>',answers:['لَنْ يَذْهَبُوا','هُمْ لَنْ يَذْهَبُوا'],explain:ar('لَنْ يَذْهَبُوا','sm')+JW.irab('يَذْهَبُوا','mansub',{by:'لَنْ',k:'hum'}),cat:'other'}}],
+  why:`النّاقِصُ يَنْتَهِي بِحَرْفِ عِلَّةٍ: ${ar('دَعا، مَشَى، نَسِيَ، أَعْطَى، اِشْتَرَى، اِنْتَهَى','sm')}. هٰذا الْحَرْفُ يَظْهَرُ أَوْ يَخْتَفِي حَسَبَ الضَّمِيرِ، فَهُوَ أَصْعَبُ أَنْواعِ الْمُعْتَلِّ. لٰكِنْ هُناكَ ثَلاثَةُ نَماذِجَ فَقَطْ.`,
+  prereq:[`<b>١. أَنْواعُ الْمُعْتَلِّ</b> (الدَّرْسُ ٦٨).`],
+  keywords:[
+   {ar:'النّاقِصُ',en:'Defective verb',def:'مُعْتَلُّ اللّامِ: آخِرُ جَذْرِهِ واوٌ أَوْ ياءٌ.',ex:'دَعا، مَشَى'},
+   {ar:'الْأَلِفُ الْقائِمَةُ',en:'Tall alif',def:'تُكْتَبُ ا فِي آخِرِ الثُّلاثِيِّ إِذا كانَ أَصْلُها واوًا.',ex:'دَعا (د ع و)'},
+   {ar:'الْأَلِفُ الْمَقْصُورَةُ',en:'Alif maqṣūra',def:'تُكْتَبُ ى إِذا كانَ أَصْلُها ياءً، وَفِي كُلِّ فِعْلٍ أَكْثَرَ مِنْ ثَلاثَةِ أَحْرُفٍ.',ex:'مَشَى، أَعْطَى'},
+   {ar:'تاءُ التَّأْنِيثِ السّاكِنَةُ',en:'Feminine -at',def:'قَبْلَها تُحْذَفُ الْأَلِفُ: دَعا ← دَعَتْ.',ex:'مَشَتْ'}],
+  vocabLead:'النّاقِصُ: أَفْعالُ الدَّرْسَيْنِ ٧١–٧٢.',
+  vocab:NQ.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[71],
+  explore:WK.explore([F('دعو'),F('مشي'),F('نسي'),F('عطي',4),F('شري',8),F('مني',5)],'اِخْتَرْ فِعْلًا، وَانْظُرْ إِلَى آخِرِهِ مَعَ أَنا وَهُوَ وَهُمْ.','دَعَوْتُ / دَعا / دَعَوْا · مَشَيْتُ / مَشَى / مَشَوْا · نَسِيتُ / نَسِيَ / نَسُوا'),
+  los:[
+   {objective:'أُصَرِّفُ النّاقِصَ الثُّلاثِيَّ فِي الْماضِي بِنَماذِجِهِ الثَّلاثَةِ.',title:'دَعا · مَشَى · نَسِيَ',
+    exitText:`صَرِّفْ ${ar('مَشَى','sm')} مَعَ ${ar('هُمْ','sm')}.`,
+    exitA:{type:'type',prompt:`صَرِّفْ ${ar('مَشَى','sm')} مَعَ ${ar('هُمْ','sm')}.`,answers:['مَشَوْا','هُمْ مَشَوْا'],explain:ar('مَشَوْا','sm')+JW.irab('مَشَوْا','فِعْلٌ ماضٍ مَبْنِيٌّ عَلَى الضَّمِّ الْمُقَدَّرِ عَلَى الْأَلِفِ الْمَحْذُوفَةِ لِالْتِقاءِ السّاكِنَيْنِ، وَالْواوُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ رَفْعٍ فاعِلٌ'),cat:'naqis'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ ${ar('نَسِيَ','sm')} مَعَ ${ar('أَنا','sm')}.`,answers:['نَسِيتُ','أَنا نَسِيتُ'],explain:ar('نَسِيتُ','sm'),cat:'naqis'},
+    lead:'ثَلاثَةُ نَماذِجَ. اُنْظُرْ إِلَى الْمُضارِعِ لِتَعْرِفَ النَّمُوذَجَ:',
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('دعو'),F('مشي'),F('نسي')];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p+' / '+v.i))));
+      ['ana','nahnu','anta','anti','antum','huwa','hiya','humam','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),...vs.map(v=>h('td',{class:'ar sm'},v.past(k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>دَعا وَمَشَى:</b> مَعَ أَنا وَنَحْنُ وَأَنْتَ… يَعُودُ حَرْفُ الْأَصْلِ: ${ar('دَعَوْتُ، مَشَيْتُ','sm')}. مَعَ هِيَ وَهُمْ يُحْذَفُ: ${ar('دَعَتْ، مَشَتْ، دَعَوْا، مَشَوْا','sm')}.`,
+           `<b>نَسِيَ:</b> الْياءُ تَبْقَى إِلّا مَعَ هُمْ: ${ar('نَسِيتُ، نَسِيَتْ، نَسُوا','sm')}. وَمِثْلُهُ ${ar('بَقِيَ، لَقِيَ، رَضِيَ، خَشِيَ','sm')}.`,
+           `<b>الْكِتابَةُ:</b> ${ar('دَعا','sm')} بِأَلِفٍ قائِمَةٍ لِأَنَّ أَصْلَها واوٌ (${ar('يَدْعُو','sm')})، وَ${ar('مَشَى','sm')} بِأَلِفٍ مَقْصُورَةٍ لِأَنَّ أَصْلَها ياءٌ (${ar('يَمْشِي','sm')}).`],
+    steps:['اُنْظُرْ إِلَى الْمُضارِعِ: يَدْعُو، يَمْشِي، أَمْ يَنْسَى؟','اِخْتَرِ النَّمُوذَجَ مِنَ الْجَدْوَلِ.','هِيَ وَهُمْ: اِنْتَبِهْ لِلْحَذْفِ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('بَنَى','sm')} (يَبْنِي) مَعَ ${ar('نَحْنُ','sm')}.`,steps:['مِثْلُ مَشَى: مَشَيْنا.',`${ar('بَنَيْنا','sm')}`]},yt:{...G.past(),gen:G.past}},
+           {ex:{prompt:`${ar('شَكا، يَشْكُو','sm')}: مِثْلُ أَيِّ فِعْلٍ؟`,steps:['يَشْكُو بِالْواوِ.','دَعا (و)']},yt:{...G.type(),gen:G.type}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "She walked to school":',tokens:['مَشَيَتْ','إِلَى','الْمَدْرَسَةِ'],bad:0,right:'مَشَتْ',why:'قَبْلَ تاءِ التَّأْنِيثِ تُحْذَفُ الْأَلِفُ: مَشَتْ.'}],
+    cloze:{parts:['',ar('رَمَى','sm'),' مَعَ هُمْ: ',{a:'رَمَوْا'},'، وَ',ar('لَقِيَ','sm'),' مَعَ هُمْ: ',{a:'لَقُوا'},'.'],chips:['رَمَوْا','لَقُوا','رَمُوا','لَقَوْا']},
+    mc:[{type:'mc',prompt:'كَيْفَ نَكْتُبُ: د ع و، الْماضِي مَعَ هُوَ؟',answer:'دَعا',options:['دَعا','دَعَى','دَعُو'],explain:'أَصْلُهُ واوٌ ← ا.',cat:'naqis'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>we stayed</b>؟',answer:'بَقِينا',options:['بَقِينا','بَقَيْنا','بَقَوْنا'],explain:'بَقِيَ مِثْلُ نَسِيَ: بَقِينا.',cat:'naqis'}]},
+   {objective:'أُصَرِّفُ النّاقِصَ الْمَزِيدَ فِي الْماضِي: أَعْطَى، اِشْتَرَى، اِنْتَهَى.',title:'أَعْطَى · أَعْطَيْتُ',
+    exitText:'تَرْجِمْ: <b>They (m.) bought a new car.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>They (m.) bought a new car.</b>',answers:['اِشْتَرَوْا سَيّارَةً جَدِيدَةً','هُمُ اشْتَرَوْا سَيّارَةً جَدِيدَةً'],explain:ar('اِشْتَرَوْا سَيّارَةً جَدِيدَةً','sm'),cat:'naqis'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>I gave the student a book.</b>',answers:['أَعْطَيْتُ الطّالِبَ كِتابًا','أَنا أَعْطَيْتُ الطّالِبَ كِتابًا'],explain:ar('أَعْطَيْتُ الطّالِبَ كِتابًا','sm'),cat:'naqis'},
+    lead:`كُلُّ النّاقِصِ الْمَزِيدِ عَلَى نَمُوذَجِ ${ar('مَشَى','sm')} فِي الْماضِي، وَيُكْتَبُ بِالْياءِ: ${ar('أَعْطَيْتُ، أَعْطَى، أَعْطَتْ، أَعْطَوْا','sm')}. حَتَّى لَوْ كانَ أَصْلُهُ واوًا: ${ar('أَعْطَى','sm')} مِنْ ع ط و.`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('عطي',4),F('شري',8),F('مني',5),F('دعي',10)];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p))));
+      ['ana','nahnu','anta','huwa','hiya','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),...vs.map(v=>h('td',{class:'ar sm'},v.past(k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْكِتابَةُ:</b> الْفِعْلُ الَّذِي فِيهِ أَكْثَرُ مِنْ ثَلاثَةِ أَحْرُفٍ يُكْتَبُ آخِرُهُ ى دائِمًا: ${ar('أَعْطَى، اِنْتَهَى، اِسْتَدْعَى','sm')}.`,
+           `<b>أَفْعالٌ مُهِمَّةٌ:</b> ${ar('أَعْطَى، أَلْقَى، أَجْرَى، اِشْتَرَى، اِنْتَهَى، اِلْتَقَى، اِحْتَوَى، تَمَنَّى، رَبَّى، نادَى','sm')}.`],
+    steps:['الْمَزِيدُ ← نَمُوذَجُ مَشَى.','أَنا: أَعْطَيْتُ؛ هِيَ: أَعْطَتْ؛ هُمْ: أَعْطَوْا.','آخِرُهُ مَعَ هُوَ: ى.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('اِنْتَهَى','sm')} مَعَ ${ar('هِيَ','sm')}.`,steps:['مِثْلُ مَشَتْ.',`${ar('اِنْتَهَتْ','sm')}`]},yt:{...GD.past(),gen:GD.past}},
+           {ex:{prompt:'تَرْجِمْ: <b>We met the minister.</b>',steps:[`${ar('اِلْتَقَيْنا','sm')}`,`${ar('اِلْتَقَيْنا بِالْوَزِيرِ','sm')}`]},yt:{...GD.trPast(),gen:GD.trPast}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "He gave":',tokens:['أَعْطا'],bad:0,right:'أَعْطَى',why:'أَكْثَرُ مِنْ ثَلاثَةِ أَحْرُفٍ ← ى.'}],
+    cloze:{parts:['',ar('تَمَنَّى','sm'),' مَعَ أَنا: ',{a:'تَمَنَّيْتُ'},'، وَمَعَ هُمْ: ',{a:'تَمَنَّوْا'},'.'],chips:['تَمَنَّيْتُ','تَمَنَّوْا','تَمَنَّيُوا','تَمَنَّاتُ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>she bought</b>؟',answer:'اِشْتَرَتْ',options:['اِشْتَرَتْ','اِشْتَرَيَتْ','اِشْتَرَيْتِ','اِشْتَرَاتْ'],explain:'تُحْذَفُ الْأَلِفُ قَبْلَ التّاءِ.',cat:'naqis'},
+        {type:'mc',prompt:'أَيُّ كِتابَةٍ صَحِيحَةٌ؟',answer:'اِسْتَدْعَى',options:['اِسْتَدْعَى','اِسْتَدْعا'],explain:'أَكْثَرُ مِنْ ثَلاثَةِ أَحْرُفٍ ← ى.',cat:'naqis'}]}],
+  practice:{
+    green:[['أ١',G.type],['أ٢',G.alif],['أ٣',G.past]],
+    yellow:[['ب١',G.past],['ب٢',GD.past],['ب٣',G.trPast]],
+    red:[['ج١',G.trPast],['ج٢',GD.trPast],['ج٣',G.trPast]],
+    ext:{easy:[G.type,G.alif],medium:[G.past,GD.past,G.mz],hard:[G.trPast,GD.trPast]},
+    extDesc:'سَهْلٌ: النَّمُوذَجُ وَالْكِتابَةُ. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمِ عِيدٍ أَوْ عُطْلَةٍ: مَنْ دَعَوْتُمْ؟ أَيْنَ قَضَيْتُمُ الْيَوْمَ؟ ماذا اشْتَرَيْتَ، وَماذا أَعْطَيْتَ؟ مَتَى انْتَهَى الْيَوْمُ؟</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسَةُ أَفْعالٍ ناقِصَةٍ فِي الْماضِي','فِعْلٌ مَعَ هِيَ أَوْ هُمْ (دَعَتْ، اشْتَرَوْا…)','ى وَا فِي آخِرِ الْفِعْلِ صَحِيحَتانِ','التَّشْكِيلُ كامِلًا']},
+  deck:[...NQ.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'النّاقِصُ · '+v.root})),{id:'g:ناقص ماض',front:'دَعَوْتُ / دَعا / دَعَوْا · مَشَيْتُ / مَشَى / مَشَوْا · نَسِيتُ / نَسِيَ / نَسُوا',back:'Defective past: three models',extra:'derived: أَعْطَيْتُ / أَعْطَى / أَعْطَوْا'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

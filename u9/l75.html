@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 75 · Quadriliteral verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const OBJ={'quad:1:ترجم':['الْكِتابَ','the book'],'quad:1:سيطر':['عَلَى الْوَضْعِ','the situation'],'quad:1:برمج':['التَّطْبِيقَ','the app']};
+const Q=WK.of('quad'),Q1=Q.filter(v=>v.q===1),Q2=Q.filter(v=>v.q===2);
+const G=WK.kit(Q,{obj:OBJ,impR:['quad:1:ترجم','quad:1:برمج','quad:1:سيطر']});
+G.ap=()=>{const v=pick(Q.filter(x=>!['زلزل'].includes(x.r.join(''))));return{type:'type',prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar(v.p,'sm')}؟`,answers:[v.a,v.a.replace(/ٌ$/,'')],hint:'مُـ مَكانَ حَرْفِ الْمُضارَعَةِ، وَكَسْرُ ما قَبْلَ الْآخِرِ.',explain:`${ar(v.i,'sm')} ← ${ar(v.a,'sm')}.`,cat:'quad'}};
+G.mzq=()=>{const v=pick(Q);return{type:'type',prompt:`ما مَصْدَرُ ${ar(v.p,'sm')}؟`,answers:[v.m,v.m.replace(/ٌ$/,'')],hint:v.q===1?'فَعْلَلَةٌ':'تَفَعْلُلٌ',explain:`${ar(v.m,'sm')}.`,cat:'quad'}};
+JW.build({
+  lang:'ar',id:'U9L75',unit:9,n:75,title:'الْفِعْلُ الرُّباعِيُّ',short:'Quadriliteral verbs',
+  prev:{href:'l74.html',title:'الدَّرْسُ ٧٤ · رَأَى، جاءَ، وَاللَّفِيفُ'},next:{href:'l76.html',title:'الدَّرْسُ ٧٦ · الْإِمْلاءُ (١): الْهَمْزَةُ'},
+  cats:{quad:'الرُّباعِيُّ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٤ وَ٧١ وَ٦١ وَ٥٠.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٧٤',q:{type:'type',prompt:`صَرِّفْ ${ar('رَأَى','sm')} مَعَ ${ar('أَنْتِ','sm')} فِي الْمُضارِعِ.`,answers:['تَرَيْنَ','أَنْتِ تَرَيْنَ'],explain:ar('تَرَيْنَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٧١',q:{type:'type',prompt:'تَرْجِمْ: <b>They (m.) bought a new car.</b>',answers:['اِشْتَرَوْا سَيّارَةً جَدِيدَةً','هُمُ اشْتَرَوْا سَيّارَةً جَدِيدَةً'],explain:ar('اِشْتَرَوْا سَيّارَةً جَدِيدَةً','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٦١',q:{type:'type',prompt:`ما جَذْرُ ${ar('اِصْطَدَمَ','sm')}؟`,answers:['ص د م','صدم'],explain:'الطّاءُ مَكانُ تاءِ اِفْتَعَلَ.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٥٠',q:{type:'type',prompt:'تَرْجِمْ: <b>They (m.) did not clean the room.</b>',answers:['لَمْ يُنَظِّفُوا الْغُرْفَةَ','هُمْ لَمْ يُنَظِّفُوا الْغُرْفَةَ'],explain:ar('لَمْ يُنَظِّفُوا الْغُرْفَةَ','sm'),cat:'other'}}],
+  why:`بَعْضُ الْأَفْعالِ جَذْرُها أَرْبَعَةُ أَحْرُفٍ: ${ar('تَرْجَمَ، سَيْطَرَ، بَرْمَجَ','sm')}. وَهِيَ تَزِيدُ فِي الْعَرَبِيَّةِ الْحَدِيثَةِ لِأَنَّ الْكَلِماتِ الْجَدِيدَةَ تُصاغُ عَلَيْها. وَهِيَ سَهْلَةٌ: تُصَرَّفُ مِثْلَ ${ar('فَعَّلَ','sm')} وَ${ar('تَفَعَّلَ','sm')}.`,
+  prereq:[`<b>١. فَعَّلَ وَتَفَعَّلَ</b> (الدُّرُوسُ ٤٩–٥١، ٥٨).`],
+  keywords:[
+   {ar:'الرُّباعِيُّ الْمُجَرَّدُ',en:'Quadriliteral (Q I)',def:'فِعْلٌ جَذْرُهُ أَرْبَعَةُ أَحْرُفٍ، عَلَى وَزْنِ فَعْلَلَ.',ex:'تَرْجَمَ'},
+   {ar:'تَفَعْلَلَ',en:'Q II',def:'الرُّباعِيُّ الْمَزِيدُ بِالتّاءِ، مِثْلُ تَفَعَّلَ.',ex:'تَدَحْرَجَ'},
+   {ar:'فَعْلَلَةٌ',en:'Q I verbal noun',def:'مَصْدَرُ فَعْلَلَ.',ex:'تَرْجَمَةٌ'},
+   {ar:'الْمُضاعَفُ الرُّباعِيُّ',en:'Reduplicated',def:'حَرْفانِ يَتَكَرَّرانِ: زَلْ + زَلَ.',ex:'زَلْزَلَ، وَسْوَسَ'}],
+  vocabLead:'الْأَفْعالُ الرُّباعِيَّةُ.',
+  vocab:Q.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[75],
+  explore:WK.explore(Q,'اِخْتَرْ فِعْلًا رُباعِيًّا.','فَعْلَلَ يُفَعْلِلُ فَعْلَلَةٌ مُفَعْلِلٌ · تَفَعْلَلَ يَتَفَعْلَلُ تَفَعْلُلٌ'),
+  los:[
+   {objective:'أُصَرِّفُ فَعْلَلَ وَأَصُوغُ مَصْدَرَهُ وَاسْمَ فاعِلِهِ.',title:'تَرْجَمَ · يُتَرْجِمُ · تَرْجَمَةٌ · مُتَرْجِمٌ',
+    exitText:'تَرْجِمْ: <b>She translates the book.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>She translates the book.</b>',answers:['تُتَرْجِمُ الْكِتابَ','هِيَ تُتَرْجِمُ الْكِتابَ'],explain:ar('تُتَرْجِمُ الْكِتابَ','sm')+JW.irab('تُتَرْجِمُ','mudari',{k:'hiya'}),cat:'quad'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما اسْمُ الْفاعِلِ مِنْ ${ar('تَرْجَمَ','sm')}؟`,answers:['مُتَرْجِمٌ','مُتَرْجِم'],explain:`${ar('مُتَرْجِمٌ','sm')}: translator.`,cat:'quad'},
+    lead:`${ar('فَعْلَلَ','sm')} مِثْلُ ${ar('فَعَّلَ','sm')}: حَرْفُ الْمُضارَعَةِ مَضْمُومٌ، وَما قَبْلَ الْآخِرِ مَكْسُورٌ: ${ar('يُتَرْجِمُ','sm')} كَـ ${ar('يُعَلِّمُ','sm')}. الْمَصْدَرُ ${ar('فَعْلَلَةٌ','sm')}: ${ar('تَرْجَمَةٌ، سَيْطَرَةٌ، بَرْمَجَةٌ','sm')}. اسْمُ الْفاعِلِ ${ar('مُفَعْلِلٌ','sm')}: ${ar('مُتَرْجِمٌ','sm')}، وَاسْمُ الْمَفْعُولِ ${ar('مُفَعْلَلٌ','sm')}: ${ar('مُتَرْجَمٌ','sm')}.`,
+    table:host=>host.append(WK.table(Q1[0],['past','pres','juss','imp'],['ana','nahnu','anta','anti','antum','huwa','hiya','hum'])),
+    notes:[`<b>التّاءُ فِي تَرْجَمَ</b> مِنَ الْجَذْرِ (ت ر ج م)، لَيْسَتْ زائِدَةً.`,`<b>كَلِماتٌ جَدِيدَةٌ:</b> ${ar('بَرْمَجَ','sm')} (to programme) مِنْ "بَرْنامَجٌ"؛ ${ar('عَوْلَمَةٌ','sm')} (globalisation) مِنْ "عالَمٌ".`],
+    steps:['الْماضِي: فَعْلَلَ + النِّهايَةُ.','الْمُضارِعُ: يُ + فَعْلِلُ.','الْمَصْدَرُ: فَعْلَلَةٌ؛ اسْمُ الْفاعِلِ: مُفَعْلِلٌ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('سَيْطَرَ','sm')} مَعَ ${ar('هُمْ','sm')} فِي الْمُضارِعِ.`,steps:['يُ + سَيْطِرُ + ونَ',`${ar('يُسَيْطِرُونَ','sm')}`]},yt:{...G.pres(),gen:G.pres}},
+           {ex:{prompt:`ما مَصْدَرُ ${ar('بَرْمَجَ','sm')}؟`,steps:['فَعْلَلَةٌ',`${ar('بَرْمَجَةٌ','sm')}`]},yt:{...G.mzq(),gen:G.mzq}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "He translates":',tokens:['يَتَرْجِمُ'],bad:0,right:'يُتَرْجِمُ',why:'حَرْفُ الْمُضارَعَةِ فِي فَعْلَلَ مَضْمُومٌ.'}],
+    cloze:{parts:['',ar('مُتَرْجِمٌ','sm'),' اسْمُ ',{a:'فاعِلٍ'},'، وَ',ar('تَرْجَمَةٌ','sm'),' ',{a:'مَصْدَرٌ'},'.'],chips:['فاعِلٍ','مَصْدَرٌ','مَفْعُولٍ','فِعْلٌ']},
+    mc:[{type:'mc',prompt:'قُلْ لِرَجُلٍ: <b>Translate the book!</b>',answer:'تَرْجِمِ الْكِتابَ',options:['تَرْجِمِ الْكِتابَ','اُتَرْجُمِ الْكِتابَ','تُتَرْجِمُ الْكِتابَ','تَرْجَمَ الْكِتابَ'],explain:'تُتَرْجِمُ ← لَمْ تُتَرْجِمْ ← تَرْجِمْ.',cat:'quad'},
+        {type:'mc',prompt:'كَمْ حَرْفًا فِي جَذْرِ <b>سَيْطَرَ</b>؟',answer:'أَرْبَعَةٌ',options:['أَرْبَعَةٌ','ثَلاثَةٌ','خَمْسَةٌ'],explain:'س ي ط ر.',cat:'quad'}]},
+   {objective:'أُصَرِّفُ تَفَعْلَلَ، وَأَعْرِفُ اطْمَأَنَّ.',title:'تَدَحْرَجَ · يَتَدَحْرَجُ',
+    exitText:`ما مَصْدَرُ ${ar('تَفَلْسَفَ','sm')}؟`,
+    exitA:{type:'type',prompt:`ما مَصْدَرُ ${ar('تَفَلْسَفَ','sm')}؟`,answers:['تَفَلْسُفٌ','تَفَلْسُف'],explain:`${ar('تَفَلْسُفٌ','sm')}: تَفَعْلُلٌ، مِثْلُ تَفَعُّلٌ.`,cat:'quad'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ ${ar('تَدَحْرَجَ','sm')} مَعَ ${ar('هِيَ','sm')} فِي الْمُضارِعِ.`,answers:['تَتَدَحْرَجُ','هِيَ تَتَدَحْرَجُ'],explain:ar('تَتَدَحْرَجُ','sm'),cat:'quad'},
+    lead:`${ar('تَفَعْلَلَ','sm')} مِثْلُ ${ar('تَفَعَّلَ','sm')}: كُلُّ الْحَرَكاتِ فِي الْمُضارِعِ فَتْحَةٌ: ${ar('يَتَدَحْرَجُ','sm')} كَـ ${ar('يَتَعَلَّمُ','sm')}. الْمَصْدَرُ ${ar('تَفَعْلُلٌ','sm')}: ${ar('تَدَحْرُجٌ، تَزَلْزُلٌ','sm')}. وَمَعْناهُ الْمُطاوَعَةُ: ${ar('دَحْرَجْتُ الْكُرَةَ فَتَدَحْرَجَتْ','sm')}.`,
+    table:host=>host.append(WK.table(Q2[0],['past','pres','juss'],['ana','anta','huwa','hiya','hum'])),
+    notes:[`<b>اِطْمَأَنَّ يَطْمَئِنُّ</b> (to be reassured): رُباعِيٌّ مَزِيدٌ مُضَعَّفُ الْآخِرِ. ${ar('اِطْمَأْنَنْتُ','sm')} (أَنا)، ${ar('اِطْمَأَنُّوا','sm')} (هُمْ)، الْمَصْدَرُ ${ar('اِطْمِئْنانٌ','sm')}. ${ar('اِطْمَئِنَّ','sm')}: Don't worry (rest assured)!`],
+    steps:['الْماضِي: تَـ + فَعْلَلَ.','الْمُضارِعُ: يَتَـ + فَعْلَلُ (فَتْحٌ).','الْمَصْدَرُ: ضَمٌّ عَلَى الْحَرْفِ الثّالِثِ: تَفَعْلُلٌ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('تَفَلْسَفَ','sm')} مَعَ ${ar('أَنْتُمْ','sm')} فِي الْماضِي.`,steps:['تَفَلْسَفْ + تُمْ',`${ar('تَفَلْسَفْتُمْ','sm')}`]},yt:{...G.past(),gen:G.past}},
+           {ex:{prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar('تَدَحْرَجَ','sm')}؟`,steps:['مُتَـ + دَحْرِجٌ',`${ar('مُتَدَحْرِجٌ','sm')}`]},yt:{...G.ap(),gen:G.ap}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "the earthquake shook (the city)": "تَزَلْزَلَتِ الْمَدِينَةُ". وَالْمَصْدَرُ:',tokens:['تَزَلْزَلٌ'],bad:0,right:'تَزَلْزُلٌ',why:'مَصْدَرُ تَفَعْلَلَ: ضَمَّةٌ عَلَى الْحَرْفِ الثّالِثِ مِنَ الْجَذْرِ.'}],
+    cloze:{parts:['',ar('يَتَدَحْرَجُ','sm'),' كُلُّ حَرَكاتِهِ ',{a:'فَتْحَةٌ'},'، مِثْلُ ',{a:'يَتَعَلَّمُ'},'.'],chips:['فَتْحَةٌ','يَتَعَلَّمُ','كَسْرَةٌ','يُعَلِّمُ']},
+    mc:[{type:'mc',prompt:'أَيُّ مَصْدَرٍ عَلَى وَزْنِ تَفَعْلُلٍ؟',answer:'تَدَحْرُجٌ',options:['تَدَحْرُجٌ','تَرْجَمَةٌ','دَحْرَجَةٌ','تَدْرِيجٌ'],explain:'تَدَحْرَجَ ← تَدَحْرُجٌ.',cat:'quad'},
+        {type:'mc',prompt:'ما مَعْنَى <b>اِطْمَئِنَّ!</b>؟',answer:'Rest assured!',options:['Rest assured!','Hurry up!','Be careful!'],explain:'اِطْمَأَنَّ: to feel reassured.',cat:'quad',arOpts:false}]}],
+  practice:{
+    green:[['أ١',G.past],['أ٢',G.pres],['أ٣',G.mzq]],
+    yellow:[['ب١',G.ap],['ب٢',G.lam],['ب٣',G.trPast]],
+    red:[['ج١',G.trPres],['ج٢',G.imp],['ج٣',G.trPres]],
+    ext:{easy:[G.past,G.pres],medium:[G.mzq,G.ap,G.lam],hard:[G.trPast,G.trPres,G.imp]},
+    extDesc:'سَهْلٌ: صَرِّفْ. مُتَوَسِّطٌ: الْمَصْدَرُ وَاسْمُ الْفاعِلِ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ عَمَلِ الْمُتَرْجِمِ أَوِ الْمُبَرْمِجِ: ماذا يُتَرْجِمُ أَوْ يُبَرْمِجُ؟ هَلِ التَّرْجَمَةُ أَصْعَبُ مِنَ الْبَرْمَجَةِ؟ ماذا تُحِبُّ أَنْتَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['ثَلاثَةُ أَفْعالٍ رُباعِيَّةٍ','مَصْدَرٌ وَاسْمُ فاعِلٍ مِنَ الرُّباعِيِّ','مُقارَنَةٌ بِأَفْعَلَ مِنْ (أَصْعَبُ مِنْ…)','التَّشْكِيلُ كامِلًا']},
+  deck:[...Q.map(v=>({id:'w:'+v.p+v.q,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'الرُّباعِيُّ · '+v.root})),{id:'w:اطمأن',front:'اِطْمَأَنَّ، يَطْمَئِنُّ',back:'to feel reassured',extra:'اِطْمِئْنانٌ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

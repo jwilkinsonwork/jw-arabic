@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 69 · Hollow verbs: past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const OBJ={'ajwaf:1:زور':['جَدَّتِي','my grandmother'],'ajwaf:1:بيع':['السَّيّارَةَ','the car'],'ajwaf:1:عود':['إِلَى الْبَيْتِ','home'],'ajwaf:1:عيش':['فِي لَنْدَنَ','in London'],'ajwaf:1:خوف':['مِنَ الْكَلْبِ','of the dog'],
+  'ajwaf:1:قول':['شَيْئًا','something'],'ajwaf:1:طير':['إِلَى الْقاهِرَةِ','to Cairo'],'ajwaf:1:سير':['فِي الشّارِعِ','in the street'],'ajwaf:1:صوم':['رَمَضانَ','Ramadan'],
+  'ajwaf:4:رود':['قَهْوَةً','a coffee'],'ajwaf:4:جوب':['عَنِ السُّؤالِ','the question'],'ajwaf:4:قوم':['حَفْلَةً','a party'],'ajwaf:8:خير':['الطَّرِيقَ','the route'],'ajwaf:8:حوج':['إِلَى الْمُساعَدَةِ','help'],'ajwaf:10:فيد':['مِنَ الدَّرْسِ','from the lesson']};
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const A=WK.of('ajwaf').filter(v=>!['جيء'].includes(v.r.join(''))),A1=A.filter(v=>v.f===1),AD=A.filter(v=>v.f>1),F=(r,f=1)=>WK.find('ajwaf',r,f);
+const G=WK.kit(A1,{obj:OBJ}),GD=WK.kit(AD,{obj:OBJ});
+const SV={u:'ُ',i:'ِ',a:'ِ'};
+G.vowel=()=>{const v=pick(A1),k='ana';const f=v.past(k);const right={u:'الضَّمَّةُ',i:'الْكَسْرَةُ',a:'الْكَسْرَةُ'}[v.t];
+  return{type:'mc',prompt:`${ar(v.p,'sm')}، ${ar(v.i,'sm')}. مَعَ ${ar('أَنا','sm')} تُحْذَفُ الْأَلِفُ. ما الْحَرَكَةُ عَلَى الْحَرْفِ الْأَوَّلِ؟`,answer:right,options:['الضَّمَّةُ','الْكَسْرَةُ','الْفَتْحَةُ'],explain:`${ar(f,'sm')}: ${v.t==='u'?'يَفْعُلُ ← ضَمَّةٌ':v.t==='i'?'يَفْعِلُ ← كَسْرَةٌ':'يَفْعَلُ (نامَ، خافَ) ← كَسْرَةٌ'}.`,cat:'ajwaf'}};
+G.past2=()=>{const v=pick(A1),k=pick(['ana','hiya','hum','nahnu','hunna','anti']);const f=v.past(k);return{type:'type',prompt:`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')}.`,answers:[f,VB.wasl(VB.P[k].ar+' '+f)],hint:THIRD3.includes(k)?'الْأَلِفُ تَبْقَى.':'الْأَلِفُ تُحْذَفُ، وَالْحَرَكَةُ مِنَ الْمُضارِعِ.',explain:`${ar(f,'sm')}.`+JW.irab(f,'madi',{k}),cat:'ajwaf'}};
+const THIRD3=['huwa','hiya','humam','humaf','hum'];
+JW.build({
+  lang:'ar',id:'U9L69',unit:9,n:69,title:'الْأَجْوَفُ (١): الْماضِي',short:'Hollow verbs: past',
+  prev:{href:'l68.html',title:'الدَّرْسُ ٦٨ · الْمِثالُ'},next:{href:'l70.html',title:'الدَّرْسُ ٧٠ · الْأَجْوَفُ: الْمُضارِعُ وَالْأَمْرُ'},
+  cats:{ajwaf:'الْأَجْوَفُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٦٨ وَ٦٥ وَ٥٥ وَ٤٤.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٦٨',q:{type:'type',prompt:'تَرْجِمْ: <b>She arrives at the airport.</b>',answers:['تَصِلُ إِلَى الْمَطارِ','هِيَ تَصِلُ إِلَى الْمَطارِ'],explain:ar('تَصِلُ إِلَى الْمَطارِ','sm')+JW.irab('تَصِلُ','mudari',{k:'hiya'}),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٥',q:{type:'type',prompt:`ما اسْمُ الْمَفْعُولِ مِنْ ${ar('أَنْتَجَ','sm')}؟`,answers:['مُنْتَجٌ','مُنْتَج'],explain:`${ar('مُنْتَجٌ','sm')}: product.`,cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٥',q:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Close the door!</b>',answers:['أَغْلِقِ الْبابَ'],explain:ar('أَغْلِقِ الْبابَ','sm')+JW.irab('أَغْلِقِ','amr',{k:'anta'}),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤٤',q:{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar('طَبِيبٌ','sm')}: ${ar('كانَ جَدِّي ____','sm')}`,answers:['طَبِيبًا'],explain:ar('كانَ جَدِّي طَبِيبًا','sm')+JW.irab('طَبِيبًا','khabarK'),cat:'other'}}],
+  why:`${ar('قالَ','sm')} وَ${ar('كانَ','sm')} مِنْ أَكْثَرِ الْأَفْعالِ فِي اللُّغَةِ كُلِّها، وَكِلاهُما أَجْوَفُ. فِي الْماضِي لَهُ صُورَتانِ: ${ar('قالَ','sm')} بِالْأَلِفِ، وَ${ar('قُلْتُ','sm')} بِلا أَلِفٍ. إِذا عَرَفْتَ مَتَى تَسْقُطُ الْأَلِفُ صَرَّفْتَ مِئاتِ الْأَفْعالِ.`,
+  prereq:[`<b>١. نِهاياتُ الْماضِي</b> (الْوَحْدَةُ ٢).`,`<b>٢. أَنْواعُ الْمُعْتَلِّ</b> (الدَّرْسُ ٦٨).`],
+  keywords:[
+   {ar:'الْأَجْوَفُ',en:'Hollow verb',def:'مُعْتَلُّ الْعَيْنِ: وَسَطُ جَذْرِهِ واوٌ أَوْ ياءٌ.',ex:'قالَ (ق و ل)'},
+   {ar:'الْتِقاءُ السّاكِنَيْنِ',en:'Two sukuns meeting',def:'لا يَلْتَقِي ساكِنانِ فِي الْعَرَبِيَّةِ؛ فَتُحْذَفُ الْأَلِفُ: قالْتُ ← قُلْتُ.',ex:'قُلْتُ'},
+   {ar:'واوِيٌّ وَيائِيٌّ',en:'و-type and ي-type',def:'الْواوِيُّ أَصْلُهُ واوٌ (قالَ يَقُولُ)، وَالْيائِيُّ أَصْلُهُ ياءٌ (باعَ يَبِيعُ).',ex:'قُلْتُ / بِعْتُ'},
+   {ar:'ضَمِيرُ الرَّفْعِ الْمُتَحَرِّكُ',en:'Subject endings with a vowel',def:'تُ، نا، تَ، تِ، تُما، تُمْ، تُنَّ، نَ: يُسَكَّنُ قَبْلَها آخِرُ الْفِعْلِ.',ex:'قُلْنا'}],
+  vocabLead:'الْأَجْوَفُ: أَفْعالُ الدَّرْسَيْنِ ٦٩–٧٠.',
+  vocab:A.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[69],
+  explore:WK.explore(A1,'اِخْتَرْ فِعْلًا، وَقارِنْ: هُوَ، أَنا، هُمْ.','قالَ / قُلْتُ: الْأَلِفُ تَسْقُطُ إِذا سَكَنَ آخِرُ الْفِعْلِ.'),
+  los:[
+   {objective:'أُصَرِّفُ الْأَجْوَفَ الثُّلاثِيَّ فِي الْماضِي: مَتَى تَبْقَى الْأَلِفُ وَمَتَى تُحْذَفُ.',title:'قالَ · قُلْتُ',
+    exitText:`صَرِّفْ ${ar('زارَ','sm')} مَعَ ${ar('نَحْنُ','sm')}.`,
+    exitA:{type:'type',prompt:`صَرِّفْ ${ar('زارَ','sm')} (يَزُورُ) مَعَ ${ar('نَحْنُ','sm')}.`,answers:['زُرْنا','نَحْنُ زُرْنا'],explain:ar('زُرْنا','sm')+JW.irab('زُرْنا','madi',{k:'nahnu'}),cat:'ajwaf'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ ${ar('باعَ','sm')} (يَبِيعُ) مَعَ ${ar('أَنا','sm')}.`,answers:['بِعْتُ','أَنا بِعْتُ'],explain:ar('بِعْتُ','sm'),cat:'ajwaf'},
+    lead:`مَعَ ${ar('هُوَ، هِيَ، هُما، هُمْ','sm')} الْأَلِفُ تَبْقَى: ${ar('قالَ، قالَتْ، قالا، قالُوا','sm')}. مَعَ الضَّمائِرِ الْأُخْرَى يَسْكُنُ آخِرُ الْفِعْلِ، فَيَلْتَقِي ساكِنانِ وَتُحْذَفُ الْأَلِفُ: ${ar('قُلْتُ، قُلْنا، قُلْنَ','sm')}. وَحَرَكَةُ الْحَرْفِ الْأَوَّلِ: ضَمَّةٌ إِذا كانَ الْمُضارِعُ بِالْواوِ (${ar('يَقُولُ ← قُلْتُ','sm')})، وَكَسْرَةٌ إِذا كانَ بِالْياءِ (${ar('يَبِيعُ ← بِعْتُ','sm')}) أَوْ بِالْأَلِفِ (${ar('يَنامُ ← نِمْتُ','sm')}).`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('قول'),F('بيع'),F('نوم')];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p+' / '+v.i))));
+      ['ana','nahnu','anta','anti','antum','huwa','hiya','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),...vs.map(v=>h('td',{class:'ar sm'},v.past(k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>كانَ:</b> ${ar('كُنْتُ، كُنّا، كانَ، كانُوا، كُنَّ','sm')}. لاحِظْ: ${ar('كُنّا','sm')} = كُنْ + نا، وَ${ar('كُنَّ','sm')} = كُنْ + نَ.`,
+           `<b>خافَ وَنامَ:</b> مُضارِعُهُما بِالْأَلِفِ (${ar('يَخافُ، يَنامُ','sm')})، وَالْحَرَكَةُ كَسْرَةٌ: ${ar('خِفْتُ، نِمْتُ','sm')}.`],
+    steps:['هَلِ الضَّمِيرُ هُوَ، هِيَ، هُما، هُمْ؟ ← الْأَلِفُ تَبْقَى.','غَيْرُ ذٰلِكَ ← اِحْذِفِ الْأَلِفَ.','الْحَرَكَةُ: يَقُولُ ← ضَمَّةٌ؛ يَبِيعُ أَوْ يَنامُ ← كَسْرَةٌ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('عادَ','sm')} (يَعُودُ) مَعَ ${ar('أَنْتُمْ','sm')}.`,steps:['أَنْتُمْ ← الْأَلِفُ تُحْذَفُ، وَيَعُودُ ← ضَمَّةٌ.',`${ar('عُدْتُمْ','sm')}`]},yt:{...G.past2(),gen:G.past2}},
+           {ex:{prompt:`${ar('طارَ، يَطِيرُ','sm')}. مَعَ ${ar('أَنا','sm')} تُحْذَفُ الْأَلِفُ. ما الْحَرَكَةُ عَلَى الْحَرْفِ الْأَوَّلِ؟`,steps:['يَطِيرُ: بِالْياءِ.','الْكَسْرَةُ']},yt:{...G.vowel(),gen:G.vowel}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I said":',tokens:['أَنا','قالْتُ'],bad:1,right:'قُلْتُ',why:'لا يَلْتَقِي ساكِنانِ: تُحْذَفُ الْأَلِفُ، وَالْحَرَكَةُ ضَمَّةٌ (يَقُولُ).'}],
+    cloze:{parts:['مَعَ ',ar('هُمْ','sm'),': ',ar('باعُوا','sm'),' (الْأَلِفُ ',{a:'تَبْقَى'},')، وَمَعَ ',ar('أَنْتُمْ','sm'),': ',{a:'بِعْتُمْ'},'.'],chips:['تَبْقَى','بِعْتُمْ','تُحْذَفُ','باعْتُمْ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ صَحِيحَةٌ لِـ <b>they (f.) visited</b>؟',answer:'زُرْنَ',options:['زُرْنَ','زارْنَ','زِرْنَ','زارُوا'],explain:'هُنَّ: ضَمِيرٌ مُتَحَرِّكٌ ← تُحْذَفُ الْأَلِفُ؛ يَزُورُ ← ضَمَّةٌ.',cat:'ajwaf'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ صَحِيحَةٌ لِـ <b>she was afraid</b>؟',answer:'خافَتْ',options:['خافَتْ','خِفْتُ','خِفْتِ','خُفْتُ'],explain:'هِيَ ← الْأَلِفُ تَبْقَى.',cat:'ajwaf'}]},
+   {objective:'أُصَرِّفُ الْأَجْوَفَ الْمَزِيدَ فِي الْماضِي: أَرادَ، اِحْتاجَ، اِسْتَطاعَ.',title:'أَرادَ · أَرَدْتُ',
+    exitText:'تَرْجِمْ: <b>We needed help.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>We needed help.</b>',answers:['اِحْتَجْنا إِلَى الْمُساعَدَةِ','نَحْنُ احْتَجْنا إِلَى الْمُساعَدَةِ'],explain:ar('اِحْتَجْنا إِلَى الْمُساعَدَةِ','sm')+JW.irab('اِحْتَجْنا','madi',{k:'nahnu'}),cat:'ajwaf'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>I answered the question.</b>',answers:['أَجَبْتُ عَنِ السُّؤالِ','أَنا أَجَبْتُ عَنِ السُّؤالِ'],explain:ar('أَجَبْتُ عَنِ السُّؤالِ','sm'),cat:'ajwaf'},
+    lead:`الْقاعِدَةُ نَفْسُها فِي الْمَزِيدِ: الْأَلِفُ تَبْقَى مَعَ هُوَ وَهِيَ وَهُما وَهُمْ، وَتُحْذَفُ مَعَ الْباقِي. لٰكِنَّ الْحَرَكَةَ فَتْحَةٌ دائِمًا: ${ar('أَرادَ ← أَرَدْتُ','sm')}، ${ar('اِحْتاجَ ← اِحْتَجْتُ','sm')}، ${ar('اِسْتَطاعَ ← اِسْتَطَعْتُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('رود',4),F('حوج',8),F('طوع',10)];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p))));
+      ['ana','nahnu','anta','antum','huwa','hiya','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),...vs.map(v=>h('td',{class:'ar sm'},v.past(k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>أَفْعَلَ:</b> ${ar('أَرادَ، أَقامَ، أَجابَ، أَصابَ، أَطاعَ، أَثارَ','sm')}. <b>اِفْتَعَلَ:</b> ${ar('اِحْتاجَ، اِخْتارَ، اِزْدادَ','sm')}. <b>اِسْتَفْعَلَ:</b> ${ar('اِسْتَطاعَ، اِسْتَفادَ','sm')}.`,
+           `<b>لا تَخْلِطْ:</b> ${ar('أَرَدْتُ','sm')} (I wanted) وَ${ar('رَدَدْتُ','sm')} (I replied، الدَّرْسُ ٧٣).`],
+    steps:['هَلِ الضَّمِيرُ هُوَ، هِيَ، هُما، هُمْ؟ ← اِحْتاجَ، اِحْتاجَتْ، اِحْتاجُوا.','غَيْرُ ذٰلِكَ ← اِحْذِفِ الْأَلِفَ وَافْتَحْ ما قَبْلَها.','اِحْتَجْتُ، اِحْتَجْنا، اِحْتَجْنَ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('اِخْتارَ','sm')} مَعَ ${ar('أَنْتِ','sm')}.`,steps:['أَنْتِ ← تُحْذَفُ الْأَلِفُ.',`${ar('اِخْتَرْتِ','sm')}`]},yt:{...GD.past(),gen:GD.past}},
+           {ex:{prompt:'تَرْجِمْ: <b>They (m.) held a party.</b>',steps:[`${ar('أَقامُوا','sm')}`,`${ar('أَقامُوا حَفْلَةً','sm')}`]},yt:{...GD.trPast(),gen:GD.trPast}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I was able to":',tokens:['اِسْتَطِعْتُ'],bad:0,right:'اِسْتَطَعْتُ',why:'فِي الْمَزِيدِ الْحَرَكَةُ قَبْلَ اللّامِ فَتْحَةٌ.'}],
+    cloze:{parts:['',ar('أَرادَتْ','sm'),' (هِيَ)، وَ',{a:'أَرَدْتِ'},' (أَنْتِ)، وَ',{a:'أَرادُوا'},' (هُمْ).'],chips:['أَرَدْتِ','أَرادُوا','أَرادْتِ','أُرِدْتِ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>we benefited</b>؟',answer:'اِسْتَفَدْنا',options:['اِسْتَفَدْنا','اِسْتَفادْنا','اِسْتَفِدْنا','اِسْتَفادُوا'],explain:'نَحْنُ ← تُحْذَفُ الْأَلِفُ، وَالْحَرَكَةُ فَتْحَةٌ.',cat:'ajwaf'},
+        {type:'mc',prompt:'ما جَذْرُ <b>أَجَبْتُ</b>؟',answer:'ج و ب',options:['ج و ب','ج ب ت','أ ج ب','ج ب ب'],explain:'أَجابَ يُجِيبُ إِجابَةٌ: ج و ب.',cat:'ajwaf'}]}],
+  practice:{
+    green:[['أ١',G.vowel],['أ٢',G.past2],['أ٣',G.past]],
+    yellow:[['ب١',G.past],['ب٢',GD.past],['ب٣',G.trPast]],
+    red:[['ج١',G.trPast],['ج٢',GD.trPast],['ج٣',G.trPast]],
+    ext:{easy:[G.vowel,G.past2],medium:[G.past,GD.past,G.mz],hard:[G.trPast,GD.trPast]},
+    extDesc:'سَهْلٌ: الْحَرَكَةُ. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ عُطْلَةِ نِهايَةِ الْأُسْبُوعِ الْماضِيَةِ: مَنْ زُرْتَ؟ ماذا قُلْتُمْ؟ مَتَى نِمْتَ وَمَتَى عُدْتَ؟ ماذا أَرَدْتَ أَنْ تَفْعَلَ وَلَمْ تَسْتَطِعْ؟</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسَةُ أَفْعالٍ جُوفٍ فِي الْماضِي','الْأَلِفُ مَحْذُوفَةٌ مَعَ أَنا وَنَحْنُ، وَباقِيَةٌ مَعَ هُوَ وَهُمْ','فِعْلٌ مَزِيدٌ واحِدٌ عَلَى الْأَقَلِّ (أَرادَ، اِحْتاجَ…)','التَّشْكِيلُ كامِلًا']},
+  deck:[...A.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'الْأَجْوَفُ · '+v.root})),{id:'g:أجوف ماض',front:'قالَ / قُلْتُ · باعَ / بِعْتُ',back:'Hollow past: long ā with he/she/they; short vowel before a consonant ending',extra:'أَرادَ / أَرَدْتُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

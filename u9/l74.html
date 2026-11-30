@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 74 · رأى، جاء and doubly weak verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const OBJ={'naqis:1:رءي':['الْبَحْرَ','the sea'],'ajwaf:1:جيء':['إِلَى الْحَفْلَةِ','to the party'],'naqis:1:ءتي':['إِلَى الْمَدْرَسَةِ','to school'],'naqis:1:وفي':['بِالْوَعْدِ','the promise'],
+  'naqis:1:وقي':['الْأَطْفالَ','the children'],'naqis:1:روي':['الْقِصَّةَ','the story'],'naqis:1:نوي':['السَّفَرَ','to travel']};
+const F=(c,r)=>WK.find(c,r),RA=F('naqis','رءي'),JA=F('ajwaf','جيء'),AT=F('naqis','ءتي'),LF=[F('naqis','وفي'),F('naqis','وقي')],LM=[F('naqis','روي'),F('naqis','نوي')];
+const ALL=[RA,JA,AT,...LF,...LM];
+const G=WK.kit(ALL,{obj:OBJ,impR:['naqis:1:وفي','naqis:1:وقي','naqis:1:روي']});
+JW.build({
+  lang:'ar',id:'U9L74',unit:9,n:74,title:'رَأَى وَجاءَ وَأَتَى، وَاللَّفِيفُ',short:'رَأَى، جاءَ and doubly weak verbs',
+  prev:{href:'l73.html',title:'الدَّرْسُ ٧٣ · الْمُضَعَّفُ وَالْمَهْمُوزُ'},next:{href:'l75.html',title:'الدَّرْسُ ٧٥ · الْفِعْلُ الرُّباعِيُّ'},
+  cats:{naqis:'النّاقِصُ',ajwaf:'الْأَجْوَفُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٣ وَ٧٠ وَ٦٠ وَ٤٩.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٧٣',q:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Eat!</b>',answers:['كُلْ'],explain:ar('كُلْ','sm')+': أَمْرٌ شاذٌّ مِنْ أَكَلَ.',cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٧٠',q:{type:'type',prompt:`اُكْتُبْ مَعَ «لَمْ»: ${ar('يَكُونُ','sm')}`,answers:['لَمْ يَكُنْ'],explain:ar('لَمْ يَكُنْ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٦٠',q:{type:'type',prompt:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The pipe burst.</b> (الْأُنْبُوبُ)',answers:['اِنْفَجَرَ الْأُنْبُوبُ'],explain:ar('اِنْفَجَرَ الْأُنْبُوبُ','sm')+JW.irab('الْأُنْبُوبُ','fail'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤٩',q:{type:'type',prompt:`اُكْتُبْ ${ar('دَرَسَ','sm')} عَلَى وَزْنِ ${ar('فَعَّلَ','sm')}.`,answers:['دَرَّسَ'],explain:`${ar('دَرَّسَ','sm')}: to teach.`,cat:'other'}}],
+  why:`${ar('رَأَى','sm')} وَ${ar('جاءَ','sm')} وَ${ar('أَتَى','sm')} مِنْ أَكْثَرِ الْأَفْعالِ فِي الْقُرْآنِ وَالْأَدَبِ وَالصُّحُفِ، وَفِي كُلٍّ مِنْها عِلَّتانِ: هَمْزَةٌ وَحَرْفُ عِلَّةٍ. وَاللَّفِيفُ فِي جَذْرِهِ حَرْفا عِلَّةٍ: ${ar('وَفَى، رَوَى','sm')}. كُلُّها تَتْبَعُ ما تَعَلَّمْتَهُ: اِجْمَعِ الْقاعِدَتَيْنِ.`,
+  prereq:[`<b>١. الْأَجْوَفُ وَالنّاقِصُ</b> (الدُّرُوسُ ٦٩–٧٢).`,`<b>٢. الْمِثالُ وَالْمَهْمُوزُ</b> (الدَّرْسانِ ٦٨، ٧٣).`],
+  keywords:[
+   {ar:'اللَّفِيفُ الْمَفْرُوقُ',en:'Doubly weak (separated)',def:'الْفاءُ وَاللّامُ حَرْفا عِلَّةٍ: مِثالٌ وَناقِصٌ مَعًا.',ex:'وَفَى يَفِي'},
+   {ar:'اللَّفِيفُ الْمَقْرُونُ',en:'Doubly weak (adjacent)',def:'الْعَيْنُ وَاللّامُ حَرْفا عِلَّةٍ؛ يُعامَلُ مُعامَلَةَ النّاقِصِ.',ex:'رَوَى يَرْوِي'},
+   {ar:'رَأَى يَرَى',en:'To see',def:'تُحْذَفُ الْهَمْزَةُ فِي الْمُضارِعِ وَالْأَمْرِ.',ex:'أَرَى، لَمْ يَرَ'},
+   {ar:'تَعالَ',en:'Come!',def:'الْأَمْرُ الْمُسْتَعْمَلُ بِمَعْنَى "تَعالَ إِلَيَّ"؛ أَمْرُ جاءَ نادِرٌ.',ex:'تَعالَ، تَعالَيْ، تَعالَوْا'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ.',
+  vocab:ALL.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[74],
+  explore:WK.explore(ALL,'اِخْتَرْ فِعْلًا: ما الْعِلَّتانِ فِيهِ؟','رَأَى = مَهْمُوزٌ + ناقِصٌ · جاءَ = أَجْوَفُ + مَهْمُوزٌ · وَفَى = مِثالٌ + ناقِصٌ'),
+  los:[
+   {objective:'أُصَرِّفُ رَأَى وَجاءَ وَأَتَى فِي الْماضِي وَالْمُضارِعِ وَالْجَزْمِ.',title:'رَأَى يَرَى · جاءَ يَجِيءُ · أَتَى يَأْتِي',
+    exitText:'تَرْجِمْ: <b>I did not see the sea.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>I did not see the sea.</b>',answers:['لَمْ أَرَ الْبَحْرَ','أَنا لَمْ أَرَ الْبَحْرَ'],explain:ar('لَمْ أَرَ الْبَحْرَ','sm')+JW.irab('أَرَ','فِعْلٌ مُضارِعٌ مَجْزُومٌ بِلَمْ، وَعَلامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ'),cat:'naqis'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ ${ar('جاءَ','sm')} مَعَ ${ar('أَنا','sm')} فِي الْماضِي.`,answers:['جِئْتُ','أَنا جِئْتُ'],explain:ar('جِئْتُ','sm'),cat:'ajwaf'},
+    lead:`<b>رَأَى</b>: الْماضِي مِثْلُ ${ar('مَشَى','sm')} (${ar('رَأَيْتُ، رَأَتْ، رَأَوْا','sm')})، وَفِي الْمُضارِعِ تُحْذَفُ الْهَمْزَةُ وَيَصِيرُ مِثْلَ ${ar('يَنْسَى','sm')}: ${ar('أَرَى، تَرَيْنَ، يَرَوْنَ، لَمْ يَرَ','sm')}. <b>جاءَ</b>: أَجْوَفُ مِثْلُ ${ar('باعَ','sm')} وَآخِرُهُ هَمْزَةٌ: ${ar('جِئْتُ، جاءَ، جاؤُوا، يَجِيءُ، لَمْ يَجِئْ','sm')}. <b>أَتَى</b>: ناقِصٌ مِثْلُ ${ar('مَشَى','sm')} وَأَوَّلُهُ هَمْزَةٌ: ${ar('أَتَيْتُ، يَأْتِي، آتِي، لَمْ يَأْتِ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[RA,JA,AT];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p))));
+      [['أَنا (الْماضِي)',v=>v.past('ana')],['هِيَ',v=>v.past('hiya')],['هُمْ',v=>v.past('hum')],['أَنا (الْمُضارِعُ)',v=>v.pres('ana')],['أَنْتِ',v=>v.pres('anti')],['هُمْ',v=>v.pres('hum')],['لَمْ (هُوَ)',v=>'لَمْ '+v.pres('huwa','j')],['لَمْ (هُمْ)',v=>'لَمْ '+v.pres('hum','j')]].forEach(([l,f])=>t.append(h('tr',{},h('td',{class:'ar sm'},l),...vs.map(v=>h('td',{class:'ar sm'},f(v))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>"تَعالَ!"</b> نَقُولُ لِمَنْ نُرِيدُ أَنْ يَأْتِيَ: ${ar('تَعالَ، تَعالَيْ، تَعالَوْا','sm')}. أَمْرُ رَأَى (${ar('رَ','sm')}) نادِرٌ؛ نَقُولُ ${ar('اُنْظُرْ','sm')}.`,
+           `<b>جاءَ بِـ:</b> to bring: ${ar('جاءَ بِالْكِتابِ','sm')}. <b>أَتَى بِـ</b> مِثْلُهُ.`,
+           `<b>الْهَمْزَةُ:</b> ${ar('جاؤُوا','sm')} (وَيُكْتَبُ ${ar('جاءُوا','sm')} أَيْضًا)، ${ar('تَجِيئِينَ','sm')}، ${ar('يَجِيئُونَ','sm')}: قَواعِدُ الدَّرْسِ ٧٦.`],
+    steps:['حَدِّدِ الْعِلَّتَيْنِ.','طَبِّقْ قاعِدَةَ كُلٍّ مِنْهُما.','رَأَى: لا هَمْزَةَ فِي الْمُضارِعِ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('رَأَى','sm')} مَعَ ${ar('هُمْ','sm')} فِي الْمُضارِعِ.`,steps:['يَرَى ← مِثْلُ يَنْسَوْنَ.',`${ar('يَرَوْنَ','sm')}`]},yt:{...G.pres(),gen:G.pres}},
+           {ex:{prompt:'تَرْجِمْ: <b>They (m.) came to the party.</b>',steps:[`${ar('جاؤُوا','sm')}`,`${ar('جاؤُوا إِلَى الْحَفْلَةِ','sm')}`]},yt:{...G.trPast(),gen:G.trPast}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I see the sea":',tokens:['أَرْأَى','الْبَحْرَ'],bad:0,right:'أَرَى',why:'فِي مُضارِعِ رَأَى تُحْذَفُ الْهَمْزَةُ.'}],
+    cloze:{parts:['',ar('لَمْ يَأْتِ','sm'),': حُذِفَتِ ',{a:'الْياءُ'},'، وَ',ar('لَمْ يَجِئْ','sm'),': حُذِفَتِ ',{a:'الْياءُ'},' أَيْضًا.'],chips:['الْياءُ','الْهَمْزَةُ','الْأَلِفُ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>you (f.) see</b>؟',answer:'تَرَيْنَ',options:['تَرَيْنَ','تَرِينَ','تَرْأَيْنَ','تَرَوْنَ'],explain:'مِثْلُ تَنْسَيْنَ.',cat:'naqis'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>I come</b> (أَتَى)؟',answer:'آتِي',options:['آتِي','أَأْتِي','أَتِي','آتَى'],explain:'أَ + ءْ ← آ.',cat:'naqis'}]},
+   {objective:'أُصَرِّفُ اللَّفِيفَ: وَفَى يَفِي، رَوَى يَرْوِي.',title:'وَفَى · يَفِي · فِ',
+    exitText:'تَرْجِمْ: <b>He fulfilled the promise.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>He fulfilled the promise.</b>',answers:['وَفَى بِالْوَعْدِ','هُوَ وَفَى بِالْوَعْدِ'],explain:ar('وَفَى بِالْوَعْدِ','sm'),cat:'naqis'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْ مَعَ «لَمْ»: ${ar('يَفِي','sm')}`,answers:['لَمْ يَفِ'],explain:ar('لَمْ يَفِ','sm'),cat:'naqis'},
+    lead:`<b>الْمَفْرُوقُ</b> (و ف ي): الْواوُ تَسْقُطُ فِي الْمُضارِعِ كَالْمِثالِ، وَالْآخِرُ كَالنّاقِصِ: ${ar('يَفِي، يَفُونَ، لَمْ يَفِ','sm')}، وَالْأَمْرُ حَرْفٌ واحِدٌ: ${ar('فِ','sm')}. <b>الْمَقْرُونُ</b> (ر و ي): كَالنّاقِصِ تَمامًا: ${ar('رَوَى يَرْوِي، رَوَوْا، لَمْ يَرْوِ','sm')}.`,
+    table:host=>host.append(WK.table(LF[0],['past','pres','juss','imp'],['ana','nahnu','anta','anti','antum','huwa','hiya','hum'])),
+    notes:[`<b>وَقَى يَقِي:</b> ${ar('قِ','sm')} (protect!)، ${ar('قِنا','sm')} (protect us) فِي الدُّعاءِ.`,
+           `<b>الْمَصادِرُ:</b> ${ar('وَفاءٌ، وِقايَةٌ، رِوايَةٌ، نِيَّةٌ','sm')}. ${ar('الْوِقايَةُ خَيْرٌ مِنَ الْعِلاجِ','sm')}: prevention is better than cure.`],
+    steps:['الْمَفْرُوقُ: اِحْذِفِ الْواوَ فِي الْمُضارِعِ.','آخِرُهُ: قَواعِدُ يَمْشِي.','الْمَقْرُونُ: قَواعِدُ النّاقِصِ فَقَطْ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('رَوَى','sm')} مَعَ ${ar('هُمْ','sm')} فِي الْماضِي.`,steps:['مِثْلُ مَشَوْا.',`${ar('رَوَوْا','sm')}`]},yt:{...G.past(),gen:G.past}},
+           {ex:{prompt:'تَرْجِمْ: <b>We intend to travel.</b>',steps:[`${ar('نَنْوِي','sm')}`,`${ar('نَنْوِي السَّفَرَ','sm')}`]},yt:{...G.trPres(),gen:G.trPres}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Protect the children!" (لِرَجُلٍ):',tokens:['اِقِي','الْأَطْفالَ'],bad:0,right:'قِ',why:'الْأَمْرُ مِنْ يَقِي: حُذِفَتِ الْياءُ، وَلا هَمْزَةَ: قِ.'}],
+    cloze:{parts:['مُضارِعُ ',ar('نَوَى','sm'),' ',{a:'يَنْوِي'},'، وَمُضارِعُ ',ar('وَفَى','sm'),' ',{a:'يَفِي'},'.'],chips:['يَنْوِي','يَفِي','يَوْفِي','يَنْوَى']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>They (m.) did not fulfil the promise.</b>',answer:'لَمْ يَفُوا بِالْوَعْدِ.',options:['لَمْ يَفُوا بِالْوَعْدِ.','لَمْ يَفِيُوا بِالْوَعْدِ.','لَمْ يُوفُوا بِالْوَعْدِ.'],explain:'يَفُونَ ← لَمْ يَفُوا.',cat:'naqis'},
+        {type:'mc',prompt:'ما نَوْعُ <b>رَوَى</b> (ر و ي)؟',answer:'لَفِيفٌ مَقْرُونٌ',options:['لَفِيفٌ مَقْرُونٌ','لَفِيفٌ مَفْرُوقٌ','أَجْوَفُ','مِثالٌ'],explain:'الْعَيْنُ وَاللّامُ حَرْفا عِلَّةٍ مُتَجاوِرانِ.',cat:'naqis'}]}],
+  practice:{
+    green:[['أ١',G.past],['أ٢',G.pres],['أ٣',G.lam]],
+    yellow:[['ب١',G.lam],['ب٢',G.lan],['ب٣',G.trPast]],
+    red:[['ج١',G.trPres],['ج٢',G.trPast],['ج٣',G.imp]],
+    ext:{easy:[G.past,G.pres],medium:[G.lam,G.lan],hard:[G.trPast,G.trPres,G.imp]},
+    extDesc:'سَهْلٌ: الْماضِي وَالْمُضارِعُ. مُتَوَسِّطٌ: النَّصْبُ وَالْجَزْمُ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ زِيارَةٍ: مَنْ جاءَ؟ ماذا رَأَيْتُمْ؟ مَنْ رَوَى قِصَّةً؟ هَلْ وَفَيْتَ بِوَعْدِكَ؟ ماذا تَنْوِي أَنْ تَفْعَلَ فِي الزِّيارَةِ الْقادِمَةِ؟</p>`,words:[40,60],scheme:'short',
+    checks:['رَأَى وَجاءَ أَوْ أَتَى فِي الْماضِي وَالْمُضارِعِ','لَمْ مَعَ أَحَدِ أَفْعالِ الدَّرْسِ','فِعْلٌ لَفِيفٌ واحِدٌ عَلَى الْأَقَلِّ','التَّشْكِيلُ وَالْهَمَزاتُ صَحِيحَةٌ']},
+  deck:[...ALL.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:v.root})),{id:'w:تعال',front:'تَعالَ، تَعالَيْ، تَعالَوْا',back:'Come! (m., f., pl.)',extra:'الْأَمْرُ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

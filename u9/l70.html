@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 70 · Hollow verbs: present, moods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const OBJ={'ajwaf:1:زور':['جَدَّتِي','my grandmother'],'ajwaf:1:بيع':['السَّيّارَةَ','the car'],'ajwaf:1:عود':['إِلَى الْبَيْتِ','home'],'ajwaf:1:عيش':['فِي لَنْدَنَ','in London'],'ajwaf:1:خوف':['مِنَ الْكَلْبِ','of the dog'],
+  'ajwaf:1:قول':['شَيْئًا','something'],'ajwaf:1:طير':['إِلَى الْقاهِرَةِ','to Cairo'],'ajwaf:1:سير':['فِي الشّارِعِ','in the street'],'ajwaf:1:صوم':['رَمَضانَ','Ramadan'],
+  'ajwaf:4:رود':['قَهْوَةً','a coffee'],'ajwaf:4:جوب':['عَنِ السُّؤالِ','the question'],'ajwaf:4:قوم':['حَفْلَةً','a party'],'ajwaf:8:خير':['الطَّرِيقَ','the route'],'ajwaf:8:حوج':['إِلَى الْمُساعَدَةِ','help'],'ajwaf:10:فيد':['مِنَ الدَّرْسِ','from the lesson']};
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const A=WK.of('ajwaf').filter(v=>!['جيء'].includes(v.r.join(''))),A1=A.filter(v=>v.f===1),AD=A.filter(v=>v.f>1),F=(r,f=1)=>WK.find('ajwaf',r,f);
+const IMP1=['ajwaf:1:قول','ajwaf:1:زور','ajwaf:1:عود','ajwaf:1:بيع','ajwaf:1:نوم','ajwaf:1:سير','ajwaf:1:صوم'],IMPD=['ajwaf:4:جوب','ajwaf:8:خير','ajwaf:4:قوم','ajwaf:10:فيد'];
+const G=WK.kit(A1,{obj:OBJ,impR:IMP1}),GD=WK.kit(AD,{obj:OBJ,impR:IMPD});
+const LS=v=>v.pres('huwa','j');
+JW.build({
+  lang:'ar',id:'U9L70',unit:9,n:70,title:'الْأَجْوَفُ (٢): الْمُضارِعُ وَالْجَزْمُ وَالْأَمْرُ',short:'Hollow verbs: present, moods',
+  prev:{href:'l69.html',title:'الدَّرْسُ ٦٩ · الْأَجْوَفُ فِي الْماضِي'},next:{href:'l71.html',title:'الدَّرْسُ ٧١ · النّاقِصُ فِي الْماضِي'},
+  cats:{ajwaf:'الْأَجْوَفُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٦٩ وَ٦٦ وَ٥٦ وَ٤٥.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٦٩',q:{type:'type',prompt:'تَرْجِمْ: <b>I said something.</b>',answers:['قُلْتُ شَيْئًا','أَنا قُلْتُ شَيْئًا'],explain:ar('قُلْتُ شَيْئًا','sm')+JW.irab('قُلْتُ','madi',{k:'ana'}),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٦',q:{type:'type',prompt:`ما جَذْرُ ${ar('مُتَعاوِنٌ','sm')}؟`,answers:['ع و ن','عون'],explain:'مُتَـ + أَلِفٌ زائِدَةٌ ← ع و ن.',cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٦',q:{type:'mc',prompt:`ما وَزْنُ ${ar('يُساعِدُ','sm')}؟`,answer:'فاعَلَ',options:['فاعَلَ','فَعَّلَ','أَفْعَلَ','تَفاعَلَ'],explain:'يُفاعِلُ.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤٥',q:{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar('الطّالِبانِ','sm')}: ${ar('رَأَيْتُ ____','sm')}`,answers:['الطّالِبَيْنِ'],explain:ar('رَأَيْتُ الطّالِبَيْنِ','sm')+JW.irab('الطّالِبَيْنِ','maf',{num:'d'}),cat:'other'}}],
+  why:`فِي الْمُضارِعِ حَرْفُ الْمَدِّ ظاهِرٌ: ${ar('يَقُولُ، يَبِيعُ، يَنامُ','sm')}. لٰكِنْ بَعْدَ ${ar('لَمْ','sm')} وَفِي الْأَمْرِ يَسْكُنُ الْآخِرُ فَيُحْذَفُ: ${ar('لَمْ يَقُلْ، قُلْ','sm')}. وَهٰذا كَثِيرٌ جِدًّا: ${ar('لَمْ يَكُنْ، لَمْ يَسْتَطِعْ، لَمْ أُرِدْ','sm')}.`,
+  prereq:[`<b>١. الْأَجْوَفُ فِي الْماضِي</b> (الدَّرْسُ ٦٩).`,`<b>٢. لَمْ وَلَنْ وَالْأَمْرُ</b> (الدُّرُوسُ ٤٠–٤٢).`],
+  keywords:[
+   {ar:'حَرْفُ الْمَدِّ',en:'Long vowel letter',def:'الْواوُ بَعْدَ ضَمَّةٍ، وَالْياءُ بَعْدَ كَسْرَةٍ، وَالْأَلِفُ بَعْدَ فَتْحَةٍ.',ex:'يَقُولُ، يَبِيعُ، يَنامُ'},
+   {ar:'الْجَزْمُ بِالسُّكُونِ',en:'Jussive by sukun',def:'يَسْكُنُ آخِرُ الْفِعْلِ فَيُحْذَفُ حَرْفُ الْمَدِّ قَبْلَهُ.',ex:'لَمْ يَقُلْ'},
+   {ar:'فِعْلُ الْأَمْرِ مِنَ الْأَجْوَفِ',en:'Hollow imperative',def:'مِنَ الْمَجْزُومِ: قُلْ، بِعْ، نَمْ؛ وَمَعَ الْياءِ وَالْواوِ يَعُودُ الْمَدُّ: قُولِي، قُولُوا.',ex:'قُلْ / قُولِي'},
+   {ar:'نُونُ النِّسْوَةِ',en:'Feminine plural nūn',def:'قَبْلَها سُكُونٌ، فَيُحْذَفُ الْمَدُّ: يَقُلْنَ، يَبِعْنَ.',ex:'يَقُلْنَ'}],
+  vocabLead:'الْأَجْوَفُ.',
+  vocab:A.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[70],
+  explore:WK.explore(A,'اِخْتَرْ فِعْلًا، وَقارِنِ الْمُضارِعَ بِالْمَجْزُومِ وَالْأَمْرِ.','يَقُولُ ← لَمْ يَقُلْ ← قُلْ، لٰكِنْ: لَمْ يَقُولُوا ← قُولُوا.'),
+  los:[
+   {objective:'أُصَرِّفُ الْأَجْوَفَ الثُّلاثِيَّ فِي الْمُضارِعِ، وَأَجْزِمُهُ، وَأَصُوغُ أَمْرَهُ.',title:'يَقُولُ · لَمْ يَقُلْ · قُلْ',
+    exitText:'تَرْجِمْ: <b>He did not say anything.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>He did not say anything.</b> (anything: شَيْئًا)',answers:['لَمْ يَقُلْ شَيْئًا','هُوَ لَمْ يَقُلْ شَيْئًا'],explain:ar('لَمْ يَقُلْ شَيْئًا','sm')+JW.irab('يَقُلْ','majzum',{by:'لَمْ',k:'huwa'}),cat:'ajwaf'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. قُلْ لِامْرَأَةٍ: <b>Sleep!</b>',answers:['نامِي'],explain:ar('نامِي','sm')+JW.irab('نامِي','amr',{k:'anti'}),cat:'ajwaf'},
+    lead:`الْمُضارِعُ وَالْمَنْصُوبُ: حَرْفُ الْمَدِّ يَبْقَى: ${ar('يَقُولُ، أَنْ يَقُولَ','sm')}. الْمَجْزُومُ: إِذا سَكَنَ الْآخِرُ حُذِفَ الْمَدُّ: ${ar('لَمْ يَقُلْ، لَمْ تَبِعْ، لَمْ أَنَمْ','sm')}. وَإِذا انْتَهَى الْفِعْلُ بِـ ${ar('ـُوا، ـِي، ـا','sm')} بَقِيَ الْمَدُّ: ${ar('لَمْ يَقُولُوا','sm')}. وَالْأَمْرُ مِنَ الْمَجْزُومِ: ${ar('قُلْ، قُولِي، قُولُوا','sm')}.`,
+    table:host=>host.append(WK.table(F('قول'),['pres','subj','juss','imp'],['ana','nahnu','anta','anti','antum','antunna','huwa','hiya','hum','hunna'])),
+    notes:[`<b>كانَ:</b> ${ar('لَمْ يَكُنْ','sm')} (it was not)، ${ar('لَمْ أَكُنْ أَعْرِفُ','sm')} (I didn’t know). وَالْأَمْرُ ${ar('كُنْ','sm')} (be!).`,
+           `<b>نُونُ النِّسْوَةِ:</b> ${ar('هُنَّ يَقُلْنَ، يَبِعْنَ، يَنَمْنَ','sm')}: الْمَدُّ مَحْذُوفٌ حَتَّى فِي الْمُضارِعِ الْمَرْفُوعِ.`],
+    steps:['اُكْتُبِ الْمُضارِعَ: يَبِيعُ.','لَمْ: الْآخِرُ ساكِنٌ؟ ← اِحْذِفِ الْمَدَّ: لَمْ يَبِعْ.','الْأَمْرُ: اِحْذِفْ حَرْفَ الْمُضارَعَةِ: بِعْ، بِيعِي، بِيعُوا.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ مَعَ «لَمْ»: ${ar('نَعُودُ','sm')}`,steps:['نَعُودُ ← الْآخِرُ يَسْكُنُ.',`${ar('لَمْ نَعُدْ','sm')}`]},yt:{...G.lam(),gen:G.lam}},
+           {ex:{prompt:'قُلْ لِمَجْمُوعَةٍ مِنَ الرِّجالِ: <b>Visit my grandmother!</b>',steps:[`${ar('لَمْ تَزُورُوا','sm')} ← ${ar('زُورُوا','sm')}`,`${ar('زُورُوا جَدَّتِي','sm')}`]},yt:{...G.imp(),gen:G.imp}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "He was not there":',tokens:['لَمْ','يَكُونْ','هُناكَ'],bad:1,right:'يَكُنْ',why:'لا يَلْتَقِي ساكِنانِ: لَمْ يَكُنْ.'}],
+    cloze:{parts:['',ar('لَمْ تَنَمْ','sm'),' (هِيَ)، وَ',{a:'لَمْ تَنامِي'},' (أَنْتِ)، وَالْأَمْرُ ',{a:'نَمْ'},' (أَنْتَ).'],chips:['لَمْ تَنامِي','نَمْ','لَمْ تَنَمِي','نامْ']},
+    mc:[{type:'mc',prompt:'قُلْ لِرَجُلٍ: <b>Tell the truth!</b>',answer:'قُلِ الْحَقِيقَةَ',options:['قُلِ الْحَقِيقَةَ','قُولِ الْحَقِيقَةَ','اُقُلِ الْحَقِيقَةَ','تَقُولُ الْحَقِيقَةَ'],explain:'قُلْ + الـ ← قُلِ.',cat:'ajwaf'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ صَحِيحَةٌ لِـ <b>they (f.) sell</b>؟',answer:'يَبِعْنَ',options:['يَبِعْنَ','يَبِيعْنَ','يَبِيعُونَ','بِعْنَ'],explain:'قَبْلَ نُونِ النِّسْوَةِ سُكُونٌ ← يُحْذَفُ الْمَدُّ.',cat:'ajwaf'}]},
+   {objective:'أُصَرِّفُ الْأَجْوَفَ الْمَزِيدَ فِي الْمُضارِعِ وَالْجَزْمِ وَالْأَمْرِ.',title:'يُرِيدُ · لَمْ يُرِدْ · أَجِبْ',
+    exitText:`اُكْتُبْ مَعَ «لَمْ»: ${ar('أَسْتَطِيعُ','sm')}`,
+    exitA:{type:'type',prompt:`اُكْتُبْ مَعَ «لَمْ»: ${ar('أَسْتَطِيعُ','sm')}`,answers:['لَمْ أَسْتَطِعْ'],explain:ar('لَمْ أَسْتَطِعْ','sm')+JW.irab('أَسْتَطِعْ','majzum',{by:'لَمْ',k:'ana'}),cat:'ajwaf'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. قُلْ لِرَجُلٍ: <b>Answer the question!</b>',answers:['أَجِبْ عَنِ السُّؤالِ'],explain:ar('أَجِبْ عَنِ السُّؤالِ','sm')+JW.irab('أَجِبْ','amr',{k:'anta'}),cat:'ajwaf'},
+    lead:`فِي الْمَزِيدِ الْمَدُّ ياءٌ (${ar('يُرِيدُ، يَسْتَطِيعُ','sm')}) أَوْ أَلِفٌ (${ar('يَحْتاجُ، يَخْتارُ','sm')}). وَالْقاعِدَةُ نَفْسُها: يُحْذَفُ إِذا سَكَنَ الْآخِرُ: ${ar('لَمْ يُرِدْ، لَمْ يَسْتَطِعْ، لَمْ يَحْتَجْ','sm')}. وَالْأَمْرُ: ${ar('أَجِبْ','sm')} (أَفْعَلَ: بِهَمْزَةِ الْقَطْعِ)، ${ar('اِخْتَرْ','sm')} (اِفْتَعَلَ: بِهَمْزَةِ الْوَصْلِ).`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('رود',4),F('جوب',4),F('خير',8),F('طوع',10)];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p))));
+      [['الْمُضارِعُ',v=>v.pres('huwa')],['هُمْ',v=>v.pres('hum')],['لَمْ',v=>'لَمْ '+v.pres('huwa','j')],['لَمْ (هُمْ)',v=>'لَمْ '+v.pres('hum','j')],['الْأَمْرُ',v=>v.noImp?'—':v.imp('anta')],['الْأَمْرُ (أَنْتِ)',v=>v.noImp?'—':v.imp('anti')],['الْمَصْدَرُ',v=>v.m]].forEach(([l,f])=>t.append(h('tr',{},h('td',{},l),...vs.map(v=>h('td',{class:'ar sm'},f(v))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>أُرِيدُ أَنْ…:</b> ${ar('أُرِيدُ أَنْ أَزُورَ جَدَّتِي','sm')}، ${ar('لا أَسْتَطِيعُ أَنْ أَنامَ','sm')}: بَعْدَ ${ar('أَنْ','sm')} الْمَدُّ يَبْقَى.`,
+           `<b>اِزْدادَ يَزْدادُ:</b> اِفْتَعَلَ مِنْ ز ي د، وَالتّاءُ صارَتْ دالًا (الدَّرْسُ ٦١).`],
+    steps:['الْمُضارِعُ: يُجِيبُ.','لَمْ: لَمْ يُجِبْ (الْمَدُّ مَحْذُوفٌ).','الْأَمْرُ: أَفْعَلَ ← أَجِبْ، أَجِيبِي، أَجِيبُوا.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ مَعَ «لَمْ»: ${ar('يَحْتاجُونَ','sm')}`,steps:['يَنْتَهِي بِـ ـُونَ ← تُحْذَفُ النُّونُ، وَالْمَدُّ يَبْقَى.',`${ar('لَمْ يَحْتاجُوا','sm')}`]},yt:{...GD.lam(),gen:GD.lam}},
+           {ex:{prompt:'تَرْجِمْ: <b>She will not choose the route.</b>',steps:[`${ar('لَنْ تَخْتارَ','sm')}`,`${ar('لَنْ تَخْتارَ الطَّرِيقَ','sm')}`]},yt:{...GD.trPres(),gen:GD.trPres}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I did not want":',tokens:['لَمْ','أُرِيدْ'],bad:1,right:'أُرِدْ',why:'سَكَنَ الْآخِرُ فَحُذِفَتِ الْياءُ: لَمْ أُرِدْ.'}],
+    cloze:{parts:['مُضارِعُ ',ar('اِسْتَفادَ','sm'),' ',{a:'يَسْتَفِيدُ'},'، وَمَعَ لَمْ ',{a:'لَمْ يَسْتَفِدْ'},'.'],chips:['يَسْتَفِيدُ','لَمْ يَسْتَفِدْ','يَسْتَفادُ','لَمْ يَسْتَفِيدْ']},
+    mc:[{type:'mc',prompt:'قُلْ لِرَجُلٍ: <b>Choose!</b>',answer:'اِخْتَرْ',options:['اِخْتَرْ','اِخْتارْ','أَخْتِرْ','تَخْتارُ'],explain:'لَمْ يَخْتَرْ ← اِخْتَرْ.',cat:'ajwaf'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'لَمْ نَحْتَجْ إِلَى الْمُساعَدَةِ.',options:['لَمْ نَحْتَجْ إِلَى الْمُساعَدَةِ.','لَمْ نَحْتاجْ إِلَى الْمُساعَدَةِ.','لَمْ نَحْتاجُ إِلَى الْمُساعَدَةِ.'],explain:'الْمَدُّ يُحْذَفُ إِذا سَكَنَ الْآخِرُ.',cat:'ajwaf'}]}],
+  practice:{
+    green:[['أ١',G.pres],['أ٢',G.lam],['أ٣',G.imp]],
+    yellow:[['ب١',GD.pres],['ب٢',GD.lam],['ب٣',G.lan]],
+    red:[['ج١',G.trPres],['ج٢',GD.trPres],['ج٣',GD.imp]],
+    ext:{easy:[G.pres,GD.pres],medium:[G.lam,GD.lam,G.lan,G.imp],hard:[G.trPres,GD.trPres,GD.imp]},
+    extDesc:'سَهْلٌ: الْمُضارِعُ. مُتَوَسِّطٌ: الْجَزْمُ وَالْأَمْرُ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) فِيها نَصائِحُ لِصَدِيقٍ يُرِيدُ أَنْ يَنامَ جَيِّدًا: ماذا يَفْعَلُ؟ ماذا لا يَفْعَلُ؟ اِسْتَعْمِلِ الْأَمْرَ وَلا النّاهِيَةَ: ${ar('نَمْ مُبَكِّرًا، لا تَقُلْ…','sm')}</p>`,words:[40,60],scheme:'short',
+    checks:['ثَلاثَةُ أَوامِرَ مِنَ الْأَجْوَفِ (قُلْ، نَمْ، عُدْ…)','لا النّاهِيَةُ مَعَ أَجْوَفَ مَجْزُومٍ','فِعْلٌ مَزِيدٌ مِثْلُ يُرِيدُ أَوْ يَسْتَطِيعُ أَوْ يَحْتاجُ','التَّشْكِيلُ كامِلًا']},
+  deck:[{id:'g:أجوف جزم',front:'يَقُولُ · لَمْ يَقُلْ · قُلْ',back:'Hollow jussive and imperative: the long vowel drops before sukun',extra:'لَمْ يَقُولُوا · قُولُوا'},{id:'g:أجوف مزيد',front:'يُرِيدُ · لَمْ يُرِدْ · يَسْتَطِيعُ · لَمْ يَسْتَطِعْ',back:'Derived hollow verbs follow the same rule',extra:'أَجِبْ · اِخْتَرْ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

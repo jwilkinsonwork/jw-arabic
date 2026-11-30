@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 72 · Defective verbs: present, moods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const OBJ={'naqis:1:دعو':['أَصْدِقائِي','my friends'],'naqis:1:شكو':['مِنَ الضَّجِيجِ','about the noise'],'naqis:1:مشي':['إِلَى الْمَدْرَسَةِ','to school'],'naqis:1:جري':['فِي الْحَدِيقَةِ','in the park'],
+  'naqis:1:رمي':['الْكُرَةَ','the ball'],'naqis:1:بني':['بَيْتًا','a house'],'naqis:1:قضي':['الْعُطْلَةَ عَلَى الْبَحْرِ','the holiday at the seaside'],'naqis:1:نسي':['الْمِفْتاحَ','the key'],'naqis:1:بقي':['فِي الْبَيْتِ','at home'],
+  'naqis:1:لقي':['صَدِيقًا قَدِيمًا','an old friend'],'naqis:1:خشي':['الْبَرْدَ','the cold'],'naqis:3:ندي':['الْمُعَلِّمَ','the teacher'],'naqis:4:عطي':['الطّالِبَ كِتابًا','the student a book'],'naqis:4:لقي':['كَلِمَةً','a speech'],
+  'naqis:8:شري':['سَيّارَةً جَدِيدَةً','a new car'],'naqis:8:نهي':['مِنَ الْعَمَلِ','work'],'naqis:8:لقي':['بِالْوَزِيرِ','the minister'],'naqis:10:دعي':['الطَّبِيبَ','the doctor']};
+const SPECIAL=['رءي','ءتي','وفي','وقي','روي','نوي'];
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const NQ=WK.of('naqis').filter(v=>!SPECIAL.includes(v.r.join(''))),N1=NQ.filter(v=>v.f===1),ND=NQ.filter(v=>v.f>1),F=(r,f=1)=>WK.find('naqis',r,f);
+const IMP1=['naqis:1:دعو','naqis:1:مشي','naqis:1:جري','naqis:1:رمي','naqis:1:بني','naqis:1:نسي','naqis:1:بقي'],IMPD=['naqis:4:عطي','naqis:8:شري','naqis:3:ندي'];
+const G=WK.kit(N1,{obj:OBJ,impR:IMP1}),GD=WK.kit(ND,{obj:OBJ,impR:IMPD});
+const IR={U:'ضَمَّةٌ مُقَدَّرَةٌ عَلَى الْواوِ لِلثِّقَلِ',I:'ضَمَّةٌ مُقَدَّرَةٌ عَلَى الْياءِ لِلثِّقَلِ',A:'ضَمَّةٌ مُقَدَّرَةٌ عَلَى الْأَلِفِ لِلتَّعَذُّرِ'};
+G.irab=()=>{const v=pick(NQ),m=pick(['i','s','j']);const f=v.pres('huwa',m);const it=v.S.it;
+  const right=m==='i'?IR[it]:m==='j'?'حَذْفُ حَرْفِ الْعِلَّةِ':it==='A'?'فَتْحَةٌ مُقَدَّرَةٌ عَلَى الْأَلِفِ لِلتَّعَذُّرِ':'فَتْحَةٌ ظاهِرَةٌ';
+  const pre=m==='s'?'لَنْ ':m==='j'?'لَمْ ':'';
+  return{type:'mc',prompt:`${ar(pre+f,'sm')}: ما عَلامَةُ الْإِعْرابِ فِي الْفِعْلِ؟`,answer:right,options:[right,...shuffle([...new Set(['حَذْفُ حَرْفِ الْعِلَّةِ','فَتْحَةٌ ظاهِرَةٌ',IR[it],'السُّكُونُ'])].filter(x=>x!==right)).slice(0,3)],explain:`${ar(pre+f,'sm')}: ${right}.`,cat:'naqis'}};
+JW.build({
+  lang:'ar',id:'U9L72',unit:9,n:72,title:'النّاقِصُ (٢): الْمُضارِعُ وَالنَّصْبُ وَالْجَزْمُ وَالْأَمْرُ',short:'Defective verbs: present, moods',
+  prev:{href:'l71.html',title:'الدَّرْسُ ٧١ · النّاقِصُ فِي الْماضِي'},next:{href:'l73.html',title:'الدَّرْسُ ٧٣ · الْمُضَعَّفُ وَالْمَهْمُوزُ'},
+  cats:{naqis:'النّاقِصُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧١ وَ٦٨ وَ٥٨ وَ٤٧.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٧١',q:{type:'type',prompt:'تَرْجِمْ: <b>She walked to school.</b>',answers:['مَشَتْ إِلَى الْمَدْرَسَةِ','هِيَ مَشَتْ إِلَى الْمَدْرَسَةِ'],explain:ar('مَشَتْ إِلَى الْمَدْرَسَةِ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٨',q:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Stop!</b>',answers:['قِفْ'],explain:ar('قِفْ','sm')+JW.irab('قِفْ','amr',{k:'anta'}),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٨',q:{type:'type',prompt:'تَرْجِمْ: <b>We learn Arabic.</b>',answers:['نَتَعَلَّمُ الْعَرَبِيَّةَ','نَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ','نَحْنُ نَتَعَلَّمُ الْعَرَبِيَّةَ','نَحْنُ نَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ'],explain:ar('نَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤٧',q:{type:'type',prompt:'تَرْجِمْ: <b>I read the article.</b>',answers:['قَرَأْتُ الْمَقالَةَ','قَرَأْتُ الْمَقالَ'],explain:ar('قَرَأْتُ الْمَقالَةَ','sm'),cat:'other'}}],
+  why:`فِي مُضارِعِ النّاقِصِ لا تَظْهَرُ الضَّمَّةُ: ${ar('يَدْعُو، يَمْشِي، يَنْسَى','sm')}. وَبَعْدَ ${ar('لَمْ','sm')} وَفِي الْأَمْرِ يُحْذَفُ حَرْفُ الْعِلَّةِ كُلُّهُ: ${ar('لَمْ يَنْسَ، اِمْشِ','sm')}. هٰذا مِنْ أَكْثَرِ الْأَخْطاءِ فِي الْكِتابَةِ، حَتَّى عِنْدَ الْعَرَبِ.`,
+  prereq:[`<b>١. النّاقِصُ فِي الْماضِي</b> (الدَّرْسُ ٧١).`,`<b>٢. الْمُضارِعُ الْمَنْصُوبُ وَالْمَجْزُومُ</b> (الدَّرْسانِ ٤٠–٤١).`],
+  keywords:[
+   {ar:'الْحَرَكَةُ الْمُقَدَّرَةُ',en:'Implied case vowel',def:'حَرَكَةٌ لا تُنْطَقُ وَلا تُكْتَبُ: لِلثِّقَلِ عَلَى الْواوِ وَالْياءِ، وَلِلتَّعَذُّرِ عَلَى الْأَلِفِ.',ex:'يَدْعُو، يَنْسَى'},
+   {ar:'الْجَزْمُ بِحَذْفِ حَرْفِ الْعِلَّةِ',en:'Jussive by dropping the weak letter',def:'يُحْذَفُ الْحَرْفُ الْأَخِيرُ وَتَبْقَى الْحَرَكَةُ قَبْلَهُ.',ex:'لَمْ يَدْعُ'},
+   {ar:'النَّصْبُ بِالْفَتْحَةِ الظّاهِرَةِ',en:'Visible fatha',def:'عَلَى الْواوِ وَالْياءِ تَظْهَرُ الْفَتْحَةُ.',ex:'لَنْ يَمْشِيَ'},
+   {ar:'الْأَمْرُ مِنَ النّاقِصِ',en:'Defective imperative',def:'مِنَ الْمَجْزُومِ: اُدْعُ، اِمْشِ، اِنْسَ.',ex:'اِمْشِ'}],
+  vocabLead:'النّاقِصُ.',
+  vocab:NQ.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[72],
+  explore:WK.explore([F('دعو'),F('مشي'),F('نسي'),F('عطي',4),F('شري',8),F('مني',5)],'اِخْتَرْ فِعْلًا، وَقارِنِ الْمُضارِعَ بِالْمَجْزُومِ.','يَدْعُو ← لَمْ يَدْعُ · يَمْشِي ← لَمْ يَمْشِ · يَنْسَى ← لَمْ يَنْسَ'),
+  los:[
+   {objective:'أُصَرِّفُ النّاقِصَ فِي الْمُضارِعِ، وَأَنْصِبُهُ وَأَجْزِمُهُ.',title:'يَدْعُو · لَنْ يَدْعُوَ · لَمْ يَدْعُ',
+    exitText:'تَرْجِمْ: <b>Don\'t forget the key!</b> (لِرَجُلٍ)',
+    exitA:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Don\'t forget the key!</b>',answers:['لا تَنْسَ الْمِفْتاحَ'],explain:ar('لا تَنْسَ الْمِفْتاحَ','sm')+JW.irab('تَنْسَ','فِعْلٌ مُضارِعٌ مَجْزُومٌ بِلا النّاهِيَةِ، وَعَلامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ'),cat:'naqis'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْ مَعَ «لَمْ»: ${ar('يَمْشِي','sm')}`,answers:['لَمْ يَمْشِ'],explain:ar('لَمْ يَمْشِ','sm'),cat:'naqis'},
+    lead:`الْمُضارِعُ: ${ar('يَدْعُو، يَمْشِي، يَنْسَى','sm')} (الضَّمَّةُ مُقَدَّرَةٌ). الْمَنْصُوبُ: ${ar('أَنْ يَدْعُوَ، أَنْ يَمْشِيَ','sm')} (الْفَتْحَةُ ظاهِرَةٌ)، وَ${ar('أَنْ يَنْسَى','sm')} (مُقَدَّرَةٌ). الْمَجْزُومُ: يُحْذَفُ حَرْفُ الْعِلَّةِ: ${ar('لَمْ يَدْعُ، لَمْ يَمْشِ، لَمْ يَنْسَ','sm')}. وَمَعَ هُمْ: ${ar('يَدْعُونَ، يَمْشُونَ، يَنْسَوْنَ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('دعو'),F('مشي'),F('نسي')];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.i))));
+      [['هُوَ',v=>v.pres('huwa')],['أَنْتِ',v=>v.pres('anti')],['هُمْ',v=>v.pres('hum')],['هُنَّ',v=>v.pres('hunna')],['أَنْ (هُوَ)',v=>'أَنْ '+v.pres('huwa','s')],['أَنْ (هُمْ)',v=>'أَنْ '+v.pres('hum','s')],['لَمْ (هُوَ)',v=>'لَمْ '+v.pres('huwa','j')],['لَمْ (أَنْتِ)',v=>'لَمْ '+v.pres('anti','j')],['الْأَمْرُ',v=>v.imp('anta')],['الْأَمْرُ (أَنْتُمْ)',v=>v.imp('antum')]].forEach(([l,f])=>t.append(h('tr',{},h('td',{class:'ar sm'},l),...vs.map(v=>h('td',{class:'ar sm'},f(v))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>هُمْ وَهُنَّ:</b> فِي ${ar('يَدْعُو','sm')} الصُّورَةُ واحِدَةٌ: ${ar('هُمْ يَدْعُونَ، هُنَّ يَدْعُونَ','sm')}؛ لٰكِنْ ${ar('لَمْ يَدْعُوا','sm')} (هُمْ) وَ${ar('لَمْ يَدْعُونَ','sm')} (هُنَّ).`,
+           `<b>أَنْتِ:</b> ${ar('تَدْعِينَ، تَمْشِينَ، تَنْسَيْنَ','sm')}؛ وَالْأَمْرُ ${ar('اُدْعِي، اِمْشِي، اِنْسَيْ','sm')}.`],
+    steps:['اُكْتُبِ الْمُضارِعَ.','لَنْ / أَنْ: فَتْحَةٌ عَلَى الْواوِ وَالْياءِ؛ لا تَغْيِيرَ عَلَى الْأَلِفِ.','لَمْ / الْأَمْرُ: اِحْذِفْ حَرْفَ الْعِلَّةِ، وَأَبْقِ الْحَرَكَةَ قَبْلَهُ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ مَعَ «لَمْ»: ${ar('نَبْقَى','sm')}`,steps:['نَبْقَى ← يُحْذَفُ الْأَلِفُ، وَتَبْقَى الْفَتْحَةُ.',`${ar('لَمْ نَبْقَ','sm')}`]},yt:{...G.lam(),gen:G.lam}},
+           {ex:{prompt:`اُكْتُبْ مَعَ «لَنْ»: ${ar('يَجْرِي','sm')}`,steps:['الْفَتْحَةُ تَظْهَرُ عَلَى الْياءِ.',`${ar('لَنْ يَجْرِيَ','sm')}`]},yt:{...G.lan(),gen:G.lan}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "He did not forget":',tokens:['لَمْ','يَنْسَى'],bad:1,right:'يَنْسَ',why:'الْمَجْزُومُ: يُحْذَفُ حَرْفُ الْعِلَّةِ.'}],
+    cloze:{parts:['',ar('لَمْ يَشْكُ','sm'),': الْفِعْلُ مَجْزُومٌ بِـ ',{a:'حَذْفِ'},' حَرْفِ الْعِلَّةِ، وَ',ar('يَشْكُو','sm'),' مَرْفُوعٌ بِضَمَّةٍ ',{a:'مُقَدَّرَةٍ'},'.'],chips:['حَذْفِ','مُقَدَّرَةٍ','ظاهِرَةٍ','السُّكُونِ']},
+    mc:[{type:'mc',prompt:'قُلْ لِامْرَأَةٍ: <b>Walk!</b>',answer:'اِمْشِي',options:['اِمْشِي','اِمْشِ','تَمْشِينَ','اُمْشِي'],explain:'تَمْشِينَ ← لَمْ تَمْشِي ← اِمْشِي.',cat:'naqis'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>they (m.) forget</b>؟',answer:'يَنْسَوْنَ',options:['يَنْسَوْنَ','يَنْسُونَ','يَنْسَيُونَ','يَنْسَوْا'],explain:'يَنْسَى ← يَنْسَوْنَ.',cat:'naqis'}]},
+   {objective:'أُصَرِّفُ النّاقِصَ الْمَزِيدَ فِي الْمُضارِعِ: يُعْطِي، يَشْتَرِي، يَتَمَنَّى.',title:'يُعْطِي · لَمْ يُعْطِ · أَعْطِ',
+    exitText:'تَرْجِمْ: <b>We will not buy a new car.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>We will not buy a new car.</b>',answers:['لَنْ نَشْتَرِيَ سَيّارَةً جَدِيدَةً','نَحْنُ لَنْ نَشْتَرِيَ سَيّارَةً جَدِيدَةً'],explain:ar('لَنْ نَشْتَرِيَ سَيّارَةً جَدِيدَةً','sm')+JW.irab('نَشْتَرِيَ','mansub',{by:'لَنْ',k:'nahnu'}),cat:'naqis'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْ مَعَ «لَمْ»: ${ar('يُعْطِي','sm')}`,answers:['لَمْ يُعْطِ'],explain:ar('لَمْ يُعْطِ','sm'),cat:'naqis'},
+    lead:`أَكْثَرُ الْمَزِيدِ عَلَى نَمُوذَجِ ${ar('يَمْشِي','sm')}: ${ar('يُعْطِي، يَشْتَرِي، يَنْتَهِي، يُنادِي','sm')}. أَمّا تَفَعَّلَ وَتَفاعَلَ فَعَلَى نَمُوذَجِ ${ar('يَنْسَى','sm')}: ${ar('يَتَمَنَّى، يَتَمَنَّوْنَ، لَمْ يَتَمَنَّ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('عطي',4),F('شري',8),F('نهي',8),F('مني',5)];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p))));
+      [['هُوَ',v=>v.pres('huwa')],['هُمْ',v=>v.pres('hum')],['أَنْ',v=>'أَنْ '+v.pres('huwa','s')],['لَمْ',v=>'لَمْ '+v.pres('huwa','j')],['الْأَمْرُ',v=>v.noImp?'—':v.imp('anta')]].forEach(([l,f])=>t.append(h('tr',{},h('td',{class:'ar sm'},l),...vs.map(v=>h('td',{class:'ar sm'},f(v))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْأَمْرُ:</b> ${ar('أَعْطِنِي الْكِتابَ','sm')} (Give me the book)، ${ar('اِشْتَرِ الْخُبْزَ','sm')} (Buy the bread).`,
+           `<b>إِلْقاءٌ وَإِعْطاءٌ:</b> فِي الْمَصْدَرِ تَصِيرُ الْياءُ هَمْزَةً بَعْدَ الْأَلِفِ: ${ar('أَلْقَى ← إِلْقاءٌ، اِشْتَرَى ← شِراءٌ، اِنْتَهَى ← اِنْتِهاءٌ','sm')}.`],
+    steps:['أَفْعَلَ، اِفْتَعَلَ، اِسْتَفْعَلَ… ← مِثْلُ يَمْشِي.','تَفَعَّلَ، تَفاعَلَ ← مِثْلُ يَنْسَى.','لَمْ وَالْأَمْرُ: اِحْذِفْ حَرْفَ الْعِلَّةِ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('اِشْتَرَى','sm')} مَعَ ${ar('هُمْ','sm')} فِي الْمُضارِعِ.`,steps:['مِثْلُ يَمْشُونَ.',`${ar('يَشْتَرُونَ','sm')}`]},yt:{...GD.pres(),gen:GD.pres}},
+           {ex:{prompt:'قُلْ لِرَجُلٍ: <b>Give the student a book!</b>',steps:[`${ar('لَمْ تُعْطِ','sm')} ← ${ar('أَعْطِ','sm')}`,`${ar('أَعْطِ الطّالِبَ كِتابًا','sm')}`]},yt:{...GD.imp(),gen:GD.imp}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "We wish for peace" (السَّلامَ):',tokens:['نَتَمَنِّي','السَّلامَ'],bad:0,right:'نَتَمَنَّى',why:'تَفَعَّلَ ← نَمُوذَجُ يَنْسَى: نَتَمَنَّى.'}],
+    cloze:{parts:['مُضارِعُ ',ar('اِنْتَهَى','sm'),' ',{a:'يَنْتَهِي'},'، وَمَعَ لَمْ ',{a:'لَمْ يَنْتَهِ'},'.'],chips:['يَنْتَهِي','لَمْ يَنْتَهِ','يَنْتَهَى','لَمْ يَنْتَهِي']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>The meeting did not end.</b>',answer:'لَمْ يَنْتَهِ الِاجْتِماعُ.',options:['لَمْ يَنْتَهِ الِاجْتِماعُ.','لَمْ يَنْتَهِي الِاجْتِماعُ.','لَمْ يَنْتَهَ الِاجْتِماعُ.'],explain:'حَذْفُ حَرْفِ الْعِلَّةِ.',cat:'naqis'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>you (f.) buy</b>؟',answer:'تَشْتَرِينَ',options:['تَشْتَرِينَ','تَشْتَرَيْنَ','تَشْتَرِيِينَ','اِشْتَرِي'],explain:'مِثْلُ تَمْشِينَ.',cat:'naqis'}]}],
+  practice:{
+    green:[['أ١',G.pres],['أ٢',G.irab],['أ٣',G.lam]],
+    yellow:[['ب١',G.lan],['ب٢',GD.pres],['ب٣',GD.lam]],
+    red:[['ج١',G.trPres],['ج٢',GD.trPres],['ج٣',G.imp]],
+    ext:{easy:[G.pres,G.irab],medium:[G.lam,G.lan,GD.lam,GD.pres],hard:[G.trPres,GD.trPres,G.imp,GD.imp]},
+    extDesc:'سَهْلٌ: الْمُضارِعُ وَالْإِعْرابُ. مُتَوَسِّطٌ: النَّصْبُ وَالْجَزْمُ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ عاداتِكَ: أَيْنَ تَقْضِي وَقْتَكَ؟ هَلْ تَمْشِي إِلَى الْعَمَلِ؟ ماذا تَشْتَرِي كُلَّ أُسْبُوعٍ؟ ماذا لَمْ تَنْسَ أَبَدًا؟ ماذا تَتَمَنَّى؟</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسَةُ أَفْعالٍ ناقِصَةٍ فِي الْمُضارِعِ','لَمْ مَعَ ناقِصٍ (حَذْفُ حَرْفِ الْعِلَّةِ)','لَنْ أَوْ أَنْ مَعَ ناقِصٍ','التَّشْكِيلُ كامِلًا']},
+  deck:[{id:'g:ناقص مضارع',front:'يَدْعُو / لَنْ يَدْعُوَ / لَمْ يَدْعُ',back:'Defective present: implied damma; visible fatha; jussive drops the weak letter',extra:'يَمْشِي / يَنْسَى'},{id:'g:ناقص مزيد',front:'يُعْطِي · لَمْ يُعْطِ · أَعْطِ',back:'Derived defective: like يَمْشِي (V and VI like يَنْسَى)',extra:'يَتَمَنَّى · لَمْ يَتَمَنَّ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

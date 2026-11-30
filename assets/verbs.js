@@ -84,7 +84,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];VB.pick=pick;
 VB.enVerb=(v,third,tense,cont)=>tense==='past'?v.en[2]:cont?(third?'is ':'are ')+v.en[3]:(third?v.en[1]:v.en[0]);
 
 // joining vowel: a final sukūn before الـ takes a vowel (ـتْ → ـتِ, ـمْ → ـمُ, مِنْ → مِنَ)
-VB.wasl=s=>s.normalize('NFC').replace(/(^|\s)(\S+?)ْ(?=\s+(ال|ا[ُِ]))/g,(m,sp,w,nx)=>sp+w+(/(هُ|هِ|كُ|تُ)م$/.test(w)?'ُ':w==='مِن'&&nx==='ال'?'َ':'ِ')).replace(/(\s)ا[ُِ]/g,'$1ا');   // the plural mīm (هُمْ، كُمْ، تُمْ) takes damma; a jussive or لَمْ takes kasra
+VB.wasl=s=>s.normalize('NFC').replace(/(^|\s)(\S+?)ْ(?=\s+(ال|ا[ُِ]))/g,(m,sp,w,nx)=>sp+w+(/(هُ|هِ|كُ|تُ)م$/.test(w)?'ُ':w==='مِن'&&nx==='ال'?'َ':'ِ')).replace(/َوْا(?=\s+(ال|ا))/g,'َوُا').replace(/(\s)ا[ُِ]/g,'$1ا');   // واوُ الْجَماعَةِ after fatha: قَضَوُا الْعُطْلَةَ   // the plural mīm (هُمْ، كُمْ، تُمْ) takes damma; a jussive or لَمْ takes kasra
 // moods (sound verbs): المَجْزُومُ and المَنْصُوبُ, from the indicative ending
 const JUSS_END={'ُ':'ْ','ِينَ':'ِي','انِ':'ا','ُونَ':'ُوا','ْنَ':'ْنَ'},SUBJ_END={'ُ':'َ','ِينَ':'ِي','انِ':'ا','ُونَ':'ُوا','ْنَ':'ْنَ'};
 VB.juss=(v,k)=>{const [a,b,c]=v.r;return fix(PRE[k]+a+'ْ'+b+v.iv+c+JUSS_END[PRES_END[k]])};

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 9 Lesson 73 · Doubled and hamzated verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const OBJ={'mudaaf:1:ردد':['عَلَى الرِّسالَةِ','to the letter'],'mudaaf:1:مرر':['بِالسُّوقِ','by the market'],'mudaaf:1:عدد':['النُّقُودَ','the money'],'mudaaf:1:حلل':['الْمُشْكِلَةَ','the problem'],'mudaaf:1:فرر':['مِنَ الْخَطَرِ','from the danger'],
+  'mudaaf:4:حبب':['الْقَهْوَةَ','coffee'],'mudaaf:8:همم':['بِالتّارِيخِ','in history'],'mudaaf:10:مرر':['فِي الْعَمَلِ','with the work'],
+  'hamz:1:ءخذ':['الْحافِلَةَ','the bus'],'hamz:1:ءكل':['الْخُبْزَ','the bread'],'hamz:1:سءل':['الْمُعَلِّمَ','the teacher'],'hamz:1:قرء':['الْجَرِيدَةَ','the newspaper'],'hamz:1:بدء':['الْعَمَلَ','work'],'hamz:1:ملء':['الْكُوبَ','the cup']};
+const MD=WK.of('mudaaf'),M1=MD.filter(v=>v.f===1),HZ=WK.of('hamz'),F=(c,r,f=1)=>WK.find(c,r,f);
+const GM=WK.kit(MD,{obj:OBJ,impR:['mudaaf:1:ردد','mudaaf:1:عدد','mudaaf:1:حلل','mudaaf:8:همم','mudaaf:10:مرر']}),GH=WK.kit(HZ,{obj:OBJ,impR:['hamz:1:ءخذ','hamz:1:ءكل','hamz:1:سءل','hamz:1:قرء','hamz:1:بدء']});
+const G={};Object.entries(GM).forEach(([k,f])=>G['m_'+k]=f);Object.entries(GH).forEach(([k,f])=>G['h_'+k]=f);
+JW.build({
+  lang:'ar',id:'U9L73',unit:9,n:73,title:'الْمُضَعَّفُ وَالْمَهْمُوزُ',short:'Doubled and hamzated verbs',
+  prev:{href:'l72.html',title:'الدَّرْسُ ٧٢ · النّاقِصُ: الْمُضارِعُ وَالْجَزْمُ'},next:{href:'l74.html',title:'الدَّرْسُ ٧٤ · رَأَى، جاءَ، أَتَى، وَاللَّفِيفُ'},
+  cats:{mudaaf:'الْمُضَعَّفُ',hamz:'الْمَهْمُوزُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٢ وَ٦٩ وَ٥٩ وَ٤٨.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٧٢',q:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Walk!</b>',answers:['اِمْشِ'],explain:ar('اِمْشِ','sm')+JW.irab('اِمْشِ','فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى حَذْفِ حَرْفِ الْعِلَّةِ'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٩',q:{type:'type',prompt:`صَرِّفْ ${ar('كانَ','sm')} مَعَ ${ar('نَحْنُ','sm')}.`,answers:['كُنّا','نَحْنُ كُنّا'],explain:ar('كُنّا','sm')+': كُنْ + نا.',cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٩',q:{type:'type',prompt:'تَرْجِمْ: <b>We exchanged opinions.</b>',answers:['تَبادَلْنا الْآراءَ','نَحْنُ تَبادَلْنا الْآراءَ'],explain:ar('تَبادَلْنا الْآراءَ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤٨',q:{type:'mc',prompt:`ما وَزْنُ ${ar('اِجْتَمَعَ','sm')}؟`,answer:'اِفْتَعَلَ',options:['اِفْتَعَلَ','اِنْفَعَلَ','اِسْتَفْعَلَ','تَفاعَلَ'],explain:'ج م ع + اِ…تَـ',cat:'other'}}],
+  why:`فِعْلانِ صَحِيحانِ لَهُما قَواعِدُ خاصَّةٌ. الْمُضَعَّفُ عَيْنُهُ وَلامُهُ حَرْفٌ واحِدٌ: ${ar('رَدَّ، أَحَبَّ، اِسْتَمَرَّ','sm')}؛ يُدْغَمُ الْحَرْفانِ أَوْ يُفَكّانِ. وَالْمَهْمُوزُ فِيهِ هَمْزَةٌ: ${ar('أَخَذَ، سَأَلَ، قَرَأَ','sm')}؛ يَتَغَيَّرُ كُرْسِيُّ الْهَمْزَةِ، وَبَعْضُ الْأَوامِرِ شاذَّةٌ: ${ar('خُذْ، كُلْ','sm')}.`,
+  prereq:[`<b>١. الْمُضارِعُ وَالْأَمْرُ</b> (الدُّرُوسُ ٤٠–٤٢).`],
+  keywords:[
+   {ar:'الْمُضَعَّفُ',en:'Doubled verb',def:'عَيْنُهُ وَلامُهُ مِنْ جِنْسٍ واحِدٍ.',ex:'رَدَّ (ر د د)'},
+   {ar:'الْإِدْغامُ وَالْفَكُّ',en:'Merging and splitting',def:'يُدْغَمُ الْحَرْفانِ إِذا تَحَرَّكَ الثّانِي، وَيُفَكّانِ إِذا سَكَنَ.',ex:'رَدَّ / رَدَدْتُ'},
+   {ar:'الْمَهْمُوزُ',en:'Hamzated verb',def:'فِي جَذْرِهِ هَمْزَةٌ: فِي الْأَوَّلِ أَوِ الْوَسَطِ أَوِ الْآخِرِ.',ex:'أَخَذَ، سَأَلَ، قَرَأَ'},
+   {ar:'كُرْسِيُّ الْهَمْزَةِ',en:'Hamza seat',def:'الْحَرْفُ الَّذِي تُكْتَبُ عَلَيْهِ: ا، و، ي (ئ)، أَوِ السَّطْرُ.',ex:'قَرَأَ، قَرَؤُوا، تَقْرَئِينَ'}],
+  vocabLead:'الْمُضَعَّفُ وَالْمَهْمُوزُ.',
+  vocab:[...MD,...HZ].map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[73],
+  explore:WK.explore([F('mudaaf','ردد'),F('mudaaf','ظنن'),F('mudaaf','حبب',4),F('mudaaf','مرر',10),F('hamz','ءخذ'),F('hamz','سءل'),F('hamz','قرء')],'اِخْتَرْ فِعْلًا.','رَدَّ / رَدَدْتُ: الْإِدْغامُ وَالْفَكُّ. قَرَأَ / قَرَؤُوا: الْهَمْزَةُ تَتْبَعُ الْحَرَكَةَ.'),
+  los:[
+   {objective:'أُصَرِّفُ الْمُضَعَّفَ: مَتَى يُدْغَمُ وَمَتَى يُفَكُّ.',title:'رَدَّ · رَدَدْتُ · لَمْ يَرُدَّ',
+    exitText:`صَرِّفْ ${ar('أَحَبَّ','sm')} مَعَ ${ar('أَنا','sm')} فِي الْماضِي.`,
+    exitA:{type:'type',prompt:`صَرِّفْ ${ar('أَحَبَّ','sm')} مَعَ ${ar('أَنا','sm')} فِي الْماضِي.`,answers:['أَحْبَبْتُ','أَنا أَحْبَبْتُ'],explain:ar('أَحْبَبْتُ','sm')+': التّاءُ مُتَحَرِّكَةٌ ← السّابِقُ ساكِنٌ ← الْفَكُّ.',cat:'mudaaf'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>We solved the problem.</b>',answers:['حَلَلْنا الْمُشْكِلَةَ','نَحْنُ حَلَلْنا الْمُشْكِلَةَ'],explain:ar('حَلَلْنا الْمُشْكِلَةَ','sm'),cat:'mudaaf'},
+    lead:`إِذا كانَ الْحَرْفُ الثّانِي مُتَحَرِّكًا أُدْغِمَ: ${ar('رَدَّ، رَدَّتْ، رَدُّوا، يَرُدُّ','sm')}. وَإِذا سَكَنَ (قَبْلَ تُ، نا، تَ، نَ…) فُكَّ: ${ar('رَدَدْتُ، رَدَدْنا، يَرْدُدْنَ','sm')}. وَفِي الْجَزْمِ وَالْأَمْرِ: ${ar('لَمْ يَرُدَّ، رُدَّ','sm')} (الْأَكْثَرُ فِي الْعَرَبِيَّةِ الْحَدِيثَةِ)، أَوْ ${ar('لَمْ يَرْدُدْ، اُرْدُدْ','sm')} (صَحِيحٌ أَيْضًا).`,
+    table:host=>host.append(WK.table(F('mudaaf','ردد'),['past','pres','juss','imp'],['ana','nahnu','anta','anti','antum','huwa','hiya','hum','hunna'])),
+    notes:[`<b>الْمَزِيدُ:</b> ${ar('أَحَبَّ يُحِبُّ (أَحْبَبْتُ)، اِهْتَمَّ يَهْتَمُّ (اِهْتَمَمْتُ)، اِسْتَمَرَّ يَسْتَمِرُّ (اِسْتَمْرَرْتُ)، اِسْتَحَقَّ، أَعَدَّ، أَحَسَّ، اِمْتَدَّ','sm')}.`,
+           `<b>ظَنَّ:</b> ${ar('ظَنَنْتُ أَنَّهُ…','sm')} (I thought that…). <b>ظَلَّ</b> مِنْ أَخَواتِ كانَ (الْوَحْدَةُ ١٠): ${ar('ظَلِلْتُ، يَظَلُّ','sm')}.`],
+    steps:['هَلْ بَعْدَ الْفِعْلِ ضَمِيرٌ مُتَحَرِّكٌ (تُ، نا، تَ، نَ…)؟','نَعَمْ ← فُكَّ: رَدَدْتُ.','لا ← أَدْغِمْ: رَدَّ، يَرُدُّ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('مَرَّ','sm')} مَعَ ${ar('نَحْنُ','sm')} فِي الْماضِي.`,steps:['نا ← فَكٌّ.',`${ar('مَرَرْنا','sm')}`]},yt:{...GM.past(),gen:GM.past}},
+           {ex:{prompt:'تَرْجِمْ: <b>She did not reply to the letter.</b>',steps:[`${ar('لَمْ تَرُدَّ','sm')}`,`${ar('لَمْ تَرُدَّ عَلَى الرِّسالَةِ','sm')}`]},yt:{...GM.trPres(),gen:GM.trPres}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I replied":',tokens:['أَنا','رَدَّتُ'],bad:1,right:'رَدَدْتُ',why:'قَبْلَ التّاءِ الْمُتَحَرِّكَةِ يَسْكُنُ الْحَرْفُ فَيُفَكُّ الْإِدْغامُ.'}],
+    cloze:{parts:['',ar('اِسْتَمَرَّ','sm'),' مَعَ هُمْ: ',{a:'اِسْتَمَرُّوا'},'، وَمَعَ نَحْنُ: ',{a:'اِسْتَمْرَرْنا'},'.'],chips:['اِسْتَمَرُّوا','اِسْتَمْرَرْنا','اِسْتَمَرَّنا','اِسْتَمْرَرُوا']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>they (f.) love</b>؟',answer:'يُحْبِبْنَ',options:['يُحْبِبْنَ','يُحِبَّنَ','يُحِبُّونَ','أَحْبَبْنَ'],explain:'قَبْلَ نُونِ النِّسْوَةِ ← الْفَكُّ.',cat:'mudaaf'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>Count (pl.) the money!</b>',answer:'عُدُّوا النُّقُودَ',options:['عُدُّوا النُّقُودَ','اُعْدُدُوا النُّقُودَ','عَدُّوا النُّقُودَ'],explain:'تَعُدُّونَ ← لَمْ تَعُدُّوا ← عُدُّوا.',cat:'mudaaf'}]},
+   {objective:'أُصَرِّفُ الْمَهْمُوزَ، وَأَعْرِفُ أَوامِرَهُ الشّاذَّةَ.',title:'أَخَذَ · آخُذُ · خُذْ',
+    exitText:'قُلْ لِرَجُلٍ: <b>Take the bus!</b>',
+    exitA:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Take the bus!</b>',answers:['خُذِ الْحافِلَةَ'],explain:ar('خُذِ الْحافِلَةَ','sm')+JW.irab('خُذِ','amr',{k:'anta'}),cat:'hamz'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>They (m.) read the newspaper.</b> (الْماضِي)',answers:WK.alts('قَرَؤُوا الْجَرِيدَةَ').concat(WK.alts('هُمْ قَرَؤُوا الْجَرِيدَةَ')),explain:ar('قَرَؤُوا الْجَرِيدَةَ','sm')+' (أَوْ: قَرَأُوا)',cat:'hamz'},
+    lead:`الْمَهْمُوزُ يُصَرَّفُ مِثْلَ الصَّحِيحِ، وَتَتَغَيَّرُ صُورَةُ الْهَمْزَةِ بِحَسَبِ الْحَرَكاتِ: ${ar('قَرَأَ، قَرَؤُوا، تَقْرَئِينَ','sm')} (الْقَواعِدُ كامِلَةً فِي الدَّرْسِ ٧٦). وَانْتَبِهْ لِثَلاثَةِ أُمُورٍ:`,
+    table:host=>{const t=h('table',{class:'pron'});const vs=[F('hamz','ءخذ'),F('hamz','سءل'),F('hamz','قرء')];t.append(h('tr',{},h('th',{},''),...vs.map(v=>h('th',{class:'ar sm'},v.p))));
+      [['أَنا (الْماضِي)',v=>v.past('ana')],['هُمْ (الْماضِي)',v=>v.past('hum')],['أَنا (الْمُضارِعُ)',v=>v.pres('ana')],['أَنْتِ',v=>v.pres('anti')],['هُمْ',v=>v.pres('hum')],['لَمْ',v=>'لَمْ '+v.pres('huwa','j')],['الْأَمْرُ',v=>v.imp('anta')],['الْأَمْرُ (أَنْتُمْ)',v=>v.imp('antum')]].forEach(([l,f])=>t.append(h('tr',{},h('td',{class:'ar sm'},l),...vs.map(v=>h('td',{class:'ar sm'},f(v))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>١. أَنا + أَخَذَ:</b> أَ + ءْ ← آ: ${ar('آخُذُ، آكُلُ، آمُرُ','sm')}.`,
+           `<b>٢. أَوامِرُ شاذَّةٌ:</b> ${ar('خُذْ، كُلْ، مُرْ','sm')} (بِلا هَمْزَةٍ). أَمّا ${ar('اِسْأَلْ، اِقْرَأْ، اِبْدَأْ','sm')} فَعَلَى الْقِياسِ.`,
+           `<b>٣. واوُ الْجَماعَةِ بَعْدَ الْهَمْزَةِ:</b> ${ar('قَرَؤُوا، يَقْرَؤُونَ','sm')}؛ وَيَكْتُبُها بَعْضُهُمْ ${ar('قَرَأُوا','sm')}. كِلاهُما مَقْبُولٌ هُنا.`],
+    steps:['صَرِّفْهُ مِثْلَ الصَّحِيحِ.','أَنا: أَ + ءْ ← آ.','الْأَمْرُ: خُذْ، كُلْ، مُرْ؛ وَغَيْرُها بِالْقِياسِ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('أَكَلَ','sm')} مَعَ ${ar('أَنا','sm')} فِي الْمُضارِعِ.`,steps:['أَ + أْكُلُ',`${ar('آكُلُ','sm')}`]},yt:{...GH.pres(),gen:GH.pres}},
+           {ex:{prompt:'قُلْ لِامْرَأَةٍ: <b>Ask the teacher!</b>',steps:[`${ar('تَسْأَلِينَ','sm')} ← ${ar('اِسْأَلِي','sm')}`,`${ar('اِسْأَلِي الْمُعَلِّمَ','sm')}`]},yt:{...GH.imp(),gen:GH.imp}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Eat (m.)!":',tokens:['اُؤْكُلْ'],bad:0,right:'كُلْ',why:'أَمْرُ أَكَلَ شاذٌّ: كُلْ.'}],
+    cloze:{parts:['أَنا ',{a:'آخُذُ'},' الْحافِلَةَ، وَأَنْتَ ',{a:'تَأْخُذُ'},' الْقِطارَ.'],chips:['آخُذُ','تَأْخُذُ','أَأْخُذُ','تَاخُذُ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>you (f.) read</b> (الْمُضارِعُ)؟',answer:'تَقْرَئِينَ',options:['تَقْرَئِينَ','تَقْرَأِينَ','تَقْرَيِينَ','تَقْرَؤِينَ'],explain:'الْكَسْرَةُ أَقْوَى ← ئ.',cat:'hamz'},
+        {type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>Begin (pl.)!</b>',answer:'اِبْدَؤُوا',options:['اِبْدَؤُوا','بَدَؤُوا','اُبْدُؤُوا','دَؤُوا'],explain:'تَبْدَؤُونَ ← لَمْ تَبْدَؤُوا ← اِبْدَؤُوا.',cat:'hamz'}]}],
+  practice:{
+    green:[['أ١',GM.past],['أ٢',GH.past],['أ٣',GM.pres]],
+    yellow:[['ب١',GM.lam],['ب٢',GH.pres],['ب٣',GH.imp]],
+    red:[['ج١',GM.trPres],['ج٢',GH.trPres],['ج٣',GM.trPast]],
+    ext:{easy:[GM.past,GH.past],medium:[GM.pres,GM.lam,GH.pres,GH.imp,GM.imp],hard:[GM.trPres,GH.trPres,GM.trPast,GH.trPast]},
+    extDesc:'سَهْلٌ: الْماضِي. مُتَوَسِّطٌ: الْمُضارِعُ وَالْجَزْمُ وَالْأَمْرُ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ شَيْءٍ تُحِبُّهُ وَتَهْتَمُّ بِهِ: مَتَى بَدَأْتَ؟ ماذا قَرَأْتَ عَنْهُ؟ مَنْ سَأَلْتَ؟ هَلِ اسْتَمْرَرْتَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['ثَلاثَةُ أَفْعالٍ مُضَعَّفَةٍ (فَكٌّ مَرَّةً عَلَى الْأَقَلِّ)','ثَلاثَةُ أَفْعالٍ مَهْمُوزَةٍ','كُرْسِيُّ الْهَمْزَةِ صَحِيحٌ','التَّشْكِيلُ كامِلًا']},
+  deck:[...[...MD,...HZ].map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:WK.LABEL[v.c]+' · '+v.root})),{id:'g:مضعف',front:'رَدَّ / رَدَدْتُ · يَرُدُّ / يَرْدُدْنَ',back:'Doubled: merged when the 2nd letter has a vowel, split before a consonant ending',extra:'لَمْ يَرُدَّ · رُدَّ'},{id:'g:مهموز',front:'آخُذُ · خُذْ · كُلْ · مُرْ',back:'Hamzated: أَ + ءْ → آ; three irregular imperatives',extra:'قَرَؤُوا · تَقْرَئِينَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
