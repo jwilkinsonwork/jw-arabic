@@ -125,4 +125,13 @@
 - Kit: scratch b16/kit.js = b15 kit + u16part.js (all new consts prefixed V…). HAD H37–H50 inserted before SRCNOTE. G.evalFn/VEV moved into the kit so L193 can reuse them. Fixed: tsg2 distractor for words ending -ة (was a duplicate option) and vwrong for «الثّانِي» (ordDate showed three identical options).
 - Sources: hadith H37–H50 (Bukhārī 1, 3, 4406, 4897, 5066, 5550, 6203; Muslim 537, 1679, 2151), each checked against OpenITI with hadchk16.js; vowels are the course's. Variants shown: «أليس ذا الحجة» (5550) vs «أليس ذو الحجة» (4406), and «ثلاث» vs «ثلاثة»; to revisit in U17. Hijri dates from the Umm al-Qurā calendar.
 - Vocabulary: about 300 new words (LEX 172–193, scratch lex/u16/u16.txt); multi-word items kept in lesson vocab, not LEX.
-- Next: Unit 17 (consolidation: the complex-language list; Gate 3).
+- Next: Unit 17 (built, see below). L193's next link now goes to u17/l194.html.
+
+## Added in Unit 17 (L194–221; Phase 3 ends)
+- Stage 4, fully Arabic. Lessons: 194–199 the A-level complex-language list (list and upgrading; compound tenses; mafʿūl muṭlaq; ḥāl and tamyīz; lā li-l-jins and taʿajjub) · 200, 202 subordination (maḥall; cause, condition, concession) · 203 cohesion · 204 ḥadhf · 205 taqdīm · 207 ishtighāl · 208 tanāzuʿ · 210–212 governing like a verb (maṣdar; participles and intensives; ṣifa mushabbaha, elative, kuḥl) · 214 agreement (verb–subject; form vs sense: kull, man, kilā, collectives) · 215 ṣarf (scale; six triliteral classes), following Shadhā al-ʿArf's order without quotations · 217 essay workshop (audit; structure; sentence-tagged model essay) · 218 translation workshop · 219 review from the error log (reads localStorage jwar:errlog, lessons 172–218) · 220 review + 20-item test (pass 16) + essay 270–320 · 221 Gate 3: 30 items (6 on a passage + 24 on U16–17), pass 24; essay 270–320; next → #/p4.
+- Classical track ★: 197, 201, 206, 209, 213 Qaṭr al-Nadā (1)–(5) with Ibn Hishām's own sharḥ in a matn tab (qtrCard); 216 agreement and variant wordings in Bukhārī (555/7486 vs 3223; 893; 5550/7447 «ذا» vs 1741/4406 «ذو»).
+- Kit: scratch b17/kit.js = b16 kit + u17part.js (new consts prefixed X…; QTR/XSQ quotes; HAD17 H51–H55 merged into HAD; GL16/GL17 lesson→generator maps for the tests; G.mix17, G.mix16b, G.mixP3).
+- Checks: qtrchk.js (every QTR/XSQ quote against OpenITI), hadchk17.js (H51–H55 against Bukhārī), irchk17.js (iʿrāb cards reproduce the hadith text), CAMeL verify on all 28 lessons.
+- Passive and kāna + present stay recognition-only: model texts may use them; no task requires them.
+- Next: Phase 4 (Unit 18: extended reading).
+
