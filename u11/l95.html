@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 95 · must, should, can; mundhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const PR={anta:'you',anti:'you',antum:'you',huwa:'he',hiya:'she',hum:'they',nahnu:'we'};
+const CK=[['anta','you (m.)'],['anti','you (f.)'],['antum','you (m. pl.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
+const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['الْأَخْبارَ','the news']}],[{v:V.qra,o:['الْكِتابَ','the book']},{v:V.arf,o:['الْجَوابَ','the answer']}],
+  [{v:V.khrj,o:['الْآنَ','now']},{v:V.wsl,o:['فِي الْوَقْتِ','on time']}],[{v:V.smc,o:['الْأَخْبارَ','the news']},{v:V.fahm,o:['الْقِصَّةَ','the story']}],
+  [{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.rj,o:['إِلَى الْبَيْتِ فِي اللَّيْلِ','home at night']}],[{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.akhdh,o:['الْقِطارَ الْأَوَّلَ','the first train']}]];
+const condAns=(c,r,k)=>{const C=[cl(c,k,'j'),clP(c,k)],R=[cl(r,k,'j'),clP(r,k)];const out=[];
+  [[0,0],[1,1],[1,0]].forEach(([i,j])=>['',' ،'].forEach(sep=>{const s=N('إِنْ '+C[i]+(sep?'،':'')+' '+R[j]);out.push(s,s+'.')}));return[...new Set(out)]};
+const G={};
+G.cond=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=condAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} ${enOf(c,k,'pres')} ${c.o[1]}, ${PR[k]} will ${r.v.b} ${r.o[1]}.</b>`,answers:a,hint:'إِنْ + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a[0],'sm')+irJ(c,k,'بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ')+irJ(r,k,'بِإِنْ، وَهُوَ جَوابُ الشَّرْطِ'),cat:'mood'}};
+
+const SUF={ana:['عَلَيَّ','يُمْكِنُنِي'],nahnu:['عَلَيْنا','يُمْكِنُنا'],anta:['عَلَيْكَ','يُمْكِنُكَ'],anti:['عَلَيْكِ','يُمْكِنُكِ'],huwa:['عَلَيْهِ','يُمْكِنُهُ'],hiya:['عَلَيْها','يُمْكِنُها'],hum:['عَلَيْهِمْ','يُمْكِنُهُمْ'],antum:['عَلَيْكُمْ','يُمْكِنُكُمْ']};
+const LAM={ana:'لِي',nahnu:'لَنا',anta:'لَكَ',anti:'لَكِ',huwa:'لَهُ',hiya:'لَها',hum:'لَهُمْ',antum:'لَكُمْ'};
+const MOD=[{a:'يَجِبُ أَنْ',en:'must',alt:k=>[SUF[k][0]+' أَنْ','يَجِبُ '+SUF[k][0]+' أَنْ','لا بُدَّ أَنْ']},{a:'يَنْبَغِي أَنْ',en:'should',alt:k=>['يَنْبَغِي '+LAM[k]+' أَنْ']},{a:'يُمْكِنُ أَنْ',en:'can',alt:k=>[SUF[k][1]+' أَنْ']},{a:'لا بُدَّ أَنْ',en:'must',alt:k=>['يَجِبُ أَنْ',SUF[k][0]+' أَنْ','لا بُدَّ مِنْ أَنْ']}];
+G.must=()=>{const x=pick(VP),[k,e]=pick(PK),m=pick(MOD);const c=cl(x,k,'s');const all=[m.a,...m.alt(k)].map(p=>N(p+' '+c));return{type:'type',prompt:`تَرْجِمْ: <b>${cap(e)} ${m.en} ${x.v.b} ${x.o[1]}.</b>`,answers:[...new Set(all.flatMap(y=>[y,y+'.']))],hint:`${ar(m.a,'sm')} + الْمُضارِعُ الْمَنْصُوبُ مَعَ فاعِلِهِ`,explain:ar(all[0],'sm')+irN(x,k,'بِأَنْ')+JW.irab('أَنْ '+x.v.pres(k,'s'),'مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ رَفْعٍ فاعِلٌ'),cat:'mood'}};
+const DUR=[['سَنَتَيْنِ','two years'],['ثَلاثَةِ أَشْهُرٍ','three months'],['أُسْبُوعٍ','a week'],['ساعَتَيْنِ','two hours'],['الصَّباحِ','this morning',1]];
+const ING=[VP[0],VP[1],VP[2],VP[7]];
+G.mundhu=()=>{const x=pick(ING),[k,e]=pick(PK),d=pick(DUR);const f=N(cl(x,k,'i')+' مُنْذُ '+d[0]);const have=third(k)?'has':'have';return{type:'type',prompt:`تَرْجِمْ: <b>${cap(e)} ${have} been ${x.v.ing} ${x.o[1]} ${d[2]?'since':'for'} ${d[1]}.</b>`,answers:[f,f+'.'],hint:'الْمُضارِعُ + مُنْذُ + الْمُدَّةُ (مَجْرُورَةً)',explain:ar(f,'sm')+JW.irab('مُنْذُ','حَرْفُ جَرٍّ')+JW.irab(d[0].split(' ')[0],'majrur'),cat:'time'}};
+const MN=[{en:'I haven’t seen him for a week.',a:['لَمْ أَرَهُ مُنْذُ أُسْبُوعٍ']},{en:'We haven’t travelled for two years.',a:['لَمْ نُسافِرْ مُنْذُ سَنَتَيْنِ']},{en:'She hasn’t eaten since the morning.',a:['لَمْ تَأْكُلْ مُنْذُ الصَّباحِ']},{en:'They haven’t visited us for three months.',a:['لَمْ يَزُورُونا مُنْذُ ثَلاثَةِ أَشْهُرٍ']},{en:'He has been working here since he arrived.',a:['يَعْمَلُ هُنا مُنْذُ أَنْ وَصَلَ','يَعْمَلُ هُنا مُنْذُ وَصَلَ']}];
+G.mnNeg=()=>{const m=pick(MN);return{type:'type',prompt:`تَرْجِمْ: <b>${m.en}</b>`,answers:[...new Set(m.a.flatMap(x=>[x,x+'.']))],hint:'لَمْ + الْمَجْزُومُ + مُنْذُ …',explain:ar(m.a[0],'sm'),cat:'time'}};
+const MQ=[['____ أَنْ تَنامَ مُبَكِّرًا.','يَجِبُ','must'],['____ أَنْ نَصِلَ قَبْلَ الْعاشِرَةِ.','يُمْكِنُ','can'],['____ أَنْ تَقْرَأَ هٰذا الْكِتابَ.','يَنْبَغِي','should'],['أَدْرُسُ الْعَرَبِيَّةَ ____ سَنَتَيْنِ.','مُنْذُ','for'],['____ أَنْ تَدْرُسُوا لِلِامْتِحانِ.','عَلَيْكُمْ','you must'],['لَمْ أَرَها ____ الصَّيْفِ.','مُنْذُ','since']];
+G.mq=()=>{const m=pick(MQ);return{type:'mc',prompt:`اِخْتَرْ (${m[2]}): ${ar(m[0],'sm')}`,answer:m[1],options:[m[1],...shuffle(['يَجِبُ','يُمْكِنُ','يَنْبَغِي','مُنْذُ','عَلَيْكُمْ'].filter(x=>x!==m[1])).slice(0,3)],explain:ar(N(m[0].replace('____',m[1])),'sm'),cat:'mood'}};
+JW.build({
+  lang:'ar',id:'U11L95',unit:11,n:95,title:'يَجِبُ أَنْ، وَمُنْذُ',short:'must, should, can; mundhu',
+  prev:{href:'l94.html',title:'الدَّرْسُ ٩٤ · أَسْماءُ الشَّرْطِ'},next:{href:'l96.html',title:'الدَّرْسُ ٩٦ · أَدَواتُ الرَّبْطِ'},
+  cats:{mood:'الْمَنْصُوبُ وَالْمَجْزُومُ',time:'الزَّمَنُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٤ وَ٩١ وَ٨١ وَ٧٠.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٤',q:{type:'mc',prompt:`اِخْتَرْ (wherever): ${ar('____ تَذْهَبْ أَذْهَبْ مَعَكَ.','sm')}`,answer:'أَيْنَما',options:['أَيْنَما','كُلَّما','مَتَى','مَنْ'],explain:'أَيْنَما = wherever.',cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٩١',q:{type:'type',prompt:`اُكْتُبْ مَعَ «إِنْ»: ${ar('تَنْسَى الْمَوْعِدَ','sm')}`,answers:['إِنْ تَنْسَ الْمَوْعِدَ'],explain:ar('إِنْ تَنْسَ الْمَوْعِدَ','sm')+': حَذْفُ حَرْفِ الْعِلَّةِ.',cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٨١',q:{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('هُوَ مُتْعَبٌ','sm')}`,answers:['إِنَّهُ مُتْعَبٌ'],explain:ar('إِنَّهُ مُتْعَبٌ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٧٠',q:{type:'type',prompt:'قُلْ لِامْرَأَةٍ: <b>Sleep!</b>',answers:['نامِي'],explain:ar('نامِي','sm'),cat:'other'}}],
+  why:`<i>You must…, we can…, you should…</i>: فِي الْعَرَبِيَّةِ هٰذِهِ عِباراتٌ ثابِتَةٌ + ${ar('أَنْ','sm')} + الْمُضارِعُ الْمَنْصُوبُ: ${ar('يَجِبُ أَنْ تَدْرُسَ','sm')}. وَ<i>I have been studying for two years</i> = ${ar('أَدْرُسُ مُنْذُ سَنَتَيْنِ','sm')}: الْعَرَبِيَّةُ تَسْتَعْمِلُ الْمُضارِعَ هُنا، لا الْماضِيَ.`,
+  prereq:[`<b>١. أَنْ + الْمَنْصُوبُ</b> (الدَّرْسُ ٩٠).`,`<b>٢. الْمَجْرُورُ</b> بَعْدَ حَرْفِ الْجَرِّ.`],
+  keywords:[
+   {ar:'يَجِبُ أَنْ',en:'must',def:'الْفِعْلُ يَجِبُ ثابِتٌ، وَالْمُضارِعُ بَعْدَ أَنْ يُطابِقُ الْفاعِلَ.',ex:'يَجِبُ أَنْ نَدْرُسَ'},
+   {ar:'يَنْبَغِي أَنْ',en:'should',def:'نَصِيحَةٌ.',ex:'يَنْبَغِي أَنْ تَنامَ مُبَكِّرًا'},
+   {ar:'يُمْكِنُ أَنْ',en:'can, may',def:'إِمْكانٌ؛ وَمَعَ الضَّمِيرِ: يُمْكِنُنِي، يُمْكِنُكَ.',ex:'يُمْكِنُكَ أَنْ تَأْتِيَ'},
+   {ar:'مُنْذُ',en:'since; for (a period)',def:'حَرْفُ جَرٍّ لِلزَّمَنِ؛ مَعَ الْمُضارِعِ = have been …ing.',ex:'أَعْمَلُ هُنا مُنْذُ سَنَتَيْنِ'}],
+  vocabLead:'',
+  vocab:[['يَجِبُ أَنْ','','must'],['يَنْبَغِي أَنْ','','should'],['يُمْكِنُ أَنْ','','can, may'],['لا بُدَّ أَنْ / مِنْ','','it is necessary that'],['عَلَيْكَ أَنْ','','you must, you have to'],['مُنْذُ','','since; for (time)']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[95],
+  explore:{lead:'اِخْتَرْ عِبارَةً وَضَمِيرًا.',init(host,done){let i=0,j=0;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    MOD.forEach((m,k)=>{const b=h('button',{html:ar(m.a,'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});PK.forEach((p,k)=>{const b=h('button',{html:ar(VB.P[p[0]].ar,'sm')});b._y=k;b.onclick=()=>{j=k;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._y===j));const m=MOD[i],k=PK[j][0],x=VP[0];
+      out.innerHTML=[m.a,...m.alt(k)].map(p=>`<div style="margin:3px 0">${ar(N(p+' '+cl(x,k,'s')),'sm')}</div>`).join('');done()}draw()}},
+  los:[
+   {objective:'أَسْتَعْمِلُ يَجِبُ وَيَنْبَغِي وَيُمْكِنُ وَعَلَيْكَ + أَنْ + الْمُضارِعُ الْمَنْصُوبُ.',title:'يَجِبُ أَنْ تَدْرُسَ',
+    exitText:'تَرْجِمْ: <b>They must take the train.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>They must take the train.</b>',answers:['يَجِبُ أَنْ يَأْخُذُوا الْقِطارَ','عَلَيْهِمْ أَنْ يَأْخُذُوا الْقِطارَ','يَجِبُ عَلَيْهِمْ أَنْ يَأْخُذُوا الْقِطارَ','لا بُدَّ أَنْ يَأْخُذُوا الْقِطارَ','يَجِبُ أَنْ يَأْخُذُوا الْقِطارَ.'],explain:ar('يَجِبُ أَنْ يَأْخُذُوا الْقِطارَ','sm')+JW.irab('يَأْخُذُوا','فِعْلٌ مُضارِعٌ مَنْصُوبٌ بِأَنْ، وَعَلامَةُ نَصْبِهِ حَذْفُ النُّونِ'),cat:'mood'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>You (f.) can visit my grandmother.</b>',answers:['يُمْكِنُ أَنْ تَزُورِي جَدَّتِي','يُمْكِنُكِ أَنْ تَزُورِي جَدَّتِي','يُمْكِنُكِ أَنْ تَزُورِي جَدَّتِي.'],explain:ar('يُمْكِنُكِ أَنْ تَزُورِي جَدَّتِي','sm'),cat:'mood'},
+    lead:`${ar('يَجِبُ','sm')} وَ${ar('يَنْبَغِي','sm')} وَ${ar('يُمْكِنُ','sm')} لا تَتَغَيَّرُ؛ الْفِعْلُ بَعْدَ ${ar('أَنْ','sm')} يَتَغَيَّرُ مَعَ الْفاعِلِ: ${ar('يَجِبُ أَنْ أَدْرُسَ، يَجِبُ أَنْ تَدْرُسُوا','sm')}. وَيُمْكِنُ ذِكْرُ الشَّخْصِ: ${ar('يَجِبُ عَلَيْكَ أَنْ','sm')}، ${ar('عَلَيْكَ أَنْ','sm')}، ${ar('يُمْكِنُكَ أَنْ','sm')}، ${ar('يَنْبَغِي لَكَ أَنْ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'must'),h('th',{},'can')));PK.forEach(([k])=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),h('td',{class:'ar sm'},N(SUF[k][0]+' أَنْ '+V.dras.pres(k,'s'))),h('td',{class:'ar sm'},N(SUF[k][1]+' أَنْ '+V.dras.pres(k,'s'))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> فِي ${ar('يَجِبُ أَنْ تَدْرُسَ','sm')} الْمَصْدَرُ الْمُؤَوَّلُ (${ar('أَنْ تَدْرُسَ','sm')} = دِراسَتُكَ) فِي مَحَلِّ رَفْعٍ فاعِلُ يَجِبُ.`,`<b>النَّفْيُ:</b> ${ar('لا يَجِبُ أَنْ','sm')} = <i>don’t have to</i>؛ ${ar('يَجِبُ أَلّا','sm')} = <i>must not</i>.`],
+    steps:['must / should / can ← يَجِبُ / يَنْبَغِي / يُمْكِنُ (ثابِتٌ).','+ أَنْ.','+ الْمُضارِعُ الْمَنْصُوبُ مَعَ فاعِلِهِ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>We should read the book.</b>',steps:['يَنْبَغِي أَنْ + نَقْرَأَ',`${ar('يَنْبَغِي أَنْ نَقْرَأَ الْكِتابَ','sm')}`]},yt:{...G.must(),gen:G.must}},
+           {ex:{prompt:`اِخْتَرْ (you must): ${ar('____ أَنْ تَدْرُسُوا لِلِامْتِحانِ.','sm')}`,steps:['أَنْتُمْ ← عَلَيْكُمْ','عَلَيْكُمْ']},yt:{...G.mq(),gen:G.mq}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "We must study":',tokens:['نَجِبُ','أَنْ','نَدْرُسَ'],bad:0,right:'يَجِبُ',why:'يَجِبُ ثابِتٌ؛ الْفِعْلُ الثّانِي يَتَغَيَّرُ.'}],
+    cloze:{parts:['',ar('يَجِبُ أَنْ','sm'),' ',{a:'تَنامِي'},' ',ar('مُبَكِّرًا، وَيُمْكِنُكِ','sm'),' ',{a:'أَنْ'},' ',ar('تَقْرَئِي قَبْلَ النَّوْمِ.','sm')],chips:['تَنامِي','أَنْ','تَنامِينَ','أَنَّ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>You (m.) must not be late.</b>',answer:'يَجِبُ أَلّا تَتَأَخَّرَ.',options:['يَجِبُ أَلّا تَتَأَخَّرَ.','لا يَجِبُ أَنْ تَتَأَخَّرَ.','يَجِبُ أَنْ لا تَتَأَخَّرُ.'],explain:'must not ← يَجِبُ أَلّا؛ don’t have to ← لا يَجِبُ أَنْ.',cat:'mood'},
+        {type:'mc',prompt:`${ar('يَجِبُ أَنْ تَدْرُسَ','sm')}: ما إِعْرابُ ${ar('أَنْ تَدْرُسَ','sm')}؟`,answer:'مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ رَفْعٍ فاعِلٌ',options:['مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ رَفْعٍ فاعِلٌ','مَفْعُولٌ بِهِ','خَبَرٌ'],explain:'= تَجِبُ دِراسَتُكَ.',cat:'mood'}]},
+   {objective:'أَسْتَعْمِلُ مُنْذُ مَعَ الْمُضارِعِ (have been) وَمَعَ لَمْ (haven’t … for).',title:'أَدْرُسُ مُنْذُ سَنَتَيْنِ',
+    exitText:'تَرْجِمْ: <b>She has been reading the book for two hours.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>She has been reading the book for two hours.</b>',answers:['تَقْرَأُ الْكِتابَ مُنْذُ ساعَتَيْنِ','تَقْرَأُ الْكِتابَ مُنْذُ ساعَتَيْنِ.','هِيَ تَقْرَأُ الْكِتابَ مُنْذُ ساعَتَيْنِ'],explain:ar('تَقْرَأُ الْكِتابَ مُنْذُ ساعَتَيْنِ','sm')+JW.irab('ساعَتَيْنِ','majrur',{num:'d'}),cat:'time'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>We haven’t travelled for two years.</b>',answers:['لَمْ نُسافِرْ مُنْذُ سَنَتَيْنِ','لَمْ نُسافِرْ مُنْذُ سَنَتَيْنِ.'],explain:ar('لَمْ نُسافِرْ مُنْذُ سَنَتَيْنِ','sm'),cat:'time'},
+    lead:`<i>I have been studying Arabic for two years</i> = ${ar('أَدْرُسُ الْعَرَبِيَّةَ مُنْذُ سَنَتَيْنِ','sm')}: الْفِعْلُ مُضارِعٌ لِأَنَّهُ ما زالَ مُسْتَمِرًّا. وَلِلنَّفْيِ: ${ar('لَمْ أَرَهُ مُنْذُ أُسْبُوعٍ','sm')}. ${ar('مُنْذُ','sm')} حَرْفُ جَرٍّ (for / since)، وَمَعَ الْفِعْلِ: ${ar('مُنْذُ أَنْ وَصَلَ','sm')} (since he arrived).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْعَرَبِيَّةُ'),h('th',{},'English')));[['أَدْرُسُ الْعَرَبِيَّةَ مُنْذُ سَنَتَيْنِ','I have been studying Arabic for two years.'],['تَعْمَلُ هُنا مُنْذُ الصَّيْفِ','She has been working here since the summer.'],['لَمْ أَرَهُ مُنْذُ أُسْبُوعٍ','I haven’t seen him for a week.'],['يَعْمَلُ هُنا مُنْذُ أَنْ وَصَلَ','He has been working here since he arrived.'],['دَرَسْتُ الْعَرَبِيَّةَ سَنَتَيْنِ','I studied Arabic for two years (and stopped).']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{},r[1]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('مُنْذُ','sm')} أَمْ لا شَيْءَ؟</b> مُدَّةٌ انْتَهَتْ ← بِلا حَرْفٍ: ${ar('عِشْتُ فِي مِصْرَ سَنَةً','sm')} (ظَرْفُ زَمانٍ مَنْصُوبٌ).`,`<b>${ar('مُنْذُ مَتَى؟','sm')}</b> = <i>How long…? / Since when…?</i>`],
+    steps:['ما زالَ مُسْتَمِرًّا؟ ← الْمُضارِعُ.','+ مُنْذُ + الْمُدَّةُ مَجْرُورَةً.','لِلنَّفْيِ: لَمْ + الْمَجْزُومُ + مُنْذُ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>They have been working in the evening for three months.</b>',steps:['يَعْمَلُونَ فِي الْمَساءِ','مُنْذُ ثَلاثَةِ أَشْهُرٍ',`${ar('يَعْمَلُونَ فِي الْمَساءِ مُنْذُ ثَلاثَةِ أَشْهُرٍ','sm')}`]},yt:{...G.mundhu(),gen:G.mundhu}},
+           {ex:{prompt:'تَرْجِمْ: <b>She hasn’t eaten since the morning.</b>',steps:['لَمْ تَأْكُلْ','مُنْذُ الصَّباحِ',`${ar('لَمْ تَأْكُلْ مُنْذُ الصَّباحِ','sm')}`]},yt:{...G.mnNeg(),gen:G.mnNeg}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I have been living here for a year":',tokens:['سَكَنْتُ','هُنا','مُنْذُ','سَنَةٍ'],bad:0,right:'أَسْكُنُ',why:'ما زالَ مُسْتَمِرًّا ← الْمُضارِعُ: أَسْكُنُ هُنا مُنْذُ سَنَةٍ.'}],
+    cloze:{parts:['',ar('أَعْمَلُ فِي هٰذِهِ الشَّرِكَةِ','sm'),' ',{a:'مُنْذُ'},' ',{a:'سَنَتَيْنِ'},'.'],chips:['مُنْذُ','سَنَتَيْنِ','سَنَتانِ','قَبْلَ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>How long have you (m.) been studying Arabic?</b>',answer:'مُنْذُ مَتَى تَدْرُسُ الْعَرَبِيَّةَ؟',options:['مُنْذُ مَتَى تَدْرُسُ الْعَرَبِيَّةَ؟','مُنْذُ مَتَى دَرَسْتَ الْعَرَبِيَّةَ؟','كَمْ دَرَسْتَ الْعَرَبِيَّةَ؟'],explain:'مُسْتَمِرٌّ ← الْمُضارِعُ.',cat:'time'},
+        {type:'mc',prompt:`${ar('أَدْرُسُ مُنْذُ سَنَتَيْنِ','sm')}: ما إِعْرابُ ${ar('سَنَتَيْنِ','sm')}؟`,answer:'اسْمٌ مَجْرُورٌ بِمُنْذُ، وَعَلامَةُ جَرِّهِ الْياءُ',options:['اسْمٌ مَجْرُورٌ بِمُنْذُ، وَعَلامَةُ جَرِّهِ الْياءُ','مَفْعُولٌ بِهِ مَنْصُوبٌ','ظَرْفُ زَمانٍ مَنْصُوبٌ'],explain:'مُنْذُ حَرْفُ جَرٍّ، وَالْمُثَنَّى يُجَرُّ بِالْياءِ.',cat:'time'}]}],
+  practice:{
+    green:[['أ١',G.mq],['أ٢',G.mq],['أ٣',G.must]],
+    yellow:[['ب١',G.must],['ب٢',G.mundhu],['ب٣',G.mnNeg]],
+    red:[['ج١',G.mundhu],['ج٢',G.must],['ج٣',G.cond]],
+    ext:{easy:[G.mq],medium:[G.must,G.mnNeg],hard:[G.mundhu,G.cond]},
+    extDesc:'سَهْلٌ: اِخْتَرْ. مُتَوَسِّطٌ: يَجِبُ وَيُمْكِنُ. صَعْبٌ: مُنْذُ وَالشَّرْطُ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ نَفْسِكَ وَالْعَرَبِيَّةِ: مُنْذُ مَتَى تَدْرُسُها؟ ماذا يُمْكِنُكَ أَنْ تَفْعَلَ الْآنَ؟ ماذا يَجِبُ أَنْ تَتَعَلَّمَ بَعْدُ؟ ماذا يَنْبَغِي لِطالِبٍ جَدِيدٍ أَنْ يَفْعَلَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['مُنْذُ + الْمُضارِعُ مَرَّةً عَلَى الْأَقَلِّ','يَجِبُ وَيَنْبَغِي وَيُمْكِنُ + أَنْ','الْفِعْلُ بَعْدَ أَنْ مَنْصُوبٌ وَيُطابِقُ الْفاعِلَ','يُمْكِنُنِي / عَلَيَّ بِالضَّمِيرِ مَرَّةً']},
+  deck:[{id:'g:يجب أن',front:'يَجِبُ أَنْ · يَنْبَغِي أَنْ · يُمْكِنُ أَنْ · عَلَيْكَ أَنْ',back:'must · should · can · you must (+ subjunctive)',extra:'يَجِبُ أَلّا = must not'},{id:'g:منذ',front:'أَدْرُسُ مُنْذُ سَنَتَيْنِ · لَمْ أَرَهُ مُنْذُ أُسْبُوعٍ',back:'present + mundhu = have been …ing for; lam + mundhu = haven’t … for',extra:'مُنْذُ أَنْ وَصَلَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 94 · Conditional nouns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const PR={anta:'you',anti:'you',antum:'you',huwa:'he',hiya:'she',hum:'they',nahnu:'we'};
+const CK=[['anta','you (m.)'],['anti','you (f.)'],['antum','you (m. pl.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
+const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['الْأَخْبارَ','the news']}],[{v:V.qra,o:['الْكِتابَ','the book']},{v:V.arf,o:['الْجَوابَ','the answer']}],
+  [{v:V.khrj,o:['الْآنَ','now']},{v:V.wsl,o:['فِي الْوَقْتِ','on time']}],[{v:V.smc,o:['الْأَخْبارَ','the news']},{v:V.fahm,o:['الْقِصَّةَ','the story']}],
+  [{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.rj,o:['إِلَى الْبَيْتِ فِي اللَّيْلِ','home at night']}],[{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.akhdh,o:['الْقِطارَ الْأَوَّلَ','the first train']}]];
+const condAns=(c,r,k)=>{const C=[cl(c,k,'j'),clP(c,k)],R=[cl(r,k,'j'),clP(r,k)];const out=[];
+  [[0,0],[1,1],[1,0]].forEach(([i,j])=>['',' ،'].forEach(sep=>{const s=N('إِنْ '+C[i]+(sep?'،':'')+' '+R[j]);out.push(s,s+'.')}));return[...new Set(out)]};
+const G={};
+G.cond=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=condAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} ${enOf(c,k,'pres')} ${c.o[1]}, ${PR[k]} will ${r.v.b} ${r.o[1]}.</b>`,answers:a,hint:'إِنْ + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a[0],'sm')+irJ(c,k,'بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ')+irJ(r,k,'بِإِنْ، وَهُوَ جَوابُ الشَّرْطِ'),cat:'mood'}};
+
+G.man=()=>{const [c,r]=pick(CP);const f=N('مَنْ '+cl(c,'huwa','j')+' '+cl(r,'huwa','j'));return{type:'type',prompt:`تَرْجِمْ: <b>Whoever ${enOf(c,'huwa','pres')} ${c.o[1]} will ${r.v.b} ${r.o[1]}.</b>`,answers:[f,f+'.',N('مَنْ '+cl(c,'huwa','j')+'، '+cl(r,'huwa','j')),N('مَنْ '+clP(c,'huwa')+' '+clP(r,'huwa'))],hint:'مَنْ + مَجْزُومٌ + مَجْزُومٌ (هُوَ)',explain:ar(f,'sm')+JW.irab('مَنْ','اسْمُ شَرْطٍ جازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ')+irJ(c,'huwa','بِمَنْ، وَهُوَ فِعْلُ الشَّرْطِ'),cat:'cond'}};
+const AYN={anta:['أَيْنَما تَذْهَبْ أَذْهَبْ مَعَكَ','Wherever you (m.) go, I will go with you.'],anti:['أَيْنَما تَذْهَبِي أَذْهَبْ مَعَكِ','Wherever you (f.) go, I will go with you.'],antum:['أَيْنَما تَذْهَبُوا أَذْهَبْ مَعَكُمْ','Wherever you (m. pl.) go, I will go with you.'],hum:['أَيْنَما يَذْهَبُوا نَذْهَبْ مَعَهُمْ','Wherever they go, we will go with them.'],hiya:['أَيْنَما تَذْهَبْ نَذْهَبْ مَعَها','Wherever she goes, we will go with her.']};
+G.ayna=()=>{const k=pick(Object.keys(AYN));const [a,e]=AYN[k];return{type:'type',prompt:`تَرْجِمْ: <b>${e}</b>`,answers:[a,a+'.',a.replace(/^(أَيْنَما \S+) /,'$1، ')],hint:'أَيْنَما + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a,'sm')+JW.irab('أَيْنَما','اسْمُ شَرْطٍ جازِمٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ ظَرْفُ مَكانٍ'),cat:'cond'}};
+G.kulla=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const f=N('كُلَّما '+clP(c,k)+' '+clP(r,k));return{type:'type',prompt:`تَرْجِمْ بِـ«كُلَّما»: <b>Every time ${e} ${enOf(c,k,'past')} ${c.o[1]}, ${PR[k]} ${enOf(r,k,'past')} ${r.o[1]}.</b>`,answers:[f,f+'.',N('كُلَّما '+clP(c,k)+'، '+clP(r,k))],hint:'كُلَّما + الْماضِي … الْماضِي (لا جَزْمَ)',explain:ar(f,'sm')+JW.irab('كُلَّما','ظَرْفُ زَمانٍ مَنْصُوبٌ مُتَضَمِّنٌ مَعْنَى الشَّرْطِ، غَيْرُ جازِمٍ'),cat:'cond'}};
+const CN=[['____ يَدْرُسْ يَنْجَحْ.','مَنْ','whoever'],['____ تَذْهَبْ أَذْهَبْ مَعَكَ.','أَيْنَما','wherever'],['____ يَحْدُثْ فَلَنْ أَنْساكَ.','مَهْما','whatever'],['____ تَصِلْ نَبْدَأْ.','مَتَى','when(ever)'],['____ قَرَأْتُ فَهِمْتُ أَكْثَرَ.','كُلَّما','every time'],['____ تَقْرَأْ تَتَعَلَّمْ.','ما','whatever'],['____ يَعْمَلْ كَثِيرًا يَتْعَبْ.','مَنْ','whoever'],['____ زُرْتُ جَدَّتِي فَرِحَتْ.','كُلَّما','every time']];
+G.cnMC=()=>{const m=pick(CN);return{type:'mc',prompt:`اِخْتَرْ (${m[2]}): ${ar(m[0],'sm')}`,answer:m[1],options:shuffle(['مَنْ','أَيْنَما','مَهْما','مَتَى','كُلَّما','ما'].filter(x=>x!==m[1])).slice(0,3).concat([m[1]]),explain:ar(N(m[0].replace('____',m[1])),'sm')+(m[1]==='كُلَّما'?': كُلَّما + الْماضِي، لا جَزْمَ.':': اسْمُ شَرْطٍ جازِمٌ.'),cat:'cond'}};
+const MH=[{en:'Whatever happens, I will not forget you (m.).',a:['مَهْما يَحْدُثْ فَلَنْ أَنْساكَ','مَهْما حَدَثَ فَلَنْ أَنْساكَ']},{en:'Whatever you (m.) do, don’t give up!',a:['مَهْما تَفْعَلْ فَلا تَسْتَسْلِمْ','مَهْما فَعَلْتَ فَلا تَسْتَسْلِمْ']},{en:'When(ever) you (m.) arrive, we will start.',a:['مَتَى تَصِلْ نَبْدَأْ','مَتَى وَصَلْتَ بَدَأْنا']},{en:'When(ever) you (m. pl.) arrive, we will start.',a:['مَتَى تَصِلُوا نَبْدَأْ','مَتَى وَصَلْتُمْ بَدَأْنا']},{en:'Whatever you (m.) read, you will learn.',a:['ما تَقْرَأْ تَتَعَلَّمْ']}];
+G.mahma=()=>{const m=pick(MH);const a=m.a.flatMap(x=>[x,x+'.',x+'!',x.replace(/^(\S+ \S+) /,'$1، '),x.replace(/^(\S+ \S+) /,'$1، ')+'.',x.replace(/^(\S+ \S+) /,'$1، ')+'!']);return{type:'type',prompt:`تَرْجِمْ: <b>${m.en}</b>`,answers:[...new Set(a.map(N))],hint:'اسْمُ الشَّرْطِ + مَجْزُومٌ … (فَـ مَعَ لَنْ وَالنَّهْيِ)',explain:ar(m.a[0],'sm'),cat:'cond'}};
+JW.build({
+  lang:'ar',id:'U11L94',unit:11,n:94,title:'أَسْماءُ الشَّرْطِ',short:'man, mā, mahmā, aynamā, matā, kullamā',
+  prev:{href:'l93.html',title:'الدَّرْسُ ٩٣ · لَوْ وَلَوْلا'},next:{href:'l95.html',title:'الدَّرْسُ ٩٥ · مُنْذُ، وَيَجِبُ أَنْ'},
+  cats:{cond:'الشَّرْطُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٣ وَ٩٠ وَ٨٠ وَ٦٩.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٣',q:{type:'type',prompt:'تَرْجِمْ: <b>Were it not for the rain, we would have gone out.</b>',answers:['لَوْلا الْمَطَرُ لَخَرَجْنا','لَوْلا الْمَطَرُ لَخَرَجْنا.','لَوْلا الْمَطَرُ، لَخَرَجْنا'],explain:ar('لَوْلا الْمَطَرُ لَخَرَجْنا','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٩٠',q:{type:'type',prompt:'تَرْجِمْ: <b>before he arrives at the airport</b>',answers:['قَبْلَ أَنْ يَصِلَ إِلَى الْمَطارِ'],explain:ar('قَبْلَ أَنْ يَصِلَ إِلَى الْمَطارِ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٨٠',q:{type:'type',prompt:'تَرْجِمْ: <b>We were studying.</b>',answers:['كُنّا نَدْرُسُ','نَحْنُ كُنّا نَدْرُسُ'],explain:ar('كُنّا نَدْرُسُ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٦٩',q:{type:'type',prompt:`صَرِّفْ ${ar('قالَ','sm')} مَعَ ${ar('أَنْتُمْ','sm')} فِي الْماضِي.`,answers:['قُلْتُمْ','أَنْتُمْ قُلْتُمْ'],explain:ar('قُلْتُمْ','sm'),cat:'other'}}],
+  why:`<i>whoever, whatever, wherever, whenever</i>: لِكُلٍّ مِنْها اسْمُ شَرْطٍ فِي الْعَرَبِيَّةِ، يَجْزِمُ فِعْلَيْنِ كَـ${ar('إِنْ','sm')}: ${ar('مَنْ يَدْرُسْ يَنْجَحْ','sm')}. وَ${ar('كُلَّما','sm')} (<i>every time</i>) تَأْتِي مَعَ الْماضِي. هٰذِهِ الْأَدَواتُ كَثِيرَةٌ فِي الْأَمْثالِ وَالْحِكَمِ وَالْقُرْآنِ.`,
+  prereq:[`<b>١. إِنْ وَالْجَزْمُ وَالْفاءُ</b> (الدَّرْسُ ٩١).`],
+  keywords:[
+   {ar:'اسْمُ الشَّرْطِ',en:'Conditional noun',def:'اسْمٌ يَعْمَلُ عَمَلَ إِنْ: مَنْ، ما، مَهْما، مَتَى، أَيْنَما.',ex:'مَنْ يَدْرُسْ يَنْجَحْ'},
+   {ar:'مَنْ وَما وَمَهْما',en:'whoever, whatever',def:'مَنْ لِلْعاقِلِ، وَما وَمَهْما لِغَيْرِهِ.',ex:'مَهْما يَحْدُثْ فَلَنْ أَنْساكَ'},
+   {ar:'مَتَى وَأَيْنَما',en:'whenever, wherever',def:'ظَرْفا زَمانٍ وَمَكانٍ يَجْزِمانِ فِعْلَيْنِ.',ex:'أَيْنَما تَذْهَبْ أَذْهَبْ مَعَكَ'},
+   {ar:'كُلَّما',en:'every time',def:'ظَرْفٌ فِيهِ مَعْنَى الشَّرْطِ، غَيْرُ جازِمٍ؛ بَعْدَهُ ماضٍ وَجَوابُهُ ماضٍ.',ex:'كُلَّما قَرَأْتُ فَهِمْتُ أَكْثَرَ'}],
+  vocabLead:'',
+  vocab:[['مَنْ','','whoever'],['مَهْما','','whatever'],['أَيْنَما','','wherever'],['مَتَى','','when(ever)'],['كُلَّما','','every time, the more'],['اِسْتَسْلَمَ','يَسْتَسْلِمُ','to give up, surrender']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[94],
+  explore:{lead:'اِضْغَطْ عَلَى الْأَداةِ.',init(host,done){let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    CN.slice(0,6).forEach((m,k)=>{const b=h('button',{html:ar(m[1],'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const m=CN[i];out.innerHTML=`<div>${ar(N(m[0].replace('____',m[1])),'sm')}</div><div class="muted" style="direction:ltr;text-align:left">${m[2]}</div><div class="muted">${m[1]==='كُلَّما'?'غَيْرُ جازِمٍ: + الْماضِي':'جازِمٌ: يَجْزِمُ فِعْلَيْنِ'}</div>`;done()}draw()}},
+  los:[
+   {objective:'أَسْتَعْمِلُ مَنْ وَما وَمَهْما لِلشَّرْطِ، وَأَجْزِمُ الْفِعْلَيْنِ.',title:'مَنْ يَدْرُسْ يَنْجَحْ',
+    exitText:'تَرْجِمْ: <b>Whoever reads the book will know the answer.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>Whoever reads the book will know the answer.</b>',answers:['مَنْ يَقْرَأِ الْكِتابَ يَعْرِفِ الْجَوابَ','مَنْ يَقْرَأِ الْكِتابَ يَعْرِفِ الْجَوابَ.','مَنْ قَرَأَ الْكِتابَ عَرَفَ الْجَوابَ','مَنْ يَقْرَأِ الْكِتابَ، يَعْرِفِ الْجَوابَ'],explain:ar('مَنْ يَقْرَأِ الْكِتابَ يَعْرِفِ الْجَوابَ','sm')+JW.irab('مَنْ','اسْمُ شَرْطٍ جازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ'),cat:'cond'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>Whatever happens, I will not forget you (m.).</b>',answers:[...new Set(MH[0].a.flatMap(x=>[x,x+'.',x.replace(/^(\S+ \S+) /,'$1، ')]))],explain:ar(MH[0].a[0],'sm')+': لَنْ ← فَـ.',cat:'cond'},
+    lead:`${ar('مَنْ','sm')} (<i>whoever</i>)، ${ar('ما','sm')} وَ${ar('مَهْما','sm')} (<i>whatever</i>) تَعْمَلُ عَمَلَ ${ar('إِنْ','sm')}: تَجْزِمُ فِعْلَ الشَّرْطِ وَجَوابَهُ: ${ar('مَنْ يَدْرُسْ يَنْجَحْ','sm')}، ${ar('ما تَقْرَأْ تَتَعَلَّمْ','sm')}. وَقَواعِدُ الْفاءِ هِيَ نَفْسُها: ${ar('مَهْما يَحْدُثْ فَلَنْ أَنْساكَ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْأَداةُ'),h('th',{},'مِثالٌ'),h('th',{},'')));[['مَنْ','مَنْ يَعْمَلْ كَثِيرًا يَتْعَبْ','whoever'],['ما','ما تَفْعَلْ تَجِدْهُ','whatever'],['مَهْما','مَهْما تَفْعَلْ فَلا تَسْتَسْلِمْ','whatever'],['مَتَى','مَتَى تَصِلْ نَبْدَأْ','whenever'],['أَيْنَما','أَيْنَما تَذْهَبْ أَذْهَبْ مَعَكَ','wherever']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>لا تَخْلِطْ:</b> ${ar('مَنْ يَدْرُسُ؟','sm')} (who is studying? اسْتِفْهامٌ، مَرْفُوعٌ)، ${ar('مَنْ يَدْرُسْ يَنْجَحْ','sm')} (شَرْطٌ، مَجْزُومٌ)، ${ar('أَعْرِفُ مَنْ يَدْرُسُ','sm')} (مَوْصُولٌ، الدَّرْسُ ٨٥).`,`<b>الْإِعْرابُ:</b> ${ar('مَنْ','sm')} اسْمُ شَرْطٍ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْخَبَرُ جُمْلَةُ الشَّرْطِ وَالْجَوابِ.`],
+    steps:['whoever ← مَنْ؛ whatever ← ما / مَهْما.','الْفِعْلانِ مَجْزُومانِ (الْفاعِلُ «هُوَ» مَعَ مَنْ).','فَـ مَعَ لَنْ وَالنَّهْيِ وَالْأَمْرِ وَالِاسْمِيَّةِ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>Whoever studies Arabic will understand the news.</b>',steps:['مَنْ + يَدْرُسْ + يَفْهَمْ','الْكَسْرَةُ قَبْلَ الْ',`${ar('مَنْ يَدْرُسِ الْعَرَبِيَّةَ يَفْهَمِ الْأَخْبارَ','sm')}`]},yt:{...G.man(),gen:G.man}},
+           {ex:{prompt:'تَرْجِمْ: <b>Whatever you (m.) do, don’t give up!</b>',steps:['مَهْما تَفْعَلْ','نَهْيٌ ← فَلا تَسْتَسْلِمْ',`${ar('مَهْما تَفْعَلْ فَلا تَسْتَسْلِمْ','sm')}`]},yt:{...G.mahma(),gen:G.mahma}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Whoever works hard gets tired":',tokens:['مَنْ','يَعْمَلُ','كَثِيرًا','يَتْعَبُ'],bad:1,right:'يَعْمَلْ',why:'مَنْ الشَّرْطِيَّةُ تَجْزِمُ: يَعْمَلْ … يَتْعَبْ.'}],
+    cloze:{parts:['',ar('مَنْ','sm'),' ',{a:'يَزْرَعْ'},' ',{a:'يَحْصُدْ'},'.'],chips:['يَزْرَعْ','يَحْصُدْ','يَزْرَعُ','يَحْصُدُ']},
+    mc:[{type:'mc',prompt:`${ar('مَنْ يَدْرُسُ فِي الْمَكْتَبَةِ؟','sm')}: ما نَوْعُ ${ar('مَنْ','sm')}؟`,answer:'اسْمُ اسْتِفْهامٍ',options:['اسْمُ اسْتِفْهامٍ','اسْمُ شَرْطٍ','اسْمٌ مَوْصُولٌ'],explain:'سُؤالٌ، وَالْفِعْلُ مَرْفُوعٌ.',cat:'cond'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'مَنْ يَجْتَهِدْ يَنْجَحْ.',options:['مَنْ يَجْتَهِدْ يَنْجَحْ.','مَنْ يَجْتَهِدُ يَنْجَحْ.','مَنْ يَجْتَهِدْ فَيَنْجَحْ.'],explain:'فِعْلانِ مَجْزُومانِ، وَلا فاءَ مَعَ الْمُضارِعِ الْمَجْزُومِ.',cat:'cond'}]},
+   {objective:'أَسْتَعْمِلُ أَيْنَما وَمَتَى (جازِمَتَيْنِ) وَكُلَّما (+ الْماضِي).',title:'أَيْنَما تَذْهَبْ · كُلَّما قَرَأْتُ',
+    exitText:'تَرْجِمْ: <b>Wherever you (f.) go, I will go with you.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>Wherever you (f.) go, I will go with you.</b>',answers:['أَيْنَما تَذْهَبِي أَذْهَبْ مَعَكِ','أَيْنَما تَذْهَبِي أَذْهَبْ مَعَكِ.','أَيْنَما تَذْهَبِي، أَذْهَبْ مَعَكِ'],explain:ar('أَيْنَما تَذْهَبِي أَذْهَبْ مَعَكِ','sm'),cat:'cond'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اِخْتَرْ (every time): ${ar('____ زُرْتُ جَدَّتِي فَرِحَتْ.','sm')}`,answer:'كُلَّما',options:['كُلَّما','مَتَى','أَيْنَما','مَنْ'],explain:'كُلَّما + الْماضِي.',cat:'cond'},
+    lead:`${ar('مَتَى','sm')} وَ${ar('أَيْنَما','sm')} ظَرْفانِ جازِمانِ: ${ar('مَتَى تَصِلْ نَبْدَأْ','sm')}، ${ar('أَيْنَما تَذْهَبْ أَذْهَبْ مَعَكَ','sm')}. أَمّا ${ar('كُلَّما','sm')} فَغَيْرُ جازِمَةٍ، وَبَعْدَها ماضٍ وَجَوابُها ماضٍ: ${ar('كُلَّما قَرَأْتُ فَهِمْتُ أَكْثَرَ','sm')} (<i>the more I read, the more I understand</i>).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'كُلَّما')));const [c,r]=CP[0];CK.forEach(([k])=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),h('td',{class:'ar sm'},N('كُلَّما '+clP(c,k)+' '+clP(r,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('مَتَى','sm')}</b> لِلسُّؤالِ أَيْضًا: ${ar('مَتَى تَصِلُ؟','sm')} (مَرْفُوعٌ). لِلشَّرْطِ: ${ar('مَتَى تَصِلْ نَبْدَأْ','sm')} (مَجْزُومٌ).`,`<b>${ar('كُلَّما','sm')}</b> = كُلَّ + ما: ظَرْفٌ مَنْصُوبٌ فِيهِ مَعْنَى الشَّرْطِ.`],
+    steps:['wherever ← أَيْنَما؛ whenever ← مَتَى: جَزْمٌ.','every time / the more … ← كُلَّما + الْماضِي.','جَوابُ كُلَّما ماضٍ أَيْضًا.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>Wherever they go, we will go with them.</b>',steps:['أَيْنَما يَذْهَبُوا (حَذْفُ النُّونِ)','نَذْهَبْ مَعَهُمْ',`${ar(AYN.hum[0],'sm')}`]},yt:{...G.ayna(),gen:G.ayna}},
+           {ex:{prompt:'تَرْجِمْ بِـ«كُلَّما»: <b>Every time she read the book, she knew the answer.</b>',steps:['كُلَّما قَرَأَتِ الْكِتابَ','عَرَفَتِ الْجَوابَ',`${ar('كُلَّما قَرَأَتِ الْكِتابَ عَرَفَتِ الْجَوابَ','sm')}`]},yt:{...G.kulla(),gen:G.kulla}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Every time I study, I understand more":',tokens:['كُلَّما','أَدْرُسْ','أَفْهَمْ','أَكْثَرَ'],bad:1,right:'دَرَسْتُ',why:'كُلَّما لا تَجْزِمُ، وَبَعْدَها الْماضِي: كُلَّما دَرَسْتُ فَهِمْتُ أَكْثَرَ.'}],
+    cloze:{parts:['',{a:'أَيْنَما'},' ',ar('تَكُنْ','sm'),' ',{a:'أَكُنْ'},' ',ar('مَعَكَ.','sm')],chips:['أَيْنَما','أَكُنْ','كُلَّما','أَكُونُ']},
+    mc:[{type:'mc',prompt:`${ar('مَتَى تَصِلُ؟','sm')} وَ${ar('مَتَى تَصِلْ نَبْدَأْ','sm')}: ما الْفَرْقُ؟`,answer:'الْأُولَى سُؤالٌ، وَالثّانِيَةُ شَرْطٌ',options:['الْأُولَى سُؤالٌ، وَالثّانِيَةُ شَرْطٌ','كِلاهُما شَرْطٌ','كِلاهُما سُؤالٌ'],explain:'الشَّرْطُ يَجْزِمُ.',cat:'cond'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>The more I read, the more I learn.</b>',answer:'كُلَّما قَرَأْتُ تَعَلَّمْتُ أَكْثَرَ.',options:['كُلَّما قَرَأْتُ تَعَلَّمْتُ أَكْثَرَ.','كُلَّما أَقْرَأْ أَتَعَلَّمْ أَكْثَرَ.','مَتَى قَرَأْتُ تَعَلَّمْتُ أَكْثَرَ.'],explain:'كُلَّما + ماضٍ + ماضٍ.',cat:'cond'}]}],
+  practice:{
+    green:[['أ١',G.cnMC],['أ٢',G.cnMC],['أ٣',G.ayna]],
+    yellow:[['ب١',G.man],['ب٢',G.kulla],['ب٣',G.mahma]],
+    red:[['ج١',G.man],['ج٢',G.mahma],['ج٣',G.cond]],
+    ext:{easy:[G.cnMC],medium:[G.ayna,G.kulla],hard:[G.man,G.mahma,G.cond]},
+    extDesc:'سَهْلٌ: اِخْتَرِ الْأَداةَ. مُتَوَسِّطٌ: أَيْنَما وَكُلَّما. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ (٤٠–٦٠ كَلِمَةً) خَمْسَ «حِكَمٍ» مِنْ تَجْرِبَتِكَ عَنِ الدِّراسَةِ أَوِ الْعَمَلِ، مِثْلَ: ${'«مَنْ يَزْرَعْ يَحْصُدْ»'}. اِسْتَعْمِلْ أَداةً مُخْتَلِفَةً فِي كُلِّ حِكْمَةٍ، ثُمَّ اشْرَحْ واحِدَةً مِنْها فِي جُمْلَتَيْنِ.</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسُ أَدَواتٍ مُخْتَلِفَةٍ (مَنْ، ما، مَهْما، مَتَى، أَيْنَما، كُلَّما)','الْجَزْمُ بَعْدَ الْأَدَواتِ الْجازِمَةِ','كُلَّما + الْماضِي','الْفاءُ حِينَ تَلْزَمُ']},
+  deck:[{id:'g:أسماء الشرط',front:'مَنْ · ما · مَهْما · مَتَى · أَيْنَما · كُلَّما',back:'whoever · whatever · whatever · whenever · wherever · every time (+ past)',extra:'مَنْ يَدْرُسْ يَنْجَحْ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
