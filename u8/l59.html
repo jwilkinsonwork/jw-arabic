@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 8 Lesson 59 · Form VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/fkit.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h}=JW;const V=VB;
+const PAIRS=[['راسَلَ','to write to','تَراسَلَ','to write to each other'],['عاوَنَ','to help','تَعاوَنَ','to cooperate'],['فَهِمَ','to understand','تَفاهَمَ','to understand each other'],
+  ['بادَلَ','to exchange with (someone)','تَبادَلَ','to exchange (with each other)'],['عامَلَ','to treat (someone)','تَعامَلَ','to deal with (مَعَ)'],['جَهِلَ','to not know','تَجاهَلَ','to ignore; to pretend not to know']];
+const K=FKIT(6,{pairs:PAIRS,persons:['nahnu','hum','antum'],impK:['antum'],obj:{بدل:['الْآراءَ','opinions'],نول:['الْغَداءَ','lunch'],عمل:['مَعَ الْمُشْكِلَةِ','the problem'],وصل:['مَعَ الْعُمَلاءِ','with the clients'],عون:['فِي الْمَشْرُوعِ','on the project']}});
+const G=K.G,V6=K.L;
+
+JW.build({
+  lang:'ar',id:'U8L59',unit:8,n:59,title:'الْوَزْنُ السّادِسُ: تَفاعَلَ',short:'Form VI',
+  prev:{href:'l58.html',title:'الدَّرْسُ ٥٨ · الْوَزْنُ الْخامِسُ: تَفَعَّلَ'},next:{href:'l60.html',title:'الدَّرْسُ ٦٠ · الْوَزْنُ السّابِعُ: اِنْفَعَلَ'},
+  cats:{f6:'تَفاعَلَ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٥٨ وَ٥٥ وَ٤٥ وَ٣٤.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٥٨',q:{type:'type',prompt:'تَرْجِمْ: <b>She remembered the lesson.</b>',answers:['تَذَكَّرَتِ الدَّرْسَ','هِيَ تَذَكَّرَتِ الدَّرْسَ'],explain:ar('تَذَكَّرَتِ الدَّرْسَ','sm')+JW.irab('الدَّرْسَ','maf'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٥٥',q:{type:'type',prompt:`ما مَصْدَرُ ${ar('أَرْسَلَ','sm')}؟`,answers:['إِرْسالٌ','إِرْسال','الْإِرْسالُ'],explain:`${ar('إِرْسالٌ','sm')}: إِفْعالٌ.`,cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٤٥',q:{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar('الْمُهَنْدِسُونَ','sm')}: ${ar('قابَلْتُ ____','sm')}`,answers:['الْمُهَنْدِسِينَ'],explain:ar('قابَلْتُ الْمُهَنْدِسِينَ','sm')+JW.irab('الْمُهَنْدِسِينَ','maf',{num:'pm'}),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٣٤',q:{type:'type',prompt:`اُكْتُبِ النِّسْبَةَ إِلَى ${ar('مِصْرَ','sm')} لِلْمُؤَنَّثِ.`,answers:['مِصْرِيَّةٌ','مِصْرِيَّة'],explain:`${ar('مِصْرِيٌّ','sm')}، ${ar('مِصْرِيَّةٌ','sm')}.`,cat:'other'}}],
+  why:`${ar('تَفاعَلَ','sm')} هُوَ ${ar('فاعَلَ','sm')} مَعَ ${ar('تَـ','sm')} فِي أَوَّلِهِ. مَعْناهُ الْغالِبُ الْمُشارَكَةُ: شَخْصانِ أَوْ أَكْثَرُ يَفْعَلُ كُلٌّ مِنْهُمُ الْفِعْلَ بِالْآخَرِ: ${ar('تَراسَلْنا','sm')} "we wrote to each other". هٰذا الْوَزْنُ كَثِيرٌ فِي لُغَةِ الْعَمَلِ وَالْأَخْبارِ: ${ar('تَعاوَنَ، تَبادَلَ، تَواصَلَ، تَعامَلَ','sm')}.`,
+  prereq:[`<b>١. فاعَلَ</b> (الدَّرْسانِ ٥٢–٥٣).`,`<b>٢. تَفَعَّلَ</b> (الدَّرْسُ ٥٨).`],
+  keywords:[
+   {ar:'تَفاعَلَ',en:'Form VI',def:'وَزْنٌ مَزِيدٌ بِالتّاءِ وَالْأَلِفِ.',ex:'تَعاوَنَ'},
+   {ar:'الْمُشارَكَةُ',en:'Reciprocity',def:'أَنْ يَفْعَلَ كُلٌّ مِنَ الطَّرَفَيْنِ الْفِعْلَ بِالْآخَرِ.',ex:'تَراسَلَ الصَّدِيقانِ'},
+   {ar:'التَّظاهُرُ',en:'Pretending',def:'مَعْنًى آخَرُ لِتَفاعَلَ: أَنْ يُظْهِرَ الْفاعِلُ ما لَيْسَ فِيهِ.',ex:'تَجاهَلَ'},
+   {ar:'يَتَفاعَلُ',en:'Form VI present',def:'مُضارِعُ تَفاعَلَ: كُلُّ الْحَرَكاتِ فَتْحَةٌ.',ex:'يَتَعاوَنُ'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ عَلَى وَزْنِ تَفاعَلَ.',
+  vocab:V6.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[59],
+  explore:{lead:'اِخْتَرْ فِعْلًا: فاعَلَ لِفاعِلٍ وَاحِدٍ، وَتَفاعَلَ لِلطَّرَفَيْنِ مَعًا.',init(host,done){
+    const S=[['راسَلَ أَحْمَدُ سارَةَ.','Ahmad wrote to Sarah.','تَراسَلَ أَحْمَدُ وَسارَةُ.','Ahmad and Sarah wrote to each other.'],['عاوَنْتُ زَمِيلِي.','I helped my colleague.','تَعاوَنْتُ أَنا وَزَمِيلِي.','My colleague and I cooperated.'],['بادَلَنِي الرَّأْيَ.','He exchanged views with me.','تَبادَلْنا الْآراءَ.','We exchanged views.'],['فَهِمْتُكَ.','I understood you.','تَفاهَمْنا.','We understood each other.']];
+    let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    S.forEach((s,j)=>{const b=h('button',{html:ar(s[2].split(' ')[0].replace(/[.،]/g,''),'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const s=S[i];
+      out.innerHTML=`<div>${ar(s[0],'sm')}<div class="muted" style="direction:ltr;text-align:left">${s[1]}</div></div><div style="margin-top:8px">${ar(s[2],'sm')}<div class="muted" style="direction:ltr;text-align:left">${s[3]}</div></div><p class="muted">فِي تَفاعَلَ كُلُّ طَرَفٍ فاعِلٌ، فَلا مَفْعُولَ لِلشَّخْصِ.</p>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ وَزْنَ تَفاعَلَ وَمَعْنَى الْمُشارَكَةِ، وَأُصَرِّفُهُ فِي الْماضِي.',title:'تَـ + فاعَلَ',
+    exitText:'تَرْجِمْ: <b>We cooperated on the project.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>We cooperated on the project.</b>',answers:['تَعاوَنّا فِي الْمَشْرُوعِ','نَحْنُ تَعاوَنّا فِي الْمَشْرُوعِ'],explain:ar('تَعاوَنّا فِي الْمَشْرُوعِ','sm')+JW.irab('تَعاوَنّا','madi',{k:'nahnu'}),cat:'f6'},
+    exitB:{type:'mc',arOpts:false,prompt:`مُحاوَلَةٌ ثانِيَةٌ. ${ar('راسَلَ','sm')}: to write to. ما مَعْنَى ${ar('تَراسَلَ','sm')}؟`,answer:'to write to each other',options:['to write to each other','to send','to write often','to be written'],explain:`${ar('تَراسَلَ','sm')}: to write to each other.`,cat:'f6'},
+    lead:`نَضَعُ ${ar('تَـ','sm')} قَبْلَ ${ar('فاعَلَ','sm')}: ${ar('عاوَنَ','sm')} ← ${ar('تَعاوَنَ','sm')}. فِي ${ar('فاعَلَ','sm')} فاعِلٌ وَمَفْعُولٌ: ${ar('راسَلَ أَحْمَدُ سارَةَ','sm')}. فِي ${ar('تَفاعَلَ','sm')} الِاثْنانِ فاعِلٌ: ${ar('تَراسَلَ أَحْمَدُ وَسارَةُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْأَصْلُ'),h('th',{},''),h('th',{},'تَفاعَلَ'),h('th',{},'')));PAIRS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p[0]),h('td',{},p[1]),h('td',{class:'ar sm'},p[2]),h('td',{},p[3]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْفاعِلُ جَمْعٌ أَوْ مُثَنًّى</b>، أَوْ مُفْرَدٌ مَعَهُ ${ar('مَعَ','sm')}: ${ar('تَعاوَنْتُ مَعَ زَمِيلِي','sm')}.`,
+           `<b>الْفِعْلُ قَبْلَ الْفاعِلِ مُفْرَدٌ:</b> ${ar('تَعاوَنَ الطُّلّابُ','sm')}، وَبَعْدَهُ يُطابِقُهُ: ${ar('الطُّلّابُ تَعاوَنُوا','sm')}.`,
+           `<b>مَعانٍ أُخْرَى:</b> التَّظاهُرُ (${ar('تَجاهَلَ','sm')}: to ignore)، وَأَفْعالٌ لا مُشارَكَةَ فِيها: ${ar('تَناوَلَ','sm')} (to eat; to deal with a topic)، ${ar('تَقاعَدَ','sm')} (to retire).`],
+    steps:['اُكْتُبْ فاعَلَ.','ضَعْ تَـ فِي أَوَّلِهِ: تَفاعَلَ.','أَضِفْ نِهايَةَ الضَّمِيرِ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ ${ar('بادَلَ','sm')} عَلَى وَزْنِ ${ar('تَفاعَلَ','sm')}.`,steps:[`${ar('تَـ + بادَلَ','sm')}`,`${ar('تَبادَلَ','sm')}`]},yt:{...G.make(),gen:G.make}},
+           {ex:{prompt:'تَرْجِمْ: <b>They (m.) exchanged opinions.</b>',steps:[`${ar('تَبادَلُوا','sm')}`,`${ar('تَبادَلُوا الْآراءَ','sm')}`]},yt:{...G.trPast(),gen:G.trPast}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "Ahmad and Sarah wrote to each other":',tokens:['راسَلَ','أَحْمَدُ','وَسارَةُ'],bad:0,right:'تَراسَلَ',why:'راسَلَ يَحْتاجُ مَفْعُولًا. لِلْمُشارَكَةِ: تَراسَلَ.'}],
+    cloze:{parts:['فِي ',ar('تَفاعَلَ','sm'),' الْمَعْنَى الْغالِبُ ',{a:'الْمُشارَكَةُ'},'، وَالْفاعِلُ فِي الْغالِبِ ',{a:'جَمْعٌ'},'.'],chips:['الْمُشارَكَةُ','جَمْعٌ','الْمُطاوَعَةُ','مُفْرَدٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'تَعاوَنَ الْمُوَظَّفُونَ.',options:['تَعاوَنَ الْمُوَظَّفُونَ.','تَعاوَنُوا الْمُوَظَّفُونَ.','عاوَنَ الْمُوَظَّفُونَ.','تَعاوَنَ الْمُوَظَّفُ.'],explain:'الْفِعْلُ قَبْلَ الْفاعِلِ مُفْرَدٌ، وَالْمُشارَكَةُ تَحْتاجُ أَكْثَرَ مِنْ شَخْصٍ.',cat:'f6'},
+        {type:'mc',arOpts:false,prompt:`ما مَعْنَى ${ar('تَناوَلْنا الْغَداءَ','sm')}؟`,answer:'We ate lunch.',options:['We ate lunch.','We gave each other lunch.','We cooked lunch.','We ordered lunch.'],explain:`${ar('تَناوَلَ','sm')}: to eat; to have (a meal).`,cat:'f6'}]},
+   {objective:'أُصَرِّفُ تَفاعَلَ فِي الْمُضارِعِ وَالْأَمْرِ.',title:'يَتَفاعَلُ · تَفاعَلُوا',
+    exitText:'تَرْجِمْ: <b>We communicate with the clients.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>We communicate with the clients.</b>',answers:['نَتَواصَلُ مَعَ الْعُمَلاءِ','نَحْنُ نَتَواصَلُ مَعَ الْعُمَلاءِ'],explain:ar('نَتَواصَلُ مَعَ الْعُمَلاءِ','sm')+JW.irab('نَتَواصَلُ','mudari',{k:'nahnu'}),cat:'f6'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ «تَفاهَمَ» مَعَ «هُمْ» فِي الْمُضارِعِ.',answers:['يَتَفاهَمُونَ','هُمْ يَتَفاهَمُونَ'],explain:ar('يَتَفاهَمُونَ','sm'),cat:'f6'},
+    lead:`الْمُضارِعُ ${ar('يَتَفاعَلُ','sm')}، مِثْلُ ${ar('يَتَفَعَّلُ','sm')}: كُلُّ الْحَرَكاتِ فَتْحَةٌ: ${ar('يَتَعاوَنُ','sm')}. وَالْأَمْرُ ${ar('تَفاعَلْ','sm')}، بِلا هَمْزَةٍ، وَيَكْثُرُ لِلْجَمْعِ: ${ar('تَعاوَنُوا','sm')}.`,
+    table:host=>{const v=V6.find(x=>x.r==='عون');const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'الْماضِي'),h('th',{},'الْمُضارِعُ'),h('th',{},'الْأَمْرُ')));
+      V.PERS.filter(p=>['ana','nahnu','anta','anti','antum','huwa','hiya','hum','hunna'].includes(p.k)).forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},FM.past(v,p.k)),h('td',{class:'ar sm'},FM.pres(v,p.k)),h('td',{class:'ar sm'},['anta','anti','antum'].includes(p.k)?FM.imp(v,p.k):'—'))));host.append(t)},
+    notes:[`<b>تَفَعَّلَ أَمْ تَفاعَلَ؟</b> بَعْدَ التّاءِ: شَدَّةٌ ← ${ar('تَفَعَّلَ','sm')}، أَلِفٌ ← ${ar('تَفاعَلَ','sm')}. بِلا تَشْكِيلٍ: ${ar('يتعلم','sm')} (V)، ${ar('يتعاون','sm')} (VI).`,
+           `<b>الْمُضارِعُ الْمَنْفِيُّ:</b> ${ar('لَمْ يَتَعاوَنُوا','sm')}، ${ar('لَنْ نَتَعامَلَ مَعَهُ','sm')}.`],
+    steps:['حَرْفُ الْمُضارَعَةِ بِالْفَتْحِ، ثُمَّ تَـ.','فاعَلُ: أَلِفٌ بَعْدَ الْحَرْفِ الْأَوَّلِ، وَالْعَيْنُ مَفْتُوحَةٌ.','الْأَمْرُ: اِحْذِفْ حَرْفَ الْمُضارَعَةِ مِنَ الْمَجْزُومِ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('تَبادَلَ','sm')} مَعَ ${ar('أَنْتُمْ','sm')} فِي الْمُضارِعِ.`,steps:[`${ar('تَـ + تَبادَلُ + ـُونَ','sm')}`,`${ar('تَتَبادَلُونَ','sm')}`]},yt:{...G.pres(),gen:G.pres}},
+           {ex:{prompt:'تَرْجِمْ: <b>They (m.) did not deal with the problem.</b>',steps:[`${ar('لَمْ يَتَعامَلُوا','sm')}`,`${ar('لَمْ يَتَعامَلُوا مَعَ الْمُشْكِلَةِ','sm')}`]},yt:{...G.trPres(),gen:G.trPres}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "We understand each other":',tokens:['نَحْنُ','نُتَفاهِمُ'],bad:1,right:'نَتَفاهَمُ',why:'مُضارِعُ تَفاعَلَ كُلُّهُ فَتْحٌ: نَتَفاهَمُ.'}],
+    cloze:{parts:['مُضارِعُ ',ar('تَعاوَنَ','sm'),' هُوَ ',{a:'يَتَعاوَنُ'},'، وَالْأَمْرُ لِلْجَمْعِ ',{a:'تَعاوَنُوا'},'.'],chips:['يَتَعاوَنُ','تَعاوَنُوا','يُعاوِنُ','اِتَعاوَنُوا']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>you (pl.) cooperate</b>؟',answer:'تَتَعاوَنُونَ',options:['تَتَعاوَنُونَ','تُعاوِنُونَ','تَعاوَنْتُمْ','تَتَعاوَنُوا'],explain:'تَـ + تَعاوَن + ـُونَ.',cat:'f6'},
+        {type:'mc',prompt:`ما وَزْنُ ${ar('يتواصل','sm')}؟`,answer:'تَفاعَلَ',options:['تَفاعَلَ','تَفَعَّلَ','فاعَلَ','أَفْعَلَ'],explain:'تَـ بَعْدَ الْياءِ، وَأَلِفٌ بَعْدَ الْحَرْفِ الْأَوَّلِ.',cat:'f6'}]}],
+  practice:{
+    green:[['أ١',G.mean],['أ٢',G.which],['أ٣',G.past]],
+    yellow:[['ب١',G.past],['ب٢',G.pres],['ب٣',G.trPast]],
+    red:[['ج١',G.trPres],['ج٢',G.imp],['ج٣',G.trPres]],
+    ext:{easy:[G.mean,G.which,G.make],medium:[G.past,G.pres],hard:[G.trPast,G.trPres,G.imp]},
+    extDesc:'سَهْلٌ: الْمَعْنَى وَالْوَزْنُ. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ فَرِيقٍ عَمِلْتَ فِيهِ أَوْ دَرَسْتَ مَعَهُ: كَيْفَ تَعاوَنْتُمْ؟ كَيْفَ تَتَواصَلُونَ؟ هَلْ تَبادَلْتُمُ الْآراءَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ عَلَى وَزْنِ تَفاعَلَ','فِعْلٌ قَبْلَ فاعِلٍ جَمْعٍ (مُفْرَدٌ)','مَعَ بَعْدَ تَعامَلَ أَوْ تَواصَلَ','التَّشْكِيلُ كامِلًا']},
+  deck:[...V6.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'تَفاعَلَ · '+v.root})),{id:'g:تفاعل',front:'تَفاعَلَ · يَتَفاعَلُ · تَفاعَلْ',back:'Form VI: reciprocal (each other)',extra:'راسَلَ ← تَراسَلَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

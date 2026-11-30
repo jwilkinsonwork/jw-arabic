@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 8 Lesson 64 · Active participle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/fkit.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const M=MKIT([2,3,4,5,6,7,8,10]);const G=Object.assign({},M.G);
+const vf=(f,r)=>FM.VERBS.find(v=>v.f===f&&v.r===r);
+const AL=[[2,'درس','teacher'],[2,'نظم','organiser'],[2,'شجع','fan; supporter'],[2,'فكر','thinker'],[2,'قدم','presenter'],[3,'سعد','assistant'],[3,'شهد','viewer'],[3,'سفر','traveller'],[3,'شرك','participant'],[3,'رسل','correspondent (reporter)'],[3,'تبع','follower'],
+  [4,'رسل','sender'],[4,'نتج','producer'],[4,'خرج','director (of a film)'],[5,'خرج','graduate'],[5,'قدم','advanced'],[5,'حدث','spokesperson; speaker'],[6,'عون','cooperative'],[6,'قعد','retired; pensioner'],[6,'وصل','continuous'],
+  [7,'قطع','cut off; interrupted'],[7,'فتح','open; open-minded'],[8,'سمع','listener'],[8,'خلف','different'],[8,'نشر','widespread'],[8,'زحم','crowded'],[10,'خدم','user']].map(([f,r,en])=>({v:vf(f,r),en})).filter(x=>x.v&&FM.ok(FM.ap(x.v)));
+G.apMean=()=>{const a=pick(AL);return{type:'mc',arOpts:false,prompt:`${ar(a.v.p,'sm')} (to ${a.v.en[0].split(';')[0]}). ما مَعْنَى ${ar(FM.ap(a.v),'sm')}؟`,answer:a.en,options:[a.en,...shuffle(AL.filter(x=>x!==a&&x.en!==a.en).map(x=>x.en)).slice(0,3)],explain:`${ar(FM.ap(a.v),'sm')}: ${a.en}.`,cat:'ap'}};
+G.apToAr=()=>{const a=pick(AL);return{type:'type',prompt:`اُكْتُبْ بِالْعَرَبِيَّةِ: <b>${a.en.split(';')[0]}</b> (${ar(V.wasl('مِنْ '+a.v.p),'sm')})`,answers:[FM.ap(a.v),FM.ap(a.v).replace(/ٌ$/,'')],explain:`${ar(a.v.i,'sm')} ← ${ar(FM.ap(a.v),'sm')}.`,cat:'ap'}};
+// agreement in a nominal sentence: [subject, English, number, roots]
+const EN={عون:'cooperative',خلف:'different',قعد:'retired',زحم:'crowded'};
+const SB=[['الطُّلّابُ','The students are','pm',['عون','خلف']],['الطّالِبَةُ','The student (f.) is','f',['عون']],['الْمُوَظَّفاتُ','The employees (f.) are','pf',['عون','قعد']],['جَدِّي','My grandfather is','m',['قعد']],
+  ['الْمُدِيرُونَ','The managers are','pm',['قعد','عون']],['الشَّوارِعُ','The streets are','nh',['زحم']],['الْمَدِينَةُ','The city is','f',['زحم']],['الْآراءُ','The opinions are','nh',['خلف']],['الْمَطْعَمُ','The restaurant is','m',['زحم']]];
+const END={m:'ٌ',f:'َةٌ',nh:'َةٌ',pm:'ُونَ',pf:'اتٌ'};
+const agree=(ap,n)=>ap.replace(/ٌ$/,'')+END[n];
+G.apAgree=()=>{const s=pick(SB),r=pick(s[3]),v=FM.VERBS.find(x=>x.r===r&&[6,8].includes(x.f));const w=agree(FM.ap(v),s[2]).normalize('NFC');
+  return{type:'type',prompt:`تَرْجِمْ: <b>${s[1]} ${EN[r]}.</b>`,answers:[`${s[0]} ${w}`,`${s[0]} ${w}.`],hint:`${ar(FM.ap(v),'sm')}، وَطابِقِ الْمُبْتَدَأَ.${s[2]==='nh'?' جَمْعُ غَيْرِ الْعاقِلِ يُعامَلُ مُعامَلَةَ الْمُفْرَدَةِ الْمُؤَنَّثَةِ.':''}`,explain:ar(`${s[0]} ${w}.`,'sm')+JW.irab(w,'khabar',{num:s[2]==='pm'?'pm':undefined}),cat:'ap'}};
+
+JW.build({
+  lang:'ar',id:'U8L64',unit:8,n:64,title:'اسْمُ الْفاعِلِ مِنَ الْأَوْزانِ الْمَزِيدَةِ',short:'Active participle',
+  prev:{href:'l63.html',title:'الدَّرْسُ ٦٣ · مَصادِرُ الْأَوْزانِ ٥–١٠'},next:{href:'l65.html',title:'الدَّرْسُ ٦٥ · اسْمُ الْمَفْعُولِ'},
+  cats:{ap:'اسْمُ الْفاعِلِ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٦٣ وَ٦٠ وَ٥٠ وَ٣٩.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٦٣',q:{type:'type',prompt:`ما مَصْدَرُ ${ar('اِسْتَقْبَلَ','sm')}؟`,answers:['اِسْتِقْبالٌ','اِسْتِقْبال','الِاسْتِقْبالُ'],explain:`${ar('اِسْتِقْبالٌ','sm')}: اِسْتِفْعالٌ.`,cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٠',q:{type:'type',prompt:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The window broke.</b>',answers:['اِنْكَسَرَتِ النّافِذَةُ'],explain:ar('اِنْكَسَرَتِ النّافِذَةُ','sm')+JW.irab('النّافِذَةُ','fail'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٠',q:{type:'type',prompt:'تَرْجِمْ: <b>She teaches Arabic.</b>',answers:['تُدَرِّسُ الْعَرَبِيَّةَ','تُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ','هِيَ تُدَرِّسُ الْعَرَبِيَّةَ','هِيَ تُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ','تُعَلِّمُ الْعَرَبِيَّةَ','تُعَلِّمُ اللُّغَةَ الْعَرَبِيَّةَ'],explain:ar('تُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ','sm')+JW.irab('تُدَرِّسُ','mudari',{k:'hiya'}),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٣٩',q:{type:'type',prompt:'تَرْجِمْ: <b>I don\'t drink coffee.</b>',answers:['لا أَشْرَبُ الْقَهْوَةَ','أَنا لا أَشْرَبُ الْقَهْوَةَ'],explain:ar('لا أَشْرَبُ الْقَهْوَةَ','sm')+JW.irab('أَشْرَبُ','mudari',{k:'ana'}),cat:'other'}}],
+  why:`اسْمُ الْفاعِلِ يَدُلُّ عَلَى مَنْ يَقُومُ بِالْفِعْلِ: ${ar('دَرَّسَ','sm')} ← ${ar('مُدَرِّسٌ','sm')} (teacher). كَثِيرٌ مِنْ أَسْماءِ الْمِهَنِ وَالصِّفاتِ مِنْهُ: ${ar('مُساعِدٌ، مُنْتِجٌ، مُتَقاعِدٌ، مُخْتَلِفٌ، مُسْتَخْدِمٌ','sm')}. قاعِدَةٌ واحِدَةٌ تُعْطِيكَ مِئاتِ الْكَلِماتِ.`,
+  prereq:[`<b>١. فاعِلٌ</b> مِنَ الثُّلاثِيِّ: ${ar('كاتِبٌ','sm')}.`,`<b>٢. مُضارِعُ الْأَوْزانِ ٢–١٠</b> (الدُّرُوسُ ٥٠–٦٢).`],
+  keywords:[
+   {ar:'اسْمُ الْفاعِلِ',en:'Active participle',def:'اسْمٌ مُشْتَقٌّ يَدُلُّ عَلَى مَنْ فَعَلَ الْفِعْلَ.',ex:'مُدَرِّسٌ'},
+   {ar:'الِاسْمُ الْمُشْتَقُّ',en:'Derived noun',def:'اسْمٌ مَأْخُوذٌ مِنَ الْفِعْلِ عَلَى وَزْنٍ مَعْرُوفٍ.',ex:'مُشاهِدٌ'},
+   {ar:'مُـ … ـِـ',en:'Participle rule',def:'اسْمُ الْفاعِلِ مِنْ غَيْرِ الثُّلاثِيِّ: مِيمٌ مَضْمُومَةٌ مَكانَ حَرْفِ الْمُضارَعَةِ، وَكَسْرُ ما قَبْلَ الْآخِرِ.',ex:'يَتَعَلَّمُ ← مُتَعَلِّمٌ'},
+   {ar:'جَمْعُ غَيْرِ الْعاقِلِ',en:'Non-human plural',def:'جَمْعُ الْأَشْياءِ يُعامَلُ مُعامَلَةَ الْمُفْرَدَةِ الْمُؤَنَّثَةِ.',ex:'الشَّوارِعُ مُزْدَحِمَةٌ'}],
+  vocabLead:'أَسْماءُ الْفاعِلِ فِي الدَّرْسِ.',
+  vocab:AL.map(a=>({ar:FM.ap(a.v),pl:'',en:a.en,root:a.v.root})),
+  wordlist:LEX[64],
+  explore:{lead:'اِخْتَرْ فِعْلًا: الْمُضارِعُ ثُمَّ اسْمُ الْفاعِلِ.',init(host,done){
+    const L=[[2,'درس'],[3,'سعد'],[4,'نتج'],[5,'خرج'],[6,'قعد'],[7,'فتح'],[8,'سمع'],[10,'خدم']].map(([f,r])=>vf(f,r));let i=0;
+    const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    L.forEach((v,j)=>{const b=h('button',{html:ar(v.p,'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const v=L[i];const a=AL.find(x=>x.v===v);
+      out.innerHTML=`<div>${ar(v.i,'sm')} ← ${ar(FM.ap(v),'sm')} <span class="muted">${a?a.en:''}</span></div><p class="muted">حَرْفُ الْمُضارَعَةِ ← مُـ، وَما قَبْلَ الْآخِرِ مَكْسُورٌ.</p>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَصُوغُ اسْمَ الْفاعِلِ مِنَ الْأَوْزانِ ٢–١٠.',title:'يُـ / يَـ ← مُـ',
+    exitText:`ما اسْمُ الْفاعِلِ مِنْ ${ar('تَخَرَّجَ','sm')}؟`,
+    exitA:{type:'type',prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar('تَخَرَّجَ','sm')}؟`,answers:['مُتَخَرِّجٌ','مُتَخَرِّج'],explain:`${ar('يَتَخَرَّجُ','sm')} ← ${ar('مُتَخَرِّجٌ','sm')}: الرّاءُ مَكْسُورَةٌ.`,cat:'ap'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما اسْمُ الْفاعِلِ ${ar('مِنِ اسْتَمَعَ','sm')}؟`,answers:['مُسْتَمِعٌ','مُسْتَمِع'],explain:`${ar('يَسْتَمِعُ','sm')} ← ${ar('مُسْتَمِعٌ','sm')}.`,cat:'ap'},
+    lead:`خُذِ الْمُضارِعَ، ضَعْ ${ar('مُـ','sm')} مَكانَ حَرْفِ الْمُضارَعَةِ، وَاكْسِرْ ما قَبْلَ الْآخِرِ: ${ar('يُساعِدُ','sm')} ← ${ar('مُساعِدٌ','sm')}، ${ar('يَسْتَخْدِمُ','sm')} ← ${ar('مُسْتَخْدِمٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْوَزْنُ'),h('th',{},'الْمُضارِعُ'),h('th',{},'اسْمُ الْفاعِلِ'),h('th',{},'')));
+      [[2,'درس'],[3,'سعد'],[4,'نتج'],[5,'خرج'],[6,'قعد'],[7,'قطع'],[8,'خلف'],[10,'خدم']].forEach(([f,r])=>{const v=vf(f,r),a=AL.find(x=>x.v===v);t.append(h('tr',{},h('td',{class:'ar sm'},FM.SPEC[f].pat),h('td',{class:'ar sm'},v.i),h('td',{class:'ar sm'},FM.ap(v)),h('td',{},a?a.en:'')))});host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>انْتَبِهْ لِـ V وَVI:</b> الْمُضارِعُ مَفْتُوحٌ (${ar('يَتَعاوَنُ','sm')})، وَاسْمُ الْفاعِلِ مَكْسُورٌ (${ar('مُتَعاوِنٌ','sm')}).`,
+           `<b>الْفَرْقُ بَيْنَ II وَV:</b> ${ar('مُعَلِّمٌ','sm')} teacher (II)، ${ar('مُتَعَلِّمٌ','sm')} educated; learner (V).`,
+           `<b>الثُّلاثِيُّ وَحْدَهُ</b> عَلَى ${ar('فاعِلٌ','sm')}: ${ar('كاتِبٌ، طالِبٌ','sm')}. كُلُّ الْمَزِيدِ يَبْدَأُ بِمِيمٍ مَضْمُومَةٍ.`],
+    steps:['اُكْتُبِ الْمُضارِعَ: يَتَخَرَّجُ.','ضَعْ مُـ مَكانَ الْياءِ: مُتَخَرَّج.','اِكْسِرْ ما قَبْلَ الْآخِرِ وَنَوِّنْ: مُتَخَرِّجٌ.'],
+    pairs:[{ex:{prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar('شاهَدَ','sm')}؟`,steps:[`${ar('يُشاهِدُ','sm')}`,`${ar('مُشاهِدٌ','sm')}: viewer`]},yt:{...G.ap(),gen:G.ap}},
+           {ex:{prompt:`${ar('أَنْتَجَ','sm')} (to produce). ما مَعْنَى ${ar('مُنْتِجٌ','sm')}؟`,steps:['يُنْتِجُ ← مُنْتِجٌ: مَنْ يُنْتِجُ.','producer']},yt:{...G.apMean(),gen:G.apMean}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "a retired teacher":',tokens:['مُدَرِّسٌ','مُتَقاعَدٌ'],bad:1,right:'مُتَقاعِدٌ',why:'اسْمُ الْفاعِلِ: ما قَبْلَ الْآخِرِ مَكْسُورٌ، حَتَّى فِي تَفاعَلَ.'}],
+    cloze:{parts:['اسْمُ الْفاعِلِ ',ar('مِنِ اخْتَلَفَ','sm'),' ',{a:'مُخْتَلِفٌ'},'، وَمِنْ ',ar('تَقَدَّمَ','sm'),' ',{a:'مُتَقَدِّمٌ'},'.'],chips:['مُخْتَلِفٌ','مُتَقَدِّمٌ','مُخْتَلَفٌ','مُتَقَدَّمٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ كَلِمَةٍ اسْمُ فاعِلٍ؟',answer:'مُسافِرٌ',options:['مُسافِرٌ','سَفَرٌ','مُسافَرَةٌ','سافَرَ'],explain:'يُسافِرُ ← مُسافِرٌ: traveller.',cat:'ap'},
+        {type:'mc',prompt:`ما اسْمُ الْفاعِلِ ${ar('مِنِ انْفَتَحَ','sm')}؟`,answer:'مُنْفَتِحٌ',options:['مُنْفَتِحٌ','مُنْفَتَحٌ','مَفْتُوحٌ','اِنْفِتاحٌ'],explain:'يَنْفَتِحُ ← مُنْفَتِحٌ.',cat:'ap'}]},
+   {objective:'أَسْتَعْمِلُ اسْمَ الْفاعِلِ اسْمًا وَصِفَةً، وَأُطابِقُهُ.',title:'مُتَعاوِنٌ · مُتَعاوِنَةٌ · مُتَعاوِنُونَ',
+    exitText:'تَرْجِمْ: <b>The streets are crowded.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>The streets are crowded.</b>',answers:['الشَّوارِعُ مُزْدَحِمَةٌ','الشَّوارِعُ مُزْدَحِمَةٌ.'],explain:ar('الشَّوارِعُ مُزْدَحِمَةٌ.','sm')+JW.irab('مُزْدَحِمَةٌ','khabar'),cat:'ap'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>The students are cooperative.</b>',answers:['الطُّلّابُ مُتَعاوِنُونَ','الطُّلّابُ مُتَعاوِنُونَ.'],explain:ar('الطُّلّابُ مُتَعاوِنُونَ.','sm')+JW.irab('مُتَعاوِنُونَ','khabar',{num:'pm'}),cat:'ap'},
+    lead:`اسْمُ الْفاعِلِ اسْمٌ: يَأْخُذُ الـ، وَالتَّنْوِينَ، وَحَرَكاتِ الْإِعْرابِ، وَيُطابِقُ مِثْلَ الصِّفَةِ. جَمْعُهُ لِلْعاقِلِ فِي الْغالِبِ سالِمٌ: ${ar('مُدَرِّسُونَ، مُدَرِّساتٌ','sm')}.`,
+    table:host=>{const v=vf(6,'عون'),a=FM.ap(v);const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'الْمُذَكَّرُ'),h('th',{},'الْمُؤَنَّثُ')));
+      t.append(h('tr',{},h('td',{},'الْمُفْرَدُ'),h('td',{class:'ar sm'},a),h('td',{class:'ar sm'},agree(a,'f'))));t.append(h('tr',{},h('td',{},'الْجَمْعُ'),h('td',{class:'ar sm'},agree(a,'pm')),h('td',{class:'ar sm'},agree(a,'pf'))));host.append(t)},
+    notes:[`<b>اسْمٌ أَمْ صِفَةٌ؟</b> ${ar('الْمُدَرِّسُ مَشْغُولٌ','sm')} (اسْمٌ: teacher). ${ar('رَجُلٌ مُتَقاعِدٌ','sm')} (صِفَةٌ: retired).`,
+           `<b>جَمْعُ غَيْرِ الْعاقِلِ:</b> ${ar('الشَّوارِعُ مُزْدَحِمَةٌ','sm')}، ${ar('الْآراءُ مُخْتَلِفَةٌ','sm')}: مُفْرَدٌ مُؤَنَّثٌ.`,
+           `<b>الْإِعْرابُ:</b> ${ar('رَأَيْتُ الْمُشاهِدِينَ','sm')} (مَفْعُولٌ بِهِ، الْياءُ)، ${ar('مَعَ الْمُساعِداتِ','sm')} (مَجْرُورٌ، الْكَسْرَةُ).`],
+    steps:['اُكْتُبِ اسْمَ الْفاعِلِ.','طابِقْ: مُؤَنَّثٌ ← ـَةٌ، جَمْعٌ ← ـُونَ / ـاتٌ.','جَمْعُ الْأَشْياءِ ← ـَةٌ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>The employees (f.) are retired.</b>',steps:[`${ar('مُتَقاعِدٌ','sm')} ← ${ar('مُتَقاعِداتٌ','sm')}`,`${ar('الْمُوَظَّفاتُ مُتَقاعِداتٌ.','sm')}`]},yt:{...G.apAgree(),gen:G.apAgree}},
+           {ex:{prompt:'اُكْتُبْ بِالْعَرَبِيَّةِ: <b>user</b> (مِنِ اسْتَخْدَمَ)',steps:[`${ar('يَسْتَخْدِمُ','sm')}`,`${ar('مُسْتَخْدِمٌ','sm')}`]},yt:{...G.apToAr(),gen:G.apToAr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The opinions are different":',tokens:['الْآراءُ','مُخْتَلِفُونَ'],bad:1,right:'مُخْتَلِفَةٌ',why:'الْآراءُ جَمْعُ غَيْرِ عاقِلٍ: الْخَبَرُ مُفْرَدٌ مُؤَنَّثٌ.'}],
+    cloze:{parts:['',ar('الْمُساعِداتُ','sm'),' جَمْعُ ',{a:'مُؤَنَّثٍ'},' سالِمٌ، وَ',ar('الْمُشاهِدُونَ','sm'),' جَمْعُ ',{a:'مُذَكَّرٍ'},' سالِمٌ.'],chips:['مُؤَنَّثٍ','مُذَكَّرٍ','تَكْسِيرٍ']},
+    mc:[{type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'الْمَدِينَةُ مُزْدَحِمَةٌ.',options:['الْمَدِينَةُ مُزْدَحِمَةٌ.','الْمَدِينَةُ مُزْدَحِمٌ.','الْمَدِينَةُ مُزْدَحَمَةٌ.','الْمَدِينَةُ مُزْدَحِمَةً.'],explain:'خَبَرٌ مَرْفُوعٌ، مُؤَنَّثٌ، وَاسْمُ فاعِلٍ مَكْسُورُ ما قَبْلَ الْآخِرِ.',cat:'ap'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>I met the participants.</b>',answer:'قابَلْتُ الْمُشارِكِينَ.',options:['قابَلْتُ الْمُشارِكِينَ.','قابَلْتُ الْمُشارِكُونَ.','قابَلْتُ الْمُشارَكِينَ.','قابَلْتُ الْمُشارَكَةَ.'],explain:'مَفْعُولٌ بِهِ: جَمْعُ مُذَكَّرٍ سالِمٌ بِالْياءِ.',cat:'ap'}]}],
+  practice:{
+    green:[['أ١',G.apMean],['أ٢',G.ap],['أ٣',G.apOrPp]],
+    yellow:[['ب١',G.ap],['ب٢',G.apToAr],['ب٣',G.apAgree]],
+    red:[['ج١',G.apAgree],['ج٢',G.apToAr],['ج٣',G.apAgree]],
+    ext:{easy:[G.apMean,G.apOrPp],medium:[G.ap,G.apToAr],hard:[G.apAgree]},
+    extDesc:'سَهْلٌ: الْمَعْنَى. مُتَوَسِّطٌ: صُغْهُ. صَعْبٌ: طابِقْ فِي جُمْلَةٍ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ أَشْخاصٍ فِي حَياتِكَ وَمِهَنِهِمْ: مَنْ مُدَرِّسٌ؟ مَنْ مُتَقاعِدٌ؟ هَلْ زُمَلاؤُكَ مُتَعاوِنُونَ؟ هَلْ مَدِينَتُكَ مُزْدَحِمَةٌ؟</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسَةُ أَسْماءِ فاعِلٍ مِنْ أَوْزانٍ مُخْتَلِفَةٍ','جَمْعٌ سالِمٌ صَحِيحٌ (ـُونَ / ـِينَ / ـاتٌ)','جَمْعُ غَيْرِ الْعاقِلِ مَعَ ـَةٌ','التَّشْكِيلُ كامِلًا']},
+  deck:[...AL.map(a=>({id:'w:'+FM.ap(a.v),front:FM.ap(a.v),back:a.en,extra:'اسْمُ فاعِلٍ · '+a.v.p})),{id:'g:اسم الفاعل',front:'اسْمُ الْفاعِلِ مِنَ الْمَزِيدِ',back:'مُـ + present stem, kasra before the last letter',extra:'يَتَعاوَنُ ← مُتَعاوِنٌ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

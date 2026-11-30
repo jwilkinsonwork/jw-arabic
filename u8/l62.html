@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 8 Lesson 62 · Forms X and IX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/fkit.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const PAIRS=[['خَدَمَ','to serve','اِسْتَخْدَمَ','to use; to employ'],['قَبِلَ','to accept','اِسْتَقْبَلَ','to receive (guests)'],['عَلِمَ','to know','اِسْتَعْلَمَ','to enquire (عَنْ)'],
+  ['خَرَجَ','to go out','اِسْتَخْرَجَ','to extract; to get out'],['حَسُنَ','to be good','اِسْتَحْسَنَ','to approve of; to consider good'],['غَفَرَ','to forgive','اِسْتَغْفَرَ','to ask forgiveness']];
+const K=FKIT(10,{pairs:PAIRS,upto:10,impR:['خدم','قبل','متع','علم'],obj:{خدم:['الْحاسُوبَ','the computer'],قبل:['الضُّيُوفَ','the guests'],متع:['بِالْعُطْلَةِ','the holiday'],علم:['عَنِ الْمَوْعِدِ','about the appointment']}});
+const G=K.G,V10=K.L;
+// Form IX: colours and defects
+const IX=[['حَمِرَ','اِحْمَرَّ','يَحْمَرُّ','to turn red; to blush','أَحْمَرُ','red'],['صَفِرَ','اِصْفَرَّ','يَصْفَرُّ','to turn yellow; to turn pale','أَصْفَرُ','yellow'],['خَضِرَ','اِخْضَرَّ','يَخْضَرُّ','to turn green','أَخْضَرُ','green'],['زَرِقَ','اِزْرَقَّ','يَزْرَقُّ','to turn blue','أَزْرَقُ','blue']];
+G.ix=()=>{const a=pick(IX);return{type:'mc',arOpts:false,prompt:`${ar(a[4],'sm')}: ${a[5]}. ما مَعْنَى ${ar(a[1],'sm')}؟`,answer:a[3],options:shuffle([a[3],...shuffle(IX.filter(x=>x!==a)).slice(0,2).map(x=>x[3]),'to paint something '+a[5]]),explain:`${ar(a[1],'sm')}، ${ar(a[2],'sm')}: ${a[3]}.`,cat:'f9'}};
+G.ixWhich=()=>{const a=pick(IX);const opts=['اِفْعَلَّ','اِفْتَعَلَ','اِنْفَعَلَ','اِسْتَفْعَلَ'];return{type:'mc',prompt:`ما وَزْنُ ${ar(pick([a[1],a[2]]),'sm')}؟`,answer:'اِفْعَلَّ',options:opts,explain:`${ar(a[1],'sm')}: اِفْعَلَّ (IX)، لِلْأَلْوانِ.`,cat:'f9'}};
+
+JW.build({
+  lang:'ar',id:'U8L62',unit:8,n:62,title:'الْوَزْنُ الْعاشِرُ: اِسْتَفْعَلَ، وَالتّاسِعُ: اِفْعَلَّ',short:'Forms X and IX',
+  prev:{href:'l61.html',title:'الدَّرْسُ ٦١ · الْوَزْنُ الثّامِنُ: اِفْتَعَلَ'},next:{href:'l63.html',title:'الدَّرْسُ ٦٣ · مَصادِرُ الْأَوْزانِ ٥–١٠'},
+  cats:{f10:'اِسْتَفْعَلَ',f9:'اِفْعَلَّ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٦١ وَ٥٨ وَ٤٨ وَ٣٧.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٦١',q:{type:'type',prompt:`اُكْتُبْ ${ar('وَصَلَ','sm')} عَلَى وَزْنِ ${ar('اِفْتَعَلَ','sm')}.`,answers:['اِتَّصَلَ'],explain:`${ar('اِتَّصَلَ','sm')}: و + ت ← تّ.`,cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٥٨',q:{type:'type',prompt:'تَرْجِمْ: <b>Do you (f.) remember the lesson?</b>',answers:['هَلْ تَتَذَكَّرِينَ الدَّرْسَ؟','هَلْ تَتَذَكَّرِينَ الدَّرْسَ'],explain:ar('هَلْ تَتَذَكَّرِينَ الدَّرْسَ؟','sm')+JW.irab('تَتَذَكَّرِينَ','mudari',{k:'anti'}),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٤٨',q:{type:'type',prompt:`ما جَذْرُ ${ar('مَكْتَبَةٌ','sm')}؟`,answers:['ك ت ب','كتب'],explain:'ك ت ب، عَلَى وَزْنِ مَفْعَلَةٌ.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٣٧',q:{type:'type',prompt:'تَرْجِمْ: <b>I will travel tomorrow.</b>',answers:['سَأُسافِرُ غَدًا','سَوْفَ أُسافِرُ غَدًا'],explain:ar('سَأُسافِرُ غَدًا','sm'),cat:'other'}}],
+  why:`${ar('اِسْتَفْعَلَ','sm')} وَزْنٌ كَثِيرٌ جِدًّا فِي الْعَرَبِيَّةِ الْحَدِيثَةِ: ${ar('اِسْتَخْدَمَ، اِسْتَقْبَلَ، اِسْتَمَرَّ، اِسْتَطاعَ','sm')}، وَمَصادِرُهُ فِي كُلِّ نَشْرَةِ أَخْبارٍ: ${ar('اِسْتِقْلالٌ، اِسْتِثْمارٌ، اِسْتِخْدامٌ','sm')}. وَمِنْ مَعانِيهِ الطَّلَبُ: ${ar('غَفَرَ','sm')} to forgive، ${ar('اِسْتَغْفَرَ','sm')} to ask forgiveness.`,
+  prereq:[`<b>١. هَمْزَةُ الْوَصْلِ</b> (الدَّرْسانِ ٦٠–٦١).`],
+  keywords:[
+   {ar:'اِسْتَفْعَلَ',en:'Form X',def:'وَزْنٌ مَزِيدٌ بِثَلاثَةِ أَحْرُفٍ: ا، س، ت.',ex:'اِسْتَخْدَمَ'},
+   {ar:'الطَّلَبُ',en:'Seeking, asking for',def:'مِنْ مَعانِي اِسْتَفْعَلَ: أَنْ يَطْلُبَ الْفاعِلُ الشَّيْءَ.',ex:'اِسْتَغْفَرَ، اِسْتَعْلَمَ'},
+   {ar:'يَسْتَفْعِلُ',en:'Form X present',def:'مُضارِعُ اِسْتَفْعَلَ: سِينٌ ساكِنَةٌ، وَالْعَيْنُ مَكْسُورَةٌ.',ex:'يَسْتَخْدِمُ'},
+   {ar:'اِفْعَلَّ',en:'Form IX',def:'وَزْنٌ لِلْأَلْوانِ وَالْعُيُوبِ، اللّامُ مُشَدَّدَةٌ.',ex:'اِحْمَرَّ'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ عَلَى وَزْنِ اِسْتَفْعَلَ.',
+  vocab:V10.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[62],
+  explore:{lead:'اِخْتَرْ جَذْرًا، وَاقْرَأِ الْفِعْلَ الْمُجَرَّدَ ثُمَّ اِسْتَفْعَلَ.',init(host,done){
+    let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    PAIRS.forEach((p,j)=>{const b=h('button',{html:ar(p[2],'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const p=PAIRS[i];
+      out.innerHTML=`<div>${ar(p[0],'sm')} <span class="muted">${p[1]}</span></div><div style="margin-top:8px">${ar('اِسْـ','sm')} + ${ar('تَـ','sm')} + ${ar(p[0].replace(/^(.)َ/,'$1ْ'),'sm')} ← ${ar(p[2],'sm')} <span class="muted">${p[3]}</span></div>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ وَزْنَ اِسْتَفْعَلَ وَمَعانِيَهُ، وَأُصَرِّفُهُ.',title:'اِسْتَفْعَلَ · يَسْتَفْعِلُ · اِسْتَفْعِلْ',
+    exitText:'تَرْجِمْ: <b>She uses the computer.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>She uses the computer.</b>',answers:['تَسْتَخْدِمُ الْحاسُوبَ','هِيَ تَسْتَخْدِمُ الْحاسُوبَ','تَسْتَعْمِلُ الْحاسُوبَ','هِيَ تَسْتَعْمِلُ الْحاسُوبَ'],explain:ar('تَسْتَخْدِمُ الْحاسُوبَ','sm')+JW.irab('تَسْتَخْدِمُ','mudari',{k:'hiya'}),cat:'f10'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>We received the guests.</b>',answers:['اِسْتَقْبَلْنا الضُّيُوفَ','نَحْنُ اسْتَقْبَلْنا الضُّيُوفَ'],explain:ar('اِسْتَقْبَلْنا الضُّيُوفَ','sm')+JW.irab('الضُّيُوفَ','maf'),cat:'f10'},
+    lead:`نَضَعُ ${ar('اِسْتَـ','sm')} قَبْلَ الْجَذْرِ، وَتَسْكُنُ الْفاءُ: ${ar('خَدَمَ','sm')} ← ${ar('اِسْتَخْدَمَ','sm')}. الْمُضارِعُ ${ar('يَسْتَفْعِلُ','sm')}: ${ar('يَسْتَخْدِمُ','sm')}. وَالْأَمْرُ ${ar('اِسْتَفْعِلْ','sm')}: ${ar('اِسْتَخْدِمْ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْمُجَرَّدُ'),h('th',{},''),h('th',{},'اِسْتَفْعَلَ'),h('th',{},'')));PAIRS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p[0]),h('td',{},p[1]),h('td',{class:'ar sm'},p[2]),h('td',{},p[3]))));host.append(h('div',{style:'overflow-x:auto'},t));
+      const v=V10.find(x=>x.r==='خدم');const t2=h('table',{class:'pron',style:'margin-top:12px'});t2.append(h('tr',{},h('th',{},''),h('th',{},'الْماضِي'),h('th',{},'الْمُضارِعُ'),h('th',{},'الْأَمْرُ')));
+      V.PERS.filter(p=>['ana','nahnu','anta','anti','antum','huwa','hiya','hum'].includes(p.k)).forEach(p=>t2.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},FM.past(v,p.k)),h('td',{class:'ar sm'},FM.pres(v,p.k)),h('td',{class:'ar sm'},['anta','anti','antum'].includes(p.k)?FM.imp(v,p.k):'—'))));host.append(t2)},
+    notes:[`<b>الْمَعانِي:</b> الطَّلَبُ (${ar('اِسْتَعْلَمَ، اِسْتَغْفَرَ','sm')})، أَنْ تَرَى الشَّيْءَ عَلَى صِفَةٍ (${ar('اِسْتَحْسَنَ','sm')}: رَآهُ حَسَنًا)، أَوْ مَعْنًى جَدِيدٌ (${ar('اِسْتَخْدَمَ، اِسْتَقْبَلَ','sm')}).`,
+           `<b>السِّينُ وَالتّاءُ زائِدَتانِ:</b> اِبْحَثْ عَنْ ${ar('اِسْتَقْبَلَ','sm')} تَحْتَ ق ب ل. أَمّا ${ar('اِسْتَمَعَ','sm')} فَهُوَ اِفْتَعَلَ مِنْ س م ع: السِّينُ مِنَ الْجَذْرِ.`,
+           `<b>بَعْدَ وَ وَفَـ:</b> ${ar('وَاسْتَقْبَلَنا','sm')}، ${ar('فَاسْتَخْدِمْهُ','sm')}.`],
+    steps:['اِسْـ + تَـ.','الْفاءُ ساكِنَةٌ، ثُمَّ الْعَيْنُ وَاللّامُ.','الْمُضارِعُ: يَسْتَفْعِلُ. الْأَمْرُ: اِسْتَفْعِلْ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ ${ar('عَلِمَ','sm')} عَلَى وَزْنِ ${ar('اِسْتَفْعَلَ','sm')}.`,steps:[`${ar('اِسْتَـ + عْلَمَ','sm')}`,`${ar('اِسْتَعْلَمَ','sm')}: to enquire`]},yt:{...G.make(),gen:G.make}},
+           {ex:{prompt:'تَرْجِمْ: <b>They (m.) did not enjoy the holiday.</b>',steps:[`${ar('لَمْ يَسْتَمْتِعُوا','sm')}`,`${ar('لَمْ يَسْتَمْتِعُوا بِالْعُطْلَةِ','sm')}`]},yt:{...G.trPres(),gen:G.trPres}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I use the computer":',tokens:['أُسْتَخْدِمُ','الْحاسُوبَ'],bad:0,right:'أَسْتَخْدِمُ',why:'حَرْفُ الْمُضارَعَةِ فِي اِسْتَفْعَلَ مَفْتُوحٌ.'}],
+    cloze:{parts:['فِي ',ar('اِسْتَغْفَرَ','sm'),' مَعْنَى ',{a:'الطَّلَبِ'},'، وَمُضارِعُهُ ',{a:'يَسْتَغْفِرُ'},'.'],chips:['الطَّلَبِ','يَسْتَغْفِرُ','الْمُشارَكَةِ','يُسْتَغْفَرُ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>Enjoy (pl.) the holiday!</b>',answer:'اِسْتَمْتِعُوا بِالْعُطْلَةِ',options:['اِسْتَمْتِعُوا بِالْعُطْلَةِ','اِسْتَمْتَعُوا بِالْعُطْلَةِ','تَسْتَمْتِعُوا بِالْعُطْلَةِ','اِسْتَمْتِعُوا الْعُطْلَةَ'],explain:'يَسْتَمْتِعُونَ ← لَمْ يَسْتَمْتِعُوا ← اِسْتَمْتِعُوا، مَعَ بِـ.',cat:'f10'},
+        {type:'mc',prompt:`ما جَذْرُ ${ar('يستقبل','sm')}؟`,answer:'ق ب ل',options:['ق ب ل','س ق ب','ت ق ب','س ت ق'],explain:'اِسْتَـ زائِدَةٌ.',cat:'f10'}]},
+   {objective:'أَعْرِفُ وَزْنَ اِفْعَلَّ لِلْأَلْوانِ.',title:'اِفْعَلَّ: اِحْمَرَّ، اِصْفَرَّ',
+    exitText:`${ar('أَخْضَرُ','sm')}: green. ما مَعْنَى ${ar('اِخْضَرَّ','sm')}؟`,
+    exitA:{type:'mc',arOpts:false,prompt:`${ar('أَخْضَرُ','sm')}: green. ما مَعْنَى ${ar('اِخْضَرَّ','sm')}؟`,answer:'to turn green',options:['to turn green','to paint green','greener','to be greened'],explain:`${ar('اِخْضَرَّ','sm')}، ${ar('يَخْضَرُّ','sm')}: to turn green.`,cat:'f9'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما وَزْنُ ${ar('يَحْمَرُّ','sm')}؟`,answer:'اِفْعَلَّ',options:['اِفْعَلَّ','اِفْتَعَلَ','اِنْفَعَلَ','اِسْتَفْعَلَ'],explain:`${ar('اِحْمَرَّ','sm')}، ${ar('يَحْمَرُّ','sm')}.`,cat:'f9'},
+    lead:`الْوَزْنُ التّاسِعُ ${ar('اِفْعَلَّ','sm')} قَلِيلٌ، وَأَكْثَرُهُ لِلْأَلْوانِ: ${ar('أَحْمَرُ','sm')} ← ${ar('اِحْمَرَّ','sm')} to turn red. اللّامُ مُشَدَّدَةٌ، وَالْمُضارِعُ ${ar('يَفْعَلُّ','sm')}: ${ar('يَحْمَرُّ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'اللَّوْنُ'),h('th',{},'الْماضِي'),h('th',{},'الْمُضارِعُ'),h('th',{},'')));IX.forEach(a=>t.append(h('tr',{},h('td',{class:'ar sm'},a[4]),h('td',{class:'ar sm'},a[1]),h('td',{class:'ar sm'},a[2]),h('td',{},a[3]))));host.append(t)},
+    notes:[`<b>لِلتَّعَرُّفِ فَقَطْ:</b> تَحْتاجُ أَنْ تَعْرِفَهُ إِذا قَرَأْتَهُ: ${ar('اِحْمَرَّ وَجْهُهُ','sm')} his face went red. صَرْفُهُ الْكامِلُ يَأْتِي مَعَ الْمُضَعَّفِ فِي الْوَحْدَةِ التّاسِعَةِ.`,
+           `<b>لا تَخْلِطْ:</b> ${ar('اِحْمَرَّ','sm')} (IX) وَ${ar('اِحْتَرَمَ','sm')} (VIII). فِي اِفْعَلَّ لا تاءَ، وَالْحَرْفُ الْأَخِيرُ مُشَدَّدٌ.`],
+    steps:['هَمْزَةُ وَصْلٍ + الْفاءُ ساكِنَةً.','الْعَيْنُ مَفْتُوحَةٌ، وَاللّامُ مُشَدَّدَةٌ.','الْمُضارِعُ: يَفْعَلُّ.'],
+    pairs:[{ex:{prompt:`${ar('أَصْفَرُ','sm')}: yellow. ما مَعْنَى ${ar('اِصْفَرَّ','sm')}؟`,steps:['أَصْفَرُ ← اِفْعَلَّ: صارَ أَصْفَرَ.','to turn yellow; to turn pale']},yt:{...G.ix(),gen:G.ix}},
+           {ex:{prompt:`ما وَزْنُ ${ar('يَزْرَقُّ','sm')}؟`,steps:['لا تاءَ، وَالْقافُ مُشَدَّدَةٌ.','اِفْعَلَّ']},yt:{...G.ixWhich(),gen:G.ixWhich}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The leaves turned yellow":',tokens:['اِصْفَرَتِ','الْأَوْراقُ'],bad:0,right:'اِصْفَرَّتِ',why:'اللّامُ فِي اِفْعَلَّ مُشَدَّدَةٌ: اِصْفَرَّتْ.'}],
+    cloze:{parts:['',ar('اِحْمَرَّ','sm'),' عَلَى وَزْنِ ',{a:'اِفْعَلَّ'},'، وَمُضارِعُهُ ',{a:'يَحْمَرُّ'},'.'],chips:['اِفْعَلَّ','يَحْمَرُّ','اِفْتَعَلَ','يَحْتَمِرُ']},
+    mc:[{type:'mc',prompt:'أَيُّ فِعْلٍ عَلَى وَزْنِ اِفْعَلَّ؟',answer:'اِزْرَقَّ',options:['اِزْرَقَّ','اِزْدَحَمَ','اِسْتَقْبَلَ','اِنْقَطَعَ'],explain:'أَزْرَقُ ← اِزْرَقَّ.',cat:'f9'},
+        {type:'mc',prompt:'كَمْ حَرْفًا زائِدًا فِي اِسْتَفْعَلَ؟',answer:'ثَلاثَةٌ',options:['ثَلاثَةٌ','اِثْنانِ','واحِدٌ','أَرْبَعَةٌ'],explain:'الْأَلِفُ وَالسِّينُ وَالتّاءُ.',cat:'f10'}]}],
+  practice:{
+    green:[['أ١',G.mean],['أ٢',G.which],['أ٣',G.ix]],
+    yellow:[['ب١',G.past],['ب٢',G.pres],['ب٣',G.make]],
+    red:[['ج١',G.trPast],['ج٢',G.trPres],['ج٣',G.imp]],
+    ext:{easy:[G.mean,G.which,G.ix,G.ixWhich],medium:[G.past,G.pres,G.make],hard:[G.trPast,G.trPres,G.imp]},
+    extDesc:'سَهْلٌ: الْمَعْنَى وَالْوَزْنُ. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمٍ اسْتَقْبَلْتَ فِيهِ ضُيُوفًا، أَوْ عَنْ عُطْلَةٍ: ماذا اسْتَخْدَمْتَ؟ هَلِ اسْتَمْتَعْتُمْ؟ عَنْ أَيِّ شَيْءٍ اسْتَعْلَمْتَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ عَلَى وَزْنِ اِسْتَفْعَلَ','مُضارِعٌ مَنْفِيٌّ بِلَمْ أَوْ لَنْ','بِـ بَعْدَ اِسْتَمْتَعَ، وَعَنْ بَعْدَ اِسْتَعْلَمَ','التَّشْكِيلُ كامِلًا']},
+  deck:[...V10.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'اِسْتَفْعَلَ · '+v.root})),...IX.map(a=>({id:'w:'+a[1],front:a[1]+'، '+a[2],back:a[3],extra:'اِفْعَلَّ'})),{id:'g:استفعل',front:'اِسْتَفْعَلَ · يَسْتَفْعِلُ · اِسْتَفْعِلْ',back:'Form X: often seeking or considering',extra:'غَفَرَ ← اِسْتَغْفَرَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

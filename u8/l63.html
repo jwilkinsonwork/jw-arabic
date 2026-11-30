@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 8 Lesson 63 · Verbal nouns V–X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/fkit.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const M=MKIT([5,6,7,8,10]),MA=MKIT([2,3,4,5,6,7,8,10]);const G=Object.assign({},M.G);
+G.mzAll=MA.G.mz;G.mzPatAll=MA.G.mzPat;
+const vf=(f,r)=>FM.VERBS.find(v=>v.f===f&&v.r===r);
+// the verbal noun in a sentence: [form, root, genitive object, English, frames allowed]
+const MU=[[5,'علم','اللُّغاتِ','learning languages',[1,2,3]],[10,'خدم','الْحاسُوبِ','using the computer',[1,2,3]],[8,'حرم','الْقانُونِ','respecting the law',[2,3]],[6,'بدل','الْآراءِ','exchanging views',[1,2,3]],
+  [10,'قبل','الضُّيُوفِ','receiving guests',[1,2,3]],[8,'نظر','الْحافِلَةِ','waiting for the bus',[2,3]],[3,'شهد','الْأَفْلامِ','watching films',[1,2,3]],[4,'رسل','الرَّسائِلِ','sending letters',[1,2,3]],[2,'نظف','الْبَيْتِ','cleaning the house',[1,2,3]]];
+const FR={1:['أُحِبُّ',' ','.','I like ','.','َ','maf'],2:['',' ',' مُهِمٌّ.','',' is important.','ُ','mubtada'],3:['تَحَدَّثْنا عَنْ',' ','.','We talked about ','.','ِ','majrur']};
+G.mzUse=()=>{const u=pick(MU),v=vf(u[0],u[1]),fr=FR[pick(u[4])];const m=FM.masdar(v).replace(/ٌ$/,fr[5]);
+  const before=fr[0]?fr[0]+' ':'',line=`${before}____ ${u[2]}${fr[2].trim()===''?'':fr[2].startsWith(' ')?fr[2]:fr[2]}`;
+  const en=fr[3]+(fr[3]?u[3]:u[3][0].toUpperCase()+u[3].slice(1))+fr[4];
+  const ir=fr[6]==='majrur'?JW.irab(m,'majrur',{mudaf:true,amil:'عَنْ'}):fr[6]==='maf'?JW.irab(m,'maf',{mudaf:true,amil:'أُحِبُّ'}):JW.irab(m,'mubtada',{mudaf:true});
+  return{type:'type',prompt:`${en}<br>أَكْمِلْ بِمَصْدَرِ ${ar(v.p,'sm')}: ${ar(line,'sm')}`,answers:[m],hint:'الْمَصْدَرُ مُضافٌ: بِلا تَنْوِينٍ وَبِلا الـ، وَحَرَكَتُهُ حَسَبَ مَوْقِعِهِ.',explain:`${ar(V.wasl(line.replace('____',m)),'sm')}`+ir,cat:'mz'}};
+
+JW.build({
+  lang:'ar',id:'U8L63',unit:8,n:63,title:'مَصادِرُ الْأَوْزانِ ٥–١٠',short:'Verbal nouns V–X',
+  prev:{href:'l62.html',title:'الدَّرْسُ ٦٢ · الْوَزْنُ الْعاشِرُ: اِسْتَفْعَلَ'},next:{href:'l64.html',title:'الدَّرْسُ ٦٤ · اسْمُ الْفاعِلِ'},
+  cats:{mz:'الْمَصْدَرُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٦٢ وَ٥٩ وَ٤٩ وَ٣٨.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٦٢',q:{type:'type',prompt:'قُلْ لِرَجُلٍ: <b>Use the computer!</b>',answers:['اِسْتَخْدِمِ الْحاسُوبَ','اِسْتَعْمِلِ الْحاسُوبَ'],explain:ar('اِسْتَخْدِمِ الْحاسُوبَ','sm')+JW.irab('اِسْتَخْدِمِ','amr',{k:'anta'}),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٥٩',q:{type:'type',prompt:'تَرْجِمْ: <b>They (m.) cooperated.</b>',answers:['تَعاوَنُوا','هُمْ تَعاوَنُوا'],explain:ar('تَعاوَنُوا','sm')+JW.irab('تَعاوَنُوا','madi',{k:'hum'}),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٤٩',q:{type:'type',prompt:'تَرْجِمْ: <b>We organised the meeting.</b>',answers:['نَظَّمْنا الِاجْتِماعَ','نَحْنُ نَظَّمْنا الِاجْتِماعَ'],explain:ar('نَظَّمْنا الِاجْتِماعَ','sm')+JW.irab('الِاجْتِماعَ','maf'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٣٨',q:{type:'type',prompt:'تَرْجِمْ: <b>My brother is older than me.</b>',answers:['أَخِي أَكْبَرُ مِنِّي'],explain:ar('أَخِي أَكْبَرُ مِنِّي','sm')+JW.irab('أَكْبَرُ','khabar'),cat:'other'}}],
+  why:`أَكْثَرُ كَلِماتِ الْأَخْبارِ وَالْكُتُبِ مَصادِرُ: ${ar('اِجْتِماعٌ، اِنْتِخاباتٌ، تَعاوُنٌ، اِسْتِقْلالٌ','sm')}. إِذا عَرَفْتَ أَوْزانَ الْمَصادِرِ عَرَفْتَ الْفِعْلَ مِنَ الْمَصْدَرِ، وَالْمَصْدَرَ مِنَ الْفِعْلِ، وَلَمْ تَحْتَجْ إِلَى حِفْظِ كُلِّ كَلِمَةٍ وَحْدَها.`,
+  prereq:[`<b>١. التَّفْعِيلُ وَالْمُفاعَلَةُ وَالْإِفْعالُ</b> (الدُّرُوسُ ٥١، ٥٣، ٥٥).`,`<b>٢. الْأَوْزانُ ٥–١٠</b> (الدُّرُوسُ ٥٨–٦٢).`],
+  keywords:[
+   {ar:'الْمَصْدَرُ',en:'Verbal noun',def:'اسْمٌ يَدُلُّ عَلَى الْحَدَثِ بِلا زَمَنٍ.',ex:'اِجْتِماعٌ'},
+   {ar:'مَصْدَرٌ قِياسِيٌّ',en:'Regular verbal noun',def:'مَصْدَرٌ يَأْتِي عَلَى وَزْنٍ ثابِتٍ لِكُلِّ أَفْعالِ الْوَزْنِ.',ex:'اِفْتَعَلَ ← اِفْتِعالٌ'},
+   {ar:'تَفَعُّلٌ، تَفاعُلٌ',en:'Masdars of V and VI',def:'ضَمَّةٌ عَلَى الْعَيْنِ.',ex:'تَعَلُّمٌ، تَعاوُنٌ'},
+   {ar:'اِنْفِعالٌ، اِفْتِعالٌ، اِسْتِفْعالٌ',en:'Masdars of VII, VIII, X',def:'هَمْزَةُ وَصْلٍ، وَكَسْرَةٌ، وَأَلِفٌ قَبْلَ الْآخِرِ.',ex:'اِجْتِماعٌ'}],
+  vocabLead:'مَصادِرُ الدَّرْسِ.',
+  vocab:M.MZ.map(v=>({ar:FM.masdar(v),pl:'',en:'verbal noun of “to '+v.en[0].split(';')[0]+'”',root:v.root})),
+  wordlist:LEX[63],
+  explore:{lead:'اِخْتَرْ وَزْنًا، وَانْظُرِ الْفِعْلَ وَمَصْدَرَهُ.',init(host,done){
+    let f=5;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    [5,6,7,8,10].forEach(x=>{const b=h('button',{html:ar(FM.SPEC[x].pat,'sm')});b._x=x;b.onclick=()=>{f=x;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===f));const L=M.MZ.filter(v=>v.f===f);
+      out.innerHTML=`<p><b>${ar(FM.SPEC[f].pat,'sm')} ← ${ar(FM.SPEC[f].mpat,'sm')}</b></p>`+L.map(v=>`<div>${ar(v.p,'sm')} ← ${ar(FM.masdar(v),'sm')}</div>`).join('');done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ مَصادِرَ تَفَعَّلَ وَتَفاعَلَ: تَفَعُّلٌ وَتَفاعُلٌ.',title:'تَفَعُّلٌ · تَفاعُلٌ',
+    exitText:`ما مَصْدَرُ ${ar('تَواصَلَ','sm')}؟`,
+    exitA:{type:'type',prompt:`ما مَصْدَرُ ${ar('تَواصَلَ','sm')}؟`,answers:['تَواصُلٌ','تَواصُل','التَّواصُلُ'],explain:`${ar('تَواصُلٌ','sm')}: تَفاعُلٌ.`,cat:'mz'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما مَصْدَرُ ${ar('تَقَدَّمَ','sm')}؟`,answers:['تَقَدُّمٌ','تَقَدُّم','التَّقَدُّمُ'],explain:`${ar('تَقَدُّمٌ','sm')}: تَفَعُّلٌ.`,cat:'mz'},
+    lead:`الْماضِي ${ar('تَفَعَّلَ','sm')} وَالْمَصْدَرُ ${ar('تَفَعُّلٌ','sm')}: نَضُمُّ الْعَيْنَ وَنُنَوِّنُ. وَكَذٰلِكَ ${ar('تَفاعَلَ','sm')} ← ${ar('تَفاعُلٌ','sm')}. لا حَرْفَ يُزادُ، الْحَرَكَةُ وَحْدَها تَتَغَيَّرُ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْفِعْلُ'),h('th',{},'الْمَصْدَرُ'),h('th',{},'')));M.MZ.filter(v=>v.f<7).forEach(v=>t.append(h('tr',{},h('td',{class:'ar sm'},v.p),h('td',{class:'ar sm'},FM.masdar(v)),h('td',{},v.en[0].split(';')[0]))));host.append(t)},
+    notes:[`<b>لا تَخْلِطْ:</b> ${ar('تَعْلِيمٌ','sm')} (II: teaching) وَ${ar('تَعَلُّمٌ','sm')} (V: learning). وَ${ar('مُعامَلَةٌ','sm')} (III) وَ${ar('تَعامُلٌ','sm')} (VI).`,
+           `<b>جَمْعُها:</b> بِالْأَلِفِ وَالتّاءِ: ${ar('تَطَوُّراتٌ، تَحَدِّياتٌ','sm')}.`],
+    steps:['اُكْتُبِ الْماضِيَ.','ضُمَّ الْعَيْنَ: تَعَلَّمَ ← تَعَلُّم.','أَضِفِ التَّنْوِينَ: تَعَلُّمٌ.'],
+    pairs:[{ex:{prompt:`ما مَصْدَرُ ${ar('تَحَدَّثَ','sm')}؟`,steps:['تَفَعَّلَ ← تَفَعُّلٌ',`${ar('تَحَدُّثٌ','sm')}`]},yt:{...G.mz(),gen:G.mz}},
+           {ex:{prompt:`${ar('تَبادُلٌ','sm')} مَصْدَرُ أَيِّ فِعْلٍ؟`,steps:['تَفاعُلٌ ← تَفاعَلَ',`${ar('تَبادَلَ','sm')}`]},yt:{...G.mzVerb(),gen:G.mzVerb}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "learning Arabic is easy":',tokens:['تَعْلِيمُ','الْعَرَبِيَّةِ','سَهْلٌ'],bad:0,right:'تَعَلُّمُ',why:'تَعْلِيمٌ: teaching. learning: تَعَلُّمٌ.'}],
+    cloze:{parts:['مَصْدَرُ ',ar('تَفَعَّلَ','sm'),' ',{a:'تَفَعُّلٌ'},'، وَمَصْدَرُ ',ar('تَفاعَلَ','sm'),' ',{a:'تَفاعُلٌ'},'.'],chips:['تَفَعُّلٌ','تَفاعُلٌ','تَفْعِيلٌ','مُفاعَلَةٌ']},
+    mc:[{type:'mc',prompt:`ما مَصْدَرُ ${ar('تَعاوَنَ','sm')}؟`,answer:'تَعاوُنٌ',options:['تَعاوُنٌ','تَعاوَنٌ','مُعاوَنَةٌ','تَعْوِينٌ'],explain:'تَفاعُلٌ: ضَمَّةٌ عَلَى الْعَيْنِ.',cat:'mz'},
+        {type:'mc',arOpts:false,prompt:`ما مَعْنَى ${ar('التَّعَلُّمُ','sm')}؟`,answer:'learning',options:['learning','teaching','knowledge','a teacher'],explain:`${ar('تَعَلَّمَ','sm')} ← ${ar('تَعَلُّمٌ','sm')}.`,cat:'mz'}]},
+   {objective:'أَعْرِفُ مَصادِرَ اِنْفَعَلَ وَاِفْتَعَلَ وَاِسْتَفْعَلَ، وَأَسْتَعْمِلُ الْمَصْدَرَ فِي جُمْلَةٍ.',title:'اِنْفِعالٌ · اِفْتِعالٌ · اِسْتِفْعالٌ',
+    exitText:'I like receiving guests. أَكْمِلْ: أُحِبُّ ____ الضُّيُوفِ.',
+    exitA:{type:'type',prompt:`I like receiving guests.<br>أَكْمِلْ بِمَصْدَرِ ${ar('اِسْتَقْبَلَ','sm')}: ${ar('أُحِبُّ ____ الضُّيُوفِ.','sm')}`,answers:['اِسْتِقْبالَ'],explain:ar('أُحِبُّ اسْتِقْبالَ الضُّيُوفِ.','sm')+JW.irab('اسْتِقْبالَ','maf',{mudaf:true,amil:'أُحِبُّ'}),cat:'mz'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما مَصْدَرُ ${ar('اِنْطَلَقَ','sm')}؟`,answers:['اِنْطِلاقٌ','اِنْطِلاق','الِانْطِلاقُ'],explain:`${ar('اِنْطِلاقٌ','sm')}: اِنْفِعالٌ.`,cat:'mz'},
+    lead:`فِي الْأَوْزانِ الَّتِي تَبْدَأُ بِهَمْزَةِ الْوَصْلِ، الْمَصْدَرُ: نَكْسِرُ الْحَرْفَ الثّالِثَ مِنَ الْوَزْنِ وَنَزِيدُ أَلِفًا قَبْلَ الْآخِرِ. ${ar('اِجْتَمَعَ','sm')} ← ${ar('اِجْتِماعٌ','sm')}. وَالْهَمْزَةُ تَبْقَى هَمْزَةَ وَصْلٍ: ${ar('الِاجْتِماعُ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْوَزْنُ'),h('th',{},'الْمَصْدَرُ'),h('th',{},'مِثالٌ')));[[7,'كسر'],[8,'جمع'],[10,'خدم']].forEach(([f,r])=>{const v=vf(f,r);t.append(h('tr',{},h('td',{class:'ar sm'},FM.SPEC[f].pat),h('td',{class:'ar sm'},FM.SPEC[f].mpat),h('td',{class:'ar sm'},v.p+' ← '+FM.masdar(v))))});host.append(t)},
+    notes:[`<b>إِفْعالٌ أَمِ اِفْتِعالٌ؟</b> ${ar('إِرْسالٌ','sm')} (IV) هَمْزَتُهُ هَمْزَةُ قَطْعٍ تُكْتَبُ تَحْتَ الْأَلِفِ: ${ar('الْإِرْسالُ','sm')}. ${ar('اِجْتِماعٌ','sm')} (VIII) هَمْزَتُهُ هَمْزَةُ وَصْلٍ: ${ar('الِاجْتِماعُ','sm')}.`,
+           `<b>بَعْدَ الـ:</b> اللّامُ مَكْسُورَةٌ وَالْأَلِفُ لا تُنْطَقُ: ${ar('الِاسْتِقْبالُ','sm')} "al-istiqbāl".`,
+           `<b>الْمَصْدَرُ الْمُضافُ:</b> ${ar('اِسْتِخْدامُ الْحاسُوبِ','sm')} using the computer. بِلا تَنْوِينٍ وَبِلا الـ، وَحَرَكَتُهُ حَسَبَ مَوْقِعِهِ فِي الْجُمْلَةِ.`],
+    steps:['اُكْتُبِ الْماضِيَ: اِجْتَمَعَ.','اِكْسِرِ الْحَرْفَ الثّالِثَ: اِجْتِـ.','أَلِفٌ قَبْلَ الْآخِرِ، ثُمَّ التَّنْوِينُ: اِجْتِماعٌ.'],
+    pairs:[{ex:{prompt:`ما مَصْدَرُ ${ar('اِسْتَعْمَلَ','sm')}؟`,steps:['اِسْتَفْعَلَ ← اِسْتِفْعالٌ',`${ar('اِسْتِعْمالٌ','sm')}`]},yt:{...G.mz(),gen:G.mz}},
+           {ex:{prompt:`Respecting the law is important.<br>أَكْمِلْ بِمَصْدَرِ ${ar('اِحْتَرَمَ','sm')}: ${ar('____ الْقانُونِ مُهِمٌّ.','sm')}`,steps:['مُبْتَدَأٌ مَرْفُوعٌ، مُضافٌ.',`${ar('اِحْتِرامُ الْقانُونِ مُهِمٌّ.','sm')}`]},yt:{...G.mzUse(),gen:G.mzUse}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "after the meeting":',tokens:['بَعْدَ','الْإِجْتِماعِ'],bad:1,right:'الِاجْتِماعِ',why:'هَمْزَةُ اِفْتِعالٍ هَمْزَةُ وَصْلٍ: لا تُكْتَبُ تَحْتَ الْأَلِفِ.'}],
+    cloze:{parts:['مَصْدَرُ ',ar('اِنْقَطَعَ','sm'),' ',{a:'اِنْقِطاعٌ'},'، وَمَصْدَرُ ',ar('اِسْتَقْبَلَ','sm'),' ',{a:'اِسْتِقْبالٌ'},'.'],chips:['اِنْقِطاعٌ','اِسْتِقْبالٌ','إِنْقِطاعٌ','اِسْتَقْبالٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ كِتابَةٍ صَحِيحَةٌ؟',answer:'الِاسْتِخْدامُ',options:['الِاسْتِخْدامُ','الْإِسْتِخْدامُ','الْأِسْتِخْدامُ','اِلاسْتِخْدامُ'],explain:'هَمْزَةُ وَصْلٍ: الِاسْتِخْدامُ.',cat:'mz'},
+        {type:'mc',prompt:`عَلَى أَيِّ وَزْنٍ ${ar('اِنْتِشارٌ','sm')}؟`,answer:'اِفْتِعالٌ',options:['اِفْتِعالٌ','اِنْفِعالٌ','إِفْعالٌ','اِسْتِفْعالٌ'],explain:'ن ش ر: النُّونُ مِنَ الْجَذْرِ، وَالتّاءُ زائِدَةٌ ← اِنْتَشَرَ (VIII).',cat:'mz'}]}],
+  practice:{
+    green:[['أ١',G.mzPat],['أ٢',G.mz],['أ٣',G.mzVerb]],
+    yellow:[['ب١',G.mzAll],['ب٢',G.mzPatAll],['ب٣',G.mzVerb]],
+    red:[['ج١',G.mzUse],['ج٢',G.mzUse],['ج٣',G.mzAll]],
+    ext:{easy:[G.mzPat,G.mz],medium:[G.mzAll,G.mzVerb,G.mzPatAll],hard:[G.mzUse]},
+    extDesc:'سَهْلٌ: ٥–١٠. مُتَوَسِّطٌ: ٢–١٠. صَعْبٌ: الْمَصْدَرُ فِي الْجُمْلَةِ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ عَمَلِكَ أَوْ دِراسَتِكَ: ما الْمُهِمُّ فِيهِ؟ اِسْتَعْمِلِ الْمَصادِرَ: ${ar('التَّعاوُنُ مُهِمٌّ، أُحِبُّ تَعَلُّمَ…، بَعْدَ الِاجْتِماعِ…','sm')}</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسَةُ مَصادِرَ مِنْ أَوْزانٍ مُخْتَلِفَةٍ','مَصْدَرٌ مُضافٌ (بِلا تَنْوِينٍ)','الِـ صَحِيحَةٌ قَبْلَ هَمْزَةِ الْوَصْلِ','التَّشْكِيلُ كامِلًا']},
+  deck:[...M.MZ.map(v=>({id:'w:'+FM.masdar(v),front:FM.masdar(v),back:'('+v.en[0].split(';')[0]+') verbal noun',extra:FM.SPEC[v.f].mpat+' · '+v.p})),{id:'g:مصادر٥-١٠',front:'مَصادِرُ ٥–١٠',back:'تَفَعُّلٌ، تَفاعُلٌ، اِنْفِعالٌ، اِفْتِعالٌ، اِسْتِفْعالٌ',extra:'الِاجْتِماعُ: hamzat al-waṣl'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

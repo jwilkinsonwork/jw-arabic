@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 8 Lesson 60 · Form VII</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/fkit.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h}=JW;const V=VB;const fix=s=>V.wasl(s.normalize('NFC'));
+const PAIRS=[['كَسَرَ','to break (something)','اِنْكَسَرَ','to break; to get broken'],['قَطَعَ','to cut','اِنْقَطَعَ','to be cut off'],['فَتَحَ','to open (something)','اِنْفَتَحَ','to open; to come open'],
+  ['سَحَبَ','to pull; to withdraw (something)','اِنْسَحَبَ','to withdraw (oneself)'],['قَلَبَ','to turn over (something)','اِنْقَلَبَ','to overturn; to be turned over'],['هَزَمَ','to defeat','اِنْهَزَمَ','to be defeated']];
+const K=FKIT(7,{pairs:PAIRS,impR:['طلق','سحب'],obj:{طلق:['مِنَ الْمَطارِ','from the airport'],سحب:['مِنَ الِاجْتِماعِ','from the meeting']}});
+const G=K.G,V7=K.L,vb=r=>V7.find(v=>v.r===r);
+// things as subjects: [root, subject, gender, English subject, {p, pr, lam, lan}]
+const TH=[['كسر','الزُّجاجُ','m','The glass',{p:'broke',pr:'breaks',lam:'did not break',lan:'will not break'}],['كسر','النّافِذَةُ','f','The window',{p:'broke',pr:'breaks',lam:'did not break',lan:'will not break'}],
+  ['فتح','الْبابُ','m','The door',{p:'opened',pr:'opens',lam:'did not open',lan:'will not open'}],['قطع','الْكَهْرَباءُ','f','The electricity',{p:'was cut off',lam:'was not cut off'}],
+  ['فجر','الْأُنْبُوبُ','m','The pipe',{p:'burst',lam:'did not burst'}],['طلق','الْقِطارُ','m','The train',{p:'set off',pr:'sets off',lam:'did not set off',lan:'will not set off'}],['طلق','الْحافِلَةُ','f','The bus',{p:'set off',pr:'sets off',lam:'did not set off',lan:'will not set off'}]];
+G.thing=()=>{const t=pick(TH),v=vb(t[0]),k=t[2]==='m'?'huwa':'hiya';const opts=Object.keys(t[4]);const m=pick(opts);
+  const vf=m==='p'?FM.past(v,k):m==='pr'?FM.pres(v,k):m==='lam'?FM.juss(v,k):FM.subj(v,k);const pre=m==='lam'?'لَمْ ':m==='lan'?'لَنْ ':'';
+  const f=fix(pre+vf+' '+t[1]);
+  return{type:'type',prompt:`تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>${t[3]} ${t[4][m]}.</b>`,answers:[f],hint:ar(v.p,'sm'),explain:`${ar(f,'sm')}.`+JW.irab(t[1],'fail'),cat:'f7'}};
+
+JW.build({
+  lang:'ar',id:'U8L60',unit:8,n:60,title:'الْوَزْنُ السّابِعُ: اِنْفَعَلَ',short:'Form VII',
+  prev:{href:'l59.html',title:'الدَّرْسُ ٥٩ · الْوَزْنُ السّادِسُ: تَفاعَلَ'},next:{href:'l61.html',title:'الدَّرْسُ ٦١ · الْوَزْنُ الثّامِنُ: اِفْتَعَلَ'},
+  cats:{f7:'اِنْفَعَلَ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٥٩ وَ٥٦ وَ٤٦ وَ٣٥.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٥٩',q:{type:'type',prompt:'تَرْجِمْ: <b>We understood each other.</b>',answers:['تَفاهَمْنا','نَحْنُ تَفاهَمْنا'],explain:ar('تَفاهَمْنا','sm')+JW.irab('تَفاهَمْنا','madi',{k:'nahnu'}),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٥٦',q:{type:'mc',prompt:`ما وَزْنُ ${ar('يُرْسِلُ','sm')}؟`,answer:'أَفْعَلَ',options:['أَفْعَلَ','فَعَّلَ','فاعَلَ','تَفَعَّلَ'],explain:`${ar('يُفْعِلُ','sm')}: مُضارِعُ ${ar('أَفْعَلَ','sm')} (${ar('أَرْسَلَ','sm')}).`,cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٤٦',q:{type:'type',prompt:'تَرْجِمْ: <b>He did not write the letter.</b>',answers:['لَمْ يَكْتُبِ الرِّسالَةَ','هُوَ لَمْ يَكْتُبِ الرِّسالَةَ'],explain:ar('لَمْ يَكْتُبِ الرِّسالَةَ','sm')+JW.irab('يَكْتُبِ','majzum',{by:'لَمْ',k:'huwa'}),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٣٥',q:{type:'type',prompt:'تَرْجِمْ: <b>Cairo is bigger than Amman.</b>',answers:['الْقاهِرَةُ أَكْبَرُ مِنْ عَمّانَ'],explain:ar('الْقاهِرَةُ أَكْبَرُ مِنْ عَمّانَ','sm')+JW.irab('أَكْبَرُ','khabar'),cat:'other'}}],
+  why:`${ar('اِنْفَعَلَ','sm')} يُبْنَى مِنْ ${ar('فَعَلَ','sm')}، وَمَعْناهُ الْمُطاوَعَةُ: ${ar('كَسَرْتُ الزُّجاجَ فَانْكَسَرَ','sm')}. الْفِعْلُ يَحْدُثُ لِلْفاعِلِ، وَلا نَذْكُرُ مَنْ فَعَلَهُ. هٰذا الْوَزْنُ كَثِيرٌ فِي الْأَخْبارِ: ${ar('اِنْقَطَعَتِ الْكَهْرَباءُ، اِنْطَلَقَ الْمُؤْتَمَرُ، اِنْسَحَبَ الْوَفْدُ','sm')}.`,
+  prereq:[`<b>١. الْمُطاوَعَةُ</b> (الدَّرْسُ ٥٨).`,`<b>٢. هَمْزَةُ الْوَصْلِ</b> (الدَّرْسُ ٥٤).`],
+  keywords:[
+   {ar:'اِنْفَعَلَ',en:'Form VII',def:'وَزْنٌ مَزِيدٌ بِهَمْزَةِ الْوَصْلِ وَالنُّونِ.',ex:'اِنْكَسَرَ'},
+   {ar:'اللّازِمُ',en:'Intransitive',def:'فِعْلٌ لا يَأْخُذُ مَفْعُولًا بِهِ. اِنْفَعَلَ لازِمٌ دائِمًا.',ex:'اِنْفَتَحَ الْبابُ'},
+   {ar:'هَمْزَةُ الْوَصْلِ',en:'Connecting hamza',def:'أَلِفٌ تُنْطَقُ فِي أَوَّلِ الْكَلامِ وَتَسْقُطُ فِي وَسَطِهِ.',ex:'وَانْكَسَرَ'},
+   {ar:'يَنْفَعِلُ',en:'Form VII present',def:'مُضارِعُ اِنْفَعَلَ: كَسْرَةٌ عَلَى الْعَيْنِ.',ex:'يَنْكَسِرُ'}],
+  vocabLead:'أَفْعالُ الدَّرْسِ عَلَى وَزْنِ اِنْفَعَلَ.',
+  vocab:V7.map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root})),
+  wordlist:LEX[60],
+  explore:{lead:'اِخْتَرْ فِعْلًا: فَعَلَ لَهُ فاعِلٌ وَمَفْعُولٌ، وَاِنْفَعَلَ مَفْعُولُهُ صارَ فاعِلًا.',init(host,done){
+    const S=[['كَسَرَ الطِّفْلُ الزُّجاجَ.','The child broke the glass.','اِنْكَسَرَ الزُّجاجُ.','The glass broke.'],['فَتَحَتِ الرِّيحُ الْبابَ.','The wind opened the door.','اِنْفَتَحَ الْبابُ.','The door opened.'],['قَطَعَتِ الشَّرِكَةُ الْكَهْرَباءَ.','The company cut off the electricity.','اِنْقَطَعَتِ الْكَهْرَباءُ.','The electricity was cut off.'],['سَحَبَتِ الدَّوْلَةُ سَفِيرَها.','The state withdrew its ambassador.','اِنْسَحَبَ السَّفِيرُ.','The ambassador withdrew.']];
+    let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    S.forEach((s,j)=>{const b=h('button',{html:ar(s[2].split(' ')[0].replace(/[.،]/g,''),'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const s=S[i];
+      out.innerHTML=`<div>${ar(s[0],'sm')}<div class="muted" style="direction:ltr;text-align:left">${s[1]}</div></div><div style="margin-top:8px">${ar(s[2],'sm')}<div class="muted" style="direction:ltr;text-align:left">${s[3]}</div></div><p class="muted">مَفْعُولُ فَعَلَ يَصِيرُ فاعِلَ اِنْفَعَلَ.</p>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ وَزْنَ اِنْفَعَلَ وَمَعْناهُ، وَأُصَرِّفُهُ فِي الْماضِي.',title:'اِنْـ + فَعَلَ',
+    exitText:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The electricity was cut off.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The electricity was cut off.</b>',answers:['اِنْقَطَعَتِ الْكَهْرَباءُ'],explain:ar('اِنْقَطَعَتِ الْكَهْرَباءُ','sm')+JW.irab('الْكَهْرَباءُ','fail'),cat:'f7'},
+    exitB:{type:'mc',arOpts:false,prompt:`مُحاوَلَةٌ ثانِيَةٌ. ${ar('قَلَبَ','sm')}: to turn over. ما مَعْنَى ${ar('اِنْقَلَبَتِ السَّيّارَةُ','sm')}؟`,answer:'The car overturned.',options:['The car overturned.','He turned the car over.','The car turned round.','They turned the car over.'],explain:`${ar('اِنْقَلَبَ','sm')}: to overturn (by itself). لا مَفْعُولَ.`,cat:'f7'},
+    lead:`نَضَعُ ${ar('اِنْ','sm')} قَبْلَ ${ar('فَعَلَ','sm')}، وَتَسْكُنُ الْفاءُ: ${ar('كَسَرَ','sm')} ← ${ar('اِنْكَسَرَ','sm')}. الْأَلِفُ هَمْزَةُ وَصْلٍ، وَالْفِعْلُ لازِمٌ: لَهُ فاعِلٌ وَلا مَفْعُولَ لَهُ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'فَعَلَ'),h('th',{},''),h('th',{},'اِنْفَعَلَ'),h('th',{},'')));PAIRS.forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p[0]),h('td',{},p[1]),h('td',{class:'ar sm'},p[2]),h('td',{},p[3]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>هَمْزَةُ الْوَصْلِ:</b> فِي أَوَّلِ الْكَلامِ نَقُولُ "in": ${ar('اِنْكَسَرَ','sm')}. بَعْدَ ${ar('وَ','sm')} أَوْ ${ar('فَـ','sm')} تَسْقُطُ فِي النُّطْقِ وَتَبْقَى فِي الْكِتابَةِ: ${ar('فَانْكَسَرَ','sm')} "fa-nkasara".`,
+           `<b>الْفاعِلُ فِي الْغالِبِ شَيْءٌ:</b> ${ar('اِنْفَتَحَ الْبابُ','sm')}. وَقَدْ يَكُونُ شَخْصًا: ${ar('اِنْطَلَقْنا مِنَ الْمَطارِ','sm')}، ${ar('اِنْسَحَبَ مِنَ الِاجْتِماعِ','sm')}.`,
+           `<b>الْمُؤَنَّثُ:</b> ${ar('اِنْقَطَعَتْ','sm')}، وَقَبْلَ الـ: ${ar('اِنْقَطَعَتِ الْكَهْرَباءُ','sm')}.`],
+    steps:['اُكْتُبْ فَعَلَ.','ضَعْ اِنْ فِي أَوَّلِهِ، وَسَكِّنِ الْفاءَ: اِنْفَعَلَ.','أَضِفْ نِهايَةَ الضَّمِيرِ.'],
+    pairs:[{ex:{prompt:`اُكْتُبْ ${ar('فَتَحَ','sm')} عَلَى وَزْنِ ${ar('اِنْفَعَلَ','sm')}.`,steps:[`${ar('اِنْ + فْتَحَ','sm')}`,`${ar('اِنْفَتَحَ','sm')}`]},yt:{...G.make(),gen:G.make}},
+           {ex:{prompt:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The window broke.</b>',steps:[`${ar('اِنْكَسَرَتْ','sm')}`,`${ar('اِنْكَسَرَتِ النّافِذَةُ','sm')}`]},yt:{...G.thing(),gen:G.thing}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The door opened":',tokens:['فَتَحَ','الْبابُ'],bad:0,right:'اِنْفَتَحَ',why:'فَتَحَ يَحْتاجُ فاعِلًا يَفْتَحُ. الْبابُ انْفَتَحَ بِنَفْسِهِ.'}],
+    cloze:{parts:['',ar('اِنْفَعَلَ','sm'),' فِعْلٌ ',{a:'لازِمٌ'},'، وَأَلِفُهُ هَمْزَةُ ',{a:'وَصْلٍ'},'.'],chips:['لازِمٌ','وَصْلٍ','مُتَعَدٍّ','قَطْعٍ']},
+    mc:[{type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'اِنْكَسَرَ الزُّجاجُ.',options:['اِنْكَسَرَ الزُّجاجُ.','اِنْكَسَرَ الزُّجاجَ.','اِنْكَسَرْتُ الزُّجاجَ.','أَنْكَسَرَ الزُّجاجُ.'],explain:'الزُّجاجُ فاعِلٌ مَرْفُوعٌ، وَالْأَلِفُ لِلْوَصْلِ لا لِلْقَطْعِ.',cat:'f7'},
+        {type:'mc',prompt:'كَيْفَ نَكْتُبُ "and it broke"؟',answer:'وَانْكَسَرَ',options:['وَانْكَسَرَ','وَإِنْكَسَرَ','وَنْكَسَرَ','وَأَنْكَسَرَ'],explain:'هَمْزَةُ الْوَصْلِ تَبْقَى أَلِفًا بِلا هَمْزَةٍ.',cat:'f7'}]},
+   {objective:'أُصَرِّفُ اِنْفَعَلَ فِي الْمُضارِعِ وَالْأَمْرِ، وَأَنْفِيهِ.',title:'يَنْفَعِلُ · اِنْفَعِلْ',
+    exitText:'تَرْجِمْ: <b>The train did not set off.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>The train did not set off.</b>',answers:['لَمْ يَنْطَلِقِ الْقِطارُ'],explain:ar('لَمْ يَنْطَلِقِ الْقِطارُ','sm')+JW.irab('يَنْطَلِقِ','majzum',{by:'لَمْ',k:'huwa'}),cat:'f7'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. صَرِّفْ «اِنْسَحَبَ» مَعَ «هُمْ» فِي الْمُضارِعِ.',answers:['يَنْسَحِبُونَ','هُمْ يَنْسَحِبُونَ'],explain:ar('يَنْسَحِبُونَ','sm'),cat:'f7'},
+    lead:`الْمُضارِعُ ${ar('يَنْفَعِلُ','sm')}: حَرْفُ الْمُضارَعَةِ مَفْتُوحٌ، وَالْعَيْنُ مَكْسُورَةٌ: ${ar('يَنْكَسِرُ','sm')}. لا هَمْزَةَ فِي الْمُضارِعِ. وَالْأَمْرُ ${ar('اِنْفَعِلْ','sm')}: ${ar('اِنْطَلِقْ','sm')}.`,
+    table:host=>{const v=vb('طلق');const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'الْماضِي'),h('th',{},'الْمُضارِعُ'),h('th',{},'الْأَمْرُ')));
+      V.PERS.filter(p=>['ana','nahnu','anta','anti','antum','huwa','hiya','hum','hunna'].includes(p.k)).forEach(p=>t.append(h('tr',{},h('td',{class:'ar sm'},p.ar),h('td',{class:'ar sm'},FM.past(v,p.k)),h('td',{class:'ar sm'},FM.pres(v,p.k)),h('td',{class:'ar sm'},['anta','anti','antum'].includes(p.k)?FM.imp(v,p.k):'—'))));host.append(t)},
+    notes:[`<b>الْكَسْرَةُ:</b> ${ar('يَنْكَسِرُ','sm')} مِثْلُ ${ar('يُفَعِّلُ','sm')} وَ${ar('يُفاعِلُ','sm')}: الْعَيْنُ مَكْسُورَةٌ. أَمّا ${ar('يَتَفَعَّلُ','sm')} وَ${ar('يَتَفاعَلُ','sm')} فَمَفْتُوحَةٌ.`,
+           `<b>بَعْدَ لَمْ قَبْلَ الـ:</b> ${ar('لَمْ يَنْفَتِحِ الْبابُ','sm')}: السُّكُونُ يَصِيرُ كَسْرَةً.`],
+    steps:['حَرْفُ الْمُضارَعَةِ بِالْفَتْحِ، ثُمَّ نْ.','الْعَيْنُ مَكْسُورَةٌ: يَنْفَعِلُ.','الْأَمْرُ: اِحْذِفْ حَرْفَ الْمُضارَعَةِ، وَزِدْ هَمْزَةَ الْوَصْلِ: اِنْفَعِلْ.'],
+    pairs:[{ex:{prompt:`صَرِّفْ ${ar('اِنْقَطَعَ','sm')} مَعَ ${ar('هِيَ','sm')} فِي الْمُضارِعِ.`,steps:[`${ar('تَـ + نْقَطِعُ','sm')}`,`${ar('تَنْقَطِعُ','sm')}`]},yt:{...G.pres(),gen:G.pres}},
+           {ex:{prompt:'تَرْجِمْ: <b>We will not withdraw from the meeting.</b>',steps:[`${ar('لَنْ نَنْسَحِبَ','sm')}`,`${ar('لَنْ نَنْسَحِبَ مِنَ الِاجْتِماعِ','sm')}`]},yt:{...G.trPres(),gen:G.trPres}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The door opens":',tokens:['يَنْفَتَحُ','الْبابُ'],bad:0,right:'يَنْفَتِحُ',why:'مُضارِعُ اِنْفَعَلَ: الْعَيْنُ مَكْسُورَةٌ.'}],
+    cloze:{parts:['مُضارِعُ ',ar('اِنْطَلَقَ','sm'),' هُوَ ',{a:'يَنْطَلِقُ'},'، وَالْأَمْرُ ',{a:'اِنْطَلِقْ'},'.'],chips:['يَنْطَلِقُ','اِنْطَلِقْ','يَنْطَلَقُ','أَنْطَلِقْ']},
+    mc:[{type:'mc',prompt:'أَيُّ صِيغَةٍ لِـ <b>they (m.) set off</b> (الْمُضارِعُ)؟',answer:'يَنْطَلِقُونَ',options:['يَنْطَلِقُونَ','يَنْطَلَقُونَ','اِنْطَلَقُوا','يُنْطَلِقُونَ'],explain:'يَـ + نْطَلِق + ـُونَ.',cat:'f7'},
+        {type:'mc',prompt:`ما وَزْنُ ${ar('ينسحب','sm')}؟`,answer:'اِنْفَعَلَ',options:['اِنْفَعَلَ','تَفَعَّلَ','فاعَلَ','أَفْعَلَ'],explain:'نُونٌ ساكِنَةٌ بَعْدَ حَرْفِ الْمُضارَعَةِ.',cat:'f7'}]}],
+  practice:{
+    green:[['أ١',G.mean],['أ٢',G.which],['أ٣',G.past]],
+    yellow:[['ب١',G.thing],['ب٢',G.pres],['ب٣',G.trPast]],
+    red:[['ج١',G.trPres],['ج٢',G.thing],['ج٣',G.imp]],
+    ext:{easy:[G.mean,G.which,G.make],medium:[G.past,G.pres,G.thing],hard:[G.trPast,G.trPres,G.imp]},
+    extDesc:'سَهْلٌ: الْمَعْنَى وَالْوَزْنُ. مُتَوَسِّطٌ: صَرِّفْ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمٍ سَيِّئٍ: ماذا انْكَسَرَ؟ هَلِ انْقَطَعَتِ الْكَهْرَباءُ أَوِ الْإِنْتِرْنِتُ؟ مَتَى انْطَلَقْتَ، وَمَتَى وَصَلْتَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ عَلَى وَزْنِ اِنْفَعَلَ','الْفِعْلُ أَوَّلًا وَالْفاعِلُ بَعْدَهُ مَرْفُوعًا','وَانْـ أَوْ فَانْـ مَرَّةً عَلَى الْأَقَلِّ','التَّشْكِيلُ كامِلًا']},
+  deck:[...V7.map(v=>({id:'w:'+v.p,front:v.p+'، '+v.i,back:'to '+v.en[0],extra:'اِنْفَعَلَ · '+v.root})),{id:'g:انفعل',front:'اِنْفَعَلَ · يَنْفَعِلُ · اِنْفَعِلْ',back:'Form VII: it happened to the subject (no object)',extra:'كَسَرَ ← اِنْكَسَرَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

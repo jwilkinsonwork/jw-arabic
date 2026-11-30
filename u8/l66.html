@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 8 Lesson 66 · Form table and roots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/fkit.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;
+const M=MKIT([2,3,4,5,6,7,8,10]);const G=Object.assign({},M.G);
+const ALL=FM.VERBS;const strip=w=>w.replace(/[ً-ْ]/g,'');
+// every word we can make from a verb: [word, kind]
+const KIND={p:'الْماضِي',i:'الْمُضارِعُ',m:'الْمَصْدَرُ',a:'اسْمُ الْفاعِلِ',pp:'اسْمُ الْمَفْعُولِ'};
+const KACC={i:'الْمُضارِعَ',m:'الْمَصْدَرَ',a:'اسْمَ الْفاعِلِ',pp:'اسْمَ الْمَفْعُولِ'};
+const words=v=>[[v.p,'p'],[v.i,'i'],[FM.masdar(v),'m'],[FM.ap(v),'a'],[FM.pp(v),'pp']].filter(([w,k])=>w&&(k==='p'||k==='i'||FM.ok(w)));
+const W=ALL.flatMap(v=>words(v).map(([w,k])=>({w,k,v})));
+const rootAns=v=>[v.root,v.r];
+G.root=()=>{const x=pick(W);return{type:'type',prompt:`ما جَذْرُ ${ar(x.w,'sm')}؟`,answers:rootAns(x.v),hint:'اِحْذِفْ: مُـ، يَـ/يُـ، اِسْتَـ، اِنْـ، تَـ، الْأَلِفَ الزّائِدَةَ، وَالتّاءَ بَعْدَ الْحَرْفِ الْأَوَّلِ.',explain:`${ar(x.w,'sm')} (${KIND[x.k]}، ${FM.SPEC[x.v.f].pat}): ${x.v.root}.`,cat:'root'}};
+G.rootBare=()=>{const x=pick(W.filter(y=>y.k!=='i'));return{type:'type',prompt:`بِلا تَشْكِيلٍ: ما جَذْرُ ${ar(strip(x.w),'sm')}؟`,answers:rootAns(x.v),explain:`${ar(x.w,'sm')}: ${x.v.root}.`,cat:'root'}};
+G.formOf=()=>{const x=pick(W);const right=FM.SPEC[x.v.f].pat;const P=Object.keys(FM.SPEC).map(k=>FM.SPEC[k].pat);return{type:'mc',prompt:`مِنْ أَيِّ وَزْنٍ ${ar(x.w,'sm')}؟`,answer:right,options:[right,...shuffle(P.filter(p=>p!==right)).slice(0,3)],explain:`${ar(x.w,'sm')}: ${KIND[x.k]} ${ar(x.v.p,'sm')} (${FM.ROMAN[x.v.f]}).`,cat:'root'}};
+G.cell=()=>{const v=pick(ALL);const ks=['i','m','a','pp'].filter(k=>{const w=k==='i'?v.i:k==='m'?FM.masdar(v):k==='a'?FM.ap(v):FM.pp(v);return w&&(k==='i'||FM.ok(w))});const k=pick(ks);
+  const w=k==='i'?v.i:k==='m'?FM.masdar(v):k==='a'?FM.ap(v):FM.pp(v);return{type:'type',prompt:`${ar(v.p,'sm')}: اُكْتُبِ ${KACC[k]}.`,answers:[w,w.replace(/ٌ$/,'')],explain:`${ar(v.p,'sm')}، ${ar(v.i,'sm')}، ${FM.ok(FM.masdar(v))?ar(FM.masdar(v),'sm'):''} …: ${ar(w,'sm')}.`,cat:'root'}};
+G.kind=()=>{const x=pick(W.filter(y=>y.k!=='p'&&y.k!=='i'));const opts=['الْمَصْدَرُ','اسْمُ الْفاعِلِ','اسْمُ الْمَفْعُولِ'];return{type:'mc',prompt:`${ar(x.w,'sm')}: ما هٰذِهِ الْكَلِمَةُ؟`,answer:KIND[x.k],options:opts,explain:`${ar(x.w,'sm')}: ${KIND[x.k]} مِنْ ${ar(x.v.p,'sm')}.`,cat:'root'}};
+const roots=[...new Set(ALL.map(v=>v.r))].filter(r=>ALL.filter(v=>v.r===r).length>1);
+
+JW.build({
+  lang:'ar',id:'U8L66',unit:8,n:66,title:'جَدْوَلُ الْأَوْزانِ وَالْبَحْثُ عَنِ الْجَذْرِ',short:'Form table and roots',
+  prev:{href:'l65.html',title:'الدَّرْسُ ٦٥ · اسْمُ الْمَفْعُولِ'},next:{href:'l67.html',title:'الدَّرْسُ ٦٧ · مُراجَعَةُ الْوَحْدَةِ الثّامِنَةِ'},
+  cats:{root:'الْجَذْرُ وَالْوَزْنُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٦٥ وَ٦٢ وَ٥٢ وَ٤١.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٦٥',q:{type:'type',prompt:'تَرْجِمْ: <b>a closed window</b>',answers:['نافِذَةٌ مُغْلَقَةٌ'],explain:ar('نافِذَةٌ مُغْلَقَةٌ','sm')+JW.irab('مُغْلَقَةٌ','naat'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٦٢',q:{type:'type',prompt:'تَرْجِمْ: <b>We enjoyed the holiday.</b>',answers:['اِسْتَمْتَعْنا بِالْعُطْلَةِ','نَحْنُ اسْتَمْتَعْنا بِالْعُطْلَةِ'],explain:ar('اِسْتَمْتَعْنا بِالْعُطْلَةِ','sm')+JW.irab('الْعُطْلَةِ','majrur',{amil:'بِـ'}),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٥٢',q:{type:'type',prompt:'تَرْجِمْ: <b>I met the manager.</b>',answers:['قابَلْتُ الْمُدِيرَ','أَنا قابَلْتُ الْمُدِيرَ'],explain:ar('قابَلْتُ الْمُدِيرَ','sm')+JW.irab('الْمُدِيرَ','maf'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٤١',q:{type:'type',prompt:'تَرْجِمْ: <b>He will not travel.</b>',answers:['لَنْ يُسافِرَ','هُوَ لَنْ يُسافِرَ'],explain:ar('لَنْ يُسافِرَ','sm')+JW.irab('يُسافِرَ','mansub',{by:'لَنْ',k:'huwa'}),cat:'other'}}],
+  why:`الْمُعْجَمُ الْعَرَبِيُّ مُرَتَّبٌ بِالْجُذُورِ: لا تَجِدُ ${ar('مُسْتَقْبَلٌ','sm')} تَحْتَ الْمِيمِ، بَلْ تَحْتَ ق ب ل. إِذا عَرَفْتَ جَدْوَلَ الْأَوْزانِ اسْتَطَعْتَ أَنْ تَجِدَ الْجَذْرَ مِنْ أَيِّ كَلِمَةٍ، وَأَنْ تَعْرِفَ مَعْنَى كَلِماتٍ لَمْ تَرَها قَبْلُ.`,
+  prereq:[`<b>١. الْأَوْزانُ ٢–١٠</b> (الدُّرُوسُ ٤٩–٦٢).`,`<b>٢. الْمَصادِرُ وَالْمُشْتَقّاتُ</b> (الدُّرُوسُ ٦٣–٦٥).`],
+  keywords:[
+   {ar:'الْحُرُوفُ الزّائِدَةُ',en:'Added letters',def:'حُرُوفٌ لَيْسَتْ مِنَ الْجَذْرِ، يَجْمَعُها قَوْلُهُمْ: «سَأَلْتُمُونِيها».',ex:'اِسْتَـ، مُـ'},
+   {ar:'التَّجْرِيدُ',en:'Stripping to the root',def:'حَذْفُ الْحُرُوفِ الزّائِدَةِ لِلْوُصُولِ إِلَى الْجَذْرِ.',ex:'مُسْتَقْبَلٌ ← ق ب ل'},
+   {ar:'الْمُعْجَمُ',en:'Dictionary',def:'كِتابٌ لِلْكَلِماتِ؛ أَكْثَرُ الْمَعاجِمِ الْعَرَبِيَّةِ مُرَتَّبَةٌ بِالْجُذُورِ.',ex:'مُعْجَمُ هانْز فير'},
+   {ar:'الْمُشْتَقّاتُ',en:'Derived nouns',def:'أَسْماءٌ تُصاغُ مِنَ الْفِعْلِ: اسْمُ الْفاعِلِ، اسْمُ الْمَفْعُولِ، الْمَصْدَرُ…',ex:'مُنْتِجٌ، مُنْتَجٌ'}],
+  vocabLead:'كَلِماتُ الْجُذُورِ فِي الدَّرْسِ.',
+  vocab:roots.flatMap(r=>ALL.filter(v=>v.r===r).map(v=>({ar:v.p,pl:v.i,en:'to '+v.en[0],root:v.root}))),
+  wordlist:LEX[66],
+  explore:{lead:'اِخْتَرْ جَذْرًا، وَانْظُرْ أَوْزانَهُ.',init(host,done){
+    let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    roots.forEach((r,j)=>{const b=h('button',{html:ar([...r].join(' '),'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const L=ALL.filter(v=>v.r===roots[i]);
+      out.innerHTML=L.map(v=>`<div>${ar(v.p,'sm')} <span class="muted">(${FM.ROMAN[v.f]}) to ${v.en[0]}</span></div>`).join('')+`<p class="muted">جَذْرٌ واحِدٌ، وَمَعانٍ مُخْتَلِفَةٌ بِاخْتِلافِ الْوَزْنِ.</p>`;done()}
+    draw()}},
+  los:[
+   {objective:'أَعْرِفُ وَزْنَ أَيِّ فِعْلٍ أَوْ مَصْدَرٍ أَوْ مُشْتَقٍّ مِنَ الْجَدْوَلِ.',title:'الْجَدْوَلُ الْكامِلُ',
+    exitText:`مِنْ أَيِّ وَزْنٍ ${ar('مُتَبادَلٌ','sm')}؟`,
+    exitA:{type:'mc',prompt:`مِنْ أَيِّ وَزْنٍ ${ar('مُتَبادَلٌ','sm')}؟`,answer:'تَفاعَلَ',options:['تَفاعَلَ','فاعَلَ','تَفَعَّلَ','اِفْتَعَلَ'],explain:`${ar('تَبادَلَ','sm')} ← ${ar('مُتَبادَلٌ','sm')}: اسْمُ مَفْعُولٍ (VI).`,cat:'root'},
+    exitB:{type:'mc',prompt:`مُحاوَلَةٌ ثانِيَةٌ. مِنْ أَيِّ وَزْنٍ ${ar('إِخْراجٌ','sm')}؟`,answer:'أَفْعَلَ',options:['أَفْعَلَ','اِفْتَعَلَ','اِسْتَفْعَلَ','فَعَّلَ'],explain:`${ar('أَخْرَجَ','sm')} ← ${ar('إِخْراجٌ','sm')}: إِفْعالٌ.`,cat:'root'},
+    lead:'هٰذا الْجَدْوَلُ خُلاصَةُ الْوَحْدَتَيْنِ السّابِعَةِ وَالثّامِنَةِ. اِقْرَأْ كُلَّ صَفٍّ بِصَوْتٍ عالٍ.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},...['','الْماضِي','الْمُضارِعُ','الْأَمْرُ','الْمَصْدَرُ','اسْمُ الْفاعِلِ','اسْمُ الْمَفْعُولِ'].map(x=>h('th',{},x))));
+      t.append(h('tr',{},h('td',{},'I'),...['فَعَلَ','يَفْعَلُ / يَفْعُلُ / يَفْعِلُ','اِفْعَلْ / اُفْعُلْ','(سَماعِيٌّ)','فاعِلٌ','مَفْعُولٌ'].map(x=>h('td',{class:'ar sm'},x))));
+      const Q={2:'ق',3:'ق',4:'ق',5:'ق',6:'ق',7:'ق',8:'ق',10:'ق'};
+      [2,3,4,5,6,7,8,10].forEach(f=>{const sp=FM.SPEC[f],a=['ف','ع','ل','ت'];const imp=(f===4?'أَ':[7,8,10].includes(f)?'اِ':'')+sp.I(...a)+'ْ';
+        t.append(h('tr',{},h('td',{},FM.ROMAN[f]),...[sp.pat,sp.pres,imp,sp.mpat,sp.AP(...a),sp.PP?sp.PP(...a):'—'].map(x=>h('td',{class:'ar sm'},x.normalize('NFC')))))});
+      t.append(h('tr',{},h('td',{},'IX'),...['اِفْعَلَّ','يَفْعَلُّ','—','اِفْعِلالٌ','مُفْعَلٌّ','—'].map(x=>h('td',{class:'ar sm'},x))));
+      host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْعَلاماتُ:</b> شَدَّةٌ عَلَى الْعَيْنِ ← II أَوْ V. أَلِفٌ بَعْدَ الْحَرْفِ الْأَوَّلِ ← III أَوْ VI. تَـ فِي الْأَوَّلِ ← V أَوْ VI. اِنْـ ← VII. تاءٌ بَعْدَ الْحَرْفِ الْأَوَّلِ ← VIII. اِسْتَـ ← X. أَ / إِ قَطْعٌ ← IV.`,
+           `<b>الْمَصْدَرُ:</b> ${ar('تَفْعِيلٌ، مُفاعَلَةٌ، إِفْعالٌ، تَفَعُّلٌ، تَفاعُلٌ، اِنْفِعالٌ، اِفْتِعالٌ، اِسْتِفْعالٌ','sm')}.`],
+    steps:['اُنْظُرْ إِلَى أَوَّلِ الْكَلِمَةِ: مُـ؟ يَـ؟ اِسْتَـ؟','اُنْظُرْ إِلَى الْوَسَطِ: شَدَّةٌ؟ أَلِفٌ؟ تاءٌ؟','قارِنْ بِالْجَدْوَلِ.'],
+    pairs:[{ex:{prompt:`مِنْ أَيِّ وَزْنٍ ${ar('مُتَحَدِّثٌ','sm')}؟`,steps:['مُتَـ + شَدَّةٌ ← V.',`${ar('تَحَدَّثَ','sm')}: اسْمُ فاعِلٍ`]},yt:{...G.formOf(),gen:G.formOf}},
+           {ex:{prompt:`${ar('اِنْتَشَرَ','sm')}: اُكْتُبِ الْمَصْدَرَ.`,steps:['اِفْتَعَلَ ← اِفْتِعالٌ',`${ar('اِنْتِشارٌ','sm')}`]},yt:{...G.cell(),gen:G.cell}}],
+    mis:[{intro:'قالَ طالِبٌ: "مُسْتَمِعٌ مِنَ الْوَزْنِ الْعاشِرِ":',tokens:['مُسْتَمِعٌ','اِسْتَفْعَلَ'],bad:1,right:'اِفْتَعَلَ',why:'س م ع: السِّينُ مِنَ الْجَذْرِ، وَالتّاءُ بَعْدَها ← اِسْتَمَعَ (VIII).'}],
+    cloze:{parts:['',ar('مُسْتَخْدَمٌ','sm'),' اسْمُ ',{a:'مَفْعُولٍ'},' مِنَ الْوَزْنِ ',{a:'الْعاشِرِ'},'.'],chips:['مَفْعُولٍ','الْعاشِرِ','فاعِلٍ','الثّامِنِ']},
+    mc:[{type:'mc',prompt:'أَيُّ كَلِمَةٍ مِنَ الْوَزْنِ الْخامِسِ؟',answer:'تَقَدُّمٌ',options:['تَقَدُّمٌ','تَقْدِيمٌ','مُقَدَّمٌ','قَدَّمَ'],explain:'تَفَعُّلٌ: مَصْدَرُ تَفَعَّلَ.',cat:'root'},
+        {type:'mc',prompt:`${ar('مُناقَشَةٌ','sm')}: ما هٰذِهِ الْكَلِمَةُ؟`,answer:'الْمَصْدَرُ',options:['الْمَصْدَرُ','اسْمُ الْفاعِلِ','اسْمُ الْمَفْعُولِ'],explain:'مُفاعَلَةٌ: مَصْدَرُ فاعَلَ.',cat:'root'}]},
+   {objective:'أَجِدُ الْجَذْرَ مِنْ أَيِّ كَلِمَةٍ، وَأَبْحَثُ عَنْها فِي الْمُعْجَمِ.',title:'مِنَ الْكَلِمَةِ إِلَى الْجَذْرِ',
+    exitText:`ما جَذْرُ ${ar('اِزْدِحامٌ','sm')}؟`,
+    exitA:{type:'type',prompt:`ما جَذْرُ ${ar('اِزْدِحامٌ','sm')}؟`,answers:['ز ح م','زحم'],explain:'الدّالُ مَكانُ تاءِ اِفْتِعالٍ ← ز ح م.',cat:'root'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. ما جَذْرُ ${ar('مُتَقاعِدٌ','sm')}؟`,answers:['ق ع د','قعد'],explain:'مُتَـ + أَلِفٌ زائِدَةٌ ← ق ع د.',cat:'root'},
+    lead:'اِحْذِفِ الزَّوائِدَ بِالتَّرْتِيبِ، وَما يَبْقَى ثَلاثَةُ أَحْرُفٍ هِيَ الْجَذْرُ. ثُمَّ ابْحَثْ فِي الْمُعْجَمِ تَحْتَ الْجَذْرِ: الْحَرْفِ الْأَوَّلِ، ثُمَّ الثّانِي، ثُمَّ الثّالِثِ.',
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْكَلِمَةُ'),h('th',{},'نَحْذِفُ'),h('th',{},'الْجَذْرُ')));
+      [['مُسْتَقْبَلٌ','مُسْتَـ','ق ب ل'],['اِنْقِطاعٌ','اِنْـ، الْأَلِفُ','ق ط ع'],['مُتَعاوِنٌ','مُتَـ، الْأَلِفُ','ع و ن'],['اِجْتِماعٌ','اِ، التّاءُ، الْأَلِفُ','ج م ع'],['اِصْطِدامٌ','اِ، الطّاءُ (= ت)، الْأَلِفُ','ص د م'],['تَعْلِيمٌ','تَـ، الْياءُ','ع ل م'],['مُنْتَجٌ','مُـ','ن ت ج']].forEach(r=>t.append(h('tr',{},...r.map((x,j)=>h('td',{class:j===1?'':'ar sm'},x)))));host.append(t)},
+    notes:[`<b>اِنْتَبِهْ:</b> النُّونُ فِي ${ar('اِنْتَظَرَ','sm')} وَ${ar('مُنْتَجٌ','sm')} مِنَ الْجَذْرِ. وَالسِّينُ فِي ${ar('اِسْتَمَعَ','sm')} مِنَ الْجَذْرِ. اِسْأَلْ: هَلْ يَبْقَى ثَلاثَةُ أَحْرُفٍ؟`,
+           `<b>الْمُعْجَمُ:</b> مُعْجَمُ هانْز فير (Hans Wehr) مُرَتَّبٌ بِالْجُذُورِ، وَتَحْتَ كُلِّ جَذْرٍ الْأَوْزانُ بِالْأَرْقامِ: II، III… ثُمَّ الْمَصادِرُ وَالْمُشْتَقّاتُ.`],
+    steps:['اِحْذِفْ مُـ أَوْ حَرْفَ الْمُضارَعَةِ أَوِ اسْتَـ أَوِ انْـ أَوْ تَـ.','اِحْذِفِ الْأَلِفَ وَالْياءَ الزّائِدَتَيْنِ، وَتاءَ اِفْتَعَلَ (أَوْ ط / د).','فُكَّ الشَّدَّةَ: الْحَرْفُ الْمُشَدَّدُ حَرْفٌ واحِدٌ مِنَ الْجَذْرِ.'],
+    pairs:[{ex:{prompt:`ما جَذْرُ ${ar('اِسْتِخْراجٌ','sm')}؟`,steps:['اِسْتِـ ← خْراجٌ، ثُمَّ الْأَلِفُ ← خ ر ج.','خ ر ج']},yt:{...G.root(),gen:G.root}},
+           {ex:{prompt:`بِلا تَشْكِيلٍ: ما جَذْرُ ${ar('مشاركة','sm')}؟`,steps:['مُـ، الْأَلِفُ، التّاءُ الْمَرْبُوطَةُ.','ش ر ك']},yt:{...G.rootBare(),gen:G.rootBare}}],
+    mis:[{intro:'قالَ طالِبٌ: "جَذْرُ انْتِظارٍ ت ظ ر":',tokens:['ت','ظ','ر'],bad:0,right:'ن',why:'النُّونُ مِنَ الْجَذْرِ وَالتّاءُ زائِدَةٌ: ن ظ ر.'}],
+    cloze:{parts:['جَذْرُ ',ar('مُسْتَقْبَلٌ','sm'),' ',{a:'ق ب ل'},'، وَجَذْرُ ',ar('مُتَوَقِّفٌ','sm'),' ',{a:'و ق ف'},'.'],chips:['ق ب ل','و ق ف','س ق ب','ت و ق']},
+    mc:[{type:'mc',prompt:`تَحْتَ أَيِّ حَرْفٍ تَبْحَثُ عَنْ ${ar('اِحْتِفالٌ','sm')} فِي هانْز فير؟`,answer:'ح',options:['ح','ا','ت','ف'],explain:'ح ف ل.',cat:'root'},
+        {type:'mc',prompt:`ما جَذْرُ ${ar('اِتِّصالٌ','sm')}؟`,answer:'و ص ل',options:['و ص ل','ت ص ل','ا ت ص','ص ل ح'],explain:'و + ت ← تّ (الدَّرْسُ ٦١).',cat:'root'}]}],
+  practice:{
+    green:[['أ١',G.kind],['أ٢',G.formOf],['أ٣',G.root]],
+    yellow:[['ب١',G.cell],['ب٢',G.root],['ب٣',G.formOf]],
+    red:[['ج١',G.rootBare],['ج٢',G.cell],['ج٣',G.rootBare]],
+    ext:{easy:[G.kind,G.formOf],medium:[G.root,G.cell],hard:[G.rootBare]},
+    extDesc:'سَهْلٌ: نَوْعُ الْكَلِمَةِ وَوَزْنُها. مُتَوَسِّطٌ: الْجَذْرُ وَالْجَدْوَلُ. صَعْبٌ: بِلا تَشْكِيلٍ.'},
+  writing:{task:`<p>اِخْتَرْ جَذْرًا واحِدًا (مِثْلَ ع م ل أَوْ ق ب ل) وَاكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) فِيها خَمْسُ كَلِماتٍ مِنْهُ عَلَى أَوْزانٍ مُخْتَلِفَةٍ.</p>`,words:[40,60],scheme:'short',
+    checks:['خَمْسُ كَلِماتٍ مِنْ جَذْرٍ واحِدٍ','ثَلاثَةُ أَوْزانٍ مُخْتَلِفَةٍ عَلَى الْأَقَلِّ','مَصْدَرٌ وَاسْمُ فاعِلٍ أَوْ مَفْعُولٍ','التَّشْكِيلُ كامِلًا']},
+  deck:[{id:'g:زوائد',front:'الْحُرُوفُ الزّائِدَةُ',back:'س ء ل ت م و ن ي ه ا (سَأَلْتُمُونِيها)',extra:'strip them to find the root'},{id:'g:علامات',front:'شَدَّةٌ / أَلِفٌ / تَـ / اِنْـ / ـتَـ / اِسْتَـ',back:'II–V / III–VI / V–VI / VII / VIII / X',extra:'جَدْوَلُ الْأَوْزانِ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
