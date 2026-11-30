@@ -44,17 +44,24 @@ G.innaIns=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'t
 G.innaTr=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(p.en(s.en,s.pl?'are':'is',s.pen))}</b>`,answers:[f,f+'.'],hint:`${ar(p.p,'sm')} + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
 G.which=()=>{const s=pick(SB);const isK=Math.random()<.5;const k=pick(KANA),p=pick(INNA);const f=isK?NH.kana(k,s):NH.inna(p,s);const w=isK?s.ka:s.a;
   return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(w,'sm')}؟`,answer:isK?`خَبَرُ ${k.m} مَنْصُوبٌ`:`اسْمُ ${p.p} مَنْصُوبٌ`,options:shuffle([`خَبَرُ ${k.m} مَنْصُوبٌ`,`اسْمُ ${p.p} مَنْصُوبٌ`,`اسْمُ ${k.m} مَرْفُوعٌ`,`خَبَرُ ${p.p} مَرْفُوعٌ`]),explain:isK?'كانَ وَأَخَواتُها تَنْصِبُ الْخَبَرَ.':'إِنَّ وَأَخَواتُها تَنْصِبُ الِاسْمَ.',cat:isK?'kana':'inna'}};
+const ADJN=[{m:'مَشْغُولٌ',f:'مَشْغُولَةٌ',pm:'مَشْغُولُونَ',pf:'مَشْغُولاتٌ',en:'busy'},{m:'مُتْعَبٌ',f:'مُتْعَبَةٌ',pm:'مُتْعَبُونَ',pf:'مُتْعَباتٌ',en:'tired'},{m:'مُسْتَعِدٌّ',f:'مُسْتَعِدَّةٌ',pm:'مُسْتَعِدُّونَ',pf:'مُسْتَعِدّاتٌ',en:'ready'},{m:'مَسْرُورٌ',f:'مَسْرُورَةٌ',pm:'مَسْرُورُونَ',pf:'مَسْرُوراتٌ',en:'pleased'}];
+const ANNA=[['أَعْرِفُ','I know'],['أَظُنُّ','I think'],['سَمِعْتُ','I heard'],['قَرَأْتُ','I read'],['أَعْتَقِدُ','I believe'],['لاحَظْتُ','I noticed']];
+G.innaPron=()=>{const x=pick(PP.filter(p=>NH.INNA_PRON[p[0]])),a=pick(ADJN);const forms=NH.INNA_PRON[x[0]];const f=N(forms[0]+' '+a[x[1]]);
+  return{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar(VB.P[x[0]].ar+' '+a[x[1]],'sm')}`,answers:forms.map(p=>N(p+' '+a[x[1]])),hint:'الضَّمِيرُ الْمُنْفَصِلُ يَصِيرُ ضَمِيرًا مُتَّصِلًا: هُوَ ← إِنَّهُ.',explain:`${forms.map(p=>ar(N(p+' '+a[x[1]]),'sm')).join(' أَوْ ')}`+JW.irab(forms[0],`إِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالضَّمِيرُ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ`),cat:'inna'}};
+G.anna=()=>{const s=pick(SB),v=pick(ANNA);const f=N(v[0]+' أَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>${v[1]} that ${s.en} ${s.pl?'are':'is'} ${s.pen}.</b>`,answers:[f],hint:`${ar(v[0],'sm')} + أَنَّ + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
+G.liann=()=>{const s=pick(SB);const f=N('لِأَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>because ${s.en} ${s.pl?'are':'is'} ${s.pen}</b>`,answers:[f],explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
 
 JW.build({
   lang:'ar',id:'U10L79',unit:10,n:79,title:'كانَ وَأَخَواتُها',short:'كانَ and its sisters',
   prev:{href:'../u9/l78.html',title:'الدَّرْسُ ٧٨ · مُراجَعَةُ الْوَحْدَةِ التّاسِعَةِ'},next:{href:'l80.html',title:'الدَّرْسُ ٨٠ · إِعْرابُ كانَ وَأَخَواتِها'},
   cats:{kana:'كانَ وَأَخَواتُها'},
-  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٨ وَ٧٥ وَ٦٥ وَ٥٤.',
+  donowLead:'خَمْسُ دَقائِقَ: خَمْسَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٨ وَ٧٥ وَ٦٥ وَ٥٤ وَ٦٥أ.',
   donow:[
    {label:'١ · الدَّرْسُ ٧٨',q:{type:'type',prompt:`صَرِّفْ ${ar('مَشَى','sm')} مَعَ ${ar('هِيَ','sm')}.`,answers:['مَشَتْ','هِيَ مَشَتْ'],explain:ar('مَشَتْ','sm'),cat:'other'}},
    {label:'٢ · الدَّرْسُ ٧٥',q:{type:'type',prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar('تَرْجَمَ','sm')}؟`,answers:['مُتَرْجِمٌ','مُتَرْجِم'],explain:ar('مُتَرْجِمٌ','sm'),cat:'other'}},
    {label:'٣ · الدَّرْسُ ٦٥',q:{type:'type',prompt:'تَرْجِمْ: <b>a used car</b>',answers:['سَيّارَةٌ مُسْتَعْمَلَةٌ'],explain:ar('سَيّارَةٌ مُسْتَعْمَلَةٌ','sm'),cat:'other'}},
-   {label:'٤ · الدَّرْسُ ٥٤',q:{type:'mc',arOpts:false,prompt:`${ar('دَخَلَ','sm')}: to enter. ما مَعْنَى ${ar('أَدْخَلَ','sm')}؟`,answer:'to bring in',options:['to bring in','to enter often','to enter together'],explain:'أَفْعَلَ: التَّعْدِيَةُ.',cat:'other'}}],
+   {label:'٤ · الدَّرْسُ ٥٤',q:{type:'mc',arOpts:false,prompt:`${ar('دَخَلَ','sm')}: to enter. ما مَعْنَى ${ar('أَدْخَلَ','sm')}؟`,answer:'to bring in',options:['to bring in','to enter often','to enter together'],explain:'أَفْعَلَ: التَّعْدِيَةُ.',cat:'other'}},
+   {label:'٥ · الدَّرْسُ ٦٥أ',q:{type:'mc',prompt:`لِماذا ${ar('مَجْلِسٌ','sm')} عَلَى ${ar('مَفْعِلٌ','sm')} بِكَسْرِ الْعَيْنِ؟`,answer:'لِأَنَّ الْمُضارِعَ «يَجْلِسُ» بِكَسْرِ الْعَيْنِ',options:['لِأَنَّ الْمُضارِعَ «يَجْلِسُ» بِكَسْرِ الْعَيْنِ','لِأَنَّهُ اسْمُ آلَةٍ','لِأَنَّهُ جَمْعٌ'],explain:`${ar('يَجْلِسُ ← مَجْلِسٌ','sm')}، وَ${ar('يَكْتُبُ ← مَكْتَبٌ','sm')}.`,cat:'other'}}],
   why:`${ar('الْجَوُّ جَمِيلٌ','sm')} جُمْلَةٌ اسْمِيَّةٌ. إِذا أَرَدْتَ أَنْ تَقُولَ "was" أَوْ "became" أَوْ "is not" أَوْ "is still" أَدْخَلْتَ فِعْلًا ناقِصًا: ${ar('كانَ الْجَوُّ جَمِيلًا','sm')}. يَبْقَى الْمُبْتَدَأُ مَرْفُوعًا (اسْمَ كانَ)، وَيُنْصَبُ الْخَبَرُ. تَعَلَّمْتَ هٰذا مَعَ ${ar('كانَ','sm')} فِي الْمَرْحَلَةِ الْأُولَى؛ الْآنَ أَخَواتُها.`,
   prereq:[`<b>١. الْمُبْتَدَأُ وَالْخَبَرُ</b> (الْمَرْحَلَةُ الْأُولَى).`,`<b>٢. الْأَجْوَفُ</b>: ${ar('كانَ، صارَ، ما زالَ','sm')} (الدَّرْسانِ ٦٩–٧٠).`],
   keywords:[
