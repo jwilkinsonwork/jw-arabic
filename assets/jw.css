@@ -40,7 +40,7 @@ h3{font-size:1.15rem;margin:26px 0 10px;color:var(--petrol-dk)}
 table.pron{width:100%;border-collapse:collapse;margin:8px 0}
 table.pron th,table.pron td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:middle}
 table.pron th{font-size:.8rem;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
-table.pron td.ar{text-align:right}
+table.pron td.ar,table.pron th.ar{text-align:right}
 .suffix{color:var(--saffron);font-weight:700}
 .note{background:var(--saffron-lt);border-left:4px solid var(--saffron);padding:10px 14px;border-radius:8px;margin:12px 0}
 .muted{color:var(--muted)}
@@ -134,6 +134,11 @@ input.arin:focus{outline:none;border-color:var(--petrol)}
 .srs{border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .srs .gr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .srs .gr button{min-width:90px}
+.srs.tap{cursor:pointer}.srs.tap:hover{border-color:var(--petrol)}
+.srs .hint{font-size:.85rem;margin-top:6px}
+.srs .gr.main button.big{min-width:140px;padding:14px 22px;font-size:1.05rem}
+.srs .gr.sub button.small{min-width:70px;padding:6px 12px;font-size:.85rem;opacity:.85}
+.srs .gr button.big{padding:14px 22px;font-size:1.05rem}
 .stats{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 14px}
 .stat{background:var(--grey);border-radius:10px;padding:8px 14px}
 .stat b{font-size:1.25rem;color:var(--petrol-dk)}

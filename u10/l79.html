@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 10 Lesson 79 · Kāna and its sisters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;const N=s=>s.normalize('NFC');
+const SB=NH.SB,KANA=NH.KANA,INNA=NH.INNA;
+const KV={kana:WK.find('ajwaf','كون'),zala:WK.find('ajwaf','زيل'),sara:WK.find('ajwaf','صير'),zalla:WK.find('mudaaf','ظلل')};
+const ADJ=[{m:'مَشْغُولًا',f:'مَشْغُولَةً',pm:'مَشْغُولِينَ',pf:'مَشْغُولاتٍ',en:'busy'},{m:'مُتْعَبًا',f:'مُتْعَبَةً',pm:'مُتْعَبِينَ',pf:'مُتْعَباتٍ',en:'tired'},{m:'مُسْتَعِدًّا',f:'مُسْتَعِدَّةً',pm:'مُسْتَعِدِّينَ',pf:'مُسْتَعِدّاتٍ',en:'ready'},{m:'مَسْرُورًا',f:'مَسْرُورَةً',pm:'مَسْرُورِينَ',pf:'مَسْرُوراتٍ',en:'pleased'}];
+// persons with gender for the predicate
+const PP=[['ana','m','I (m.)'],['ana','f','I (f.)'],['nahnu','pm','we (m.)'],['anta','m','you (m.)'],['anti','f','you (f.)'],['antum','pm','you (m. pl.)'],['huwa','m','he'],['hiya','f','she'],['hum','pm','they (m.)'],['hunna','pf','they (f.)']];
+const beNow=k=>k==='ana'?'am':['huwa','hiya'].includes(k)?'is':'are',bePast=k=>['ana','huwa','hiya'].includes(k)?'was':'were';
+const SIS={kana:{f:k=>KV.kana.past(k),en:k=>bePast(k),ar:'كانَ'},laysa:{f:k=>NH.LAYSA[k],en:k=>beNow(k)+' not',ar:'لَيْسَ'},mazala:{f:k=>'ما '+KV.zala.past(k),en:k=>beNow(k)+' still',ar:'ما زالَ'},sara:{f:k=>KV.sara.past(k),en:k=>'became',ar:'صارَ'}};
+const FR='، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ';
+const nasbS=n=>n==='pm'||n==='d'?'الْياءُ'+FR:n==='pf'?'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ'+FR:'الْفَتْحَةُ';
+const rafS=n=>n==='pm'?'الْواوُ'+FR:n==='d'?'الْأَلِفُ'+FR:'الضَّمَّةُ';
+const numOf=s=>s.num==='nh'?'s':s.num;
+const irI=(p,s)=>JW.irab(s.a,`اسْمُ ${p} مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ ${nasbS(numOf(s))}`)+JW.irab(s.kn,`خَبَرُ ${p} مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ ${rafS(s.kn2)}`);
+const irK=(k,s)=>JW.irab(s.n,`اسْمُ ${k} مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ ${rafS(numOf(s))}`)+JW.irab(s.ka,`خَبَرُ ${k} مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ ${nasbS(s.kn2)}`);
+const G={};
+G.kanaIns=()=>{const s=pick(SB),k=pick(KANA);const f=NH.kana(k,s);return{type:'type',prompt:`أَدْخِلْ ${ar(k.m,'sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'الِاسْمُ مَرْفُوعٌ، وَالْخَبَرُ مَنْصُوبٌ.',explain:ar(f,'sm')+irK(k.m,s),cat:'kana'}};
+G.kanaTr=()=>{const s=pick(SB),k=pick(KANA);const f=NH.kana(k,s);return{type:'type',prompt:`تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>${NH.kanaEn(k,s)}</b>`,answers:[f,f+'.'],hint:`${ar(k.m,'sm')} + ${ar(s.n,'sm')} + …`,explain:ar(f,'sm')+irK(k.m,s),cat:'kana'}};
+G.khabar=()=>{const s=pick(SB),k=pick(KANA);const v=s.g==='f'?k.f:k.m;const line=VB.wasl(N(v+' '+s.n))+' ____';return{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar(s.kn,'sm')}: ${ar(line,'sm')}`,answers:[s.ka],explain:ar(NH.kana(k,s),'sm')+irK(k.m,s),cat:'kana'}};
+G.kanaP=()=>{const x=pick(PP),a=pick(ADJ),sk=pick(Object.keys(SIS));const S=SIS[sk];const v=S.f(x[0]);const f=N(v+' '+a[x[1]]);
+  return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(x[2])} ${S.en(x[0])} ${a.en}.</b>`,answers:[f,VB.wasl(N(VB.P[x[0]].ar+' '+f))],hint:`${ar(S.ar,'sm')} مَعَ ${ar(VB.P[x[0]].ar,'sm')}، وَالْخَبَرُ مَنْصُوبٌ يُطابِقُ.`,explain:ar(f,'sm')+JW.irab(a[x[1]],'khabarK',{of:S.ar,num:x[1]==='pm'?'pm':x[1]==='pf'?'pf':undefined}),cat:'kana'}};
+G.innaIns=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`أَدْخِلْ ${ar(p.p,'sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ.',explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
+G.innaTr=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(p.en(s.en,s.pl?'are':'is',s.pen))}</b>`,answers:[f,f+'.'],hint:`${ar(p.p,'sm')} + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
+G.which=()=>{const s=pick(SB);const isK=Math.random()<.5;const k=pick(KANA),p=pick(INNA);const f=isK?NH.kana(k,s):NH.inna(p,s);const w=isK?s.ka:s.a;
+  return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(w,'sm')}؟`,answer:isK?`خَبَرُ ${k.m} مَنْصُوبٌ`:`اسْمُ ${p.p} مَنْصُوبٌ`,options:shuffle([`خَبَرُ ${k.m} مَنْصُوبٌ`,`اسْمُ ${p.p} مَنْصُوبٌ`,`اسْمُ ${k.m} مَرْفُوعٌ`,`خَبَرُ ${p.p} مَرْفُوعٌ`]),explain:isK?'كانَ وَأَخَواتُها تَنْصِبُ الْخَبَرَ.':'إِنَّ وَأَخَواتُها تَنْصِبُ الِاسْمَ.',cat:isK?'kana':'inna'}};
+
+JW.build({
+  lang:'ar',id:'U10L79',unit:10,n:79,title:'كانَ وَأَخَواتُها',short:'Kāna and its sisters',
+  prev:{href:'../u9/l78.html',title:'الدَّرْسُ ٧٨ · مُراجَعَةُ الْوَحْدَةِ التّاسِعَةِ'},next:{href:'l80.html',title:'الدَّرْسُ ٨٠ · إِعْرابُ كانَ وَأَخَواتِها'},
+  cats:{kana:'كانَ وَأَخَواتُها'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٨ وَ٧٥ وَ٦٥ وَ٥٤.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٧٨',q:{type:'type',prompt:`صَرِّفْ ${ar('مَشَى','sm')} مَعَ ${ar('هِيَ','sm')}.`,answers:['مَشَتْ','هِيَ مَشَتْ'],explain:ar('مَشَتْ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٧٥',q:{type:'type',prompt:`ما اسْمُ الْفاعِلِ مِنْ ${ar('تَرْجَمَ','sm')}؟`,answers:['مُتَرْجِمٌ','مُتَرْجِم'],explain:ar('مُتَرْجِمٌ','sm'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٦٥',q:{type:'type',prompt:'تَرْجِمْ: <b>a used car</b>',answers:['سَيّارَةٌ مُسْتَعْمَلَةٌ'],explain:ar('سَيّارَةٌ مُسْتَعْمَلَةٌ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٥٤',q:{type:'mc',arOpts:false,prompt:`${ar('دَخَلَ','sm')}: to enter. ما مَعْنَى ${ar('أَدْخَلَ','sm')}؟`,answer:'to bring in',options:['to bring in','to enter often','to enter together'],explain:'أَفْعَلَ: التَّعْدِيَةُ.',cat:'other'}}],
+  why:`${ar('الْجَوُّ جَمِيلٌ','sm')} جُمْلَةٌ اسْمِيَّةٌ. إِذا أَرَدْتَ أَنْ تَقُولَ "was" أَوْ "became" أَوْ "is not" أَوْ "is still" أَدْخَلْتَ فِعْلًا ناقِصًا: ${ar('كانَ الْجَوُّ جَمِيلًا','sm')}. يَبْقَى الْمُبْتَدَأُ مَرْفُوعًا (اسْمَ كانَ)، وَيُنْصَبُ الْخَبَرُ. تَعَلَّمْتَ هٰذا مَعَ ${ar('كانَ','sm')} فِي الْمَرْحَلَةِ الْأُولَى؛ الْآنَ أَخَواتُها.`,
+  prereq:[`<b>١. الْمُبْتَدَأُ وَالْخَبَرُ</b> (الْمَرْحَلَةُ الْأُولَى).`,`<b>٢. الْأَجْوَفُ</b>: ${ar('كانَ، صارَ، ما زالَ','sm')} (الدَّرْسانِ ٦٩–٧٠).`],
+  keywords:[
+   {ar:'الْفِعْلُ النّاقِصُ',en:'Incomplete verb',def:'فِعْلٌ لا يَكْتَفِي بِفاعِلٍ، بَلْ يَحْتاجُ اسْمًا وَخَبَرًا.',ex:'كانَ، أَصْبَحَ'},
+   {ar:'اسْمُ كانَ',en:'Subject of kāna',def:'الْمُبْتَدَأُ بَعْدَ دُخُولِ كانَ؛ مَرْفُوعٌ.',ex:'كانَ الْجَوُّ…'},
+   {ar:'خَبَرُ كانَ',en:'Predicate of kāna',def:'الْخَبَرُ بَعْدَ دُخُولِ كانَ؛ مَنْصُوبٌ.',ex:'…جَمِيلًا'},
+   {ar:'النّاسِخُ',en:'Abrogator',def:'كَلِمَةٌ تَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ فَتُغَيِّرُ إِعْرابَها: كانَ وَأَخَواتُها، إِنَّ وَأَخَواتُها.',ex:'كانَ، إِنَّ'}],
+  vocabLead:'كانَ وَأَخَواتُها.',
+  vocab:[['كانَ','يَكُونُ','was; to be'],['أَصْبَحَ','يُصْبِحُ','to become (orig. in the morning)'],['أَضْحَى','يُضْحِي','to become (orig. in the forenoon)'],['أَمْسَى','يُمْسِي','to become (orig. in the evening)'],['ظَلَّ','يَظَلُّ','to remain (orig. all day)'],['باتَ','يَبِيتُ','to become; to spend the night'],['صارَ','يَصِيرُ','to become'],['لَيْسَ','—','is not'],['ما زالَ','لا يَزالُ','is still'],['ما دامَ','—','as long as']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[79],
+  explore:{lead:'اِخْتَرْ فِعْلًا، وَانْظُرْ كَيْفَ يَتَغَيَّرُ الْخَبَرُ.',init(host,done){let i=0,j=0;const r1=h('div',{class:'nouns'}),r2=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,r2,out);
+    KANA.forEach((k,x)=>{const b=h('button',{html:ar(k.m,'sm')});b._x=x;b.onclick=()=>{i=x;draw()};r1.append(b)});
+    SB.slice(0,8).forEach((s,x)=>{const b=h('button',{html:ar(s.n,'sm')});b._y=x;b.onclick=()=>{j=x;draw()};r2.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._y===j));const k=KANA[i],s=SB[j];
+      out.innerHTML=`<div>${ar(NH.nom(s),'sm')} <span class="muted">${NH.nomEn(s)}</span></div><div style="margin-top:8px">${ar(NH.kana(k,s),'sm')} <span class="muted">${NH.kanaEn(k,s)}</span></div>`;done()}draw()}},
+  los:[
+   {objective:'أُدْخِلُ كانَ وَأَخَواتِها عَلَى الْجُمْلَةِ الِاسْمِيَّةِ، وَأَعْرِفُ مَعانِيَها.',title:'كانَ · أَصْبَحَ · صارَ · لَيْسَ · ما زالَ',
+    exitText:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The city became quiet.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The city became quiet.</b>',answers:['أَصْبَحَتِ الْمَدِينَةُ هادِئَةً','صارَتِ الْمَدِينَةُ هادِئَةً'],explain:ar('أَصْبَحَتِ الْمَدِينَةُ هادِئَةً','sm')+irK('أَصْبَحَ',SB[7]),cat:'kana'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. أَدْخِلْ ${ar('لَيْسَ','sm')} عَلَى: ${ar('الِامْتِحانُ سَهْلٌ','sm')}`,answers:['لَيْسَ الِامْتِحانُ سَهْلًا'],explain:ar('لَيْسَ الِامْتِحانُ سَهْلًا','sm'),cat:'kana'},
+    lead:`كُلُّها تَعْمَلُ عَمَلَ ${ar('كانَ','sm')}: الِاسْمُ مَرْفُوعٌ، وَالْخَبَرُ مَنْصُوبٌ. وَالْمَعانِي:`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْفِعْلُ'),h('th',{},'الْمَعْنَى'),h('th',{},'مِثالٌ')));
+      [['كانَ','was / were','كانَ الْجَوُّ جَمِيلًا'],['أَصْبَحَ، صارَ','became','أَصْبَحَ الشّارِعُ مُزْدَحِمًا'],['أَمْسَى، أَضْحَى، باتَ','became (أَصْلُها: الْمَساءُ، الضُّحَى، اللَّيْلُ)','باتَ الْأَمْرُ واضِحًا'],['ظَلَّ','remained','ظَلَّ الْبابُ مُغْلَقًا'],['لَيْسَ','is not','لَيْسَ الطَّقْسُ بارِدًا'],['ما زالَ / لا يَزالُ','is still','ما زالَ الْمُدِيرُ غاضِبًا'],['ما دامَ','as long as','لَنْ أَخْرُجَ ما دامَ الْجَوُّ بارِدًا']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْفِعْلُ أَوَّلًا:</b> مُفْرَدٌ دائِمًا، وَيُؤَنَّثُ مَعَ الْمُؤَنَّثِ: ${ar('كانَتِ الْمُعَلِّماتُ مُسْتَعِدّاتٍ','sm')}، ${ar('كانَ الطُّلّابُ مُتْعَبِينَ','sm')}.`,
+           `<b>الْخَبَرُ الْمَنْصُوبُ:</b> ${ar('جَمِيلًا، مَشْغُولَةً، مُتْعَبِينَ (ين)، حاضِرَيْنِ (يْنِ)، مُسْتَعِدّاتٍ (اتٍ: كَسْرَةٌ)، أَزْرَقَ (مَمْنُوعٌ مِنَ الصَّرْفِ)','sm')}.`,
+           `<b>${ar('أَصْبَحَ','sm')} لِلْمُسْتَقْبَلِ:</b> ${ar('يُصْبِحُ، سَيُصْبِحُ','sm')}؛ وَ${ar('لَيْسَ','sm')} لِلْحاضِرِ فَقَطْ.`],
+    steps:['اُكْتُبِ الْفِعْلَ: مُذَكَّرٌ أَمْ مُؤَنَّثٌ؟','الِاسْمُ كَما هُوَ: مَرْفُوعٌ.','الْخَبَرُ مَنْصُوبٌ: ـٌ ← ـًا، ـُونَ ← ـِينَ، ـانِ ← ـَيْنِ، ـاتٌ ← ـاتٍ.'],
+    pairs:[{ex:{prompt:`أَدْخِلْ ${ar('ما زالَ','sm')} عَلَى: ${ar('الْعُمّالُ مَشْغُولُونَ','sm')}`,steps:['ما زالَ (الْعُمّالُ مُذَكَّرٌ)',`${ar('ما زالَ الْعُمّالُ مَشْغُولِينَ','sm')}`]},yt:{...G.kanaIns(),gen:G.kanaIns}},
+           {ex:{prompt:'تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>The sky remained clear.</b>',steps:['ظَلَّتْ (السَّماءُ مُؤَنَّثَةٌ) ← ظَلَّتِ',`${ar('ظَلَّتِ السَّماءُ صافِيَةً','sm')}`]},yt:{...G.kanaTr(),gen:G.kanaTr}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "The two students were present":',tokens:['كانَ','الطّالِبانِ','حاضِرانِ'],bad:2,right:'حاضِرَيْنِ',why:'خَبَرُ كانَ مَنْصُوبٌ، وَالْمُثَنَّى يُنْصَبُ بِالْياءِ.'}],
+    cloze:{parts:['بَعْدَ ',ar('كانَ','sm'),' الِاسْمُ ',{a:'مَرْفُوعٌ'},' وَالْخَبَرُ ',{a:'مَنْصُوبٌ'},'.'],chips:['مَرْفُوعٌ','مَنْصُوبٌ','مَجْرُورٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'أَصْبَحَتِ الْأَسْعارُ مُرْتَفِعَةً.',options:['أَصْبَحَتِ الْأَسْعارُ مُرْتَفِعَةً.','أَصْبَحَتِ الْأَسْعارَ مُرْتَفِعَةٌ.','أَصْبَحُوا الْأَسْعارُ مُرْتَفِعَةً.'],explain:'جَمْعُ غَيْرِ الْعاقِلِ: الْفِعْلُ مُؤَنَّثٌ، وَالْخَبَرُ مَنْصُوبٌ.',cat:'kana'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'كانَ الْبَحْرُ أَزْرَقَ.',options:['كانَ الْبَحْرُ أَزْرَقَ.','كانَ الْبَحْرُ أَزْرَقًا.','كانَ الْبَحْرَ أَزْرَقُ.'],explain:'أَزْرَقُ مَمْنُوعٌ مِنَ الصَّرْفِ: لا تَنْوِينَ، وَيُنْصَبُ بِالْفَتْحَةِ.',cat:'kana'}]},
+   {objective:'أُصَرِّفُ كانَ وَلَيْسَ وَما زالَ وَصارَ مَعَ الضَّمائِرِ.',title:'كُنْتُ · لَسْتُ · ما زِلْتُ · صِرْتُ',
+    exitText:'تَرْجِمْ: <b>We (m.) are not ready.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>We (m.) are not ready.</b>',answers:['لَسْنا مُسْتَعِدِّينَ','نَحْنُ لَسْنا مُسْتَعِدِّينَ'],explain:ar('لَسْنا مُسْتَعِدِّينَ','sm')+JW.irab('مُسْتَعِدِّينَ',`خَبَرُ لَيْسَ مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ الْياءُ${FR}`),cat:'kana'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>She is still tired.</b>',answers:['ما زالَتْ مُتْعَبَةً','هِيَ ما زالَتْ مُتْعَبَةً','لا تَزالُ مُتْعَبَةً','هِيَ لا تَزالُ مُتْعَبَةً'],explain:ar('ما زالَتْ مُتْعَبَةً','sm'),cat:'kana'},
+    lead:`كانَ وَصارَ وَما زالَ أَفْعالٌ جُوفٌ (الدَّرْسُ ٦٩): ${ar('كُنْتُ، صِرْتُ، ما زِلْتُ','sm')}. وَ${ar('لَيْسَ','sm')} فِعْلٌ جامِدٌ لَهُ ماضٍ فَقَطْ، وَمَعْناهُ الْحاضِرُ: ${ar('لَسْتُ، لَسْنا، لَيْسَ، لَيْسُوا','sm')}. وَالْخَبَرُ يُطابِقُ: ${ar('كُنْتُ مَشْغُولًا','sm')} (رَجُلٌ)، ${ar('كُنْتُ مَشْغُولَةً','sm')} (امْرَأَةٌ).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},...['','كانَ','لَيْسَ','ما زالَ','صارَ'].map(x=>h('th',{},x))));
+      ['ana','nahnu','anta','anti','antum','huwa','hiya','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),...['kana','laysa','mazala','sara'].map(s=>h('td',{class:'ar sm'},SIS[s].f(k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>لَيْسَ:</b> ${ar('لَسْتُ','sm')} لا ${ar('لَيْسْتُ','sm')}: تُحْذَفُ الْياءُ قَبْلَ ضَمائِرِ الرَّفْعِ الْمُتَحَرِّكَةِ، مِثْلُ الْأَجْوَفِ.`,
+           `<b>كانَ + الْمُضارِعُ:</b> ${ar('كُنْتُ أَدْرُسُ','sm')} = I was studying / I used to study (الدَّرْسُ ٨٠).`],
+    steps:['صَرِّفِ الْفِعْلَ مَعَ الضَّمِيرِ.','الْخَبَرُ: مُذَكَّرٌ أَوْ مُؤَنَّثٌ، مُفْرَدٌ أَوْ جَمْعٌ.','الْخَبَرُ مَنْصُوبٌ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>They (f.) were busy.</b>',steps:[`${ar('كُنَّ','sm')} + ${ar('مَشْغُولاتٍ','sm')}`,`${ar('كُنَّ مَشْغُولاتٍ','sm')}`]},yt:{...G.kanaP(),gen:G.kanaP}},
+           {ex:{prompt:`أَكْمِلْ بِكَلِمَةِ ${ar('غاضِبٌ','sm')}: ${ar('ظَلَّ الْمُدِيرُ ____','sm')}`,steps:['خَبَرُ ظَلَّ مَنْصُوبٌ.',`${ar('غاضِبًا','sm')}`]},yt:{...G.khabar(),gen:G.khabar}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I (f.) am not tired":',tokens:['لَيْسْتُ','مُتْعَبَةً'],bad:0,right:'لَسْتُ',why:'لَيْسَ + تُ ← لَسْتُ.'}],
+    cloze:{parts:['',ar('صارَ','sm'),' مَعَ أَنا: ',{a:'صِرْتُ'},'، وَ',ar('لَيْسَ','sm'),' مَعَ هُمْ: ',{a:'لَيْسُوا'},'.'],chips:['صِرْتُ','لَيْسُوا','صارْتُ','لَسْتُمْ']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>You (m. pl.) were ready.</b>',answer:'كُنْتُمْ مُسْتَعِدِّينَ',options:['كُنْتُمْ مُسْتَعِدِّينَ','كُنْتُمْ مُسْتَعِدُّونَ','كانُوا مُسْتَعِدِّينَ'],explain:'خَبَرُ كانَ مَنْصُوبٌ: ـِينَ.',cat:'kana'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>He is still a student.</b>',answer:'ما زالَ طالِبًا.',options:['ما زالَ طالِبًا.','ما زالَ طالِبٌ.','لا زالَ طالِبًا.'],explain:'ما زالَ / لا يَزالُ + خَبَرٌ مَنْصُوبٌ.',cat:'kana'}]}],
+  practice:{
+    green:[['أ١',G.khabar],['أ٢',G.kanaIns],['أ٣',G.kanaP]],
+    yellow:[['ب١',G.kanaIns],['ب٢',G.kanaP],['ب٣',G.kanaTr]],
+    red:[['ج١',G.kanaTr],['ج٢',G.kanaP],['ج٣',G.kanaTr]],
+    ext:{easy:[G.khabar],medium:[G.kanaIns,G.kanaP],hard:[G.kanaTr]},
+    extDesc:'سَهْلٌ: الْخَبَرُ. مُتَوَسِّطٌ: أَدْخِلِ الْفِعْلَ. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) تُقارِنُ فِيها بَيْنَ مَدِينَتِكَ قَبْلَ عَشْرِ سَنَواتٍ وَالْيَوْمَ: ماذا كانَ؟ ماذا أَصْبَحَ؟ ماذا لَيْسَ كَما كانَ؟ ماذا ما زالَ كَما هُوَ؟</p>`,words:[40,60],scheme:'short',
+    checks:['أَرْبَعَةُ أَفْعالٍ مِنْ أَخَواتِ كانَ','الْخَبَرُ مَنْصُوبٌ فِي كُلِّ جُمْلَةٍ','الْفِعْلُ مُؤَنَّثٌ مَعَ الِاسْمِ الْمُؤَنَّثِ','التَّشْكِيلُ كامِلًا']},
+  deck:[{id:'g:كان',front:'كانَ وَأَخَواتُها',back:'raise the subject, put the predicate in the accusative',extra:'كانَ الْجَوُّ جَمِيلًا'},{id:'g:ليس',front:'لَسْتُ، لَسْنا، لَيْسَ، لَيْسُوا، لَسْنَ',back:'لَيْسَ: is not (past form, present meaning)',extra:'لَسْتُ مُتْعَبًا'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

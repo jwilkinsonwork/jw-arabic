@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 10 Lesson 81 · Inna and anna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;const N=s=>s.normalize('NFC');
+const SB=NH.SB,KANA=NH.KANA,INNA=NH.INNA;
+const KV={kana:WK.find('ajwaf','كون'),zala:WK.find('ajwaf','زيل'),sara:WK.find('ajwaf','صير'),zalla:WK.find('mudaaf','ظلل')};
+const ADJ=[{m:'مَشْغُولًا',f:'مَشْغُولَةً',pm:'مَشْغُولِينَ',pf:'مَشْغُولاتٍ',en:'busy'},{m:'مُتْعَبًا',f:'مُتْعَبَةً',pm:'مُتْعَبِينَ',pf:'مُتْعَباتٍ',en:'tired'},{m:'مُسْتَعِدًّا',f:'مُسْتَعِدَّةً',pm:'مُسْتَعِدِّينَ',pf:'مُسْتَعِدّاتٍ',en:'ready'},{m:'مَسْرُورًا',f:'مَسْرُورَةً',pm:'مَسْرُورِينَ',pf:'مَسْرُوراتٍ',en:'pleased'}];
+// persons with gender for the predicate
+const PP=[['ana','m','I (m.)'],['ana','f','I (f.)'],['nahnu','pm','we (m.)'],['anta','m','you (m.)'],['anti','f','you (f.)'],['antum','pm','you (m. pl.)'],['huwa','m','he'],['hiya','f','she'],['hum','pm','they (m.)'],['hunna','pf','they (f.)']];
+const beNow=k=>k==='ana'?'am':['huwa','hiya'].includes(k)?'is':'are',bePast=k=>['ana','huwa','hiya'].includes(k)?'was':'were';
+const SIS={kana:{f:k=>KV.kana.past(k),en:k=>bePast(k),ar:'كانَ'},laysa:{f:k=>NH.LAYSA[k],en:k=>beNow(k)+' not',ar:'لَيْسَ'},mazala:{f:k=>'ما '+KV.zala.past(k),en:k=>beNow(k)+' still',ar:'ما زالَ'},sara:{f:k=>KV.sara.past(k),en:k=>'became',ar:'صارَ'}};
+const FR='، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ';
+const nasbS=n=>n==='pm'||n==='d'?'الْياءُ'+FR:n==='pf'?'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ'+FR:'الْفَتْحَةُ';
+const rafS=n=>n==='pm'?'الْواوُ'+FR:n==='d'?'الْأَلِفُ'+FR:'الضَّمَّةُ';
+const numOf=s=>s.num==='nh'?'s':s.num;
+const irI=(p,s)=>JW.irab(s.a,`اسْمُ ${p} مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ ${nasbS(numOf(s))}`)+JW.irab(s.kn,`خَبَرُ ${p} مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ ${rafS(s.kn2)}`);
+const irK=(k,s)=>JW.irab(s.n,`اسْمُ ${k} مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ ${rafS(numOf(s))}`)+JW.irab(s.ka,`خَبَرُ ${k} مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ ${nasbS(s.kn2)}`);
+const G={};
+G.kanaIns=()=>{const s=pick(SB),k=pick(KANA);const f=NH.kana(k,s);return{type:'type',prompt:`أَدْخِلْ ${ar(k.m,'sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'الِاسْمُ مَرْفُوعٌ، وَالْخَبَرُ مَنْصُوبٌ.',explain:ar(f,'sm')+irK(k.m,s),cat:'kana'}};
+G.kanaTr=()=>{const s=pick(SB),k=pick(KANA);const f=NH.kana(k,s);return{type:'type',prompt:`تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>${NH.kanaEn(k,s)}</b>`,answers:[f,f+'.'],hint:`${ar(k.m,'sm')} + ${ar(s.n,'sm')} + …`,explain:ar(f,'sm')+irK(k.m,s),cat:'kana'}};
+G.khabar=()=>{const s=pick(SB),k=pick(KANA);const v=s.g==='f'?k.f:k.m;const line=VB.wasl(N(v+' '+s.n))+' ____';return{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar(s.kn,'sm')}: ${ar(line,'sm')}`,answers:[s.ka],explain:ar(NH.kana(k,s),'sm')+irK(k.m,s),cat:'kana'}};
+G.kanaP=()=>{const x=pick(PP),a=pick(ADJ),sk=pick(Object.keys(SIS));const S=SIS[sk];const v=S.f(x[0]);const f=N(v+' '+a[x[1]]);
+  return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(x[2])} ${S.en(x[0])} ${a.en}.</b>`,answers:[f,VB.wasl(N(VB.P[x[0]].ar+' '+f))],hint:`${ar(S.ar,'sm')} مَعَ ${ar(VB.P[x[0]].ar,'sm')}، وَالْخَبَرُ مَنْصُوبٌ يُطابِقُ.`,explain:ar(f,'sm')+JW.irab(a[x[1]],'khabarK',{of:S.ar,num:x[1]==='pm'?'pm':x[1]==='pf'?'pf':undefined}),cat:'kana'}};
+G.innaIns=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`أَدْخِلْ ${ar(p.p,'sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ.',explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
+G.innaTr=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(p.en(s.en,s.pl?'are':'is',s.pen))}</b>`,answers:[f,f+'.'],hint:`${ar(p.p,'sm')} + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
+G.which=()=>{const s=pick(SB);const isK=Math.random()<.5;const k=pick(KANA),p=pick(INNA);const f=isK?NH.kana(k,s):NH.inna(p,s);const w=isK?s.ka:s.a;
+  return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(w,'sm')}؟`,answer:isK?`خَبَرُ ${k.m} مَنْصُوبٌ`:`اسْمُ ${p.p} مَنْصُوبٌ`,options:shuffle([`خَبَرُ ${k.m} مَنْصُوبٌ`,`اسْمُ ${p.p} مَنْصُوبٌ`,`اسْمُ ${k.m} مَرْفُوعٌ`,`خَبَرُ ${p.p} مَرْفُوعٌ`]),explain:isK?'كانَ وَأَخَواتُها تَنْصِبُ الْخَبَرَ.':'إِنَّ وَأَخَواتُها تَنْصِبُ الِاسْمَ.',cat:isK?'kana':'inna'}};
+const ADJN=[{m:'مَشْغُولٌ',f:'مَشْغُولَةٌ',pm:'مَشْغُولُونَ',pf:'مَشْغُولاتٌ',en:'busy'},{m:'مُتْعَبٌ',f:'مُتْعَبَةٌ',pm:'مُتْعَبُونَ',pf:'مُتْعَباتٌ',en:'tired'},{m:'مُسْتَعِدٌّ',f:'مُسْتَعِدَّةٌ',pm:'مُسْتَعِدُّونَ',pf:'مُسْتَعِدّاتٌ',en:'ready'},{m:'مَسْرُورٌ',f:'مَسْرُورَةٌ',pm:'مَسْرُورُونَ',pf:'مَسْرُوراتٌ',en:'pleased'}];
+const ANNA=[['أَعْرِفُ','I know'],['أَظُنُّ','I think'],['سَمِعْتُ','I heard'],['قَرَأْتُ','I read'],['أَعْتَقِدُ','I believe'],['لاحَظْتُ','I noticed']];
+G.innaPron=()=>{const x=pick(PP.filter(p=>NH.INNA_PRON[p[0]])),a=pick(ADJN);const forms=NH.INNA_PRON[x[0]];const f=N(forms[0]+' '+a[x[1]]);
+  return{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar(VB.P[x[0]].ar+' '+a[x[1]],'sm')}`,answers:forms.map(p=>N(p+' '+a[x[1]])),hint:'الضَّمِيرُ الْمُنْفَصِلُ يَصِيرُ ضَمِيرًا مُتَّصِلًا: هُوَ ← إِنَّهُ.',explain:`${forms.map(p=>ar(N(p+' '+a[x[1]]),'sm')).join(' أَوْ ')}`+JW.irab(forms[0],`إِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالضَّمِيرُ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ`),cat:'inna'}};
+G.anna=()=>{const s=pick(SB),v=pick(ANNA);const f=N(v[0]+' أَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>${v[1]} that ${s.en} ${s.pl?'are':'is'} ${s.pen}.</b>`,answers:[f],hint:`${ar(v[0],'sm')} + أَنَّ + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
+G.liann=()=>{const s=pick(SB);const f=N('لِأَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>because ${s.en} ${s.pl?'are':'is'} ${s.pen}</b>`,answers:[f],explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
+
+const IN1=INNA.filter(p=>p.p==='إِنَّ');
+G.inna1=()=>{const s=pick(SB);const f=NH.inna(IN1[0],s);return{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f],hint:'الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ.',explain:ar(f,'sm')+irI('إِنَّ',s),cat:'inna'}};
+JW.build({
+  lang:'ar',id:'U10L81',unit:10,n:81,title:'إِنَّ وَأَنَّ',short:'Inna and anna',
+  prev:{href:'l80.html',title:'الدَّرْسُ ٨٠ · إِعْرابُ كانَ وَأَخَواتِها'},next:{href:'l82.html',title:'الدَّرْسُ ٨٢ · لٰكِنَّ، كَأَنَّ، لَيْتَ، لَعَلَّ'},
+  cats:{inna:'إِنَّ وَأَخَواتُها'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٨٠ وَ٧٧ وَ٦٧ وَ٥٦.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٨٠',q:{type:'type',prompt:'تَرْجِمْ: <b>I used to live in London.</b>',answers:['كُنْتُ أَعِيشُ فِي لَنْدَنَ','أَنا كُنْتُ أَعِيشُ فِي لَنْدَنَ'],explain:ar('كُنْتُ أَعِيشُ فِي لَنْدَنَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٧٧',q:{type:'mc',prompt:`أَكْمِلْ آخِرَ الْكَلِمَةِ: ${ar('نَجَـ؟','sm')}`,answer:'ا',options:['ى','ي','ا'],explain:'نَجا يَنْجُو: ثُلاثِيٌّ واوِيٌّ.',cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٦٧',q:{type:'type',prompt:`ما جَذْرُ ${ar('اِزْدِحامٌ','sm')}؟`,answers:['ز ح م','زحم'],explain:'الدّالُ مَكانُ التّاءِ.',cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٥٦',q:{type:'mc',prompt:`ما وَزْنُ ${ar('يُحاوِلُونَ','sm')}؟`,answer:'فاعَلَ',options:['فاعَلَ','فَعَّلَ','أَفْعَلَ','تَفاعَلَ'],explain:'يُفاعِلُ.',cat:'other'}}],
+  why:`${ar('إِنَّ','sm')} تُؤَكِّدُ الْجُمْلَةَ، وَتَفْتَتِحُ بِها الْخُطَبُ وَالْمَقالاتُ: ${ar('إِنَّ التَّعْلِيمَ حَقٌّ لِلْجَمِيعِ','sm')}. وَ${ar('أَنَّ','sm')} تَعْنِي "that" بَعْدَ أَفْعالِ الْمَعْرِفَةِ وَالْقَوْلِ: ${ar('أَعْرِفُ أَنَّ…','sm')}. كِلاهُما يَعْمَلُ عَكْسَ ${ar('كانَ','sm')}: يَنْصِبُ الِاسْمَ، وَيَبْقَى الْخَبَرُ مَرْفُوعًا.`,
+  prereq:[`<b>١. كانَ وَأَخَواتُها</b> (الدَّرْسانِ ٧٩–٨٠).`,`<b>٢. الضَّمائِرُ الْمُتَّصِلَةُ</b> (الْمَرْحَلَةُ الْأُولَى).`],
+  keywords:[
+   {ar:'إِنَّ وَأَخَواتُها',en:'Inna and its sisters',def:'حُرُوفٌ تَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ فَتَنْصِبُ الْمُبْتَدَأَ وَتَرْفَعُ الْخَبَرَ.',ex:'إِنَّ الْجَوَّ جَمِيلٌ'},
+   {ar:'اسْمُ إِنَّ',en:'Subject of inna',def:'مَنْصُوبٌ.',ex:'إِنَّ الطُّلّابَ…'},
+   {ar:'خَبَرُ إِنَّ',en:'Predicate of inna',def:'مَرْفُوعٌ.',ex:'…مُتْعَبُونَ'},
+   {ar:'حَرْفُ تَوْكِيدٍ وَنَصْبٍ',en:'Particle of emphasis',def:'إِعْرابُ إِنَّ وَأَنَّ.',ex:'إِنَّ'}],
+  vocabLead:'',
+  vocab:[['إِنَّ','','(emphasis); indeed'],['أَنَّ','','that'],['لِأَنَّ','','because'],['إِنَّنِي / إِنِّي','','indeed I'],['إِنَّنا / إِنّا','','indeed we'],['إِنَّهُ','','indeed he / it']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[81],
+  explore:{lead:'اِخْتَرْ جُمْلَةً، وَقارِنْ: كانَ / إِنَّ.',init(host,done){let j=0;const r2=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r2,out);
+    SB.slice(0,8).forEach((s,x)=>{const b=h('button',{html:ar(s.n,'sm')});b._y=x;b.onclick=()=>{j=x;draw()};r2.append(b)});
+    function draw(){r2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._y===j));const s=SB[j];
+      out.innerHTML=`<div>${ar(NH.nom(s),'sm')}</div><div style="margin-top:8px">${ar(NH.kana(KANA[0],s),'sm')} <span class="muted">(كانَ: الْخَبَرُ مَنْصُوبٌ)</span></div><div style="margin-top:8px">${ar(NH.inna(IN1[0],s),'sm')} <span class="muted">(إِنَّ: الِاسْمُ مَنْصُوبٌ)</span></div>`;done()}draw()}},
+  los:[
+   {objective:'أُدْخِلُ إِنَّ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ، وَمَعَ الضَّمائِرِ.',title:'إِنَّ الْجَوَّ جَمِيلٌ · إِنَّهُ',
+    exitText:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('الْمُهَنْدِسُونَ ماهِرُونَ','sm')}`,
+    exitA:{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('الْمُهَنْدِسُونَ ماهِرُونَ','sm')}`,answers:['إِنَّ الْمُهَنْدِسِينَ ماهِرُونَ'],explain:ar('إِنَّ الْمُهَنْدِسِينَ ماهِرُونَ','sm')+irI('إِنَّ',SB[3]),cat:'inna'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('هِيَ مَشْغُولَةٌ','sm')}`,answers:['إِنَّها مَشْغُولَةٌ'],explain:ar('إِنَّها مَشْغُولَةٌ','sm'),cat:'inna'},
+    lead:`${ar('إِنَّ','sm')} + مُبْتَدَأٌ + خَبَرٌ: الْمُبْتَدَأُ يُنْصَبُ وَيُسَمَّى اسْمَ إِنَّ، وَالْخَبَرُ يَبْقَى مَرْفُوعًا. وَإِذا كانَ الْمُبْتَدَأُ ضَمِيرًا صارَ ضَمِيرًا مُتَّصِلًا: ${ar('هُوَ مُتْعَبٌ ← إِنَّهُ مُتْعَبٌ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْجُمْلَةُ'),h('th',{},'مَعَ إِنَّ')));SB.filter(s=>['s','pm','pf','d','nh'].includes(s.num)).slice(0,6).forEach(s=>t.append(h('tr',{},h('td',{class:'ar sm'},NH.nom(s)),h('td',{class:'ar sm'},NH.inna(IN1[0],s)))));
+      const t2=h('table',{class:'pron',style:'margin-top:12px'});Object.entries(NH.INNA_PRON).forEach(([k,f])=>t2.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),h('td',{class:'ar sm'},f.join(' / ')))));host.append(h('div',{style:'overflow-x:auto'},t),t2)},
+    notes:[`<b>الِاسْمُ الْمَنْصُوبُ:</b> ${ar('الْمُهَنْدِسِينَ (ين)، الطّالِبَيْنِ (يْنِ)، الْمُعَلِّماتِ (اتِ: كَسْرَةٌ)','sm')}.`,
+           `<b>إِنَّ بَعْدَها شِبْهُ جُمْلَةٍ:</b> ${ar('إِنَّ فِي الْغُرْفَةِ رَجُلًا','sm')}: الِاسْمُ (رَجُلًا) مُؤَخَّرٌ وَمَنْصُوبٌ.`,
+           `<b>لا فِعْلَ بَعْدَها مُباشَرَةً:</b> نَقُولُ ${ar('إِنَّهُ سافَرَ','sm')}، لا ${ar('إِنَّ سافَرَ','sm')}.`],
+    steps:['اُكْتُبْ إِنَّ.','الْمُبْتَدَأُ ← مَنْصُوبٌ (أَوْ ضَمِيرٌ مُتَّصِلٌ).','الْخَبَرُ كَما هُوَ.'],
+    pairs:[{ex:{prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('الطّالِبانِ حاضِرانِ','sm')}`,steps:['الطّالِبانِ ← الطّالِبَيْنِ',`${ar('إِنَّ الطّالِبَيْنِ حاضِرانِ','sm')}`]},yt:{...G.inna1(),gen:G.inna1}},
+           {ex:{prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('نَحْنُ مُسْتَعِدُّونَ','sm')}`,steps:['نَحْنُ ← نا',`${ar('إِنَّنا مُسْتَعِدُّونَ','sm')} أَوْ ${ar('إِنّا مُسْتَعِدُّونَ','sm')}`]},yt:{...G.innaPron(),gen:G.innaPron}}],
+    mis:[{intro:'كَتَبَ طالِبٌ:',tokens:['إِنَّ','الْمُعَلِّماتُ','مُسْتَعِدّاتٌ'],bad:1,right:'الْمُعَلِّماتِ',why:'اسْمُ إِنَّ مَنْصُوبٌ؛ جَمْعُ الْمُؤَنَّثِ السّالِمُ يُنْصَبُ بِالْكَسْرَةِ.'}],
+    cloze:{parts:['بَعْدَ ',ar('إِنَّ','sm'),' الِاسْمُ ',{a:'مَنْصُوبٌ'},' وَالْخَبَرُ ',{a:'مَرْفُوعٌ'},'.'],chips:['مَنْصُوبٌ','مَرْفُوعٌ','مَجْرُورٌ']},
+    mc:[{type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'إِنَّ الْعُمّالَ مَشْغُولُونَ.',options:['إِنَّ الْعُمّالَ مَشْغُولُونَ.','إِنَّ الْعُمّالُ مَشْغُولِينَ.','إِنَّ الْعُمّالَ مَشْغُولِينَ.'],explain:'الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ.',cat:'inna'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'إِنَّهُ سافَرَ أَمْسِ.',options:['إِنَّهُ سافَرَ أَمْسِ.','إِنَّ سافَرَ أَمْسِ.','إِنَّ هُوَ سافَرَ أَمْسِ.'],explain:'بَعْدَ إِنَّ اسْمٌ أَوْ ضَمِيرٌ مُتَّصِلٌ، لا فِعْلٌ.',cat:'inna'}]},
+   {objective:'أَسْتَعْمِلُ أَنَّ بَعْدَ الْأَفْعالِ، وَلِأَنَّ لِلتَّعْلِيلِ.',title:'أَعْرِفُ أَنَّ… · لِأَنَّ…',
+    exitText:'تَرْجِمْ: <b>I know that the exam is easy.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>I know that the exam is easy.</b>',answers:['أَعْرِفُ أَنَّ الِامْتِحانَ سَهْلٌ'],explain:ar('أَعْرِفُ أَنَّ الِامْتِحانَ سَهْلٌ','sm')+irI('أَنَّ',SB[8]),cat:'inna'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>because the street is crowded</b>',answers:['لِأَنَّ الشّارِعَ مُزْدَحِمٌ'],explain:ar('لِأَنَّ الشّارِعَ مُزْدَحِمٌ','sm'),cat:'inna'},
+    lead:`${ar('أَنَّ','sm')} (بِفَتْحِ الْهَمْزَةِ) تَأْتِي فِي وَسَطِ الْكَلامِ بِمَعْنَى "that": ${ar('أَظُنُّ أَنَّ الْمُدِيرَ غاضِبٌ','sm')}. تَعْمَلُ عَمَلَ إِنَّ. وَ${ar('لِأَنَّ','sm')} = because: ${ar('لَمْ أَخْرُجْ لِأَنَّ الْجَوَّ بارِدٌ','sm')}. وَمَعَ الضَّمائِرِ: ${ar('لِأَنَّهُ، لِأَنَّها، لِأَنَّنِي / لِأَنِّي','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});ANNA.forEach(v=>t.append(h('tr',{},h('td',{class:'ar sm'},v[0]+' أَنَّ …'),h('td',{},v[1]+' that …'))));host.append(t)},
+    notes:[`<b>إِنَّ أَمْ أَنَّ؟</b> تَفْصِيلُ ذٰلِكَ فِي الدَّرْسِ ٨٣. الْقاعِدَةُ الْأُولَى: فِي أَوَّلِ الْجُمْلَةِ ${ar('إِنَّ','sm')}، وَبَعْدَ الْفِعْلِ (غَيْرِ قالَ) ${ar('أَنَّ','sm')}.`],
+    steps:['الْفِعْلُ: أَعْرِفُ، أَظُنُّ، سَمِعْتُ…','أَنَّ + الِاسْمُ مَنْصُوبًا.','الْخَبَرُ مَرْفُوعًا.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>I heard that prices are high.</b>',steps:[`${ar('سَمِعْتُ أَنَّ','sm')} + ${ar('الْأَسْعارَ','sm')}`,`${ar('سَمِعْتُ أَنَّ الْأَسْعارَ مُرْتَفِعَةٌ','sm')}`]},yt:{...G.anna(),gen:G.anna}},
+           {ex:{prompt:'تَرْجِمْ: <b>because the coffee is cold</b>',steps:[`${ar('لِأَنَّ الْقَهْوَةَ','sm')}`,`${ar('لِأَنَّ الْقَهْوَةَ بارِدَةٌ','sm')}`]},yt:{...G.liann(),gen:G.liann}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I think the manager is angry":',tokens:['أَظُنُّ','إِنَّ','الْمُدِيرَ','غاضِبٌ'],bad:1,right:'أَنَّ',why:'بَعْدَ أَظُنُّ (فِي وَسَطِ الْكَلامِ) نَقُولُ أَنَّ.'}],
+    cloze:{parts:['لَمْ أَنَمْ ',{a:'لِأَنَّ'},' الشّارِعَ ',{a:'مُزْدَحِمٌ'},'.'],chips:['لِأَنَّ','مُزْدَحِمٌ','لِأَنَّهُ','مُزْدَحِمًا']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>because I am tired</b> (m.)',answer:'لِأَنَّنِي مُتْعَبٌ',options:['لِأَنَّنِي مُتْعَبٌ','لِأَنَّ أَنا مُتْعَبٌ','لِأَنَّنِي مُتْعَبًا'],explain:'لِأَنَّ + ي ← لِأَنَّنِي (أَوْ لِأَنِّي).',cat:'inna'},
+        {type:'mc',prompt:'أَيُّ جُمْلَةٍ صَحِيحَةٌ؟',answer:'لاحَظْتُ أَنَّ الْغُرْفَةَ نَظِيفَةٌ.',options:['لاحَظْتُ أَنَّ الْغُرْفَةَ نَظِيفَةٌ.','لاحَظْتُ أَنَّ الْغُرْفَةُ نَظِيفَةٌ.','لاحَظْتُ إِنَّ الْغُرْفَةَ نَظِيفَةً.'],explain:'أَنَّ: الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ.',cat:'inna'}]}],
+  practice:{
+    green:[['أ١',G.inna1],['أ٢',G.innaPron],['أ٣',G.which]],
+    yellow:[['ب١',G.inna1],['ب٢',G.anna],['ب٣',G.liann]],
+    red:[['ج١',G.anna],['ج٢',G.liann],['ج٣',G.anna]],
+    ext:{easy:[G.inna1,G.which],medium:[G.innaPron,G.liann],hard:[G.anna]},
+    extDesc:'سَهْلٌ: إِنَّ. مُتَوَسِّطٌ: الضَّمائِرُ وَلِأَنَّ. صَعْبٌ: أَنَّ بَعْدَ الْأَفْعالِ.'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) تَبْدَأُ بِـ ${ar('إِنَّ','sm')} عَنْ مَوْضُوعٍ يَهُمُّكَ (التَّعْلِيمُ، الصِّحَّةُ، الْعَمَلُ)، وَاسْتَعْمِلْ ${ar('أَعْرِفُ أَنَّ، أَظُنُّ أَنَّ، لِأَنَّ','sm')}.</p>`,words:[40,60],scheme:'short',
+    checks:['إِنَّ فِي أَوَّلِ الْفَقْرَةِ','أَنَّ بَعْدَ فِعْلَيْنِ','لِأَنَّ مَرَّةً عَلَى الْأَقَلِّ','اسْمُ إِنَّ وَأَنَّ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ']},
+  deck:[{id:'g:إن',front:'إِنَّ / أَنَّ',back:'put the subject in the accusative; the predicate stays nominative',extra:'إِنَّ الْجَوَّ جَمِيلٌ'},{id:'g:لأن',front:'لِأَنَّ',back:'because',extra:'لِأَنَّهُ مُتْعَبٌ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

@@ -63,13 +63,15 @@ function renderPaper(host,onFinish){host.innerHTML='';const form=h('div',{class:
   const radio=(name,opts)=>{const box=h('div',{class:'opts'});const order=shuffle(opts.map((o,i)=>i));order.forEach(i=>{const id=name+'_'+i;const inp=h('input',{type:'radio',name,value:String(i),id});box.append(h('label',{for:id},inp,' ',h('span',{class:'ar sm'},opts[i])))});return box};
   const sel=(name,n)=>{const s=h('select',{name,'aria-label':'Choose'});s.append(h('option',{value:''},'—'));for(let i=0;i<n;i++)s.append(h('option',{value:String(i)},L[i]));return s};
   P.forEach(g=>{const sec=h('div',{class:'grp card'});sec.append(h('h3',{},`${g.title} · ${g.marks} marks`),h('p',{class:'muted'},g.lead));
-    if(g.pics){const row=h('div',{class:'pics'});g.pics.forEach((p,i)=>row.append(h('div',{class:'pic'},h('b',{},L[i]),p)));sec.append(row)}
-    if(g.signs){const row=h('div',{class:'pics'});g.signs.forEach((p,i)=>row.append(h('div',{class:'pic',style:'font-size:1rem'},h('b',{},L[i]),h('span',{class:'ar sm'},p))));sec.append(row)}
+    // pictures and signs are shown in a new random order each time, so the answers are not A, B, C, D, E in sequence
+    const ord=g.pics||g.signs?shuffle((g.pics||g.signs).map((_,i)=>i)):null;const pos=i=>ord?ord.indexOf(i):i;
+    if(g.pics){const row=h('div',{class:'pics'});ord.forEach((i,j)=>row.append(h('div',{class:'pic'},h('b',{},L[j]),g.pics[i])));sec.append(row)}
+    if(g.signs){const row=h('div',{class:'pics'});ord.forEach((i,j)=>row.append(h('div',{class:'pic',style:'font-size:1rem'},h('b',{},L[j]),h('span',{class:'ar sm'},g.signs[i]))));sec.append(row)}
     if(g.people){g.people.forEach((p,i)=>sec.append(h('p',{class:'ar txt'},`${L[i]}) ${p[0]}: ${p[1]}`)))}
     if(g.heading)sec.append(h('h4',{class:'ar',style:'text-align:center'},g.heading));
     if(g.text)sec.append(h('div',{class:'card tint ar txt'},...g.text.map(t=>h('p',{style:'margin:4px 0'},t))));
     if(g.gaps)sec.append(h('div',{class:'card tint ar txt'},g.gaps.map(x=>/^\(\d\)$/.test(x)?` ${x} ____ `:x).join('')));
-    if(g.items)g.items.forEach((it,i)=>{qn++;const name='q'+qn;const n=g.pics?g.pics.length:g.signs?g.signs.length:g.people.length;const q=h('div',{class:'q'},h('span',{class:'muted'},`${qn}. `),h('span',{class:'ar sm'},it[0]),sel(name,n));sec.append(q);keys.push({name,ans:String(it[1]),box:q,show:L[it[1]],kind:'sel'})});
+    if(g.items)shuffle(g.items).forEach((it,i)=>{qn++;const name='q'+qn;const n=g.pics?g.pics.length:g.signs?g.signs.length:g.people.length;const q=h('div',{class:'q'},h('span',{class:'muted'},`${qn}. `),h('span',{class:'ar sm'},it[0]),sel(name,n));sec.append(q);keys.push({name,ans:String(pos(it[1])),box:q,show:L[pos(it[1])],kind:'sel'})});
     if(g.mc)g.mc.forEach(m=>{qn++;const name='q'+qn;const q=h('div',{class:'q'},h('div',{},h('span',{class:'muted'},`${qn}. `),h('span',{class:'ar sm'},m[0])),radio(name,m[1]));sec.append(q);keys.push({name,ans:'0',box:q,show:m[1][0],why:m[2],kind:'radio'})});
     form.append(sec)});
   const go=h('button',{class:'btn2'},'Mark my paper');const res=h('div',{class:'card',style:'display:none'});form.append(go,res);host.append(form);

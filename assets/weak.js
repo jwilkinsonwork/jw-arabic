@@ -138,6 +138,8 @@ WK.VERBS=[
  {c:'ajwaf',r:'طير',t:'i',en:['fly','flew'],m:'طَيَرانٌ',a:'طائِرٌ'},
  {c:'ajwaf',r:'عيش',t:'i',en:['live','lived'],prep:'فِي',m:'عَيْشٌ'},
  {c:'ajwaf',r:'سير',t:'i',en:['walk; travel','walked; travelled'],m:'سَيْرٌ'},
+ {c:'ajwaf',r:'زيل',t:'a',en:['cease (ما زالَ: still)','ceased'],noImp:true},
+ {c:'ajwaf',r:'صير',t:'i',en:['become','became'],noImp:true},
  {c:'ajwaf',r:'نوم',t:'a',en:['sleep','slept'],m:'نَوْمٌ',a:'نائِمٌ'},
  {c:'ajwaf',r:'خوف',t:'a',en:['be afraid','was afraid'],prep:'مِنْ',m:'خَوْفٌ',a:'خائِفٌ'},
  {c:'ajwaf',f:4,r:'رود',en:['want','wanted'],obj:true,m:'إِرادَةٌ',noImp:true},
@@ -232,30 +234,30 @@ WK.kit=function(list,o={}){
   const T=list.filter(v=>OBJ[WK.id(v)]),ob=v=>OBJ[WK.id(v)];
   const ans=(f,k)=>[...new Set([f,W(VB.P[k].ar+' '+f)].flatMap(WK.alts))];
   const sent=(v,f)=>W(f+(ob(v)?' '+ob(v)[0]:''));const tail=v=>ob(v)?' '+ob(v)[1]:'';
-  const lab=v=>`${WK.LABEL[v.c]}${v.f>1?' (مَزِيدٌ)':''}`;
+  const Y=JW.T;const lab=v=>`${WK.LABEL[v.c]}${v.f>1?Y(' (مَزِيدٌ)',' (derived form)'):''}`;
   const G={
-    past(){const v=pick(list),k=pick([...K,'antum']);const f=v.past(k);return{type:'type',prompt:`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')} فِي الْماضِي.`,answers:ans(f,k),hint:lab(v),explain:`${ar(f,'sm')}.`+JW.irab(f,'madi',{k}),cat:v.c}},
-    pres(){const v=pick(list),k=pick([...K,'antum','antuma']);const f=v.pres(k);return{type:'type',prompt:`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')} فِي الْمُضارِعِ.`,answers:ans(f,k),hint:`${ar(v.i,'sm')}`,explain:`${ar(f,'sm')}.`+JW.irab(f,'mudari',{k}),cat:v.c}},
+    past(){const v=pick(list),k=pick([...K,'antum']);const f=v.past(k);return{type:'type',prompt:Y(`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')} فِي الْماضِي.`,`Conjugate ${ar(v.p,'sm')} for ${ar(VB.P[k].ar,'sm')} in the past.`),answers:ans(f,k),hint:lab(v),explain:`${ar(f,'sm')}.`+JW.irab(f,'madi',{k}),cat:v.c}},
+    pres(){const v=pick(list),k=pick([...K,'antum','antuma']);const f=v.pres(k);return{type:'type',prompt:Y(`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')} فِي الْمُضارِعِ.`,`Conjugate ${ar(v.p,'sm')} for ${ar(VB.P[k].ar,'sm')} in the present.`),answers:ans(f,k),hint:`${ar(v.i,'sm')}`,explain:`${ar(f,'sm')}.`+JW.irab(f,'mudari',{k}),cat:v.c}},
     lam(){const v=pick(list),k=pick([...K,'antum']);const f=v.pres(k,'j'),alt=v.jussAlt&&v.jussAlt(k);const a=['لَمْ '+f,...(alt?['لَمْ '+alt]:[])].flatMap(WK.alts);
-      return{type:'type',prompt:`اُكْتُبْ مَعَ «لَمْ»: ${ar(v.pres(k),'sm')}`,answers:a,hint:'الْجَزْمُ: سُكُونٌ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ الْعِلَّةِ.',explain:`${ar('لَمْ '+f,'sm')}${alt?'، أَوْ '+ar('لَمْ '+alt,'sm'):''}.`+JW.irab(f,'majzum',{by:'لَمْ',k}),cat:v.c}},
-    lan(){const v=pick(list),k=pick([...K,'antum']);const f=v.pres(k,'s');return{type:'type',prompt:`اُكْتُبْ مَعَ «لَنْ»: ${ar(v.pres(k),'sm')}`,answers:['لَنْ '+f].flatMap(WK.alts),explain:`${ar('لَنْ '+f,'sm')}.`+JW.irab(f,'mansub',{by:'لَنْ',k}),cat:v.c}},
-    trPast(){const v=pick(T.length?T:list),k=pick(K);const f=sent(v,v.past(k));return{type:'type',prompt:`تَرْجِمْ: <b>${cap(VB.P[k].en)} ${pst(v).replace(/^was\b/,['ana','huwa','hiya'].includes(k)?'was':'were')}${tail(v)}.</b>`,answers:ans(f,k),hint:ar(v.p,'sm'),explain:`${ar(f,'sm')}.`+JW.irab(v.past(k),'madi',{k}),cat:v.c}},
+      return{type:'type',prompt:Y(`اُكْتُبْ مَعَ «لَمْ»: ${ar(v.pres(k),'sm')}`,`Rewrite with لَمْ: ${ar(v.pres(k),'sm')}`),answers:a,hint:Y('الْجَزْمُ: سُكُونٌ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ الْعِلَّةِ.','الْجَزْمُ: a sukūn, or drop the ن, or drop the weak letter.'),explain:`${ar('لَمْ '+f,'sm')}${alt?'، أَوْ '+ar('لَمْ '+alt,'sm'):''}.`+JW.irab(f,'majzum',{by:'لَمْ',k}),cat:v.c}},
+    lan(){const v=pick(list),k=pick([...K,'antum']);const f=v.pres(k,'s');return{type:'type',prompt:Y(`اُكْتُبْ مَعَ «لَنْ»: ${ar(v.pres(k),'sm')}`,`Rewrite with لَنْ: ${ar(v.pres(k),'sm')}`),answers:['لَنْ '+f].flatMap(WK.alts),explain:`${ar('لَنْ '+f,'sm')}.`+JW.irab(f,'mansub',{by:'لَنْ',k}),cat:v.c}},
+    trPast(){const v=pick(T.length?T:list),k=pick(K);const f=sent(v,v.past(k));return{type:'type',prompt:Y('تَرْجِمْ: ','Translate: ')+`<b>${cap(VB.P[k].en)} ${pst(v).replace(/^was\b/,['ana','huwa','hiya'].includes(k)?'was':'were')}${tail(v)}.</b>`,answers:ans(f,k),hint:ar(v.p,'sm'),explain:`${ar(f,'sm')}.`+JW.irab(v.past(k),'madi',{k}),cat:v.c}},
     trPres(){const v=pick(T.length?T:list),k=pick(K);const neg=pick(['','lam','lan']);const vf=v.pres(k,neg==='lam'?'j':neg==='lan'?'s':'i');
       const f=W((neg==='lam'?'لَمْ ':neg==='lan'?'لَنْ ':'')+vf+(ob(v)?' '+ob(v)[0]:''));const b=base(v);
       const wasK=['ana','huwa','hiya'].includes(k)?'was':'were';const enV=neg==='lam'?(/^be\b/.test(b)?b.replace(/^be/,wasK+' not'):'did not '+b):neg==='lan'?'will not '+b:/^be\b/.test(b)?enBe(k,b):['huwa','hiya'].includes(k)?en3(b):b;
-      return{type:'type',prompt:`تَرْجِمْ: <b>${cap(VB.P[k].en)} ${enV}${tail(v)}.</b>`,answers:ans(f,k),hint:ar(v.i,'sm'),explain:`${ar(f,'sm')}.`+(neg?JW.irab(vf,neg==='lam'?'majzum':'mansub',{by:neg==='lam'?'لَمْ':'لَنْ',k}):JW.irab(vf,'mudari',{k})),cat:v.c}},
+      return{type:'type',prompt:Y('تَرْجِمْ: ','Translate: ')+`<b>${cap(VB.P[k].en)} ${enV}${tail(v)}.</b>`,answers:ans(f,k),hint:ar(v.i,'sm'),explain:`${ar(f,'sm')}.`+(neg?JW.irab(vf,neg==='lam'?'majzum':'mansub',{by:neg==='lam'?'لَمْ':'لَنْ',k}):JW.irab(vf,'mudari',{k})),cat:v.c}},
     imp(){const L=list.filter(v=>v.imp&&!v.noImp&&(!o.impR||o.impR.includes(WK.id(v))));const v=pick(L),k=pick(o.impK||['anta','anti','antum']);const f=v.imp(k),full=W(f+(ob(v)?' '+ob(v)[0]:''));
-      const who={anta:'لِرَجُلٍ',anti:'لِامْرَأَةٍ',antum:'لِمَجْمُوعَةٍ مِنَ الرِّجالِ'}[k];
-      return{type:'type',prompt:`قُلْ ${who}: <b>${cap(base(v))}${tail(v)}!</b>`,answers:WK.alts(full),hint:'الْأَمْرُ مِنَ الْمَجْزُومِ بِلا حَرْفِ الْمُضارَعَةِ.',explain:`${ar(full,'sm')}.`+JW.irab(f,'amr',{k}),cat:v.c}},
+      const who=Y({anta:'قُلْ لِرَجُلٍ',anti:'قُلْ لِامْرَأَةٍ',antum:'قُلْ لِمَجْمُوعَةٍ مِنَ الرِّجالِ'},{anta:'Tell a man',anti:'Tell a woman',antum:'Tell a group of men'})[k];
+      return{type:'type',prompt:`${who}: <b>${cap(base(v))}${tail(v)}!</b>`,answers:WK.alts(full),hint:Y('الْأَمْرُ مِنَ الْمَجْزُومِ بِلا حَرْفِ الْمُضارَعَةِ.','الْأَمْرُ: take the jussive and drop the prefix.'),explain:`${ar(full,'sm')}.`+JW.irab(f,'amr',{k}),cat:v.c}},
     kind(){const v=pick(list);const opts=[...new Set(list.map(x=>WK.LABEL[x.c]))];const all=Object.values(WK.LABEL);const op=[WK.LABEL[v.c],...JW.shuffle(all.filter(x=>x!==WK.LABEL[v.c])).slice(0,3)];
-      return{type:'mc',prompt:`${ar(v.p,'sm')}، ${ar(v.i,'sm')}: ما نَوْعُ الْفِعْلِ؟`,answer:WK.LABEL[v.c],options:op,explain:`${ar(v.p,'sm')}: ${v.root} ← ${WK.LABEL[v.c]}.`,cat:v.c}},
-    mz(){const L=list.filter(v=>v.m);const v=pick(L);return{type:'type',prompt:`ما مَصْدَرُ ${ar(v.p,'sm')}؟`,answers:[v.m,v.m.replace(/ٌ$/,'')],hint:v.f>1?'مَصْدَرٌ قِياسِيٌّ':'مَصْدَرُ الثُّلاثِيِّ سَماعِيٌّ: اِحْفَظْهُ.',explain:`${ar(v.m,'sm')}.`,cat:v.c}}
+      return{type:'mc',prompt:`${ar(v.p,'sm')}، ${ar(v.i,'sm')}: `+Y('ما نَوْعُ الْفِعْلِ؟','what kind of verb is it?'),answer:WK.LABEL[v.c],options:op,explain:`${ar(v.p,'sm')}: ${v.root} ← ${WK.LABEL[v.c]}.`,cat:v.c}},
+    mz(){const L=list.filter(v=>v.m);const v=pick(L);return{type:'type',prompt:Y(`ما مَصْدَرُ ${ar(v.p,'sm')}؟`,`What is the مَصْدَرٌ of ${ar(v.p,'sm')}?`),answers:[v.m,v.m.replace(/ٌ$/,'')],hint:v.f>1?Y('مَصْدَرٌ قِياسِيٌّ','مَصْدَرٌ قِياسِيٌّ: it follows the pattern of its form.'):Y('مَصْدَرُ الثُّلاثِيِّ سَماعِيٌّ: اِحْفَظْهُ.','Form I maṣdars are سَماعِيٌّ: learn each one.'),explain:`${ar(v.m,'sm')}.`,cat:v.c}}
   };
   return G};
 
 // a conjugation table: rows = persons, columns chosen from past / pres / subj / juss / imp
 WK.table=(v,cols=['past','pres','juss','imp'],ks=['ana','nahnu','anta','anti','antum','huwa','hiya','hum','hunna'])=>{const {h}=JW;
-  const HEAD={past:'الْماضِي',pres:'الْمُضارِعُ',subj:'الْمَنْصُوبُ',juss:'الْمَجْزُومُ',imp:'الْأَمْرُ'};
+  const HEAD=JW.T({past:'الْماضِي',pres:'الْمُضارِعُ',subj:'الْمَنْصُوبُ',juss:'الْمَجْزُومُ',imp:'الْأَمْرُ'},{past:'Past',pres:'Present',subj:'Subjunctive',juss:'Jussive',imp:'Imperative'});
   const cell=(c,k)=>c==='past'?v.past(k):c==='pres'?v.pres(k):c==='subj'?'أَنْ '+v.pres(k,'s'):c==='juss'?'لَمْ '+v.pres(k,'j'):(v.imp&&WK.IMPK.includes(k)?v.imp(k):'—');
   const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),...cols.map(c=>h('th',{},HEAD[c]))));
   ks.forEach(k=>t.append(h('tr',{},h('td',{class:'ar sm'},VB.P[k].ar),...cols.map(c=>h('td',{class:'ar sm'},VB.wasl(cell(c,k)))))));return h('div',{style:'overflow-x:auto'},t)};
@@ -263,9 +265,9 @@ WK.table=(v,cols=['past','pres','juss','imp'],ks=['ana','nahnu','anta','anti','a
 WK.explore=(list,lead,note)=>({lead,init(host,done){const {h,ar}=JW;let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
   list.forEach((v,j)=>{const b=h('button',{html:ar(v.p,'sm')});b._x=j;b.onclick=()=>{i=j;draw()};r1.append(b)});
   function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const v=list[i];
-    const row=(l,x)=>`<div style="margin:4px 0"><span class="muted">${l}:</span> ${ar(x,'sm')}</div>`;
-    out.innerHTML=`<p><b>${v.root}</b> · ${WK.LABEL[v.c]} · <span class="muted" style="direction:ltr;display:inline-block">to ${v.en[0]}</span></p>`+row('الْماضِي',[v.past('ana'),v.past('huwa'),v.past('hum')].join('، '))+row('الْمُضارِعُ',[v.pres('ana'),v.pres('huwa'),v.pres('hum')].join('، '))
-      +row('الْمَجْزُومُ','لَمْ '+v.pres('huwa','j')+'، لَمْ '+v.pres('hum','j'))+(v.imp&&!v.noImp?row('الْأَمْرُ',[v.imp('anta'),v.imp('anti'),v.imp('antum')].join('، ')):'')+(v.m?row('الْمَصْدَرُ',v.m):'')+(note?`<p class="muted">${note}</p>`:'');done()}
+    const T=JW.T;const row=(l,x)=>`<div style="margin:4px 0"><span class="muted">${l}:</span> ${ar(x,'sm')}</div>`;
+    out.innerHTML=`<p><b>${v.root}</b> · ${WK.LABEL[v.c]} · <span class="muted" style="direction:ltr;display:inline-block">to ${v.en[0]}</span></p>`+row(T('الْماضِي','Past'),[v.past('ana'),v.past('huwa'),v.past('hum')].join('، '))+row(T('الْمُضارِعُ','Present'),[v.pres('ana'),v.pres('huwa'),v.pres('hum')].join('، '))
+      +row(T('الْمَجْزُومُ','Jussive'),'لَمْ '+v.pres('huwa','j')+'، لَمْ '+v.pres('hum','j'))+(v.imp&&!v.noImp?row(T('الْأَمْرُ','Imperative'),[v.imp('anta'),v.imp('anti'),v.imp('antum')].join('، ')):'')+(v.m?row(T('الْمَصْدَرُ','Maṣdar'),v.m):'')+(note?`<p class="muted">${note}</p>`:'');done()}
   draw()}});
 window.WK=WK;
 })();
