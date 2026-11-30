@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 10 Lesson 85 · Clauses after indefinite nouns; mā and man</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const V=VB;const N=s=>s.normalize('NFC');
+const SB=NH.SB,KANA=NH.KANA,INNA=NH.INNA;
+const KV={kana:WK.find('ajwaf','كون'),zala:WK.find('ajwaf','زيل'),sara:WK.find('ajwaf','صير'),zalla:WK.find('mudaaf','ظلل')};
+const ADJ=[{m:'مَشْغُولًا',f:'مَشْغُولَةً',pm:'مَشْغُولِينَ',pf:'مَشْغُولاتٍ',en:'busy'},{m:'مُتْعَبًا',f:'مُتْعَبَةً',pm:'مُتْعَبِينَ',pf:'مُتْعَباتٍ',en:'tired'},{m:'مُسْتَعِدًّا',f:'مُسْتَعِدَّةً',pm:'مُسْتَعِدِّينَ',pf:'مُسْتَعِدّاتٍ',en:'ready'},{m:'مَسْرُورًا',f:'مَسْرُورَةً',pm:'مَسْرُورِينَ',pf:'مَسْرُوراتٍ',en:'pleased'}];
+// persons with gender for the predicate
+const PP=[['ana','m','I (m.)'],['ana','f','I (f.)'],['nahnu','pm','we (m.)'],['anta','m','you (m.)'],['anti','f','you (f.)'],['antum','pm','you (m. pl.)'],['huwa','m','he'],['hiya','f','she'],['hum','pm','they (m.)'],['hunna','pf','they (f.)']];
+const beNow=k=>k==='ana'?'am':['huwa','hiya'].includes(k)?'is':'are',bePast=k=>['ana','huwa','hiya'].includes(k)?'was':'were';
+const SIS={kana:{f:k=>KV.kana.past(k),en:k=>bePast(k),ar:'كانَ'},laysa:{f:k=>NH.LAYSA[k],en:k=>beNow(k)+' not',ar:'لَيْسَ'},mazala:{f:k=>'ما '+KV.zala.past(k),en:k=>beNow(k)+' still',ar:'ما زالَ'},sara:{f:k=>KV.sara.past(k),en:k=>'became',ar:'صارَ'}};
+const FR='، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ';
+const nasbS=n=>n==='pm'||n==='d'?'الْياءُ'+FR:n==='pf'?'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ'+FR:'الْفَتْحَةُ';
+const rafS=n=>n==='pm'?'الْواوُ'+FR:n==='d'?'الْأَلِفُ'+FR:'الضَّمَّةُ';
+const numOf=s=>s.num==='nh'?'s':s.num;
+const irI=(p,s)=>JW.irab(s.a,`اسْمُ ${p} مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ ${nasbS(numOf(s))}`)+JW.irab(s.kn,`خَبَرُ ${p} مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ ${rafS(s.kn2)}`);
+const irK=(k,s)=>JW.irab(s.n,`اسْمُ ${k} مَرْفُوعٌ، وَعَلامَةُ رَفْعِهِ ${rafS(numOf(s))}`)+JW.irab(s.ka,`خَبَرُ ${k} مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ ${nasbS(s.kn2)}`);
+const G={};
+G.kanaIns=()=>{const s=pick(SB),k=pick(KANA);const f=NH.kana(k,s);return{type:'type',prompt:`أَدْخِلْ ${ar(k.m,'sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'الِاسْمُ مَرْفُوعٌ، وَالْخَبَرُ مَنْصُوبٌ.',explain:ar(f,'sm')+irK(k.m,s),cat:'kana'}};
+G.kanaTr=()=>{const s=pick(SB),k=pick(KANA);const f=NH.kana(k,s);return{type:'type',prompt:`تَرْجِمْ (الْفِعْلُ أَوَّلًا): <b>${NH.kanaEn(k,s)}</b>`,answers:[f,f+'.'],hint:`${ar(k.m,'sm')} + ${ar(s.n,'sm')} + …`,explain:ar(f,'sm')+irK(k.m,s),cat:'kana'}};
+G.khabar=()=>{const s=pick(SB),k=pick(KANA);const v=s.g==='f'?k.f:k.m;const line=VB.wasl(N(v+' '+s.n))+' ____';return{type:'type',prompt:`أَكْمِلْ بِكَلِمَةِ ${ar(s.kn,'sm')}: ${ar(line,'sm')}`,answers:[s.ka],explain:ar(NH.kana(k,s),'sm')+irK(k.m,s),cat:'kana'}};
+G.kanaP=()=>{const x=pick(PP),a=pick(ADJ),sk=pick(Object.keys(SIS));const S=SIS[sk];const v=S.f(x[0]);const f=N(v+' '+a[x[1]]);
+  return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(x[2])} ${S.en(x[0])} ${a.en}.</b>`,answers:[f,VB.wasl(N(VB.P[x[0]].ar+' '+f))],hint:`${ar(S.ar,'sm')} مَعَ ${ar(VB.P[x[0]].ar,'sm')}، وَالْخَبَرُ مَنْصُوبٌ يُطابِقُ.`,explain:ar(f,'sm')+JW.irab(a[x[1]],'khabarK',{of:S.ar,num:x[1]==='pm'?'pm':x[1]==='pf'?'pf':undefined}),cat:'kana'}};
+G.innaIns=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`أَدْخِلْ ${ar(p.p,'sm')} عَلَى: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ.',explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
+G.innaTr=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(p.en(s.en,s.pl?'are':'is',s.pen))}</b>`,answers:[f,f+'.'],hint:`${ar(p.p,'sm')} + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
+G.which=()=>{const s=pick(SB);const isK=Math.random()<.5;const k=pick(KANA),p=pick(INNA);const f=isK?NH.kana(k,s):NH.inna(p,s);const w=isK?s.ka:s.a;
+  return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(w,'sm')}؟`,answer:isK?`خَبَرُ ${k.m} مَنْصُوبٌ`:`اسْمُ ${p.p} مَنْصُوبٌ`,options:shuffle([`خَبَرُ ${k.m} مَنْصُوبٌ`,`اسْمُ ${p.p} مَنْصُوبٌ`,`اسْمُ ${k.m} مَرْفُوعٌ`,`خَبَرُ ${p.p} مَرْفُوعٌ`]),explain:isK?'كانَ وَأَخَواتُها تَنْصِبُ الْخَبَرَ.':'إِنَّ وَأَخَواتُها تَنْصِبُ الِاسْمَ.',cat:isK?'kana':'inna'}};
+const ADJN=[{m:'مَشْغُولٌ',f:'مَشْغُولَةٌ',pm:'مَشْغُولُونَ',pf:'مَشْغُولاتٌ',en:'busy'},{m:'مُتْعَبٌ',f:'مُتْعَبَةٌ',pm:'مُتْعَبُونَ',pf:'مُتْعَباتٌ',en:'tired'},{m:'مُسْتَعِدٌّ',f:'مُسْتَعِدَّةٌ',pm:'مُسْتَعِدُّونَ',pf:'مُسْتَعِدّاتٌ',en:'ready'},{m:'مَسْرُورٌ',f:'مَسْرُورَةٌ',pm:'مَسْرُورُونَ',pf:'مَسْرُوراتٌ',en:'pleased'}];
+const ANNA=[['أَعْرِفُ','I know'],['أَظُنُّ','I think'],['سَمِعْتُ','I heard'],['قَرَأْتُ','I read'],['أَعْتَقِدُ','I believe'],['لاحَظْتُ','I noticed']];
+G.innaPron=()=>{const x=pick(PP.filter(p=>NH.INNA_PRON[p[0]])),a=pick(ADJN);const forms=NH.INNA_PRON[x[0]];const f=N(forms[0]+' '+a[x[1]]);
+  return{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar(VB.P[x[0]].ar+' '+a[x[1]],'sm')}`,answers:forms.map(p=>N(p+' '+a[x[1]])),hint:'الضَّمِيرُ الْمُنْفَصِلُ يَصِيرُ ضَمِيرًا مُتَّصِلًا: هُوَ ← إِنَّهُ.',explain:`${forms.map(p=>ar(N(p+' '+a[x[1]]),'sm')).join(' أَوْ ')}`+JW.irab(forms[0],`إِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالضَّمِيرُ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ`),cat:'inna'}};
+G.anna=()=>{const s=pick(SB),v=pick(ANNA);const f=N(v[0]+' أَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>${v[1]} that ${s.en} ${s.pl?'are':'is'} ${s.pen}.</b>`,answers:[f],hint:`${ar(v[0],'sm')} + أَنَّ + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
+G.liann=()=>{const s=pick(SB);const f=N('لِأَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>because ${s.en} ${s.pl?'are':'is'} ${s.pen}</b>`,answers:[f],explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
+
+const RELS=['الَّذِي','الَّتِي','الَّذِينَ','اللّاتِي','اللَّذانِ','اللَّذَيْنِ','اللَّتانِ','اللَّتَيْنِ'];
+// r: relative used; c: case of the noun it describes; a: accepted answers (first = model); alt relative for f. pl.
+const RB=[
+ {s:'الطّالِبُ {R} نَجَحَ فِي الِامْتِحانِ سَعِيدٌ.',r:'الَّذِي',c:'raf',en:'The student who passed the exam is happy.'},
+ {s:'الطّالِبَةُ {R} تَجْلِسُ أَمامِي ذَكِيَّةٌ.',r:'الَّتِي',c:'raf',en:'The student (f.) who sits in front of me is clever.'},
+ {s:'الْمُهَنْدِسُونَ {R} بَنَوُا الْجِسْرَ ماهِرُونَ.',r:'الَّذِينَ',c:'raf',en:'The engineers who built the bridge are skilful.'},
+ {s:'الْمُعَلِّماتُ {R} يَعْمَلْنَ فِي الْمَدْرَسَةِ ماهِراتٌ.',r:'اللّاتِي',alt:'اللَّواتِي',c:'raf',en:'The teachers (f.) who work at the school are skilful.'},
+ {s:'الطّالِبانِ {R} حَضَرا الدَّرْسَ مِنْ مِصْرَ.',r:'اللَّذانِ',c:'raf',du:1,en:'The two students who attended the lesson are from Egypt.'},
+ {s:'رَأَيْتُ الطّالِبَيْنِ {R} حَضَرا الدَّرْسَ.',r:'اللَّذَيْنِ',c:'nasb',du:1,en:'I saw the two students who attended the lesson.'},
+ {s:'الْبِنْتانِ {R} تَلْعَبانِ فِي الْحَدِيقَةِ أُخْتايَ.',r:'اللَّتانِ',c:'raf',du:1,en:'The two girls who are playing in the garden are my sisters.'},
+ {s:'سَلَّمْتُ عَلَى الْبِنْتَيْنِ {R} تَلْعَبانِ فِي الْحَدِيقَةِ.',r:'اللَّتَيْنِ',c:'jarr',du:1,en:'I greeted the two girls who are playing in the garden.'},
+ {s:'الْكُتُبُ {R} عَلَى الطّاوِلَةِ جَدِيدَةٌ.',r:'الَّتِي',c:'raf',en:'The books that are on the table are new.'},
+ {s:'الْمَدِينَةُ {R} سَكَنْتُ فِيها كَبِيرَةٌ.',r:'الَّتِي',c:'raf',en:'The city I lived in is big.'},
+ {s:'الْكِتابُ {R} قَرَأْتُهُ مُفِيدٌ.',r:'الَّذِي',c:'raf',en:'The book (that) I read is useful.',drop:['قَرَأْتُهُ','قَرَأْتُ']},
+ {s:'الرَّجُلُ {R} تَكَلَّمْتُ مَعَهُ طَبِيبٌ.',r:'الَّذِي',c:'raf',en:'The man I spoke with is a doctor.'},
+ {s:'أَيْنَ الْقَهْوَةُ {R} اشْتَرَيْتُها؟',r:'الَّتِي',c:'raf',en:'Where is the coffee (that) I bought?',drop:['اشْتَرَيْتُها','اشْتَرَيْتُ']},
+ {s:'شَكَرْتُ الْعُمّالَ {R} ساعَدُونا.',r:'الَّذِينَ',c:'nasb',en:'I thanked the workers who helped us.'},
+ {s:'هٰذِهِ هِيَ الْغُرْفَةُ {R} نَنامُ فِيها.',r:'الَّتِي',c:'raf',en:'This is the room we sleep in.'},
+ {s:'الْأَصْدِقاءُ {R} زُرْناهُمْ مِنْ لُبْنانَ.',r:'الَّذِينَ',c:'raf',en:'The friends (whom) we visited are from Lebanon.',drop:['زُرْناهُمْ','زُرْنا']}];
+const fill=(e,r)=>N(e.s.replace('{R}',r));
+const noP=x=>x.replace(/[.؟]$/,'');
+const ansOf=e=>{const out=[fill(e,e.r)];if(e.alt)out.push(fill(e,e.alt));if(e.drop)out.slice().forEach(x=>out.push(N(x.replace(e.drop[0],e.drop[1]))));return [...new Set(out.flatMap(x=>[x,noP(x)]))]};
+const CASE={raf:'رَفْعٍ',nasb:'نَصْبٍ',jarr:'جَرٍّ'},CASEN={raf:'مَرْفُوعٌ',nasb:'مَنْصُوبٌ',jarr:'مَجْرُورٌ'};
+const relIr=(e,c=e.c)=>e.du?`نَعْتٌ ${CASEN[c]} وَعَلامَةُ ${c==='raf'?'رَفْعِهِ الْأَلِفُ':c==='nasb'?'نَصْبِهِ الْياءُ':'جَرِّهِ الْياءُ'}`:`اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى ${e.r==='الَّذِينَ'?'الْفَتْحِ':'السُّكُونِ'} فِي مَحَلِّ ${CASE[c]} نَعْتٌ`;
+const irRel=e=>JW.irab(e.r,relIr(e))+JW.irab('جُمْلَةُ الصِّلَةِ','لا مَحَلَّ لَها مِنَ الْإِعْرابِ');
+G.rel=()=>{const e=pick(RB);const others=shuffle(RELS.filter(x=>x!==e.r)).slice(0,3);return{type:'mc',prompt:`اِخْتَرِ الِاسْمَ الْمَوْصُولَ: ${ar(fill(e,'____'),'sm')}`,answer:e.r,options:[e.r,...others],explain:ar(fill(e,e.r),'sm')+irRel(e),cat:'rel'}};
+G.relTr=()=>{const e=pick(RB);return{type:'type',prompt:`تَرْجِمْ: <b>${e.en}</b>`,answers:ansOf(e),hint:ar(e.r,'sm'),explain:ar(fill(e,e.r),'sm')+irRel(e),cat:'rel'}};
+G.relIr=()=>{const e=pick(RB.filter(x=>!x.du));const opts=['raf','nasb','jarr'].map(c=>relIr(e,c));return{type:'mc',prompt:`${ar(fill(e,e.r),'sm')}: ما إِعْرابُ ${ar(e.r,'sm')}؟`,answer:relIr(e),options:[...opts,`مُبْتَدَأٌ مَرْفُوعٌ`],explain:`الِاسْمُ الْمَوْصُولُ يَتْبَعُ الِاسْمَ قَبْلَهُ؛ وَهُوَ هُنا ${CASEN[e.c]}.`+irRel(e),cat:'rel'}};
+// two sentences → one
+const JB=[
+ {a:'هٰذا هُوَ الْكِتابُ. قَرَأْتُ الْكِتابَ أَمْسِ.',m:'هٰذا هُوَ الْكِتابُ الَّذِي قَرَأْتُهُ أَمْسِ.',x:['هٰذا هُوَ الْكِتابُ الَّذِي قَرَأْتُ أَمْسِ.']},
+ {a:'زُرْتُ الْمَدِينَةَ. وُلِدَ أَبِي فِي الْمَدِينَةِ.',m:'زُرْتُ الْمَدِينَةَ الَّتِي وُلِدَ فِيها أَبِي.',x:[]},
+ {a:'عَرَفْتُ الرَّجُلَ. الرَّجُلُ يَسْكُنُ بِجانِبِنا.',m:'عَرَفْتُ الرَّجُلَ الَّذِي يَسْكُنُ بِجانِبِنا.',x:[]},
+ {a:'شاهَدْنا الْبَرْنامَجَ. تَكَلَّمْتَ عَنِ الْبَرْنامَجِ.',m:'شاهَدْنا الْبَرْنامَجَ الَّذِي تَكَلَّمْتَ عَنْهُ.',x:[]},
+ {a:'جاءَتِ الطّالِباتُ. الطّالِباتُ نَجَحْنَ.',m:'جاءَتِ الطّالِباتُ اللّاتِي نَجَحْنَ.',x:['جاءَتِ الطّالِباتُ اللَّواتِي نَجَحْنَ.']},
+ {a:'أَيْنَ الْمَفاتِيحُ؟ وَضَعْتُ الْمَفاتِيحَ هُنا.',m:'أَيْنَ الْمَفاتِيحُ الَّتِي وَضَعْتُها هُنا؟',x:['أَيْنَ الْمَفاتِيحُ الَّتِي وَضَعْتُ هُنا؟']},
+ {a:'قابَلْتُ الْمُهَنْدِسَيْنِ. الْمُهَنْدِسانِ صَمَّما الْبَيْتَ.',m:'قابَلْتُ الْمُهَنْدِسَيْنِ اللَّذَيْنِ صَمَّما الْبَيْتَ.',x:[]},
+ {a:'هٰذِهِ هِيَ الْجامِعَةُ. دَرَسَتْ أُخْتِي فِي الْجامِعَةِ.',m:'هٰذِهِ هِيَ الْجامِعَةُ الَّتِي دَرَسَتْ فِيها أُخْتِي.',x:[]},
+ {a:'شَكَرْنا الْأَطِبّاءَ. الْأَطِبّاءُ عالَجُوا أَبِي.',m:'شَكَرْنا الْأَطِبّاءَ الَّذِينَ عالَجُوا أَبِي.',x:[]},
+ {a:'رَأَيْتُ السَّيّارَةَ. تُرِيدُ أَنْ تَشْتَرِيَ السَّيّارَةَ.',m:'رَأَيْتُ السَّيّارَةَ الَّتِي تُرِيدُ أَنْ تَشْتَرِيَها.',x:[]}];
+G.join=()=>{const j=pick(JB);const all=[j.m,...j.x].map(N);return{type:'type',prompt:`اِجْمَعِ الْجُمْلَتَيْنِ بِاسْمٍ مَوْصُولٍ: ${ar(j.a,'sm')}`,answers:[...new Set(all.flatMap(x=>[x,noP(x)]))],hint:'اِحْذِفِ الِاسْمَ الْمُكَرَّرَ، وَضَعْ مَكانَهُ ضَمِيرًا (الْعائِدَ) إِذا لَزِمَ.',explain:ar(N(j.m),'sm')+(j.x.length?' '+j.x.map(x=>ar(N(x),'sm')).join(' ')+' (حَذْفُ الْعائِدِ أَوْ صِيغَةٌ أُخْرَى)':''),cat:'rel'}};
+
+// e: English (indef / def), i: indefinite (+ alternatives), d: definite with الَّذِي
+const IB=[
+ {en:['a student who passed the exam','the student who passed the exam'],i:['طالِبٌ نَجَحَ فِي الِامْتِحانِ'],d:['الطّالِبُ الَّذِي نَجَحَ فِي الِامْتِحانِ'],cl:'نَجَحَ فِي الِامْتِحانِ',n:'طالِبٌ'},
+ {en:['a city I lived in','the city I lived in'],i:['مَدِينَةٌ سَكَنْتُ فِيها'],d:['الْمَدِينَةُ الَّتِي سَكَنْتُ فِيها'],cl:'سَكَنْتُ فِيها',n:'مَدِينَةٌ'},
+ {en:['a book I read','the book I read'],i:['كِتابٌ قَرَأْتُهُ'],d:['الْكِتابُ الَّذِي قَرَأْتُهُ','الْكِتابُ الَّذِي قَرَأْتُ'],cl:'قَرَأْتُهُ',n:'كِتابٌ'},
+ {en:['a man I spoke with','the man I spoke with'],i:['رَجُلٌ تَكَلَّمْتُ مَعَهُ'],d:['الرَّجُلُ الَّذِي تَكَلَّمْتُ مَعَهُ'],cl:'تَكَلَّمْتُ مَعَهُ',n:'رَجُلٌ'},
+ {en:['engineers who built the bridge','the engineers who built the bridge'],i:['مُهَنْدِسُونَ بَنَوُا الْجِسْرَ'],d:['الْمُهَنْدِسُونَ الَّذِينَ بَنَوُا الْجِسْرَ'],cl:'بَنَوُا الْجِسْرَ',n:'مُهَنْدِسُونَ'},
+ {en:['a girl who plays in the garden','the girl who plays in the garden'],i:['بِنْتٌ تَلْعَبُ فِي الْحَدِيقَةِ'],d:['الْبِنْتُ الَّتِي تَلْعَبُ فِي الْحَدِيقَةِ'],cl:'تَلْعَبُ فِي الْحَدِيقَةِ',n:'بِنْتٌ'},
+ {en:['friends we visited','the friends we visited'],i:['أَصْدِقاءُ زُرْناهُمْ'],d:['الْأَصْدِقاءُ الَّذِينَ زُرْناهُمْ','الْأَصْدِقاءُ الَّذِينَ زُرْنا'],cl:'زُرْناهُمْ',n:'أَصْدِقاءُ'},
+ {en:['a room we sleep in','the room we sleep in'],i:['غُرْفَةٌ نَنامُ فِيها'],d:['الْغُرْفَةُ الَّتِي نَنامُ فِيها'],cl:'نَنامُ فِيها',n:'غُرْفَةٌ'},
+ {en:['books I bought','the books I bought'],i:['كُتُبٌ اشْتَرَيْتُها'],d:['الْكُتُبُ الَّتِي اشْتَرَيْتُها','الْكُتُبُ الَّتِي اشْتَرَيْتُ'],cl:'اشْتَرَيْتُها',n:'كُتُبٌ'},
+ {en:['a programme you talked about','the programme you talked about'],i:['بَرْنامَجٌ تَكَلَّمْتَ عَنْهُ'],d:['الْبَرْنامَجُ الَّذِي تَكَلَّمْتَ عَنْهُ'],cl:'تَكَلَّمْتَ عَنْهُ',n:'بَرْنامَجٌ'}];
+const irSifa=e=>JW.irab(e.n,'مَنْعُوتٌ نَكِرَةٌ')+JW.irab('جُمْلَةُ «'+e.cl+'»','فِي مَحَلِّ رَفْعٍ نَعْتٌ لِـ'+e.n);
+G.defIndef=()=>{const e=pick(IB),def=Math.random()<.5;return{type:'type',prompt:`تَرْجِمْ: <b>${e.en[def?1:0]}</b>`,answers:(def?e.d:e.i).map(N),hint:def?'مَعْرِفَةٌ ← اسْمٌ مَوْصُولٌ.':'نَكِرَةٌ ← بِلا اسْمٍ مَوْصُولٍ.',explain:ar(N((def?e.d:e.i)[0]),'sm')+(def?JW.irab('جُمْلَةُ الصِّلَةِ','لا مَحَلَّ لَها مِنَ الْإِعْرابِ'):irSifa(e)),cat:'rel'}};
+G.indefMC=()=>{const e=pick(IB);const rel=e.d[0].split(' ')[1];const bad=N(e.n+' '+rel+' '+e.cl);return{type:'mc',prompt:`تَرْجِمْ: <b>${e.en[0]}</b>`,answer:N(e.i[0]),options:[N(e.i[0]),bad,N(e.d[0])],explain:'نَكِرَةٌ ← لا اسْمَ مَوْصُولَ؛ الْجُمْلَةُ بَعْدَها صِفَةٌ.'+irSifa(e),cat:'rel'}};
+const MB=[
+ {s:'لَمْ أَفْهَمْ {R} قالَ.',r:'ما',en:'I did not understand what he said.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ'},
+ {s:'أَعْرِفُ {R} كَتَبَ هٰذِهِ الرِّسالَةَ.',r:'مَنْ',en:'I know who wrote this letter.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ'},
+ {s:'{R} قُلْتَهُ صَحِيحٌ.',r:'ما',en:'What you said is right.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ',alt:['ما قُلْتَ صَحِيحٌ.','الَّذِي قُلْتَهُ صَحِيحٌ.']},
+ {s:'هٰذا {R} أُرِيدُهُ.',r:'ما',en:'This is what I want.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ خَبَرٌ',alt:['هٰذا ما أُرِيدُ.']},
+ {s:'شَكَرْتُ {R} ساعَدَنِي.',r:'مَنْ',en:'I thanked the person who helped me.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ'},
+ {s:'اِفْعَلْ {R} تُرِيدُ.',r:'ما',en:'Do what you want.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ'},
+ {s:'أَعْجَبَنِي {R} رَأَيْتُهُ فِي الْمَتْحَفِ.',r:'ما',en:'I liked what I saw in the museum.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فاعِلٌ',alt:['أَعْجَبَنِي ما رَأَيْتُ فِي الْمَتْحَفِ.']},
+ {s:'سَأَلْتُ {R} يَعْرِفُ الطَّرِيقَ.',r:'مَنْ',en:'I asked someone who knew the way.',ir:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ'}];
+const fillM=(e,r)=>N(e.s.replace('{R}',r));
+G.mamn=()=>{const e=pick(MB);return{type:'mc',prompt:`اِخْتَرْ: ${ar(fillM(e,'____'),'sm')}`,answer:e.r,options:['ما','مَنْ','مِمّا'],explain:ar(fillM(e,e.r),'sm')+': '+(e.r==='مَنْ'?'لِلْعاقِلِ.':'لِغَيْرِ الْعاقِلِ.')+JW.irab(e.r,e.ir),cat:'rel'}};
+G.mamnTr=()=>{const e=pick(MB);const a=[fillM(e,e.r),...(e.alt||[]).map(N)];return{type:'type',prompt:`تَرْجِمْ: <b>${e.en}</b>`,answers:[...new Set(a.flatMap(x=>[x,x.replace(/\.$/,'')]))],hint:e.r==='مَنْ'?'لِلْعاقِلِ: مَنْ':'لِغَيْرِ الْعاقِلِ: ما',explain:ar(fillM(e,e.r),'sm')+JW.irab(e.r,e.ir),cat:'rel'}};
+const JOIN=[['مِنْ','ما','مِمّا'],['عَنْ','ما','عَمّا'],['مِنْ','مَنْ','مِمَّنْ'],['عَنْ','مَنْ','عَمَّنْ'],['فِي','ما','فِيما'],['بِـ','ما','بِما']];
+G.mimma=()=>{const j=pick(JOIN);return{type:'type',prompt:`اُكْتُبْها كَلِمَةً واحِدَةً: ${ar(j[0]+' + '+j[1],'sm')}`,answers:[j[2]],hint:/ن$/.test(j[0].replace(/[ًٌٍَُِّْ]/g,''))?'النُّونُ تُدْغَمُ فِي الْمِيمِ.':'تُوصَلانِ بِلا تَغْيِيرٍ.',explain:ar(j[2],'sm'),cat:'rel'}};
+JW.build({
+  lang:'ar',id:'U10L85',unit:10,n:85,title:'الْجُمْلَةُ صِفَةً، وَما وَمَنْ',short:'Clauses after indefinite nouns; mā and man',
+  prev:{href:'l84.html',title:'الدَّرْسُ ٨٤ · الِاسْمُ الْمَوْصُولُ وَالْعائِدُ'},next:{href:'l86.html',title:'الدَّرْسُ ٨٦ · الرِّسالَةُ الشَّخْصِيَّةُ'},
+  cats:{rel:'الِاسْمُ الْمَوْصُولُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٨٤ وَ٨١ وَ٧١ وَ٦٠.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٨٤',q:{type:'type',prompt:'تَرْجِمْ: <b>the city I lived in</b>',answers:['الْمَدِينَةُ الَّتِي سَكَنْتُ فِيها'],explain:ar('الْمَدِينَةُ الَّتِي سَكَنْتُ فِيها','sm')+': '+ar('فِيها','sm')+' هُوَ الْعائِدُ.',cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٨١',q:{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar('الْمَدِينَةُ هادِئَةٌ','sm')}`,answers:['إِنَّ الْمَدِينَةَ هادِئَةٌ'],explain:ar('إِنَّ الْمَدِينَةَ هادِئَةٌ','sm')+JW.irab('الْمَدِينَةَ','اسْمُ إِنَّ مَنْصُوبٌ، وَعَلامَةُ نَصْبِهِ الْفَتْحَةُ'),cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٧١',q:{type:'type',prompt:`صَرِّفْ ${ar('مَشَى','sm')} (يَمْشِي) مَعَ ${ar('أَنا','sm')} فِي الْماضِي.`,answers:['مَشَيْتُ','أَنا مَشَيْتُ'],explain:ar('مَشَيْتُ','sm')+JW.irab('مَشَيْتُ','madi',{k:'ana'}),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٦٠',q:{type:'type',prompt:`صَرِّفْ ${ar('اِنْقَطَعَ','sm')} مَعَ ${ar('هِيَ','sm')} فِي الْماضِي.`,answers:['اِنْقَطَعَتْ','هِيَ انْقَطَعَتْ'],explain:ar('اِنْقَطَعَتْ','sm')+JW.irab('اِنْقَطَعَتْ','madi',{k:'hiya'}),cat:'other'}}],
+  why:`فِي الدَّرْسِ ٨٤ وَصَفْتَ اسْمًا مَعْرِفَةً بِجُمْلَةٍ: ${ar('الْكِتابُ الَّذِي قَرَأْتُهُ','sm')}. فَكَيْفَ تَقُولُ <i>a book I read</i>؟ وَكَيْفَ تَقُولُ <i>what he said</i> وَ<i>whoever helped me</i> بِلا اسْمٍ قَبْلَهُما؟ هٰذا الدَّرْسُ يُكْمِلُ الصُّورَةَ.`,
+  prereq:[`<b>١. الِاسْمُ الْمَوْصُولُ وَالْعائِدُ</b> (الدَّرْسُ ٨٤).`,`<b>٢. النَّكِرَةُ وَالْمَعْرِفَةُ</b>.`],
+  keywords:[
+   {ar:'الْجُمْلَةُ الْواقِعَةُ صِفَةً',en:'Clause describing an indefinite noun',def:'بَعْدَ النَّكِرَةِ تَأْتِي الْجُمْلَةُ مُباشَرَةً، بِلا اسْمٍ مَوْصُولٍ، وَتُعْرَبُ نَعْتًا.',ex:'كِتابٌ قَرَأْتُهُ'},
+   {ar:'ما الْمَوْصُولَةُ',en:'mā = what, the thing which',def:'اسْمٌ مَوْصُولٌ لِغَيْرِ الْعاقِلِ، بِلا اسْمٍ قَبْلَهُ.',ex:'فَهِمْتُ ما قالَ'},
+   {ar:'مَنِ الْمَوْصُولَةُ',en:'man = who, the person who',def:'اسْمٌ مَوْصُولٌ لِلْعاقِلِ.',ex:'شَكَرْتُ مَنْ ساعَدَنِي'},
+   {ar:'الْإِدْغامُ',en:'Assimilation',def:'نُونُ مِنْ وَعَنْ تَدْخُلُ فِي مِيمِ ما وَمَنْ: مِمّا، عَمّا، مِمَّنْ.',ex:'تَحَدَّثْنا عَمّا حَدَثَ'}],
+  vocabLead:'',
+  vocab:[['ما','','what, that which'],['مَنْ','','who, whoever, the one who'],['مِمّا','','from what; (of) which'],['عَمّا','','about what'],['مِمَّنْ','','from whom'],['عَمَّنْ','','about whom']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[85],
+  explore:{lead:'اِخْتَرِ اسْمًا، وَقارِنِ النَّكِرَةَ بِالْمَعْرِفَةِ.',init(host,done){let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    IB.forEach((e,k)=>{const b=h('button',{html:ar(e.n,'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const e=IB[i];
+      out.innerHTML=`<div style="margin:4px 0"><span class="muted">نَكِرَةٌ:</span> ${ar(N(e.i[0]),'sm')} <span class="muted" style="direction:ltr;display:inline-block">${e.en[0]}</span></div><div style="margin:4px 0"><span class="muted">مَعْرِفَةٌ:</span> ${ar(N(e.d[0]),'sm')} <span class="muted" style="direction:ltr;display:inline-block">${e.en[1]}</span></div>`;done()}draw()}},
+  los:[
+   {objective:'أَصِفُ اسْمًا نَكِرَةً بِجُمْلَةٍ، بِلا اسْمٍ مَوْصُولٍ.',title:'كِتابٌ قَرَأْتُهُ',
+    exitText:'تَرْجِمْ: <b>a city I lived in</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>a city I lived in</b>',answers:['مَدِينَةٌ سَكَنْتُ فِيها'],explain:ar('مَدِينَةٌ سَكَنْتُ فِيها','sm')+irSifa(IB[1]),cat:'rel'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>a man I spoke with</b>',answers:['رَجُلٌ تَكَلَّمْتُ مَعَهُ'],explain:ar('رَجُلٌ تَكَلَّمْتُ مَعَهُ','sm'),cat:'rel'},
+    lead:`الِاسْمُ الْمَوْصُولُ مَعْرِفَةٌ، فَلا يَأْتِي إِلّا بَعْدَ مَعْرِفَةٍ. بَعْدَ النَّكِرَةِ تَأْتِي الْجُمْلَةُ مُباشَرَةً وَتُعْرَبُ صِفَةً (نَعْتًا): ${ar('قَرَأْتُ كِتابًا مُفِيدًا','sm')} ← ${ar('قَرَأْتُ كِتابًا أَعْجَبَنِي','sm')}. الْعائِدُ لازِمٌ كَما فِي الصِّلَةِ: ${ar('مَدِينَةٌ سَكَنْتُ فِيها','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'نَكِرَةٌ'),h('th',{},'مَعْرِفَةٌ')));IB.slice(0,6).forEach(e=>t.append(h('tr',{},h('td',{class:'ar sm'},N(e.i[0])),h('td',{class:'ar sm'},N(e.d[0])))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> ${ar('قَرَأْتُ كِتابًا أَعْجَبَنِي','sm')}: جُمْلَةُ ${ar('أَعْجَبَنِي','sm')} فِي مَحَلِّ نَصْبٍ نَعْتٌ لِـ${ar('كِتابًا','sm')}. مَحَلُّها يَتْبَعُ حالَةَ النَّكِرَةِ.`,
+           `<b>الْمَمْنُوعُ مِنَ الصَّرْفِ يَبْقَى بِلا تَنْوِينٍ:</b> ${ar('أَصْدِقاءُ زُرْناهُمْ','sm')}.`],
+    steps:['هَلِ الِاسْمُ نَكِرَةٌ (بِتَنْوِينٍ، بِلا الـ)؟','← لا اسْمَ مَوْصُولَ: اُكْتُبِ الْجُمْلَةَ بَعْدَهُ مُباشَرَةً.','ضَعِ الْعائِدَ إِذا كانَ مَفْعُولًا أَوْ بَعْدَ حَرْفِ جَرٍّ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>a room we sleep in</b>',steps:['غُرْفَةٌ (نَكِرَةٌ) + نَنامُ فِيها',`${ar('غُرْفَةٌ نَنامُ فِيها','sm')}`]},yt:{...G.defIndef(),gen:G.defIndef}},
+           {ex:{prompt:'تَرْجِمْ: <b>books I bought</b>',steps:['كُتُبٌ (نَكِرَةٌ) ← بِلا الَّتِي',`${ar('كُتُبٌ اشْتَرَيْتُها','sm')}`]},yt:{...G.indefMC(),gen:G.indefMC}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "I visited a city my father was born in":',tokens:['زُرْتُ','مَدِينَةً','وُلِدَ','فِي','أَبِي'],bad:3,right:'فِيها',why:'الْجُمْلَةُ صِفَةٌ لِـمَدِينَةً، وَتَحْتاجُ إِلَى عائِدٍ بَعْدَ حَرْفِ الْجَرِّ: زُرْتُ مَدِينَةً وُلِدَ فِيها أَبِي.'}],
+    cloze:{parts:['the student who passed: ',ar('الطّالِبُ','sm'),' ',{a:'الَّذِي'},' نَجَحَ · a student who passed: ',{a:'طالِبٌ'},' نَجَحَ'],chips:['الَّذِي','طالِبٌ','الطّالِبُ','طالِبٌ الَّذِي']},
+    mc:[{type:'mc',prompt:'تَرْجِمْ: <b>I read a book that I liked.</b>',answer:'قَرَأْتُ كِتابًا أَعْجَبَنِي.',options:['قَرَأْتُ كِتابًا أَعْجَبَنِي.','قَرَأْتُ كِتابًا الَّذِي أَعْجَبَنِي.','قَرَأْتُ الْكِتابَ أَعْجَبَنِي.','قَرَأْتُ كِتابٌ أَعْجَبَنِي.'],explain:'كِتابًا نَكِرَةٌ مَنْصُوبَةٌ، وَالْجُمْلَةُ بَعْدَها صِفَةٌ.',cat:'rel'},
+        {type:'mc',prompt:`${ar('قابَلْتُ رَجُلًا يَعْمَلُ فِي بَنْكٍ','sm')}: ما إِعْرابُ جُمْلَةِ ${ar('يَعْمَلُ فِي بَنْكٍ','sm')}؟`,answer:'فِي مَحَلِّ نَصْبٍ نَعْتٌ',options:['فِي مَحَلِّ نَصْبٍ نَعْتٌ','صِلَةُ الْمَوْصُولِ لا مَحَلَّ لَها','فِي مَحَلِّ رَفْعٍ خَبَرٌ','فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ'],explain:'بَعْدَ نَكِرَةٍ مَنْصُوبَةٍ ← نَعْتٌ فِي مَحَلِّ نَصْبٍ.',cat:'rel'}]},
+   {objective:'أَسْتَعْمِلُ ما وَمَنْ الْمَوْصُولَتَيْنِ، وَأَكْتُبُ مِمّا وَعَمّا وَمِمَّنْ.',title:'ما قالَ · مَنْ ساعَدَنِي',
+    exitText:'تَرْجِمْ: <b>I did not understand what he said.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>I did not understand what he said.</b>',answers:['لَمْ أَفْهَمْ ما قالَ','لَمْ أَفْهَمْ ما قالَ.','لَمْ أَفْهَمْ ما قالَهُ'],explain:ar('لَمْ أَفْهَمْ ما قالَ','sm')+JW.irab('ما',MB[0].ir),cat:'rel'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْها كَلِمَةً واحِدَةً: ${ar('عَنْ + ما','sm')}`,answers:['عَمّا'],explain:ar('عَمّا','sm'),cat:'rel'},
+    lead:`${ar('ما','sm')} وَ${ar('مَنْ','sm')} اسْمانِ مَوْصُولانِ بِلا اسْمٍ قَبْلَهُما: ${ar('مَنْ','sm')} لِلْعاقِلِ (the one who)، وَ${ar('ما','sm')} لِغَيْرِهِ (what, the thing that). ${ar('شَكَرْتُ مَنْ ساعَدَنِي','sm')}، ${ar('فَهِمْتُ ما قالَ','sm')}. كِلاهُما مَبْنِيٌّ عَلَى السُّكُونِ، وَإِعْرابُهُ بِحَسَبِ مَوْقِعِهِ.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{class:'ar sm'},'ما'),h('th',{class:'ar sm'},'مَنْ')));[['مِنْ','مِمّا','مِمَّنْ'],['عَنْ','عَمّا','عَمَّنْ'],['فِي','فِيما','فِيمَنْ'],['بِـ','بِما','بِمَنْ']].forEach(r=>t.append(h('tr',{},...r.map(x=>h('td',{class:'ar sm'},x)))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِدْغامُ:</b> ${ar('مِنْ + ما = مِمّا','sm')}، ${ar('عَنْ + ما = عَمّا','sm')}، ${ar('مِنْ + مَنْ = مِمَّنْ','sm')}، ${ar('عَنْ + مَنْ = عَمَّنْ','sm')}. أَمّا ${ar('فِيما','sm')} وَ${ar('بِما','sm')} فَتُوصَلانِ بِلا إِدْغامٍ.`,
+           `<b>${ar('مِمّا','sm')} فِي الْكِتابَةِ:</b> تَأْتِي كَثِيرًا بَعْدَ جُمْلَةٍ كامِلَةٍ: ${ar('تَأَخَّرَ الْقِطارُ، مِمّا أَغْضَبَ الْمُسافِرِينَ','sm')} (which angered the passengers).`,
+           `<b>لا تَخْلِطْ:</b> ${ar('ما','sm')} الْمَوْصُولَةُ (what) غَيْرُ ${ar('ما','sm')} النّافِيَةِ (${ar('ما ذَهَبْتُ','sm')}) وَغَيْرُ ${ar('ما','sm')} الِاسْتِفْهامِيَّةِ (${ar('ما هٰذا؟','sm')}).`],
+    steps:['لَيْسَ قَبْلَهُ اسْمٌ؟ ← ما أَوْ مَنْ.','شَخْصٌ ← مَنْ؛ شَيْءٌ ← ما.','قَبْلَهُ مِنْ أَوْ عَنْ؟ ← مِمّا، عَمّا، مِمَّنْ، عَمَّنْ.'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>I thanked the person who helped me.</b>',steps:['شَخْصٌ ← مَنْ',`${ar('شَكَرْتُ مَنْ ساعَدَنِي.','sm')}`]},yt:{...G.mamnTr(),gen:G.mamnTr}},
+           {ex:{prompt:`اُكْتُبْها كَلِمَةً واحِدَةً: ${ar('مِنْ + مَنْ','sm')}`,steps:['النُّونُ تَدْخُلُ فِي الْمِيمِ.',`${ar('مِمَّنْ','sm')}`]},yt:{...G.mimma(),gen:G.mimma}}],
+    mis:[{intro:'كَتَبَ طالِبٌ "We talked about what happened":',tokens:['تَحَدَّثْنا','عَنْ ما','حَدَثَ'],bad:1,right:'عَمّا',why:'عَنْ + ما ← عَمّا (إِدْغامٌ).'}],
+    cloze:{parts:['',ar('أَعْرِفُ','sm'),' ',{a:'مَنْ'},' ',ar('كَتَبَ الرِّسالَةَ، وَلٰكِنِّي لا أَعْرِفُ','sm'),' ',{a:'ما'},' ',ar('كَتَبَ فِيها.','sm')],chips:['مَنْ','ما','الَّذِي']},
+    mc:[{type:'mc',prompt:`${ar('أَعْرِفُ مَنْ كَتَبَ هٰذِهِ الرِّسالَةَ','sm')}: ما إِعْرابُ ${ar('مَنْ','sm')}؟`,answer:'اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ',options:['اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ','اسْمُ اسْتِفْهامٍ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ','حَرْفُ جَرٍّ','فاعِلٌ مَرْفُوعٌ'],explain:'مَنْ = the one who، وَهُوَ مَفْعُولُ أَعْرِفُ.',cat:'rel'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>The train was late, which angered the passengers.</b>',answer:'تَأَخَّرَ الْقِطارُ، مِمّا أَغْضَبَ الْمُسافِرِينَ.',options:['تَأَخَّرَ الْقِطارُ، مِمّا أَغْضَبَ الْمُسافِرِينَ.','تَأَخَّرَ الْقِطارُ، الَّذِي أَغْضَبَ الْمُسافِرِينَ.','تَأَخَّرَ الْقِطارُ، مِنْ ما أَغْضَبَ الْمُسافِرُونَ.'],explain:'«which» تَعُودُ عَلَى الْجُمْلَةِ كُلِّها ← مِمّا.',cat:'rel'}]}],
+  practice:{
+    green:[['أ١',G.indefMC],['أ٢',G.mamn],['أ٣',G.mimma]],
+    yellow:[['ب١',G.defIndef],['ب٢',G.mamnTr],['ب٣',G.rel]],
+    red:[['ج١',G.defIndef],['ج٢',G.mamnTr],['ج٣',G.join]],
+    ext:{easy:[G.indefMC,G.mamn,G.mimma],medium:[G.defIndef,G.mamnTr],hard:[G.join,G.relTr,G.defIndef]},
+    extDesc:'سَهْلٌ: اِخْتَرْ. مُتَوَسِّطٌ: تَرْجِمْ. صَعْبٌ: اِجْمَعْ وَتَرْجِمْ (مَعَ الدَّرْسِ ٨٤).'},
+  writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمٍ لا تَنْساهُ: أَيْنَ كُنْتَ؟ مَنْ قابَلْتَ؟ ما حَدَثَ؟ اُذْكُرْ شَخْصًا أَوْ مَكانًا تَتَذَكَّرُهُ.</p>`,words:[40,60],scheme:'short',
+    checks:['جُمْلَتانِ صِفَةً بَعْدَ نَكِرَةٍ (يَوْمٌ لا أَنْساهُ…)','ما وَمَنْ الْمَوْصُولَتانِ','مِمّا أَوْ عَمّا مَرَّةً','الْعائِدُ فِي مَكانِهِ']},
+  deck:[{id:'g:صفة جملة',front:'كِتابٌ قَرَأْتُهُ · الْكِتابُ الَّذِي قَرَأْتُهُ',back:'indefinite noun + clause (no relative); definite noun + الَّذِي',extra:'قابَلْتُ رَجُلًا يَعْمَلُ فِي بَنْكٍ'},{id:'g:ما من',front:'ما قالَ · مَنْ ساعَدَنِي · مِمّا · عَمّا',back:'what he said · the one who helped me · from/of what · about what',extra:'تَأَخَّرَ الْقِطارُ، مِمّا أَغْضَبَ الْمُسافِرِينَ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>

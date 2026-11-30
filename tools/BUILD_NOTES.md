@@ -64,3 +64,15 @@
   - Unit 11 (moods in context, conditionals, weeks 26–28): L89 لِـ، كَيْ، حَتَّى · L90 أَنْ vs أَنَّ · L91 إِنْ + jussive, الْفاءُ · L92 إِذا · L93 لَوْ … لَـ · L94 مَنْ، ما، مَهْما، أَيْنَما · L95 مُنْذُ; يَجِبُ، يَنْبَغِي، يُمْكِنُ أَنْ · L96 connectors for formal writing · L97 review, test, formal writing
   - Unit 12 (weeks 29–30, Gate 1): L98 passive past · L99 passive present and derived forms · L100 diptotes in full · L101 manqūṣ, maqṣūr, mamdūd · L102 complex iḍāfa · L103 number agreement in full · L104 Phase 2 review · L105 Gate 1
 - Engine: config test:{items:[{l,A,B}],pass} builds the unit test tab (bilingual). L57 is the template for Arabic-medium reviews.
+
+## Added in Unit 10
+- assets/nahw.js (NH): hand-written sentence bank SB (every case ending typed out: n/a = ism nominative/accusative, kn/ka = khabar), KANA and INNA lists with English frames, LAYSA and INNA_PRON tables.
+- Scratch kit (b10/kit.js) is prepended to every Unit 10 lesson body: iʿrāb helpers irK / irI write both lines (ism and khabar) with the sign, including the farʿī signs.
+- From L84 the scratch rel.js is prepended too (RB relative-clause bank, JB two-sentence joins, G.rel / G.relTr / G.relIr / G.join), so later lessons can drill relatives.
+- L83 rule set: إِنَّ at the start, after قالَ and its forms, after حَيْثُ and أَلا, and with لام in the khabar; أَنَّ where it and its clause stand for a maṣdar (object, subject of يَبْدُو, after a preposition). قالَ بِأَنَّ is noted as journalistic, not taught.
+- Letters: L86 personal (agreement of عَزِيزِي / تَكُونِي / صَدِيقَتُكِ with sender and recipient; names in pausal form), L87 formal (polite plural, maṣdar requests, شاكِرًا as ḥāl). L88 letter is 130–140 words on the long scheme.
+- Review page (jw.js): tap the card or Space to reveal; Again / Got it with small Hard / Too easy; keys 1–4; new words show meaning before production; "keep practising" serves random cards without scheduling.
+
+## Bilingual lessons (example: L69)
+- A lesson that calls `const T=JW.bilingual('ar')` before JW.build gets a header button that switches between the Arabic version and an English (Phase 1 style) version. Every string is written T(arabic, english); `titleEn` gives the English title. The choice is saved course-wide (store 'uilang'); `?lang=en|ar` sets it.
+- WK.kit, WK.table and WK.explore follow the switch. Grammar terms stay Arabic in both versions; answers and iʿrāb lines are identical.
