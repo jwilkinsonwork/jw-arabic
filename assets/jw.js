@@ -11,10 +11,54 @@ const settings=store.get('settings',{strict:true,kb:true,big:false});
 /* ---------- two versions of a lesson: English (Phase 1 style) or Arabic (Phase 2 style) ----------
    A bilingual lesson calls `const T=JW.bilingual('ar')` before JW.build and writes every string as T(arabic, english).
    The choice is kept for the whole course (store 'uilang'); ?lang=en or ?lang=ar in the address sets it. */
-JW.MODE=null;JW.BI=false;
-JW.bilingual=(def='ar')=>{const q=new URLSearchParams(location.search).get('lang');
-  if(q==='en'||q==='ar')store.set('uilang',q);JW.MODE=(q==='en'||q==='ar')?q:store.get('uilang',def);JW.BI=true;return JW.T};
-JW.T=(a,e)=>JW.BI&&JW.MODE==='en'&&e!==undefined?e:a;
+{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')store.set('uilang',q);JW.MODE=(q==='en'||q==='ar')?q:store.get('uilang','ar')}
+JW.BI=false;
+JW.bilingual=()=>{JW.BI=true;JW.BIT=true;return JW.T};
+JW.T=(a,e)=>JW.MODE==='en'&&e!==undefined?e:a;
+/* English version of Phase 2 lessons (Units 7–12). The lessons are written in Arabic; in English mode every piece of
+   Arabic prose that is not an Arabic example (i.e. not inside .ar, .irab, options, cloze, tokens, inputs) is looked up in
+   JW.EN (assets/en2.js, keyed by the NFC text without edge punctuation) and replaced. Arabic inside a translation is
+   wrapped in .ar spans. Anything without an entry stays Arabic. */
+JW.EN={};
+const JW_SRC=(document.currentScript&&document.currentScript.src)||'';
+const AD='٠١٢٣٤٥٦٧٨٩',wdig=s=>s.replace(/[٠-٩]/g,d=>AD.indexOf(d));
+const EDGE='[\\s.،؛:؟!()«»\\-–—←→·,;?!"]';const EDGE_RE=new RegExp('^('+EDGE+'*)([\\s\\S]*?)('+EDGE+'*)$');
+const enPun=s=>s.replace(/،/g,',').replace(/؛/g,';').replace(/؟/g,'?');
+const TRR=[
+  [/^([٠-٩0-9]+) · الدَّرْسُ ([٠-٩0-9]+)$/,m=>`${wdig(m[1])} · Lesson ${wdig(m[2])}`],
+  [/^خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ (\S+) وَ(\S+) وَ(\S+) وَ(\S+)$/,m=>`Five minutes: four questions from Lessons ${wdig(m[1])}, ${wdig(m[2])}, ${wdig(m[3])} and ${wdig(m[4])}`],
+  [/^الدَّرْسُ ([٠-٩0-9]+) · (.+)$/,m=>{const t=trCore(m[2]);return `Lesson ${wdig(m[1])} · ${t==null?m[2]:t}`}],
+  [/^الدَّرْسُ ([٠-٩0-9]+)$/,m=>`Lesson ${wdig(m[1])}`],
+  [/^الْوَحْدَةُ ([٠-٩0-9]+)$/,m=>`Unit ${wdig(m[1])}`],
+  [/^الْهَدَفُ ([٠-٩0-9]+) · (.+)$/,m=>{const t=trCore(m[2]);return `Objective ${wdig(m[1])} · ${t==null?m[2]:t}`}],
+  [/^([أبج])([١-٣])$/,m=>({أ:'A',ب:'B',ج:'C'})[m[1]]+wdig(m[2])],
+  [/^[٠-٩]+$/,m=>wdig(m[0])]];
+function trCore(c){c=c.normalize('NFC').replace(/\s+/g,' ').trim();if(!c)return null;const d=JW.EN[c];if(d!=null)return d==='='?null:d;
+  for(const [re,f] of TRR){const m=c.match(re);if(m){const r=f(m);if(r!=null)return r}}
+  if(JW.ENR){if(!JW._enr)JW._enr=JW.ENR.map(([r,t])=>[new RegExp(r),t]);for(const [re,t] of JW._enr){const m=c.match(re);if(!m)continue;let bad=false;
+    const r=t.replace(/\$(\d)|\{(\d)\}/g,(x,a,b)=>{if(a){const x=m[a]||'';return /^[٠-٩]+$/.test(x)?wdig(x):x}const v=m[b]==null?null:trCore(m[b]);if(v==null){bad=true;return ''}return v});if(!bad)return r}}
+  const parts=c.split(/(\s*[.؟!؛:]\s+|\s*،\s+)/);if(parts.length>1){let out='';for(let i=0;i<parts.length;i++){const p=parts[i];if(i%2){out+=enPun(p.trim())+' ';continue}if(!p.trim())continue;const t=trCore(p);if(t==null)return null;out+=t}return out.trim()}
+  return null}
+function trText(s){const m=s.normalize('NFC').match(EDGE_RE);const t=trCore(m[2]);return t==null?null:enPun(wdig(m[1]))+t+enPun(wdig(m[3]))}
+JW.tr=trText;
+const AR_RUN=/[ء-يٱ][ء-يً-ْٰٱـ]*(?:[  ،/]+[ء-يٱ][ء-يً-ْٰٱـ]*)*/g;
+const AR_SEG=/[ء-يٱ][^A-Za-z<>&]*[ء-يًٌٍَُِّْٰٱـ]/g;
+const wrapAr=t=>t.replace(/<[^>]+>|([ء-يٱ][ء-يً-ْٰٱـ]*(?:[  ،+←→\-–/]+[ء-يٱ][ء-يً-ْٰٱـ]*)*)/g,(m,a)=>a?`<span class="ar sm">${a}</span>`:m);
+const TR_SKIP='.ar,.irab,.cloze,.tokens,.chips,.kb,script,style,input,textarea,.opts,.arin,.notr,#words,.tren';
+const outside=(html,f)=>html.replace(/(<span[^>]*>[^<]*<\/span>)|([^<]+)/g,(m,sp,tx)=>sp?sp:f(tx));
+const capFirst=h=>h.replace(/^((?:<[^>]+>)?[\s"“«(]*)([a-z])/,(m,a,b)=>a+b.toUpperCase());
+function trDom(root){if(!root||JW.MODE!=='en'||!JW.BI)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const todo=[];
+  while(tw.nextNode()){const n=tw.currentNode;const v=n.nodeValue;const el=n.parentElement;if(!el||el.closest(TR_SKIP))continue;
+    if(/[ء-ي]/.test(v))todo.push(n);else if(/[؟،؛٠-٩]/.test(v)&&!/[A-Za-z]/.test(v))n.nodeValue=enPun(wdig(v))}
+  for(const n of todo){const v=n.nodeValue;let html=null;
+    if(/[A-Za-z]/.test(v)){let hit=false;const esc=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);html=esc.replace(AR_SEG,seg=>{const t=trText(seg);if(t!=null){hit=true;return wrapAr(t)}return seg.replace(AR_RUN,r=>{const t=trCore(r);if(t==null)return `<span class="ar sm">${r}</span>`;hit=true;return wrapAr(t)})});if(!hit)continue;html=outside(html,x=>enPun(wdig(x)))}
+    else{const t=trText(v);if(t==null)continue;html=wrapAr(t);if(n.previousSibling&&/^[A-Za-z]/.test(t))html=' '+html;if(n.nextSibling&&/[A-Za-z]$/.test(t))html+=' '}
+    if(!n.previousSibling)html=capFirst(html);
+    const sp=document.createElement('span');sp.className='tren';sp.innerHTML=html;n.replaceWith(sp)}}
+JW.trDom=trDom;
+function startEn(){if(JW.MODE!=='en'||!JW.BI||JW.BIT)return;
+  const go=()=>{const st=document.createElement('style');st.textContent='.ar{unicode-bidi:isolate}';document.head.append(st);trDom(document.body);try{const a=C.short||C.title,t=trText(a);if(t)document.title=document.title.replace(a,t)}catch(e){}new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)trDom(n);else if(n.nodeType===3&&n.parentElement)trDom(n.parentElement)}))).observe(document.body,{childList:true,subtree:true})};
+  if(Object.keys(JW.EN).length)go();else{const sc=document.createElement('script');sc.src=JW_SRC.replace(/jw\.js[^/]*$/,'en2.js');sc.onload=go;document.head.append(sc)}}
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -560,7 +604,7 @@ function wireSettings(){
 
 /* ---------- build ---------- */
 JW.build=function(config){
-  C=config;LESSON=C.id;if(JW.BI){C.lang=JW.MODE==='en'?'en':'ar';if(JW.MODE==='en'&&C.titleEn)C.title=C.titleEn}Object.assign(CATS,C.cats||{});
+  C=config;LESSON=C.id;if(C.unit>=7&&C.unit<=12)JW.BI=true;if(JW.BI){C.lang=JW.MODE==='en'?'en':'ar';if(JW.MODE==='en'&&C.titleEn)C.title=C.titleEn}Object.assign(CATS,C.cats||{});
   C.deck=[...(C.deck||[]),...wordCards()];store.set('deck:'+LESSON,C.deck);
   skeleton();if(C.lang==='ar')document.body.classList.add('armed');KB=makeKB();tabsEl=$('#tabs');panels=null;
   doneTabs=new Set(store.get(LESSON+':done',[]));
@@ -577,6 +621,6 @@ JW.build=function(config){
   buildReview();renderErr();
   panels=[...document.querySelectorAll('section.panel')];tabsEl=$('#tabs');
   wireSettings();
-  const start=(location.hash||'#donow').slice(1);show(panels.some(p=>p.id===start)?start:'donow');
+  const start=(location.hash||'#donow').slice(1);show(panels.some(p=>p.id===start)?start:'donow');startEn();
 };
 })();

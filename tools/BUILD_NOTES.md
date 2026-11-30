@@ -77,6 +77,15 @@
 - A lesson that calls `const T=JW.bilingual('ar')` before JW.build gets a header button that switches between the Arabic version and an English (Phase 1 style) version. Every string is written T(arabic, english); `titleEn` gives the English title. The choice is saved course-wide (store 'uilang'); `?lang=en|ar` sets it.
 - WK.kit, WK.table and WK.explore follow the switch. Grammar terms stay Arabic in both versions; answers and iʿrāb lines are identical.
 
+## English version of Phase 2 (all of L48–105)
+- Every Phase 2 lesson (units 7–12) has the header button (English / عَرَبِيّ). JW.build sets JW.BI for units 7–12; the choice is course-wide (store 'uilang', `?lang=en|ar`). Arabic mode is untouched: no extra script loads.
+- English mode is a translation layer, not separate lesson text. After the page renders, jw.js loads assets/en2.js and walks the DOM (and every node added later, via a MutationObserver): each text node with Arabic prose that is not an example (anything inside .ar, .irab, .cloze, .tokens, .chips, .kb, .opts, .arin, inputs, #words, .notr is left alone) is looked up in JW.EN by its NFC text with edge punctuation stripped, then in the built-in rules (lesson/unit/objective headings, Do Now line) and in JW.ENR (regex rules for generator patterns), then sentence by sentence. Arabic inside a translation is wrapped back in .ar spans. No entry → the text stays Arabic.
+- Sources: tools/en2/en2.tsv (Arabic core → English; `=` keeps the Arabic) and tools/en2/rules.tsv (regex → template; `$n` copies a capture, `{n}` translates it). Rebuild with `node tools/en2/build_en2.js`. Do not edit assets/en2.js by hand.
+- New or changed Arabic prose in a lesson needs an en2.tsv line, or it shows in Arabic in English mode. Check with `node tools/en2/coverage.js out.json <lesson files>` (opens each lesson in English, clicks every tab, samples every generator, lists untranslated prose; examples are expected to stay).
+- Standalone copies: build_standalone.py inlines only the entries that lesson uses (tools/en2/bylesson.json, plus the global list) after jw.js; jw.js uses them when JW.EN is already filled instead of loading en2.js.
+- L69 keeps its hand-written T() version (JW.bilingual sets JW.BIT and the DOM layer is skipped).
+- Known limits: Arabic explanation inside .ar cells (e.g. the rule column of the L77 spelling table) stays Arabic; a few fragments between Arabic examples read slightly stiffly because they are translated piece by piece.
+
 ## Added in Units 11–12
 - Lexicon: keys 89–105 (425 words, scratch u11.txt / u12.txt, plurals checked against Hans Wehr; vlex OVR extended). Known analyser gap: اضْطُرَّ (passive headword).
 - Unit 11 kit (scratch b11/kit.js): VP verb-phrase bank built on VB.VERBS (sound) and WK (weak), with cl()/clP() for subjunctive, jussive and past clauses; nasbSign/jazmSign per person; CP condition/result pairs and condAns (accepts jussive–jussive, past–past and past–jussive, with or without a comma). G.cond lives in the kit for reuse.
