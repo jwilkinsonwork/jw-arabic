@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="J. Wilkinson">
+<meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
+<title>JW Arabic · Unit 11 Lesson 96 · Connectors for formal writing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jw.css">
+</head>
+<body>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="../assets/jw.js"></script>
+<script src="../assets/verbs.js"></script>
+<script src="../assets/weak.js"></script>
+<script src="../assets/nahw.js"></script>
+<script src="../assets/lexicon.js"></script>
+<script>
+(function(){
+const {ar,pick,h,shuffle}=JW;const N=s=>s.normalize('NFC');const W=s=>VB.wasl(N(s));
+const sv=(p,ing)=>{const v=VB.VERBS.find(x=>x.p===p);return{p:v.p,i:v.i,b:v.en[0],s3:v.en[1],pt:v.en[2],ing:v.en[3],past:k=>VB.past(v,k),pres:(k,m)=>m==='s'?VB.subj(v,k):m==='j'?VB.juss(v,k):VB.pres(v,k)}};
+const wv=(c,r,f,b,s3,pt,ing)=>{const v=WK.find(c,r,f);return{p:v.p,i:v.i,b,s3,pt,ing,past:k=>v.past(k),pres:(k,m='i')=>v.pres(k,m),jalt:k=>v.jussAlt&&v.jussAlt(k)}};
+const V={dras:sv('دَرَسَ'),fahm:sv('فَهِمَ'),ktb:sv('كَتَبَ'),rj:sv('رَجَعَ'),khrj:sv('خَرَجَ'),shrb:sv('شَرِبَ'),aml:sv('عَمِلَ'),arf:sv('عَرَفَ'),smc:sv('سَمِعَ'),
+  zur:wv('ajwaf','زور',1,'visit','visits','visited','visiting'),nam:wv('ajwaf','نوم',1,'sleep','sleeps','slept','sleeping'),shri:wv('naqis','شري',8,'buy','buys','bought','buying'),nsi:wv('naqis','نسي',1,'forget','forgets','forgot','forgetting'),
+  wsl:wv('mithal','وصل',1,'arrive','arrives','arrived','arriving'),akhdh:wv('hamz','ءخذ',1,'take','takes','took','taking'),qra:wv('hamz','قرء',1,'read','reads','read','reading'),rad:wv('ajwaf','رود',4,'want','wants','wanted','wanting')};
+// verb + complement
+const VP=[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic'],go:['إِلَى الْجامِعَةِ','to the university']},{v:V.qra,o:['الْكِتابَ','the book'],go:['إِلَى الْمَكْتَبَةِ','to the library']},{v:V.ktb,o:['رِسالَةً','a letter'],go:['إِلَى الْمَكْتَبِ','to the office']},
+  {v:V.zur,o:['جَدَّتِي','my grandmother'],go:['إِلَى الْقَرْيَةِ','to the village']},{v:V.shri,o:['سَيّارَةً','a car'],go:['إِلَى السُّوقِ','to the market']},{v:V.akhdh,o:['الْقِطارَ','the train'],go:['إِلَى الْمَحَطَّةِ','to the station']},
+  {v:V.shrb,o:['الْقَهْوَةَ','coffee'],go:['إِلَى الْمَقْهَى','to the café']},{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.nsi,o:['الْمَوْعِدَ','the appointment']},
+  {v:V.wsl,o:['إِلَى الْمَطارِ','at the airport']},{v:V.rj,o:['إِلَى الْبَيْتِ','home']},{v:V.fahm,o:['الدَّرْسَ','the lesson']},{v:V.smc,o:['الْأَخْبارَ','the news']}];
+const PK=[['ana','I'],['nahnu','we'],['anta','you (m.)'],['anti','you (f.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['antum','you (m. pl.)']];
+const third=k=>k==='huwa'||k==='hiya';
+const enOf=(x,k,t)=>t==='past'?x.v.pt:t==='ing'?x.v.ing:third(k)?x.v.s3:x.v.b;
+const cl=(x,k,m)=>W(x.v.pres(k,m)+' '+x.o[0]);
+const clP=(x,k)=>W(x.v.past(k)+' '+x.o[0]);
+const enCl=(x,k,t)=>`${enOf(x,k,t)} ${x.o[1]}`;
+const cap=VB.cap;
+const NOON=['anti','hum','antum','humam','humaf','antuma'];
+const isNq=x=>[V.nsi,V.shri].includes(x.v);
+const nasbSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':x.v===V.nsi?'الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ':'الْفَتْحَةُ';
+const jazmSign=(x,k)=>NOON.includes(k)?'حَذْفُ النُّونِ، وَهِيَ عَلامَةٌ فَرْعِيَّةٌ':isNq(x)?'حَذْفُ حَرْفِ الْعِلَّةِ':'السُّكُونُ';
+const irN=(x,k,by)=>JW.irab(x.v.pres(k,'s'),`فِعْلٌ مُضارِعٌ مَنْصُوبٌ ${by}، وَعَلامَةُ نَصْبِهِ ${nasbSign(x,k)}`);
+const irJ=(x,k,by)=>JW.irab(x.v.pres(k,'j'),`فِعْلٌ مُضارِعٌ مَجْزُومٌ ${by}، وَعَلامَةُ جَزْمِهِ ${jazmSign(x,k)}`);
+const PR={anta:'you',anti:'you',antum:'you',huwa:'he',hiya:'she',hum:'they',nahnu:'we'};
+const CK=[['anta','you (m.)'],['anti','you (f.)'],['antum','you (m. pl.)'],['huwa','he'],['hiya','she'],['hum','they (m.)'],['nahnu','we']];
+const CP=[[{v:V.dras,o:['الْعَرَبِيَّةَ','Arabic']},{v:V.fahm,o:['الْأَخْبارَ','the news']}],[{v:V.qra,o:['الْكِتابَ','the book']},{v:V.arf,o:['الْجَوابَ','the answer']}],
+  [{v:V.khrj,o:['الْآنَ','now']},{v:V.wsl,o:['فِي الْوَقْتِ','on time']}],[{v:V.smc,o:['الْأَخْبارَ','the news']},{v:V.fahm,o:['الْقِصَّةَ','the story']}],
+  [{v:V.aml,o:['فِي الْمَساءِ','in the evening']},{v:V.rj,o:['إِلَى الْبَيْتِ فِي اللَّيْلِ','home at night']}],[{v:V.nam,o:['فِي الْعاشِرَةِ','at ten']},{v:V.akhdh,o:['الْقِطارَ الْأَوَّلَ','the first train']}]];
+const condAns=(c,r,k)=>{const C=[cl(c,k,'j'),clP(c,k)],R=[cl(r,k,'j'),clP(r,k)];const out=[];
+  [[0,0],[1,1],[1,0]].forEach(([i,j])=>['',' ،'].forEach(sep=>{const s=N('إِنْ '+C[i]+(sep?'،':'')+' '+R[j]);out.push(s,s+'.')}));return[...new Set(out)]};
+const G={};
+G.cond=()=>{const [c,r]=pick(CP),[k,e]=pick(CK);const a=condAns(c,r,k);return{type:'type',prompt:`تَرْجِمْ: <b>If ${e} ${enOf(c,k,'pres')} ${c.o[1]}, ${PR[k]} will ${r.v.b} ${r.o[1]}.</b>`,answers:a,hint:'إِنْ + مَجْزُومٌ + مَجْزُومٌ',explain:ar(a[0],'sm')+irJ(c,k,'بِإِنْ، وَهُوَ فِعْلُ الشَّرْطِ')+irJ(r,k,'بِإِنْ، وَهُوَ جَوابُ الشَّرْطِ'),cat:'mood'}};
+
+const CB=[['الْمَدِينَةُ جَمِيلَةٌ، ____ الْحَياةَ فِيها غالِيَةٌ.','إِلّا أَنَّ','however'],['____ الْمَطَرِ خَرَجْنا إِلَى الْحَدِيقَةِ.','عَلَى الرَّغْمِ مِنَ','despite'],['تَأَخَّرَ الْقِطارُ، ____ وَصَلْنا مُتَأَخِّرِينَ.','لِذٰلِكَ','so'],['تَعَلَّمْتُ الْعَرَبِيَّةَ، ____ الْفَرَنْسِيَّةِ.','بِالْإِضافَةِ إِلَى','in addition to'],
+  ['أَخِي يُحِبُّ الْبَحْرَ، ____ أُخْتِي تُحِبُّ الْجِبالَ.','بَيْنَما','whereas'],['بَقِينا فِي الْبَيْتِ ____ الْبَرْدِ.','بِسَبَبِ','because of'],['ارْتَفَعَتِ الْأَسْعارُ، ____ أَغْضَبَ النّاسَ.','مِمّا','which'],['الدَّرْسُ صَعْبٌ، ____ سَأُحاوِلُ.','وَمَعَ ذٰلِكَ','nevertheless'],
+  ['____، أُرِيدُ أَنْ أَشْكُرَكُمْ جَمِيعًا.','فِي الْخِتامِ','in conclusion'],['____ الْمَدِينَةُ فَمُزْدَحِمَةٌ، وَأَمّا الْقَرْيَةُ فَهادِئَةٌ.','أَمّا','as for']];
+const CONNS=['إِلّا أَنَّ','عَلَى الرَّغْمِ مِنَ','لِذٰلِكَ','بِالْإِضافَةِ إِلَى','بَيْنَما','بِسَبَبِ','مِمّا','وَمَعَ ذٰلِكَ','فِي الْخِتامِ','أَمّا'];
+G.conn=()=>{const c=pick(CB);return{type:'mc',prompt:`اِخْتَرْ (${c[2]}): ${ar(c[0],'sm')}`,answer:c[1],options:[c[1],...shuffle(CONNS.filter(x=>x!==c[1])).slice(0,3)],explain:ar(N(c[0].replace('____',c[1])),'sm'),cat:'conn'}};
+const SB2=[['تَأَخَّرْنا لِأَنَّ الشّارِعَ مُزْدَحِمٌ.','تَأَخَّرْنا بِسَبَبِ الزِّحامِ.'],['لَمْ نَخْرُجْ لِأَنَّ الْمَطَرَ شَدِيدٌ.','لَمْ نَخْرُجْ بِسَبَبِ الْمَطَرِ.'],['بَقِينا فِي الْبَيْتِ لِأَنَّ الْجَوَّ بارِدٌ.','بَقِينا فِي الْبَيْتِ بِسَبَبِ الْبَرْدِ.'],['نامَ مُبَكِّرًا لِأَنَّهُ مُتْعَبٌ.','نامَ مُبَكِّرًا بِسَبَبِ التَّعَبِ.'],['ارْتَفَعَتِ الْأَسْعارُ لِأَنَّ الطَّلَبَ كَبِيرٌ.','ارْتَفَعَتِ الْأَسْعارُ بِسَبَبِ كَثْرَةِ الطَّلَبِ.']];
+G.sabab=()=>{const s=pick(SB2);return{type:'type',prompt:`ضَعْ «بِسَبَبِ» + اسْمًا مَكانَ «لِأَنَّ» + جُمْلَةٍ: ${ar(s[0],'sm')}`,answers:[s[1],s[1].replace(/\.$/,'')],hint:'بِسَبَبِ + اسْمٌ مَجْرُورٌ (مُضافٌ إِلَيْهِ)',explain:ar(s[1],'sm')+': لِأَنَّ + جُمْلَةٌ؛ بِسَبَبِ + اسْمٌ.',cat:'conn'}};
+const RG=[{en:'Despite the rain, we went out.',a:['عَلَى الرَّغْمِ مِنَ الْمَطَرِ خَرَجْنا','رَغْمَ الْمَطَرِ خَرَجْنا','بِالرَّغْمِ مِنَ الْمَطَرِ خَرَجْنا']},{en:'Although the lesson was difficult, I understood it.',a:['عَلَى الرَّغْمِ مِنْ أَنَّ الدَّرْسَ كانَ صَعْبًا فَهِمْتُهُ','رَغْمَ أَنَّ الدَّرْسَ كانَ صَعْبًا فَهِمْتُهُ','مَعَ أَنَّ الدَّرْسَ كانَ صَعْبًا فَهِمْتُهُ','بِالرَّغْمِ مِنْ أَنَّ الدَّرْسَ كانَ صَعْبًا فَهِمْتُهُ']},
+  {en:'The city is beautiful; however, life there is expensive.',a:['الْمَدِينَةُ جَمِيلَةٌ، إِلّا أَنَّ الْحَياةَ فِيها غالِيَةٌ','الْمَدِينَةُ جَمِيلَةٌ، لٰكِنَّ الْحَياةَ فِيها غالِيَةٌ']},{en:'The train was late, so we arrived late.',a:['تَأَخَّرَ الْقِطارُ، لِذٰلِكَ وَصَلْنا مُتَأَخِّرِينَ','تَأَخَّرَ الْقِطارُ، فَوَصَلْنا مُتَأَخِّرِينَ','تَأَخَّرَ الْقِطارُ، لِهٰذا وَصَلْنا مُتَأَخِّرِينَ']},
+  {en:'My brother loves the sea, whereas my sister loves the mountains.',a:['أَخِي يُحِبُّ الْبَحْرَ، بَيْنَما أُخْتِي تُحِبُّ الْجِبالَ','يُحِبُّ أَخِي الْبَحْرَ، بَيْنَما تُحِبُّ أُخْتِي الْجِبالَ']}];
+G.raghm=()=>{const r=pick(RG);const a=r.a.flatMap(x=>[x,x+'.',x.replace(/^(عَلَى الرَّغْمِ مِنَ الْمَطَرِ|رَغْمَ الْمَطَرِ|بِالرَّغْمِ مِنَ الْمَطَرِ|.*صَعْبًا) /,'$1، '),x.replace(/^(عَلَى الرَّغْمِ مِنَ الْمَطَرِ|رَغْمَ الْمَطَرِ|بِالرَّغْمِ مِنَ الْمَطَرِ|.*صَعْبًا) /,'$1، ')+'.']);return{type:'type',prompt:`تَرْجِمْ: <b>${r.en}</b>`,answers:[...new Set(a.map(N))],hint:'despite + اسْمٌ ← عَلَى الرَّغْمِ مِنْ؛ although + جُمْلَةٌ ← عَلَى الرَّغْمِ مِنْ أَنَّ',explain:ar(r.a[0],'sm'),cat:'conn'}};
+G.amma=()=>{const s=pick(NH.SB);const f=N('أَمّا '+s.n+' فَ'+s.kn);return{type:'type',prompt:`اُكْتُبْها بِـ«أَمّا … فَـ»: ${ar(NH.nom(s),'sm')}`,answers:[f,f+'.'],hint:'أَمّا + الْمُبْتَدَأُ + فَـ + الْخَبَرُ (كِلاهُما مَرْفُوعٌ)',explain:ar(f,'sm')+JW.irab(s.n,'mubtada')+JW.irab(s.kn,'khabar',{tail:'وَالْفاءُ واقِعَةٌ فِي جَوابِ أَمّا'}),cat:'conn'}};
+JW.build({
+  lang:'ar',id:'U11L96',unit:11,n:96,title:'أَدَواتُ الرَّبْطِ فِي الْكِتابَةِ',short:'Connectors for formal writing',
+  prev:{href:'l95.html',title:'الدَّرْسُ ٩٥ · يَجِبُ أَنْ، وَمُنْذُ'},next:{href:'l97.html',title:'الدَّرْسُ ٩٧ · مُراجَعَةُ الْوَحْدَةِ'},
+  cats:{conn:'الرَّبْطُ'},
+  donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٥ وَ٩٢ وَ٨٢ وَ٧١.',
+  donow:[
+   {label:'١ · الدَّرْسُ ٩٥',q:{type:'type',prompt:'تَرْجِمْ: <b>We must study.</b>',answers:['يَجِبُ أَنْ نَدْرُسَ','عَلَيْنا أَنْ نَدْرُسَ','يَجِبُ عَلَيْنا أَنْ نَدْرُسَ','لا بُدَّ أَنْ نَدْرُسَ'],explain:ar('يَجِبُ أَنْ نَدْرُسَ','sm'),cat:'other'}},
+   {label:'٢ · الدَّرْسُ ٩٢',q:{type:'mc',prompt:`اِخْتَرْ: ${ar('____ جاءَ الصَّيْفُ سافَرْنا.','sm')}`,answer:'إِذا',options:['إِذا','إِنْ','لَوْ'],explain:'الصَّيْفُ سَيَأْتِي حَتْمًا ← إِذا.',cat:'other'}},
+   {label:'٣ · الدَّرْسُ ٨٢',q:{type:'type',prompt:'تَرْجِمْ: <b>If only the exam were easy!</b>',answers:['لَيْتَ الِامْتِحانَ سَهْلٌ','لَيْتَ الِامْتِحانَ سَهْلٌ!'],explain:ar('لَيْتَ الِامْتِحانَ سَهْلٌ','sm'),cat:'other'}},
+   {label:'٤ · الدَّرْسُ ٧١',q:{type:'type',prompt:`صَرِّفْ ${ar('مَشَى','sm')} مَعَ ${ar('هُمْ','sm')}.`,answers:['مَشَوْا','هُمْ مَشَوْا'],explain:ar('مَشَوْا','sm'),cat:'other'}}],
+  why:`الْفَرْقُ بَيْنَ نَصٍّ جَيِّدٍ وَنَصٍّ ضَعِيفٍ فِي الرَّبْطِ: ${ar('بِالْإِضافَةِ إِلَى، إِلّا أَنَّ، عَلَى الرَّغْمِ مِنْ، لِذٰلِكَ، أَمّا … فَـ','sm')}. كُلُّ أَداةٍ لَها قاعِدَةٌ نَحْوِيَّةٌ: بَعْضُها يَأْخُذُ اسْمًا، وَبَعْضُها جُمْلَةً، وَبَعْضُها يَنْصِبُ.`,
+  prereq:[`<b>١. أَنَّ وَلِأَنَّ وَلٰكِنَّ</b> (الدَّرْسانِ ٨١ وَ٨٢).`,`<b>٢. الْإِضافَةُ وَالْجَرُّ</b>.`],
+  keywords:[
+   {ar:'أَداةُ الرَّبْطِ',en:'Connector',def:'كَلِمَةٌ تَرْبِطُ جُمْلَتَيْنِ أَوْ فِكْرَتَيْنِ.',ex:'لِذٰلِكَ، بَيْنَما'},
+   {ar:'إِلّا أَنَّ',en:'however, except that',def:'مِثْلُ لٰكِنَّ: الِاسْمُ بَعْدَها مَنْصُوبٌ.',ex:'… إِلّا أَنَّ الْحَياةَ غالِيَةٌ'},
+   {ar:'عَلَى الرَّغْمِ مِنْ',en:'despite',def:'+ اسْمٌ مَجْرُورٌ؛ وَ+ أَنَّ + جُمْلَةٌ = although.',ex:'عَلَى الرَّغْمِ مِنَ الْمَطَرِ'},
+   {ar:'أَمّا … فَـ',en:'as for …',def:'حَرْفُ تَفْصِيلٍ؛ الْجَوابُ بِالْفاءِ.',ex:'أَمّا الْقَرْيَةُ فَهادِئَةٌ'}],
+  vocabLead:'',
+  vocab:[['بِالْإِضافَةِ إِلَى','','in addition to'],['فَضْلًا عَنْ','','not to mention, besides'],['إِلّا أَنَّ','','however'],['بَيْنَما','','whereas, while'],['عَلَى الرَّغْمِ مِنْ','','despite'],['بِسَبَبِ','','because of'],['لِذٰلِكَ','','therefore, so'],['وَمَعَ ذٰلِكَ','','nevertheless'],['أَمّا … فَـ','','as for'],['فِي الْخِتامِ','','in conclusion']].map(([a,b,e])=>({ar:a,pl:b,en:e,root:''})),
+  wordlist:LEX[96],
+  explore:{lead:'اِضْغَطْ عَلَى أَداةٍ لِتَرَى جُمْلَةً بِها.',init(host,done){let i=0;const r1=h('div',{class:'nouns'}),out=h('div',{class:'card',style:'margin-top:12px'});host.append(r1,out);
+    CB.forEach((c,k)=>{const b=h('button',{html:ar(c[1],'sm')});b._x=k;b.onclick=()=>{i=k;draw()};r1.append(b)});
+    function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const c=CB[i];out.innerHTML=`<div>${ar(N(c[0].replace('____',c[1])),'sm')}</div><div class="muted" style="direction:ltr;text-align:left">${c[2]}</div>`;done()}draw()}},
+  los:[
+   {objective:'أَرْبِطُ الْأَفْكارَ بِأَدَواتِ الْإِضافَةِ وَالِاسْتِدْراكِ وَالسَّبَبِ وَالنَّتِيجَةِ، مَعَ قَواعِدِها.',title:'إِلّا أَنَّ · بِسَبَبِ · لِذٰلِكَ',
+    exitText:'ضَعْ «بِسَبَبِ»: لَمْ نَخْرُجْ لِأَنَّ الْمَطَرَ شَدِيدٌ.',
+    exitA:{type:'type',prompt:`ضَعْ «بِسَبَبِ» + اسْمًا: ${ar('لَمْ نَخْرُجْ لِأَنَّ الْمَطَرَ شَدِيدٌ.','sm')}`,answers:['لَمْ نَخْرُجْ بِسَبَبِ الْمَطَرِ.','لَمْ نَخْرُجْ بِسَبَبِ الْمَطَرِ'],explain:ar('لَمْ نَخْرُجْ بِسَبَبِ الْمَطَرِ.','sm')+JW.irab('الْمَطَرِ','mudafIlayh'),cat:'conn'},
+    exitB:{type:'type',prompt:'مُحاوَلَةٌ ثانِيَةٌ. تَرْجِمْ: <b>The city is beautiful; however, life there is expensive.</b>',answers:[...new Set(RG[2].a.flatMap(x=>[x,x+'.']))],explain:ar(RG[2].a[0],'sm'),cat:'conn'},
+    lead:`لِكُلِّ أَداةٍ قاعِدَةٌ: ${ar('لِأَنَّ','sm')} وَ${ar('إِلّا أَنَّ','sm')} + اسْمٌ مَنْصُوبٌ وَخَبَرٌ؛ ${ar('بِسَبَبِ','sm')} وَ${ar('بِالْإِضافَةِ إِلَى','sm')} + اسْمٌ مَجْرُورٌ؛ ${ar('لِذٰلِكَ','sm')} وَ${ar('بَيْنَما','sm')} + جُمْلَةٌ كامِلَةٌ؛ ${ar('مِمّا','sm')} + فِعْلٌ (الدَّرْسُ ٨٥).`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْمَعْنَى'),h('th',{},'الْأَداةُ'),h('th',{},'بَعْدَها')));[['addition','بِالْإِضافَةِ إِلَى، فَضْلًا عَنْ','اسْمٌ مَجْرُورٌ'],['contrast','إِلّا أَنَّ، لٰكِنَّ','اسْمٌ مَنْصُوبٌ + خَبَرٌ'],['contrast','بَيْنَما، وَمَعَ ذٰلِكَ','جُمْلَةٌ'],['cause','لِأَنَّ','اسْمٌ مَنْصُوبٌ + خَبَرٌ'],['cause','بِسَبَبِ','اسْمٌ مَجْرُورٌ'],['result','لِذٰلِكَ، لِهٰذا، فَـ','جُمْلَةٌ'],['result','مِمّا','فِعْلٌ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>${ar('إِلّا أَنَّ','sm')}</b> أَقْوَى فِي الْكِتابَةِ الرَّسْمِيَّةِ مِنْ ${ar('لٰكِنَّ','sm')}، وَعَمَلُهُما واحِدٌ.`,`<b>${ar('بَيْنَما','sm')}</b> = <i>whereas</i> (مُقارَنَةٌ)، وَ= <i>while</i> (وَقْتٌ): ${ar('بَيْنَما كُنْتُ أَقْرَأُ رَنَّ الْهاتِفُ','sm')}.`],
+    steps:['ما الْعَلاقَةُ؟ إِضافَةٌ، اسْتِدْراكٌ، سَبَبٌ، نَتِيجَةٌ.','اِخْتَرِ الْأَداةَ.','طَبِّقْ قاعِدَتَها: اسْمٌ مَجْرُورٌ، أَمْ أَنَّ + اسْمٌ مَنْصُوبٌ، أَمْ جُمْلَةٌ.'],
+    pairs:[{ex:{prompt:`ضَعْ «بِسَبَبِ»: ${ar('نامَ مُبَكِّرًا لِأَنَّهُ مُتْعَبٌ.','sm')}`,steps:['مُتْعَبٌ ← التَّعَبُ (اسْمٌ)',`${ar('نامَ مُبَكِّرًا بِسَبَبِ التَّعَبِ.','sm')}`]},yt:{...G.sabab(),gen:G.sabab}},
+           {ex:{prompt:`اِخْتَرْ (whereas): ${ar('أَخِي يُحِبُّ الْبَحْرَ، ____ أُخْتِي تُحِبُّ الْجِبالَ.','sm')}`,steps:['مُقارَنَةٌ ← بَيْنَما','بَيْنَما']},yt:{...G.conn(),gen:G.conn}}],
+    mis:[{intro:'كَتَبَ طالِبٌ:',tokens:['تَأَخَّرْنا','بِسَبَبِ','الشّارِعُ','مُزْدَحِمٌ'],bad:1,right:'لِأَنَّ',why:'بِسَبَبِ + اسْمٌ مَجْرُورٌ؛ مَعَ الْجُمْلَةِ: لِأَنَّ الشّارِعَ مُزْدَحِمٌ (أَوْ: بِسَبَبِ الزِّحامِ).'}],
+    cloze:{parts:['',ar('أَتَكَلَّمُ الْعَرَبِيَّةَ','sm'),' ',{a:'بِالْإِضافَةِ'},' ',ar('إِلَى الْإِنْجِلِيزِيَّةِ،','sm'),' ',{a:'إِلّا'},' ',ar('أَنَّ كِتابَتِي ما زالَتْ ضَعِيفَةً.','sm')],chips:['بِالْإِضافَةِ','إِلّا','لِذٰلِكَ','بِسَبَبِ']},
+    mc:[{type:'mc',prompt:`${ar('… إِلّا أَنَّ ____ غالِيَةٌ','sm')}`,answer:'الْحَياةَ',options:['الْحَياةَ','الْحَياةُ','الْحَياةِ'],explain:'إِلّا أَنَّ تَنْصِبُ الِاسْمَ.',cat:'conn'},
+        {type:'mc',prompt:'تَرْجِمْ: <b>The prices rose, which angered people.</b>',answer:'ارْتَفَعَتِ الْأَسْعارُ، مِمّا أَغْضَبَ النّاسَ.',options:['ارْتَفَعَتِ الْأَسْعارُ، مِمّا أَغْضَبَ النّاسَ.','ارْتَفَعَتِ الْأَسْعارُ، الَّتِي أَغْضَبَتِ النّاسَ.','ارْتَفَعَتِ الْأَسْعارُ، لِذٰلِكَ أَغْضَبَ النّاسَ.'],explain:'which (عَلَى الْجُمْلَةِ كُلِّها) ← مِمّا.',cat:'conn'}]},
+   {objective:'أُنَظِّمُ الْفِقْرَةَ: أَمّا … فَـ، عَلَى الرَّغْمِ مِنْ، مِنْ ناحِيَةٍ … وَمِنْ ناحِيَةٍ أُخْرَى، فِي الْخِتامِ.',title:'أَمّا … فَـ · عَلَى الرَّغْمِ مِنْ',
+    exitText:'تَرْجِمْ: <b>Despite the rain, we went out.</b>',
+    exitA:{type:'type',prompt:'تَرْجِمْ: <b>Despite the rain, we went out.</b>',answers:[...new Set(RG[0].a.flatMap(x=>[x,x+'.',x.replace(/الْمَطَرِ /,'الْمَطَرِ، ')]))],explain:ar(RG[0].a[0],'sm')+JW.irab('الْمَطَرِ','majrur'),cat:'conn'},
+    exitB:{type:'type',prompt:`مُحاوَلَةٌ ثانِيَةٌ. اُكْتُبْها بِـ«أَمّا … فَـ»: ${ar('الْقَرْيَةُ هادِئَةٌ','sm')}`,answers:['أَمّا الْقَرْيَةُ فَهادِئَةٌ','أَمّا الْقَرْيَةُ فَهادِئَةٌ.'],explain:ar('أَمّا الْقَرْيَةُ فَهادِئَةٌ','sm'),cat:'conn'},
+    lead:`${ar('أَمّا … فَـ','sm')} لِلتَّفْصِيلِ وَالْمُقارَنَةِ: ${ar('أَمّا الْمَدِينَةُ فَمُزْدَحِمَةٌ، وَأَمّا الْقَرْيَةُ فَهادِئَةٌ','sm')}. الِاسْمُ بَعْدَ أَمّا مُبْتَدَأٌ مَرْفُوعٌ، وَالْفاءُ لازِمَةٌ. وَ${ar('عَلَى الرَّغْمِ مِنْ','sm')} + اسْمٌ مَجْرُورٌ (<i>despite</i>)، أَوْ + ${ar('أَنَّ','sm')} + جُمْلَةٌ (<i>although</i>). وَلِتَرْتِيبِ الْفِقْرَةِ: ${ar('أَوَّلًا، ثانِيًا، مِنْ ناحِيَةٍ … وَمِنْ ناحِيَةٍ أُخْرَى، فِي الْخِتامِ','sm')}.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'الْوَظِيفَةُ'),h('th',{},'أَدَواتٌ')));[['الْبِدايَةُ','أَوَّلًا، فِي الْبِدايَةِ'],['الْمُقارَنَةُ','مِنْ ناحِيَةٍ … وَمِنْ ناحِيَةٍ أُخْرَى؛ أَمّا … فَـ'],['التَّنازُلُ','عَلَى الرَّغْمِ مِنْ، مَعَ أَنَّ، وَمَعَ ذٰلِكَ'],['الْخِتامُ','فِي الْخِتامِ، وَخُلاصَةُ الْقَوْلِ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>الْإِعْرابُ:</b> ${ar('أَمّا','sm')} حَرْفُ شَرْطٍ وَتَفْصِيلٍ؛ ${ar('الْقَرْيَةُ','sm')} مُبْتَدَأٌ؛ وَالْفاءُ واقِعَةٌ فِي جَوابِ أَمّا؛ ${ar('هادِئَةٌ','sm')} خَبَرٌ.`,`<b>${ar('عَلَى الرَّغْمِ مِنَ الْمَطَرِ','sm')}</b>: نُونُ ${ar('مِنْ','sm')} تُفْتَحُ قَبْلَ الْ.`],
+    steps:['اِبْدَأْ الْفِقْرَةَ بِفِكْرَةٍ واضِحَةٍ (أَوَّلًا…).','قارِنْ (أَمّا … فَـ، بَيْنَما) وَاسْتَدْرِكْ (عَلَى الرَّغْمِ مِنْ، إِلّا أَنَّ).','اِخْتِمْ (فِي الْخِتامِ…).'],
+    pairs:[{ex:{prompt:'تَرْجِمْ: <b>Although the lesson was difficult, I understood it.</b>',steps:['عَلَى الرَّغْمِ مِنْ أَنَّ + الدَّرْسَ كانَ صَعْبًا','فَهِمْتُهُ',`${ar(RG[1].a[0],'sm')}`]},yt:{...G.raghm(),gen:G.raghm}},
+           {ex:{prompt:`اُكْتُبْها بِـ«أَمّا … فَـ»: ${ar('الشّارِعُ مُزْدَحِمٌ','sm')}`,steps:['أَمّا + الشّارِعُ (مَرْفُوعٌ)','فَـ + مُزْدَحِمٌ',`${ar('أَمّا الشّارِعُ فَمُزْدَحِمٌ','sm')}`]},yt:{...G.amma(),gen:G.amma}}],
+    mis:[{intro:'كَتَبَ طالِبٌ:',tokens:['أَمّا','الْمَدِينَةُ','مُزْدَحِمَةٌ'],bad:2,right:'فَمُزْدَحِمَةٌ',why:'جَوابُ أَمّا بِالْفاءِ.'}],
+    cloze:{parts:['',{a:'مِنْ'},' ',ar('ناحِيَةٍ الْمَدِينَةُ مُمْتِعَةٌ، وَمِنْ ناحِيَةٍ','sm'),' ',{a:'أُخْرَى'},' ',ar('الْحَياةُ فِيها صَعْبَةٌ.','sm')],chips:['مِنْ','أُخْرَى','أَمّا','آخَرُ']},
+    mc:[{type:'mc',prompt:`${ar('أَمّا الطُّلّابُ ____ مَشْغُولُونَ','sm')}`,answer:'فَـ',options:['فَـ','وَ','لِـ'],explain:'جَوابُ أَمّا بِالْفاءِ: فَمَشْغُولُونَ.',cat:'conn'},
+        {type:'mc',prompt:'despite + اسْمٌ = ؟',answer:'عَلَى الرَّغْمِ مِنْ + اسْمٌ مَجْرُورٌ',options:['عَلَى الرَّغْمِ مِنْ + اسْمٌ مَجْرُورٌ','عَلَى الرَّغْمِ مِنْ + اسْمٌ مَرْفُوعٌ','عَلَى الرَّغْمِ أَنْ + فِعْلٌ'],explain:'مِنْ حَرْفُ جَرٍّ.',cat:'conn'}]}],
+  practice:{
+    green:[['أ١',G.conn],['أ٢',G.conn],['أ٣',G.amma]],
+    yellow:[['ب١',G.sabab],['ب٢',G.amma],['ب٣',G.conn]],
+    red:[['ج١',G.raghm],['ج٢',G.raghm],['ج٣',G.cond]],
+    ext:{easy:[G.conn],medium:[G.sabab,G.amma],hard:[G.raghm,G.cond]},
+    extDesc:'سَهْلٌ: اِخْتَرِ الْأَداةَ. مُتَوَسِّطٌ: بِسَبَبِ وَأَمّا. صَعْبٌ: تَرْجِمْ.'},
+  writing:{task:`<p>اُكْتُبْ فِقْرَةً (٦٠–٨٠ كَلِمَةً): الْحَياةُ فِي الْمَدِينَةِ أَمِ الْقَرْيَةِ؟ اُذْكُرْ مِيزَتَيْنِ وَعَيْبَيْنِ، ثُمَّ رَأْيَكَ.</p>`,words:[60,80],scheme:'short',
+    checks:['سِتُّ أَدَواتِ رَبْطٍ مُخْتَلِفَةٍ عَلَى الْأَقَلِّ','أَمّا … فَـ، وَعَلَى الرَّغْمِ مِنْ','بِسَبَبِ + اسْمٌ، وَلِأَنَّ + جُمْلَةٌ','بِدايَةٌ وَخِتامٌ واضِحانِ']},
+  deck:[{id:'g:أدوات الربط',front:'بِالْإِضافَةِ إِلَى · إِلّا أَنَّ · بَيْنَما · عَلَى الرَّغْمِ مِنْ · بِسَبَبِ · لِذٰلِكَ · أَمّا … فَـ',back:'in addition to · however · whereas · despite · because of · therefore · as for',extra:'بِسَبَبِ + اسْمٌ؛ لِأَنَّ + جُمْلَةٌ'}]
+});
+window.__jw=Object.assign(window.__jw||{},{G});
+})();
+</script>
+</body>
+</html>
