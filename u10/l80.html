@@ -44,6 +44,12 @@ G.innaIns=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'t
 G.innaTr=()=>{const s=pick(SB),p=pick(INNA);const f=NH.inna(p,s);return{type:'type',prompt:`تَرْجِمْ: <b>${NH.cap(p.en(s.en,s.pl?'are':'is',s.pen))}</b>`,answers:[f,f+'.'],hint:`${ar(p.p,'sm')} + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI(p.p,s),cat:'inna'}};
 G.which=()=>{const s=pick(SB);const isK=Math.random()<.5;const k=pick(KANA),p=pick(INNA);const f=isK?NH.kana(k,s):NH.inna(p,s);const w=isK?s.ka:s.a;
   return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(w,'sm')}؟`,answer:isK?`خَبَرُ ${k.m} مَنْصُوبٌ`:`اسْمُ ${p.p} مَنْصُوبٌ`,options:shuffle([`خَبَرُ ${k.m} مَنْصُوبٌ`,`اسْمُ ${p.p} مَنْصُوبٌ`,`اسْمُ ${k.m} مَرْفُوعٌ`,`خَبَرُ ${p.p} مَرْفُوعٌ`]),explain:isK?'كانَ وَأَخَواتُها تَنْصِبُ الْخَبَرَ.':'إِنَّ وَأَخَواتُها تَنْصِبُ الِاسْمَ.',cat:isK?'kana':'inna'}};
+const ADJN=[{m:'مَشْغُولٌ',f:'مَشْغُولَةٌ',pm:'مَشْغُولُونَ',pf:'مَشْغُولاتٌ',en:'busy'},{m:'مُتْعَبٌ',f:'مُتْعَبَةٌ',pm:'مُتْعَبُونَ',pf:'مُتْعَباتٌ',en:'tired'},{m:'مُسْتَعِدٌّ',f:'مُسْتَعِدَّةٌ',pm:'مُسْتَعِدُّونَ',pf:'مُسْتَعِدّاتٌ',en:'ready'},{m:'مَسْرُورٌ',f:'مَسْرُورَةٌ',pm:'مَسْرُورُونَ',pf:'مَسْرُوراتٌ',en:'pleased'}];
+const ANNA=[['أَعْرِفُ','I know'],['أَظُنُّ','I think'],['سَمِعْتُ','I heard'],['قَرَأْتُ','I read'],['أَعْتَقِدُ','I believe'],['لاحَظْتُ','I noticed']];
+G.innaPron=()=>{const x=pick(PP.filter(p=>NH.INNA_PRON[p[0]])),a=pick(ADJN);const forms=NH.INNA_PRON[x[0]];const f=N(forms[0]+' '+a[x[1]]);
+  return{type:'type',prompt:`أَدْخِلْ ${ar('إِنَّ','sm')} عَلَى: ${ar(VB.P[x[0]].ar+' '+a[x[1]],'sm')}`,answers:forms.map(p=>N(p+' '+a[x[1]])),hint:'الضَّمِيرُ الْمُنْفَصِلُ يَصِيرُ ضَمِيرًا مُتَّصِلًا: هُوَ ← إِنَّهُ.',explain:`${forms.map(p=>ar(N(p+' '+a[x[1]]),'sm')).join(' أَوْ ')}`+JW.irab(forms[0],`إِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالضَّمِيرُ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ`),cat:'inna'}};
+G.anna=()=>{const s=pick(SB),v=pick(ANNA);const f=N(v[0]+' أَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>${v[1]} that ${s.en} ${s.pl?'are':'is'} ${s.pen}.</b>`,answers:[f],hint:`${ar(v[0],'sm')} + أَنَّ + الِاسْمُ مَنْصُوبًا + الْخَبَرُ مَرْفُوعًا`,explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
+G.liann=()=>{const s=pick(SB);const f=N('لِأَنَّ '+s.a+' '+s.kn);return{type:'type',prompt:`تَرْجِمْ: <b>because ${s.en} ${s.pl?'are':'is'} ${s.pen}</b>`,answers:[f],explain:ar(f,'sm')+irI('أَنَّ',s),cat:'inna'}};
 
 const KK=['ana','nahnu','anta','anti','huwa','hiya','hum','hunna'];
 G.prog=()=>{const L=VB.VERBS.filter(v=>VB.comp(v));const v=pick(L),k=pick(KK),c=VB.comp(v);const f=N(KV.kana.past(k)+' '+VB.pres(v,k)+' '+c[0]);
@@ -57,7 +63,7 @@ G.shibh=()=>{const x=pick(PL),k=pick(KANA.filter(y=>['كانَ','ما زالَ',
   return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(x[1],'sm')}؟`,answer:right,options:[right,`خَبَرُ ${k.m} مَنْصُوبٌ بِالْفَتْحَةِ`,`اسْمُ ${k.m} مَرْفُوعٌ`,'مَفْعُولٌ بِهِ'],explain:`${ar(x[1],'sm')}: جارٌّ وَمَجْرُورٌ، أَوْ ظَرْفٌ وَمُضافٌ إِلَيْهِ؛ شِبْهُ جُمْلَةٍ خَبَرٌ.`,cat:'kana'}};
 JW.build({
   lang:'ar',id:'U10L80',unit:10,n:80,title:'إِعْرابُ كانَ وَأَخَواتِها، وَكانَ مَعَ الْمُضارِعِ',short:'كانَ: إِعْراب, كانَ + present',
-  prev:{href:'l79.html',title:'الدَّرْسُ ٧٩ · كانَ وَأَخَواتُها'},next:{href:'l81.html',title:'الدَّرْسُ ٨١ · إِنَّ وَأَنَّ'},
+  prev:{href:'l79.html',title:'الدَّرْسُ ٧٩ · كانَ وَأَخَواتُها'},next:{href:'l80a.html',title:'الدَّرْسُ ٨٠أ · تَعَدُّدُ الْخَبَرِ وَحَذْفُ «كانَ»'},
   cats:{kana:'كانَ وَأَخَواتُها'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٩ وَ٧٦ وَ٦٦ وَ٥٥.',
   donow:[
