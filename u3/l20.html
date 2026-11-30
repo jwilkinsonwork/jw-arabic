@@ -38,7 +38,7 @@ const G={
     const vf=g==='m'?v:VB.vsoVerb(v.replace(/َ$/,'َتْ'),{ar:subj});const a1=fix(`${vf} ${subj} ${pr} ${pl}`);const svo=fix(`${subj} ${g==='m'?v.replace(/َ$/,'ُوا'):v.replace(/َ$/,'ْنَ')} ${pr} ${pl}`);
     return{type:'type',prompt:`Translate: <b>The ${n.en[1]} ${ven} ${pen} ${plen}.</b>`,answers:[a1,svo],hint:'Verb first: the verb stays singular.',explain:`${ar(a1,'sm')}.`+irabL(subj,'fail',n,{amil:vf}),cat:'plural'}},
   obj(){const n=pick([...HUM_M,...HUM_F]);const v=pick([['أَعْرِفُ','I know'],['نَعْرِفُ','We know'],['عَرَفْتُ','I knew']]);const o=NB.pl(n,'nasb','def');const s=`${v[0]} ${o}`;
-    return{type:'type',prompt:`Translate: <b>${v[1]} the ${n.en[1]}.</b>`,answers:[s],hint:n.t==='sm'?'مَفْعُولٌ بِهِ: ـِينَ.':'مَفْعُولٌ بِهِ: ـاتِ, with a kasra.',explain:`${ar(s,'sm')}.`+irabL(o,'maf',n,{amil:v[0]}),cat:'plural'}},
+    return{type:'type',prompt:`Translate: <b>${v[1]} the ${n.en[1]}.</b>`,answers:[s],hint:n.t==='sm'?'مَفْعُولٌ بِهِ: ـِينَ.':'مَفْعُولٌ بِهِ: ـاتِ, with a كَسْرَة.',explain:`${ar(s,'sm')}.`+irabL(o,'maf',n,{amil:v[0]}),cat:'plural'}},
   prep(){const n=pick(SOUND);const [p,pen]=pick(PREP);const w=NB.pl(n,'jarr','def');const s=fix(p+' '+w);
     return{type:'type',prompt:`Translate: <b>${pen} the ${n.en[1]}</b>`,answers:[s],hint:n.t==='sm'?'After a preposition: ـِينَ.':'After a preposition: ـاتِ.',explain:`${ar(s,'sm')}.`+(p==='مَعَ'?irabL(w,'mudafIlayh',n,{amil:'مَعَ'}):irabL(w,'majrur',n,{amil:p})),cat:'plural'}},
   sign(){const n=pick(SOUND);const c=pick(['raf','nasb','jarr']);const w=NB.pl(n,c,'def');
@@ -59,7 +59,7 @@ JW.build({
    {label:'Q2 · Lesson 16',q:{type:'type',prompt:'Translate: <b>She knows me.</b>',answers:['تَعْرِفُنِي','هِيَ تَعْرِفُنِي'],explain:`${ar('تَعْرِفُنِي','sm')}: ${ar('نُونُ الْوِقايَةِ','sm')} before ${ar('ـي','sm')}.`,cat:'other'}},
    {label:'Q3 · Lesson 6',q:{type:'type',prompt:'Translate: <b>the new car</b>',answers:['السَّيّارَةُ الْجَدِيدَةُ'],explain:`${ar('السَّيّارَةُ الْجَدِيدَةُ','sm')}: the adjective follows its noun in gender and in الـ.`,cat:'agree'}},
    {label:'Q4 · Lesson 1',q:{type:'type',prompt:'Translate: <b>They (m.) are in the office.</b>',answers:['هُمْ فِي الْمَكْتَبِ'],explain:ar('هُمْ فِي الْمَكْتَبِ','sm'),cat:'other'}}],
-  why:`You have used two plurals already: ${ar('مُدِيرُونَ','sm')} and ${ar('طالِباتٌ','sm')}. Today you learn the rule behind them, and something new: these plurals show their case with letters, not vowels. ${ar('الْمُهَنْدِسُونَ','sm')} becomes ${ar('الْمُهَنْدِسِينَ','sm')} after a preposition. This is the ${ar('إِعْرابٌ بِالْحُرُوفِ','sm')} that Al-Ājurrūmiyya lists among the signs of case.`,
+  why:`You have used two plurals already: ${ar('مُدِيرُونَ','sm')} and ${ar('طالِباتٌ','sm')}. Today you learn the rule behind them, and something new: these plurals show their case with letters, not vowels. ${ar('الْمُهَنْدِسُونَ','sm')} becomes ${ar('الْمُهَنْدِسِينَ','sm')} after a preposition. This is the ${ar('إِعْرابٌ بِالْحُرُوفِ','sm')} that الْآجُرُّومِيَّة lists among the signs of case.`,
   prereq:[`<b>1. Case</b> (Lessons 8 and 10): ${ar('مَرْفُوعٌ، مَنْصُوبٌ، مَجْرُورٌ','sm')}.`,`<b>2. A plural with a verb first</b> (Lesson 10): ${ar('ذَهَبَ الطُّلّابُ','sm')}.`,`<b>3. Gender</b> (Lessons 4 and 19).`],
   keywords:[
    {ar:'جَمْعُ الْمُذَكَّرِ السّالِمُ',en:'Sound masculine plural',def:'ـُونَ / ـِينَ added to the singular, for male people.',ex:'مُهَنْدِسُونَ'},
@@ -67,7 +67,7 @@ JW.build({
    {ar:'السّالِمُ',en:'"Sound"',def:'The singular stays whole inside the plural: nothing in it changes.',ex:'مُعَلِّمُونَ'},
    {ar:'الْواوُ',en:'The wāw (sign)',def:'The sign of رَفْعٌ in the sound masculine plural.',ex:'الْمُهَنْدِسُونَ'},
    {ar:'الْياءُ',en:'The yāʾ (sign)',def:'The sign of نَصْبٌ and جَرٌّ in the sound masculine plural.',ex:'الْمُهَنْدِسِينَ'},
-   {ar:'نِيابَةٌ',en:'Standing in',def:'One sign taking another\'s place: the kasra stands in for the fatha.',ex:'رَأَيْتُ الْمُعَلِّماتِ'},
+   {ar:'نِيابَةٌ',en:'Standing in',def:'One sign taking another\'s place: the كَسْرَة stands in for the فَتْحَة.',ex:'رَأَيْتُ الْمُعَلِّماتِ'},
    {ar:'الْإِعْرابُ بِالْحُرُوفِ',en:'Case shown by letters',def:'Case shown by و / ي / ا instead of a vowel.',ex:'مُهَنْدِسِينَ'}],
   vocabLead:'Lesson words: three more jobs.',
   vocab:[{ar:'مُحاسِبٌ',pl:'مُحاسِبُونَ',en:'accountant',root:'ح س ب'},{ar:'مُتَرْجِمٌ',pl:'مُتَرْجِمُونَ',en:'translator',root:'ت ر ج م'},{ar:'لاعِبٌ',pl:'لاعِبُونَ',en:'player',root:'ل ع ب'},{ar:'مُهَنْدِسٌ',pl:'مُهَنْدِسُونَ',en:'engineer',root:'ه ن د س'}],
@@ -93,7 +93,7 @@ JW.build({
     steps:['Male people? Add ـُونَ to the singular.','Female, or a thing ending in ة? Drop the ة and add ـاتٌ.','Neither? Expect a broken plural (Lesson 21).'],
     pairs:[{ex:{prompt:`Plural of ${ar('مُتَرْجِمٌ','sm')}`,steps:['A male person.',`${ar('مُتَرْجِم','sm')} + ${ar('ـُونَ','sm')}`,`Answer: ${ar('مُتَرْجِمُونَ','sm')}`]},yt:{...G.plural(),gen:G.plural}},
            {ex:{prompt:'Translate: <b>You (f. pl.) are teachers.</b>',steps:[`${ar('أَنْتُنَّ','sm')}`,`${ar('مُعَلِّمَةٌ','sm')} → ${ar('مُعَلِّماتٌ','sm')}`,`Answer: ${ar('أَنْتُنَّ مُعَلِّماتٌ','sm')}`]},yt:{...G.weAre(),gen:G.weAre}}],
-    mis:[{en:'The engineers (f.) went to the company.',tokens:['ذَهَبَ','الْمُهَنْدِساتُ','إِلَى','الشَّرِكَةِ'],bad:0,right:'ذَهَبَتِ الْمُهَنْدِساتُ إِلَى الشَّرِكَةِ',why:`Verb first, it stays singular, but it is still feminine: ${ar('ذَهَبَتِ','sm')}, with the joining kasra before الـ.`}],
+    mis:[{en:'The engineers (f.) went to the company.',tokens:['ذَهَبَ','الْمُهَنْدِساتُ','إِلَى','الشَّرِكَةِ'],bad:0,right:'ذَهَبَتِ الْمُهَنْدِساتُ إِلَى الشَّرِكَةِ',why:`Verb first, it stays singular, but it is still feminine: ${ar('ذَهَبَتِ','sm')}, with the joining كَسْرَة before الـ.`}],
     cloze:{parts:[ar('مُهَنْدِسُونَ','sm'),' is ',{a:'جَمْعُ الْمُذَكَّرِ السّالِمُ'},'. ',ar('مُهَنْدِساتٌ','sm'),' is ',{a:'جَمْعُ الْمُؤَنَّثِ السّالِمُ'},'. Both are ',{a:'السّالِمُ'},': the singular stays whole.'],
            chips:['جَمْعُ الْمُذَكَّرِ السّالِمُ','جَمْعُ الْمُؤَنَّثِ السّالِمُ','السّالِمُ','نِيابَةٌ']},
     mc:[{type:'mc',prompt:`Which is the plural of ${ar('شَرِكَةٌ','sm')}?`,answer:'شَرِكاتٌ',options:['شَرِكاتٌ','شَرِكَتُونَ','شَرِكُونَ'],explain:'Drop ة, add ـاتٌ.',cat:'plural'},
@@ -102,20 +102,20 @@ JW.build({
     exitText:'Translate, with full vowels: <b>with the engineers</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>with the engineers</b>',answers:['مَعَ الْمُهَنْدِسِينَ'],explain:ar('مَعَ الْمُهَنْدِسِينَ','sm')+JW.irab('الْمُهَنْدِسِينَ','mudafIlayh',{num:'pm',amil:'مَعَ'}),cat:'irab'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>I know the teachers (f.).</b>',answers:['أَعْرِفُ الْمُعَلِّماتِ','أَنا أَعْرِفُ الْمُعَلِّماتِ'],explain:ar('أَعْرِفُ الْمُعَلِّماتِ','sm')+JW.irab('الْمُعَلِّماتِ','maf',{num:'pf',amil:'أَعْرِفُ'}),cat:'irab'},
-    lead:`The sound masculine plural shows case with a letter. ${ar('الْواوُ','sm')} for ${ar('مَرْفُوعٌ','sm')}; ${ar('الْياءُ','sm')} for both ${ar('مَنْصُوبٌ','sm')} and ${ar('مَجْرُورٌ','sm')}. The feminine plural has only two endings: the ${ar('مَنْصُوبٌ','sm')} borrows the kasra.`,
+    lead:`The sound masculine plural shows case with a letter. ${ar('الْواوُ','sm')} for ${ar('مَرْفُوعٌ','sm')}; ${ar('الْياءُ','sm')} for both ${ar('مَنْصُوبٌ','sm')} and ${ar('مَجْرُورٌ','sm')}. The feminine plural has only two endings: the ${ar('مَنْصُوبٌ','sm')} borrows the كَسْرَة.`,
     table:host=>{const n1=NB.by('مُهَنْدِسٌ'),n2=NB.by('مُهَنْدِسَةٌ');const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Case'),h('th',{},'Masc. plural'),h('th',{},'Sign'),h('th',{},'Fem. plural'),h('th',{},'Sign')));
       [['raf','مَرْفُوعٌ','الْواوُ','الضَّمَّةُ'],['nasb','مَنْصُوبٌ','الْياءُ','الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ'],['jarr','مَجْرُورٌ','الْياءُ','الْكَسْرَةُ']].forEach(([c,l,s1,s2])=>t.append(h('tr',{},h('td',{class:'ar sm'},l),h('td',{class:'ar sm'},NB.pl(n1,c,'def')),h('td',{class:'ar sm'},s1),h('td',{class:'ar sm'},NB.pl(n2,c,'def')),h('td',{class:'ar sm'},s2))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Why ${ar('مَعَ','sm')} needs care.</b> ${ar('مَعَ','sm')} is not a ${ar('حَرْفُ جَرٍّ','sm')}: it is a noun (a ${ar('ظَرْفٌ','sm')}), so the word after it is ${ar('مُضافٌ إِلَيْهِ','sm')} (Lesson 22). The ending is the same: ${ar('ـِينَ','sm')}.`,
-           `<b>The fatha of ${ar('ـُونَ','sm')} and the kasra of ${ar('ـانِ','sm')}.</b> The final ${ar('نَ','sm')} of ${ar('مُهَنْدِسُونَ','sm')} always has a fatha; it never changes for case. Only the ${ar('و','sm')} / ${ar('ي','sm')} before it changes.`],
-    small:`Al-Ājurrūmiyya lists these signs exactly: ${ar('الْواوُ','sm')} for رَفْعٌ in the sound masculine plural, ${ar('الْياءُ','sm')} for نَصْبٌ and خَفْضٌ, and the kasra for نَصْبٌ in the sound feminine plural.`,
+           `<b>The فَتْحَة of ${ar('ـُونَ','sm')} and the كَسْرَة of ${ar('ـانِ','sm')}.</b> The final ${ar('نَ','sm')} of ${ar('مُهَنْدِسُونَ','sm')} always has a فَتْحَة; it never changes for case. Only the ${ar('و','sm')} / ${ar('ي','sm')} before it changes.`],
+    small:`الْآجُرُّومِيَّة lists these signs exactly: ${ar('الْواوُ','sm')} for رَفْعٌ in the sound masculine plural, ${ar('الْياءُ','sm')} for نَصْبٌ and خَفْضٌ, and the كَسْرَة for نَصْبٌ in the sound feminine plural.`,
     steps:['Find the job: فاعِلٌ / خَبَرٌ, مَفْعُولٌ بِهِ, or after a preposition.','Masculine plural: و for رَفْعٌ, ي for the others.','Feminine plural: ـاتُ for رَفْعٌ, ـاتِ for the others.'],
     pairs:[{ex:{prompt:'Translate: <b>from the accountants</b>',steps:[`${ar('مِنْ','sm')} → ${ar('مِنَ','sm')} before الـ`,`${ar('مَجْرُورٌ','sm')}: ${ar('ـِينَ','sm')}`,`Answer: ${ar('مِنَ الْمُحاسِبِينَ','sm')}`]},yt:{...G.prep(),gen:G.prep}},
            {ex:{prompt:'Translate: <b>The players went out of the office.</b>',steps:[`Verb first, singular: ${ar('خَرَجَ','sm')}`,`${ar('فاعِلٌ','sm')}, ${ar('مَرْفُوعٌ','sm')}: ${ar('اللّاعِبُونَ','sm')}`,`Answer: ${ar('خَرَجَ اللّاعِبُونَ مِنَ الْمَكْتَبِ','sm')}`]},yt:{...G.vso(),gen:G.vso}}],
     mis:[{en:'I know the translators.',tokens:['أَعْرِفُ','الْمُتَرْجِمُونَ'],bad:1,right:'أَعْرِفُ الْمُتَرْجِمِينَ',why:`${ar('مَفْعُولٌ بِهِ','sm')} is ${ar('مَنْصُوبٌ','sm')}: the ${ar('و','sm')} becomes ${ar('ي','sm')}.`},
-         {en:'I know the teachers (f.).',tokens:['أَعْرِفُ','الْمُعَلِّماتَ'],bad:1,right:'أَعْرِفُ الْمُعَلِّماتِ',why:`The sound feminine plural never takes a fatha: ${ar('الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','sm')}.`}],
-    cloze:{parts:['In ',ar('خَرَجَ الْمُهَنْدِسُونَ','sm'),', the sign of رَفْعٌ is ',{a:'الْواوُ'},'. In ',ar('مِنَ الْمُهَنْدِسِينَ','sm'),', the sign of جَرٌّ is ',{a:'الْياءُ'},'. In ',ar('عَرَفْتُ الْمُعَلِّماتِ','sm'),', the kasra is ',{a:'نِيابَةٌ'},' for the fatha.'],
+         {en:'I know the teachers (f.).',tokens:['أَعْرِفُ','الْمُعَلِّماتَ'],bad:1,right:'أَعْرِفُ الْمُعَلِّماتِ',why:`The sound feminine plural never takes a فَتْحَة: ${ar('الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','sm')}.`}],
+    cloze:{parts:['In ',ar('خَرَجَ الْمُهَنْدِسُونَ','sm'),', the sign of رَفْعٌ is ',{a:'الْواوُ'},'. In ',ar('مِنَ الْمُهَنْدِسِينَ','sm'),', the sign of جَرٌّ is ',{a:'الْياءُ'},'. In ',ar('عَرَفْتُ الْمُعَلِّماتِ','sm'),', the كَسْرَة is ',{a:'نِيابَةٌ'},' for the فَتْحَة.'],
            chips:['الْواوُ','الْياءُ','نِيابَةٌ','الضَّمَّةُ']},
-    mc:[{type:'mc',prompt:`Which means <b>to the managers</b> (men)?`,answer:'إِلَى الْمُدِيرِينَ',options:['إِلَى الْمُدِيرِينَ','إِلَى الْمُدِيرُونَ','إِلَى الْمُدِيرِينِ'],explain:`${ar('مَجْرُورٌ','sm')}: ${ar('ـِينَ','sm')}, and the ${ar('نَ','sm')} keeps its fatha.`,cat:'irab'},
+    mc:[{type:'mc',prompt:`Which means <b>to the managers</b> (men)?`,answer:'إِلَى الْمُدِيرِينَ',options:['إِلَى الْمُدِيرِينَ','إِلَى الْمُدِيرُونَ','إِلَى الْمُدِيرِينِ'],explain:`${ar('مَجْرُورٌ','sm')}: ${ar('ـِينَ','sm')}, and the ${ar('نَ','sm')} keeps its فَتْحَة.`,cat:'irab'},
         {type:'mc',prompt:`${ar('رَأَيْتُ الطّالِباتِ','sm')}: what is the sign of ${ar('نَصْبٌ','sm')} on ${ar('الطّالِباتِ','sm')}?`,answer:'الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ',options:['الْكَسْرَةُ نِيابَةً عَنِ الْفَتْحَةِ','الْفَتْحَةُ','الْياءُ'],explain:JW.irab('الطّالِباتِ','maf',{num:'pf',amil:'رَأَيْتُ'}),cat:'irab'}]}],
   practice:{
     green:[['G1',G.plural],['G2',G.which],['G3',G.weAre]],

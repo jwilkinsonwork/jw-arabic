@@ -43,7 +43,7 @@ const D={
    const k=pick(['anta','anti','antum']);const who={anta:'a man',anti:'a woman',antum:'a group of men'}[k];
    if(typ==='imp'){const f=V.imp(v,k);return T(`Tell ${who}: <b>${cap(v.en[0])}!</b>`,[f,V.impPlain(v,k)],ar(f,'sm')+JW.irab(f,'amr',{k}),'u6')}
    const f=fix('لا '+V.juss(v,k));return T(`Tell ${who}: <b>Don't ${v.en[0]}!</b>`,[f],ar(f,'sm'),'u6')}};
-const UNIT={1:[1,9,'Sentences without verbs: pronouns, the article, this/that, adjectives, لَيْسَ'],2:[10,17,'Verbs: past, present, كانَ, object pronouns'],3:[18,25,'Nouns: gender, plurals, dual, iḍāfa, the five nouns'],4:[26,32,'Questions, prepositions, numbers, time, dates'],5:[33,38,'Adjectives, nisba, comparative, superlative, future'],6:[39,45,'Negation, moods, the imperative, case endings']};
+const UNIT={1:[1,9,'Sentences without verbs: pronouns, the article, this/that, adjectives, لَيْسَ'],2:[10,17,'Verbs: past, present, كانَ, object pronouns'],3:[18,25,'Nouns: gender, plurals, dual, إِضافَة, the five nouns'],4:[26,32,'Questions, prepositions, numbers, time, dates'],5:[33,38,'Adjectives, نِسْبَة, comparative, superlative, future'],6:[39,45,'Negation, moods, the imperative, case endings']};
 const unitOf=id=>{const m=/^U(\d+)L(\d+)$/.exec(id||'');return m?+m[1]:null};
 const lessonOf=id=>{const m=/^U(\d+)L(\d+)$/.exec(id||'');return m?+m[2]:null};
 const href=l=>{const u=Object.keys(UNIT).find(u=>l>=UNIT[u][0]&&l<=UNIT[u][1]);return /JW-Arabic-/.test(location.pathname)?`JW-Arabic-U${u}-L${l}.html`:(u==='6'?'':'../u'+u+'/')+'l'+l+'.html'};   // standalone copies use flat file names
@@ -83,7 +83,7 @@ JW.build({
    {id:'glance',tab:'Phase 1 at a glance',init(s){
      s.append(h('h2',{},'Phase 1 at a glance'),h('p',{class:'lead'},'Every structure from Units 1–6 in one table. Cover the right-hand column and say the example aloud.'));
      const rows=[['1','The article; sun letters','الشَّمْسُ · الْقَمَرُ'],['1','Noun + adjective','بَيْتٌ كَبِيرٌ · الْبَيْتُ الْكَبِيرُ'],['1','لَيْسَ','لَيْسَ الْبَيْتُ كَبِيرًا'],['2','Past · present','كَتَبْتُ · يَكْتُبُونَ'],['2','كانَ + خَبَرٌ مَنْصُوبٌ','كانَ الْمُدِيرُ مَشْغُولًا'],['2','Object pronouns','فَهِمْتُهُ'],
-       ['3','Sound and broken plurals; dual','مُهَنْدِسُونَ · كُتُبٌ · كِتابانِ'],['3','Iḍāfa; to have','بابُ الْبَيْتِ · عِنْدِي'],['3','The five nouns','أَبُوكَ · أَباكَ · أَبِيكَ'],['4','Numbers 3–10; 11–99','ثَلاثَةُ كُتُبٍ · عِشْرُونَ كِتابًا'],['4','Time and dates','السّاعَةُ الْخامِسَةُ · يَوْمَ الْخَمِيسِ'],
+       ['3','Sound and broken plurals; dual','مُهَنْدِسُونَ · كُتُبٌ · كِتابانِ'],['3','إِضافَة; to have','بابُ الْبَيْتِ · عِنْدِي'],['3','The five nouns','أَبُوكَ · أَباكَ · أَبِيكَ'],['4','Numbers 3–10; 11–99','ثَلاثَةُ كُتُبٍ · عِشْرُونَ كِتابًا'],['4','Time and dates','السّاعَةُ الْخامِسَةُ · يَوْمَ الْخَمِيسِ'],
        ['5','Comparative; superlative','أَكْبَرُ مِنْ · أَكْبَرُ مَدِينَةٍ'],['5','Nisba','مِصْرِيٌّ · مِصْرِيَّةٌ'],['5','Future','سَيَكْتُبُ · سَوْفَ يَكْتُبُ'],['6','لا / ما / لَمْ / لَنْ','لا يَكْتُبُ · ما كَتَبَ · لَمْ يَكْتُبْ · لَنْ يَكْتُبَ'],['6','Imperative; prohibition','اُكْتُبْ · لا تَكْتُبْ'],['6','Case signs','ـُ ـَ ـِ · ا و ي · ـاتٍ · مَكاتِبَ']];
      const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Unit'),h('th',{},'Structure'),h('th',{},'Example')));rows.forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));s.append(h('div',{style:'overflow-x:auto'},t),JW.navLinks())},onShow:()=>JW.markDone('glance')}],
   deck:[]

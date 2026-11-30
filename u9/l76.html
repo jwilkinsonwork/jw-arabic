@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="J. Wilkinson">
 <meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
-<title>JW Arabic · Unit 9 Lesson 76 · Spelling (1): hamza</title>
+<title>JW Arabic · Unit 9 Lesson 76 · Spelling (1): هَمْزَة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ const G={med:mkType(MED),medMC:mkMC(MED),fin:mkType(FIN),finMC:mkMC(FIN),all:mkT
 const WS=[['اِسْمٌ','وَصْلٍ'],['اِبْنٌ','وَصْلٍ'],['اِمْرَأَةٌ','وَصْلٍ'],['اِثْنانِ','وَصْلٍ'],['اِجْتِماعٌ','وَصْلٍ'],['اِسْتِقْبالٌ','وَصْلٍ'],['أَبٌ','قَطْعٍ'],['أُمٌّ','قَطْعٍ'],['إِلَى','قَطْعٍ'],['إِرْسالٌ','قَطْعٍ'],['أَكْبَرُ','قَطْعٍ'],['أَرْسَلَ','قَطْعٍ'],['اُكْتُبْ','وَصْلٍ'],['أُكْتُبُ','قَطْعٍ']];
 G.wq=()=>{const x=pick(WS.filter(y=>y[0]!=='أُكْتُبُ'));return{type:'mc',prompt:`${ar(x[0],'sm')}: هَمْزَةُ وَصْلٍ أَمْ هَمْزَةُ قَطْعٍ؟`,answer:'هَمْزَةُ '+x[1],options:['هَمْزَةُ وَصْلٍ','هَمْزَةُ قَطْعٍ'],explain:x[1]==='وَصْلٍ'?'تَسْقُطُ فِي وَسَطِ الْكَلامِ، وَلا تُكْتَبُ عَلَيْها هَمْزَةٌ.':'تُنْطَقُ دائِمًا، وَتُكْتَبُ أ أَوْ إ.',cat:'hamza'}};
 JW.build({
-  lang:'ar',id:'U9L76',unit:9,n:76,title:'الْإِمْلاءُ (١): الْهَمْزَةُ',short:'Spelling (1): hamza',
+  lang:'ar',id:'U9L76',unit:9,n:76,title:'الْإِمْلاءُ (١): الْهَمْزَةُ',short:'Spelling (1): هَمْزَة',
   prev:{href:'l75.html',title:'الدَّرْسُ ٧٥ · الْفِعْلُ الرُّباعِيُّ'},next:{href:'l77.html',title:'الدَّرْسُ ٧٧ · الْإِمْلاءُ (٢)'},
   cats:{hamza:'الْهَمْزَةُ'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٥ وَ٧٢ وَ٦٢ وَ٥١.',
@@ -104,7 +104,7 @@ JW.build({
     extDesc:'سَهْلٌ: اخْتَرِ الْكُرْسِيَّ. مُتَوَسِّطٌ: اُكْتُبْ. صَعْبٌ: كُلُّ الْمَواضِعِ.'},
   writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ يَوْمٍ عَلَى الشّاطِئِ أَوْ فِي مِيناءٍ، فِيها ثَمانِي كَلِماتٍ عَلَى الْأَقَلِّ بِهَمْزَةٍ (مِثْلَ: سَماءٌ، هادِئٌ، قَرَأْتُ، أَصْدِقاءُ، مَساءٌ، سُؤالٌ).</p>`,words:[40,60],scheme:'short',
     checks:['ثَمانِي هَمَزاتٍ عَلَى الْأَقَلِّ','هَمْزَةٌ مُتَوَسِّطَةٌ عَلَى ؤ أَوْ ئ','هَمْزَةٌ مُتَطَرِّفَةٌ بَعْدَ مَدٍّ أَوْ ساكِنٍ','هَمَزاتُ الْوَصْلِ بِلا هَمْزَةٍ']},
-  deck:[{id:'g:همزة وسط',front:'الْهَمْزَةُ الْمُتَوَسِّطَةُ',back:'Strongest vowel wins: kasra ئ > damma ؤ > fatha أ > sukun',extra:'رَئِيسٌ · سُؤالٌ · مَسْأَلَةٌ'},{id:'g:همزة آخر',front:'الْهَمْزَةُ الْمُتَطَرِّفَةُ',back:'Follows the vowel before it; after sukun or a long vowel: ء',extra:'شاطِئٌ · تَباطُؤٌ · جُزْءٌ · سَماءٌ'}]
+  deck:[{id:'g:همزة وسط',front:'الْهَمْزَةُ الْمُتَوَسِّطَةُ',back:'Strongest vowel wins: كَسْرَة ئ > ضَمَّة ؤ > فَتْحَة أ > سُكُون',extra:'رَئِيسٌ · سُؤالٌ · مَسْأَلَةٌ'},{id:'g:همزة آخر',front:'الْهَمْزَةُ الْمُتَطَرِّفَةُ',back:'Follows the vowel before it; after سُكُون or a long vowel: ء',extra:'شاطِئٌ · تَباطُؤٌ · جُزْءٌ · سَماءٌ'}]
 });
 window.__jw=Object.assign(window.__jw||{},{G});
 })();

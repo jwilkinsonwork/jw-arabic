@@ -53,7 +53,7 @@ const G={
 
 JW.build({
   id:'U3L24',unit:3,n:24,title:'الْأَسْماءُ الْخَمْسَةُ: the five nouns',short:'The five nouns',
-  prev:{href:'l23.html',title:'Lesson 23 · Idafa and "to have"'},next:{href:'l25.html',title:'Lesson 25 · Unit 3 review and test'},
+  prev:{href:'l23.html',title:'Lesson 23 · إِضافَة and "to have"'},next:{href:'l25.html',title:'Lesson 25 · Unit 3 review and test'},
   cats:{five:'الْأَسْماءُ الْخَمْسَةُ (the five nouns)'},
   donowLead:'Five minutes, four questions: from Lesson 23, Lesson 20 (four lessons back), Lesson 10 (fourteen back) and Lesson 2.',
   donow:[
@@ -62,7 +62,7 @@ JW.build({
    {label:'Q3 · Lesson 10',q:{type:'type',prompt:'Translate: <b>She wrote a letter.</b>',answers:['كَتَبَتْ رِسالَةً','هِيَ كَتَبَتْ رِسالَةً'],explain:ar('كَتَبَتْ رِسالَةً','sm'),cat:'other'}},
    {label:'Q4 · Lesson 2',q:{type:'type',prompt:'Translate: <b>for him</b>',answers:['لَهُ'],explain:ar('لَهُ','sm'),cat:'other'}}],
   why:`Five nouns break the pattern: when they are followed by a noun or a pronoun, they show their case with a long vowel. "Your father" is ${ar('أَبُوكَ','sm')} as a subject, ${ar('أَباكَ','sm')} as an object, and ${ar('أَبِيكَ','sm')} after a preposition. Two of them, "father" and "brother", are in almost every conversation about family, so you need them now.`,
-  prereq:[`<b>1. The idafa</b> (Lesson 23): ${ar('مَكْتَبُ الْمُدِيرِ','sm')}.`,`<b>2. Pronoun endings on nouns</b> (Lesson 2): ${ar('كِتابُهُ، كِتابُكَ','sm')}.`,`<b>3. Case by letters</b> (Lessons 20, 22).`],
+  prereq:[`<b>1. The إِضافَة</b> (Lesson 23): ${ar('مَكْتَبُ الْمُدِيرِ','sm')}.`,`<b>2. Pronoun endings on nouns</b> (Lesson 2): ${ar('كِتابُهُ، كِتابُكَ','sm')}.`,`<b>3. Case by letters</b> (Lessons 20, 22).`],
   keywords:[
    {ar:'الْأَسْماءُ الْخَمْسَةُ',en:'The five nouns',def:'أَبٌ، أَخٌ، حَمٌ، فُو، ذُو: they show case with و / ا / ي when مُضافٌ.',ex:'أَبُوكَ'},
    {ar:'أَبٌ',en:'Father',def:'أَبُو / أَبا / أَبِي + noun or pronoun.',ex:'أَبُوهُ'},
@@ -88,15 +88,15 @@ JW.build({
     exitText:'Which means <b>I saw your brother</b>?',
     exitA:{type:'mc',prompt:'Which means <b>I saw your (m.) brother</b>?',answer:'رَأَيْتُ أَخاكَ',options:['رَأَيْتُ أَخاكَ','رَأَيْتُ أَخُوكَ','رَأَيْتُ أَخِيكَ','رَأَيْتُ أَخَكَ'],explain:ar('رَأَيْتُ أَخاكَ','sm')+JW.irab('أَخاكَ','maf',{num:'five',mudaf:true}),cat:'five'},
     exitB:{type:'mc',prompt:'Second chance. Which means <b>with his father</b>?',answer:'مَعَ أَبِيهِ',options:['مَعَ أَبِيهِ','مَعَ أَبُوهُ','مَعَ أَباهُ','مَعَ أَبِهِ'],explain:ar('مَعَ أَبِيهِ','sm')+JW.irab('أَبِيهِ','mudafIlayh',{num:'five',mudaf:true}),cat:'five'},
-    lead:'Al-Ājurrūmiyya names the five in its chapter on the signs of case. The vowels are added here; the text is checked against the Shamela edition.',
+    lead:'الْآجُرُّومِيَّة names the five in its chapter on the signs of case. The vowels are added here; the text is checked against the Shamela edition.',
     table:host=>{host.append(h('blockquote',{class:'card tint',dir:'rtl',lang:'ar',html:'<div class="ar">وَأَمّا الْواوُ فَتَكُونُ عَلامَةً لِلرَّفْعِ فِي مَوْضِعَيْنِ: فِي جَمْعِ الْمُذَكَّرِ السّالِمِ، وَفِي الْأَسْماءِ الْخَمْسَةِ، وَهِيَ: أَبُوكَ، وَأَخُوكَ، وَحَمُوكَ، وَفُوكَ، وَذُو مالٍ.</div>'}),
-      h('p',{class:'muted',style:'font-size:.85rem',html:'"The wāw is the sign of the nominative in two places: in the sound masculine plural, and in the five nouns, which are: your father, your brother, your father-in-law, your mouth, and one who has wealth." <i>Al-Muqaddima al-Ājurrūmiyya</i>, chapter on the signs of case. Shamela book 11371 (Dār al-Ṣumayʿī, 1419/1998), p. 5, via OpenITI; vowels added.'}));
+      h('p',{class:'muted',style:'font-size:.85rem',html:'"The واو is the sign of the nominative in two places: in the sound masculine plural, and in the five nouns, which are: your father, your brother, your father-in-law, your mouth, and one who has wealth." <i>الْمُقَدِّمَة الْآجُرُّومِيَّة</i>, chapter on the signs of case. الْمَكْتَبَة الشّامِلَة, book 11371 (دار الصُّمَيْعِيّ, 1419/1998), p. 5, via OpenITI; vowels added.'}));
       const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مَرْفُوعٌ (و)'),h('th',{},'مَنْصُوبٌ (ا)'),h('th',{},'مَجْرُورٌ (ي)')));
       [['أَب','your father'],['أَخ','your brother']].forEach(([b,en])=>t.append(h('tr',{},h('td',{},en),...['raf','nasb','jarr'].map(c=>h('td',{class:'ar sm'},f5(b,c,'كَ'))))));
       t.append(h('tr',{},h('td',{},'having wealth'),h('td',{class:'ar sm'},'ذُو مالٍ'),h('td',{class:'ar sm'},'ذا مالٍ'),h('td',{class:'ar sm'},'ذِي مالٍ')));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Only when ${ar('مُضافٌ','sm')}.</b> Alone they are ordinary nouns: ${ar('أَبٌ','sm')} "a father", ${ar('الْأَخُ','sm')} "the brother", with normal vowels. The long vowel appears only when a noun or pronoun follows: ${ar('أَبُوكَ، أَبُو الطّالِبِ','sm')}.`,
-           `<b>${ar('هُ','sm')} after ${ar('ي','sm')}.</b> In ${ar('أَبِيهِ، أَخِيهِمْ','sm')} the pronoun takes a kasra after the ${ar('ي','sm')}, as in ${ar('فِيهِ','sm')} (Lesson 2).`],
-    small:`Al-Ājurrūmiyya's example for the ${ar('أَلِفُ','sm')}: ${ar('رَأَيْتُ أَباكَ وَأَخاكَ','sm')} "I saw your father and your brother".`,
+           `<b>${ar('هُ','sm')} after ${ar('ي','sm')}.</b> In ${ar('أَبِيهِ، أَخِيهِمْ','sm')} the pronoun takes a كَسْرَة after the ${ar('ي','sm')}, as in ${ar('فِيهِ','sm')} (Lesson 2).`],
+    small:`The example in الْآجُرُّومِيَّة for the ${ar('أَلِفُ','sm')}: ${ar('رَأَيْتُ أَباكَ وَأَخاكَ','sm')} "I saw your father and your brother".`,
     steps:['Is the noun أَب or أَخ (or حَم، فُو، ذُو), with a noun or pronoun after it?','Find its job: مَرْفُوعٌ, مَنْصُوبٌ or مَجْرُورٌ.','Add ـُو, ـا or ـِي, then the pronoun or noun.'],
     pairs:[{ex:{prompt:'Write: <b>our brother</b> (as the subject)',steps:[`${ar('أَخ','sm')} + ${ar('ـُو','sm')}`,`+ ${ar('نا','sm')}`,`Answer: ${ar('أَخُونا','sm')}`]},yt:{...G.form(),gen:G.form}},
            {ex:{prompt:'Translate: <b>I know her father.</b>',steps:[`${ar('أَعْرِفُ','sm')}`,`${ar('مَفْعُولٌ بِهِ','sm')}: ${ar('أَبا','sm')} + ${ar('ها','sm')}`,`Answer: ${ar('أَعْرِفُ أَباها','sm')}`]},yt:{...G.obj(),gen:G.obj}}],

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="J. Wilkinson">
 <meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
-<title>JW Arabic · Unit 10 Lesson 82 · Lākinna, ka-anna, layta, laʿalla</title>
+<title>JW Arabic · Unit 10 Lesson 82 · لٰكِنَّ, كَأَنَّ, لَيْتَ, لَعَلَّ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ const PR4={'لٰكِنَّ':{ana:['لٰكِنَّنِي','لٰكِنِّي'],huw
 G.sisPron=()=>{const p=pick(Object.keys(PR4)),k=pick(Object.keys(PR4[p]));const x=PP.find(q=>q[0]===k);const a=pick(ADJN);const adj=a[x[1]];const forms=PR4[p][k].map(q=>N(q+' '+adj));
   return{type:'type',prompt:`أَدْخِلْ ${ar(p,'sm')} عَلَى: ${ar(VB.P[k].ar+' '+adj,'sm')}`,answers:forms,explain:forms.map(f=>ar(f,'sm')).join(' أَوْ '),cat:'inna'}};
 JW.build({
-  lang:'ar',id:'U10L82',unit:10,n:82,title:'لٰكِنَّ وَكَأَنَّ وَلَيْتَ وَلَعَلَّ',short:'Lākinna, ka-anna, layta, laʿalla',
+  lang:'ar',id:'U10L82',unit:10,n:82,title:'لٰكِنَّ وَكَأَنَّ وَلَيْتَ وَلَعَلَّ',short:'لٰكِنَّ, كَأَنَّ, لَيْتَ, لَعَلَّ',
   prev:{href:'l81.html',title:'الدَّرْسُ ٨١ · إِنَّ وَأَنَّ'},next:{href:'l83.html',title:'الدَّرْسُ ٨٣ · إِنَّ أَمْ أَنَّ؟'},
   cats:{inna:'إِنَّ وَأَخَواتُها'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٨١ وَ٧٨ وَ٦٨ وَ٥٧.',
@@ -120,7 +120,7 @@ JW.build({
     extDesc:'سَهْلٌ: أَدْخِلِ الْحَرْفَ. مُتَوَسِّطٌ: الضَّمائِرُ وَالْمَعْنَى. صَعْبٌ: اُرْبُطْ وَتَرْجِمْ.'},
   writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ أُمْنِيّاتِكَ: ماذا تَتَمَنَّى (لَيْتَ…)؟ ماذا تَرْجُو (لَعَلَّ…)؟ ما الَّذِي يُعْجِبُكَ فِي حَياتِكَ، وَما الَّذِي لا يُعْجِبُكَ (… لٰكِنَّ …)؟</p>`,words:[40,60],scheme:'short',
     checks:['لَيْتَ وَلَعَلَّ وَلٰكِنَّ','كَأَنَّ مَرَّةً عَلَى الْأَقَلِّ','لٰكِنَّ مَعَ ضَمِيرٍ أَوِ اسْمٍ، وَلٰكِنْ مَعَ فِعْلٍ','الِاسْمُ مَنْصُوبٌ، وَالْخَبَرُ مَرْفُوعٌ']},
-  deck:[{id:'g:أخوات إن',front:'لٰكِنَّ · كَأَنَّ · لَيْتَ · لَعَلَّ',back:'but · as if · if only · perhaps; all like إِنَّ',extra:'لَعَلَّ الْجَوَّ جَمِيلٌ'},{id:'g:لا النافية',front:'لا النّافِيَةُ لِلْجِنْسِ',back:'there is no …; noun with fatha, no tanwin',extra:'لا شَكَّ، لا مُشْكِلَةَ'}]
+  deck:[{id:'g:أخوات إن',front:'لٰكِنَّ · كَأَنَّ · لَيْتَ · لَعَلَّ',back:'but · as if · if only · perhaps; all like إِنَّ',extra:'لَعَلَّ الْجَوَّ جَمِيلٌ'},{id:'g:لا النافية',front:'لا النّافِيَةُ لِلْجِنْسِ',back:'there is no …; noun with فَتْحَة, no تَنْوِين',extra:'لا شَكَّ، لا مُشْكِلَةَ'}]
 });
 window.__jw=Object.assign(window.__jw||{},{G});
 })();

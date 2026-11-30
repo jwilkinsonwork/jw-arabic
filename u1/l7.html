@@ -37,7 +37,7 @@ const SUBJ=[{s:'كِتاب',k:'book',en:'book',g:'m'},{s:'سَيّارَة',k:'c
  {s:'طالِب',k:'person',en:'student',g:'m'},{s:'طالِبَة',k:'person',en:'student (f.)',g:'f'},{s:'رَجُل',k:'person',en:'man',g:'m'},{s:'كاتِب',k:'person',en:'writer',g:'m'}];
 const aN=en=>(/^[aeiou]/.test(en)?'an ':'a ')+en;
 function loc(kind){const r=pick(REL.filter(x=>x.who.includes(kind)));const s=pick(r.pl);return{r,s,ar:fix(r.w+' '+gen(s)),en:`${r.en} the ${placeEn(s,r.p)}`}}
-const locWhy=l=>`${ar(l.r.w,'sm')} puts the next noun in the genitive: ${ar(gen(l.s),'sm')}, ending in a kasra.`;
+const locWhy=l=>`${ar(l.r.w,'sm')} puts the next noun in the genitive: ${ar(gen(l.s),'sm')}, ending in a كَسْرَة.`;
 // sentence types
 function sent(){const x=pick(SUBJ);const l=loc(x.k);return{ar:fix(nom(x.s)+' '+l.ar),en:`The ${x.en} is ${l.en}.`,why:`Subject ${ar(nom(x.s),'sm')}, then the place as the predicate. ${locWhy(l)}`,x,l}}
 // "there is": indefinite subject after the place
@@ -53,14 +53,14 @@ function have(){const k=pick(Object.keys(INDA));const p=P[k];const x=pick(HAVE);
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:[it.ar],explain:`${ar(it.ar,'sm')}. ${it.why}`,cat,...extra});
 
 const G={
-  phrase(){const l=loc(pick(['person','book','car']));return{type:'type',prompt:`Write: <b>${l.en}</b>`,answers:[l.ar],hint:`The noun after ${ar(l.r.w,'sm')} ends in a kasra.`,explain:`${ar(l.ar,'sm')}. ${locWhy(l)}`,cat:'gen'}},
+  phrase(){const l=loc(pick(['person','book','car']));return{type:'type',prompt:`Write: <b>${l.en}</b>`,answers:[l.ar],hint:`The noun after ${ar(l.r.w,'sm')} ends in a كَسْرَة.`,explain:`${ar(l.ar,'sm')}. ${locWhy(l)}`,cat:'gen'}},
   ending(){const l=loc(pick(['person','book','car']));const s=l.s;const right=l.ar;
     return{type:'mc',prompt:`Which is correct for <b>${l.en}</b>?`,answer:right,options:[right,fix(l.r.w+' '+nom(s)),fix(l.r.w+' '+art(s)+'َ'),fix(l.r.w+' '+s+'ٌ')],explain:locWhy(l),cat:'gen'}},
-  indef(){const l=loc(pick(['person','book','car']));const a=fix(l.r.w+' '+l.s+'ٍ');return{type:'type',prompt:`Write: <b>${l.en.replace(' the ',' a ').replace(/ a ([aeiou])/,' an $1')}</b>`,answers:[a],hint:`Indefinite genitive: tanwīn with kasra, ${ar('ـٍ','sm')}.`,explain:`${ar(a,'sm')}: no ${ar('الـ','sm')}, so the kasra is doubled (tanwīn).`,cat:'gen'}},
+  indef(){const l=loc(pick(['person','book','car']));const a=fix(l.r.w+' '+l.s+'ٍ');return{type:'type',prompt:`Write: <b>${l.en.replace(' the ',' a ').replace(/ a ([aeiou])/,' an $1')}</b>`,answers:[a],hint:`Indefinite genitive: تَنْوِين with كَسْرَة, ${ar('ـٍ','sm')}.`,explain:`${ar(a,'sm')}: no ${ar('الـ','sm')}, so the كَسْرَة is doubled (تَنْوِين).`,cat:'gen'}},
   sent:()=>tq(sent(),'gen',{hint:'Subject with ـُ, then the place phrase with ـِ.'}),
   where(){const it=sent();const q=fix('أَيْنَ '+nom(it.x.s)+'؟');const pron=it.x.g==='m'?'هُوَ':'هِيَ';
     return{type:'type',prompt:`Translate both: <b>Where is the ${it.x.en}? ${it.en}</b>`,answers:[fix(q+' '+it.ar),fix(q+' '+pron+' '+it.l.ar)],hint:`${ar('أَيْنَ','sm')} first, then the subject, then ${ar('؟','sm')}.`,explain:`${ar(q+' '+it.ar,'sm')}. You could also answer ${ar(pron+' '+it.l.ar,'sm')}.`,cat:'gen'}},
-  there:()=>tq(there(),'order',{hint:'Place first, then the indefinite thing with tanwīn.'}),
+  there:()=>tq(there(),'order',{hint:'Place first, then the indefinite thing with تَنْوِين.'}),
   which(){const it=sent();const x=it.x;const l=it.l;const thereAr=fix(l.ar+' '+x.s+'ٌ');const isThere=Math.random()<.5;
     const enS=it.en,enT=`There is ${aN(x.en)} ${l.en}.`;
     return{type:'mc',arOpts:false,prompt:`What does ${ar(isThere?thereAr:it.ar,'sm')} mean?`,answer:isThere?enT:enS,options:[enS,enT,`The ${x.en} ${l.en}`,`${cap(aN(x.en))} is ${l.en}?`],explain:isThere?`Place first + indefinite noun: "there is".`:`Definite subject first: "the ... is ...".`,cat:'order'}},
@@ -81,17 +81,17 @@ JW.build({
    {label:'Q2 · Lesson 3',q:{type:'type',prompt:'Write <b>the man</b>, fully vowelled.',answers:['الرَّجُلُ'],explain:ar('الرَّجُلُ','sm'),cat:'sun'}},
    {label:'Q3 · Lesson 5',q:{type:'type',prompt:'Translate: <b>This book is big.</b>',answers:['هٰذا الْكِتابُ كَبِيرٌ'],explain:ar('هٰذا الْكِتابُ كَبِيرٌ','sm'),cat:'phrase'}},
    {label:'Q4 · Lesson 2',q:{type:'type',prompt:`Write <b>with them (m.)</b> (use ${ar('مَعَ','sm')}).`,answers:['مَعَهُمْ'],explain:ar('مَعَهُمْ','sm'),cat:'other'}}],
-  why:`Your placement sentence was "The manager went to the library in the morning". Its last part, ${ar('فِي الصَّباحِ','sm')}, ends in a kasra because of ${ar('فِي','sm')}. This lesson teaches that ending, and two ways to say where something is.`,
-  prereq:[`<b>1. Prepositions</b> (Lesson 2): ${ar('فِي، عَلى، مَعَ، عِنْدَ','sm')}.`,`<b>2. The article</b> (Lesson 3), and its silent alif after a vowel: ${ar('فِي الْبَيْتِ','sm')} is read <span class="translit">fi l-bayti</span>.`,`<b>3. Nominal sentences</b> (Lessons 1 and 6): subject, then predicate, no "is".`],
+  why:`Your placement sentence was "The manager went to the library in the morning". Its last part, ${ar('فِي الصَّباحِ','sm')}, ends in a كَسْرَة because of ${ar('فِي','sm')}. This lesson teaches that ending, and two ways to say where something is.`,
+  prereq:[`<b>1. Prepositions</b> (Lesson 2): ${ar('فِي، عَلى، مَعَ، عِنْدَ','sm')}.`,`<b>2. The article</b> (Lesson 3), and its silent أَلِف after a vowel: ${ar('فِي الْبَيْتِ','sm')} is said ${ar('فِلْبَيْتِ','sm')}.`,`<b>3. Nominal sentences</b> (Lessons 1 and 6): subject, then predicate, no "is".`],
   keywords:[
    {ar:'حَرْفُ جَرٍّ',en:'Preposition',def:'A small word that puts the next noun in the genitive.',ex:'فِي'},
-   {ar:'اسْمٌ مَجْرُورٌ',en:'Noun in the genitive',def:'A noun after a preposition; it ends in a kasra.',ex:'الْبَيْتِ'},
+   {ar:'اسْمٌ مَجْرُورٌ',en:'Noun in the genitive',def:'A noun after a preposition; it ends in a كَسْرَة.',ex:'الْبَيْتِ'},
    {ar:'ظَرْفُ مَكانٍ',en:'Adverb of place',def:'A place word such as "in front of" or "under"; the next noun is genitive too.',ex:'أَمامَ'},
    {ar:'شِبْهُ جُمْلَةٍ',en:'Place phrase',def:'A preposition or place word with its noun.',ex:'فِي الْمَكْتَبِ'},
    {ar:'خَبَرٌ مُقَدَّمٌ',en:'Fronted predicate',def:'A predicate placed before the subject.',ex:'فِي الْبَيْتِ'},
    {ar:'مُبْتَدَأٌ مُؤَخَّرٌ',en:'Delayed subject',def:'An indefinite subject that comes after the place phrase.',ex:'مَكْتَبَةٌ'},
    {ar:'كَسْرَةٌ',en:'Kasra',def:'The short vowel i; the ending of the genitive.',ex:'الْبَيْتِ'}],
-  vocabLead:`Place words and two new nouns. ${ar('أَمامَ، وَراءَ، تَحْتَ، بَيْنَ','sm')} always end in a fatḥa and never change.`,
+  vocabLead:`Place words and two new nouns. ${ar('أَمامَ، وَراءَ، تَحْتَ، بَيْنَ','sm')} always end in a فَتْحَة and never change.`,
   vocab:[{ar:'أَمامَ',en:'in front of'},{ar:'وَراءَ',en:'behind'},{ar:'تَحْتَ',en:'under'},{ar:'بَيْنَ',en:'between'},{ar:'هُنا',en:'here'},{ar:'هُناكَ',en:'there'},
          {ar:'غُرْفَةٌ',pl:'غُرَفٌ',en:'room',root:'غ ر ف'},{ar:'طاوِلَةٌ',pl:'طاوِلاتٌ',en:'table',root:'ط و ل'}],
   vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
@@ -109,31 +109,31 @@ JW.build({
       const l=fix(r.w+' '+gen(s));const lEn=`${r.en} the ${placeEn(s,r.p)}`;
       const A=ind.checked?fix(l+' '+x.s+'ٌ'):fix(nom(x.s)+' '+l);host.querySelector('#exA').textContent=A;
       host.querySelector('#exE').textContent=ind.checked?`There is ${aN(x.en)} ${lEn}.`:`The ${x.en} is ${lEn}.`;
-      host.querySelector('#exW').innerHTML=`${ar(gen(s),'sm')} ends in a kasra because it follows ${ar(r.w,'sm')}. `+(ind.checked?`${ar(x.s+'ٌ','sm')} is indefinite, so it cannot open the sentence: the place goes first.`:`${ar(nom(x.s),'sm')} is definite, so it opens the sentence as the subject.`);done()}
+      host.querySelector('#exW').innerHTML=`${ar(gen(s),'sm')} ends in a كَسْرَة because it follows ${ar(r.w,'sm')}. `+(ind.checked?`${ar(x.s+'ٌ','sm')} is indefinite, so it cannot open the sentence: the place goes first.`:`${ar(nom(x.s),'sm')} is definite, so it opens the sentence as the subject.`);done()}
     draw()}},
   los:[
-   {objective:`Put a noun after a preposition in the genitive (${ar('فِي الْمَكْتَبِ','sm')}).`,title:'After a preposition: kasra',
+   {objective:`Put a noun after a preposition in the genitive (${ar('فِي الْمَكْتَبِ','sm')}).`,title:'After a preposition: كَسْرَة',
     exitText:'Translate, with full vowels, separated by a comma: <b>in the house; on the desk</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels, separated by a comma: <b>in the house, on the desk</b>',answers:['فِي الْبَيْتِ، عَلَى الْمَكْتَبِ'],explain:ar('فِي الْبَيْتِ، عَلَى الْمَكْتَبِ','sm'),cat:'gen'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>under the table, behind the car</b>',answers:['تَحْتَ الطّاوِلَةِ، وَراءَ السَّيّارَةِ'],explain:ar('تَحْتَ الطّاوِلَةِ، وَراءَ السَّيّارَةِ','sm'),cat:'gen'},
     lead:`Arabic nouns have three case endings. You know two: ${ar('ـُ','sm')} for a subject (${ar('الْبَيْتُ كَبِيرٌ','sm')}). After a preposition or a place word, the noun takes the genitive (${ar('اسْمٌ مَجْرُورٌ','sm')}): ${ar('ـِ','sm')}, or ${ar('ـٍ','sm')} without ${ar('الـ','sm')}.`,
-    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic'),h('th',{},'Read')));
-      [['in the house','فِي الْبَيْتِ','fi l-bayti'],['on the table','عَلَى الطّاوِلَةِ','ʿala ṭ-ṭāwilati'],['under the desk','تَحْتَ الْمَكْتَبِ','taḥta l-maktabi'],['in front of the library','أَمامَ الْمَكْتَبَةِ','amāma l-maktabati'],['behind the car','وَراءَ السَّيّارَةِ','warāʾa s-sayyārati'],['in a house','فِي بَيْتٍ','fī baytin'],['between the house and the library','بَيْنَ الْبَيْتِ وَالْمَكْتَبَةِ','bayna l-bayti wal-maktabati']]
-        .forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{class:'translit'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>Write long, say short.</b> Before ${ar('الـ','sm')}, the long vowel of ${ar('فِي','sm')} and ${ar('عَلى','sm')} is said short: <span class="translit">fi l-bayti</span>, <span class="translit">ʿala ṭ-ṭāwilati</span>. In fully vowelled text ${ar('عَلى','sm')} gets a fatḥa here: ${ar('عَلَى الطّاوِلَةِ','sm')}.`,
-           `<b>${ar('مِنْ','sm')} before ${ar('الـ','sm')}</b> takes a fatḥa to join on: ${ar('مِنَ الْبَيْتِ','sm')} (from the house). You will practise this in Unit 2.`],
-    small:`In Lesson 2 you saw ${ar('ـهُ','sm')} become ${ar('ـهِ','sm')} after a kasra. Now you can see why that matters: ${ar('فِي بَيْتِهِ','sm')} = in his house.`,
+    table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic'),h('th',{},'Said')));
+      [['in the house','فِي الْبَيْتِ','فِلْبَيْتِ'],['on the table','عَلَى الطّاوِلَةِ','عَلَطْطاوِلَةِ'],['under the desk','تَحْتَ الْمَكْتَبِ','تَحْتَلْمَكْتَبِ'],['in front of the library','أَمامَ الْمَكْتَبَةِ','أَمامَلْمَكْتَبَةِ'],['behind the car','وَراءَ السَّيّارَةِ','وَراءَسْسَيّارَةِ'],['in a house','فِي بَيْتٍ','فِي بَيْتِنْ'],['between the house and the library','بَيْنَ الْبَيْتِ وَالْمَكْتَبَةِ','بَيْنَلْبَيْتِ وَلْمَكْتَبَةِ']]
+        .forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{class:'ar'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Write long, say short.</b> Before ${ar('الـ','sm')}, the long vowel of ${ar('فِي','sm')} and ${ar('عَلى','sm')} is said short: ${ar('فِلْبَيْتِ','sm')}, ${ar('عَلَطْطاوِلَةِ','sm')} (written as said). In fully vowelled text ${ar('عَلى','sm')} gets a فَتْحَة here: ${ar('عَلَى الطّاوِلَةِ','sm')}.`,
+           `<b>${ar('مِنْ','sm')} before ${ar('الـ','sm')}</b> takes a فَتْحَة to join on: ${ar('مِنَ الْبَيْتِ','sm')} (from the house). You will practise this in Unit 2.`],
+    small:`In Lesson 2 you saw ${ar('ـهُ','sm')} become ${ar('ـهِ','sm')} after a كَسْرَة. Now you can see why that matters: ${ar('فِي بَيْتِهِ','sm')} = in his house.`,
     steps:['Write the preposition or place word.','Write the noun with or without الـ.','End it in ـِ (with الـ) or ـٍ (without).'],
     pairs:[{ex:{prompt:'Write: <b>behind the house</b>',steps:[`Place word: ${ar('وَراءَ','sm')}`,`Noun: ${ar('الْبَيْت','sm')}`,`Genitive: ${ar('الْبَيْتِ','sm')}`,`Answer: ${ar('وَراءَ الْبَيْتِ','sm')}`]},
-            yt:{type:'type',prompt:'Write: <b>in the room</b>',answers:['فِي الْغُرْفَةِ'],hint:'The noun after فِي ends in a kasra.',explain:ar('فِي الْغُرْفَةِ','sm'),cat:'gen',gen:G.phrase}},
-           {ex:{prompt:'Write: <b>on a table</b>',steps:[`${ar('عَلى','sm')}`,`No "the": no ${ar('الـ','sm')}`,`Genitive with tanwīn: ${ar('طاوِلَةٍ','sm')}`,`Answer: ${ar('عَلى طاوِلَةٍ','sm')}`]},
-            yt:{type:'type',prompt:'Write: <b>in a car</b>',answers:['فِي سَيّارَةٍ'],hint:`Tanwīn with kasra: ${ar('ـٍ','sm')}.`,explain:ar('فِي سَيّارَةٍ','sm'),cat:'gen',gen:G.indef}}],
+            yt:{type:'type',prompt:'Write: <b>in the room</b>',answers:['فِي الْغُرْفَةِ'],hint:'The noun after فِي ends in a كَسْرَة.',explain:ar('فِي الْغُرْفَةِ','sm'),cat:'gen',gen:G.phrase}},
+           {ex:{prompt:'Write: <b>on a table</b>',steps:[`${ar('عَلى','sm')}`,`No "the": no ${ar('الـ','sm')}`,`Genitive with تَنْوِين: ${ar('طاوِلَةٍ','sm')}`,`Answer: ${ar('عَلى طاوِلَةٍ','sm')}`]},
+            yt:{type:'type',prompt:'Write: <b>in a car</b>',answers:['فِي سَيّارَةٍ'],hint:`تَنْوِين with كَسْرَة: ${ar('ـٍ','sm')}.`,explain:ar('فِي سَيّارَةٍ','sm'),cat:'gen',gen:G.indef}}],
     mis:[{en:'in the office',tokens:['فِي','الْمَكْتَبُ'],bad:1,right:'فِي الْمَكْتَبِ',why:`After ${ar('فِي','sm')} the noun is genitive: ${ar('ـِ','sm')}, not ${ar('ـُ','sm')}.`},
          {en:'under a table',tokens:['تَحْتَ','طاوِلَةٌ'],bad:1,right:'تَحْتَ طاوِلَةٍ',why:`Genitive without ${ar('الـ','sm')}: ${ar('ـٍ','sm')}.`}],
     cloze:{parts:['In ',ar('فِي الْمَكْتَبِ','sm'),', ',ar('فِي','sm'),' is a ',{a:'حَرْفُ جَرٍّ'},' and ',ar('الْمَكْتَبِ','sm'),' is an ',{a:'اسْمٌ مَجْرُورٌ'},': it ends in a ',{a:'كَسْرَةٌ'},'. ',ar('أَمامَ','sm'),' is a ',{a:'ظَرْفُ مَكانٍ'},', and the noun after it is genitive too.'],
            chips:['حَرْفُ جَرٍّ','اسْمٌ مَجْرُورٌ','كَسْرَةٌ','ظَرْفُ مَكانٍ','مُبْتَدَأٌ مُؤَخَّرٌ']},
     mc:[{type:'mc',prompt:'Which is correct for <b>in front of the library</b>?',answer:'أَمامَ الْمَكْتَبَةِ',options:['أَمامَ الْمَكْتَبَةِ','أَمامَ الْمَكْتَبَةُ','أَمامِ الْمَكْتَبَةِ','أَمامَ مَكْتَبَةُ'],explain:`${ar('أَمامَ','sm')} never changes; the noun after it is genitive.`,cat:'gen'},
-        {type:'mc',prompt:'Which means <b>in a room</b>?',answer:'فِي غُرْفَةٍ',options:['فِي غُرْفَةٍ','فِي الْغُرْفَةِ','فِي غُرْفَةٌ','فِي الْغُرْفَةُ'],explain:'Indefinite genitive: tanwīn with kasra.',cat:'gen'}]},
+        {type:'mc',prompt:'Which means <b>in a room</b>?',answer:'فِي غُرْفَةٍ',options:['فِي غُرْفَةٍ','فِي الْغُرْفَةِ','فِي غُرْفَةٌ','فِي الْغُرْفَةُ'],explain:'Indefinite genitive: تَنْوِين with كَسْرَة.',cat:'gen'}]},
    {objective:'Make nominal sentences with a place as the predicate.',title:'The manager is in the office',
     exitText:'Translate, with full vowels: <b>The manager is in the office.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>The manager is in the office.</b>',answers:['الْمُدِيرُ فِي الْمَكْتَبِ'],explain:ar('الْمُدِيرُ فِي الْمَكْتَبِ','sm'),cat:'gen'},
@@ -161,7 +161,7 @@ JW.build({
         .forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{},r[2]),h('td',{class:'ar sm'},r[3]))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>"Have" uses the same pattern.</b> ${ar('عِنْدَ','sm')} + an ending means "at me / at him": ${ar('عِنْدِي كِتابٌ','sm')} = I have a book (literally "at me, a book"). ${ar('عِنْدَها سَيّارَةٌ','sm')} = She has a car.`],
     small:`Questions work the same way: ${ar('هَلْ فِي الْبَيْتِ مَكْتَبَةٌ؟','sm')} = Is there a library in the house? ${ar('هَلْ عِنْدَكَ سَيّارَةٌ؟','sm')} = Do you have a car?`,
-    steps:['Is the subject "a ..." (indefinite)?','Yes: write the place phrase first.','Then the subject with tanwīn ـٌ.'],
+    steps:['Is the subject "a ..." (indefinite)?','Yes: write the place phrase first.','Then the subject with تَنْوِين ـٌ.'],
     pairs:[{ex:{prompt:'Translate: <b>There is a student in the room.</b>',steps:[`"a student": indefinite, so place first`,`${ar('فِي الْغُرْفَةِ','sm')}`,`Then ${ar('طالِبٌ','sm')}`,`Answer: ${ar('فِي الْغُرْفَةِ طالِبٌ','sm')}`]},
             yt:{...tq(there(),'order'),gen:G.there}},
            {ex:{prompt:'Translate: <b>I have a car.</b>',steps:[`"at me" = ${ar('عِنْدِي','sm')}`,`Then the thing, indefinite: ${ar('سَيّارَةٌ','sm')}`,`Answer: ${ar('عِنْدِي سَيّارَةٌ','sm')}`]},

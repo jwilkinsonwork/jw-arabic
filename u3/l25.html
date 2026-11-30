@@ -23,7 +23,7 @@ const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:expla
 const M=(prompt,answer,options,explain,arOpts)=>({type:'mc',prompt,answer,options,explain,arOpts,cat:'other'});
 const TEST=[
  {l:18,A:M(`Which of these is a ${ar('حَرْفٌ','sm')}?`,'عَنْ',['عَنْ','سُؤالٌ','قالَتْ','الْعالَمُ'],'عَنْ takes no sign of the noun or the verb.'),B:M(`Which of these is a ${ar('فِعْلٌ','sm')}?`,'سَيَذْهَبُ',['سَيَذْهَبُ','الدَّوْلَةُ','إِلَى','كِتابٌ'],'السِّينُ is a sign of the verb.')},
- {l:18,A:M(`Which sign proves that ${ar('قالَتْ','sm')} is a ${ar('فِعْلٌ','sm')}?`,'تاءُ التَّأْنِيثِ السّاكِنَةُ',['تاءُ التَّأْنِيثِ السّاكِنَةُ','التَّنْوِينُ','أَلْ'],'The silent feminine تْ.'),B:M(`Which sign proves that ${ar('كِتابٌ','sm')} is an ${ar('اسْمٌ','sm')}?`,'التَّنْوِينُ',['التَّنْوِينُ','قَدْ','سَوْفَ'],'Tanwīn.')},
+ {l:18,A:M(`Which sign proves that ${ar('قالَتْ','sm')} is a ${ar('فِعْلٌ','sm')}?`,'تاءُ التَّأْنِيثِ السّاكِنَةُ',['تاءُ التَّأْنِيثِ السّاكِنَةُ','التَّنْوِينُ','أَلْ'],'The silent feminine تْ.'),B:M(`Which sign proves that ${ar('كِتابٌ','sm')} is an ${ar('اسْمٌ','sm')}?`,'التَّنْوِينُ',['التَّنْوِينُ','قَدْ','سَوْفَ'],'تَنْوِين.')},
  {l:19,A:T('Translate: <b>The land is big.</b>',['الْأَرْضُ كَبِيرَةٌ']),B:T('Translate: <b>The hand is small.</b>',['الْيَدُ صَغِيرَةٌ'])},
  {l:19,A:M('Which noun is <b>masculine</b>?','مُسْتَشْفًى',['مُسْتَشْفًى','صَحْراءُ','شَكْوَى','نارٌ'],'Its ى belongs to the root.'),B:M('Which noun is <b>masculine</b>?','مَعْنًى',['مَعْنًى','حَلْوَى','عَيْنٌ','دارٌ'],'Its ى belongs to the root.')},
  {l:20,A:T(`Give the plurals of ${ar('مُعَلِّمٌ','sm')} and ${ar('مُدِيرَةٌ','sm')}, separated by a comma.`,['مُعَلِّمُونَ، مُدِيراتٌ']),B:T(`Give the plurals of ${ar('مُتَرْجِمٌ','sm')} and ${ar('طالِبَةٌ','sm')}, separated by a comma.`,['مُتَرْجِمُونَ، طالِباتٌ'])},
@@ -33,7 +33,7 @@ const TEST=[
  {l:21,A:T(`Give the plurals of ${ar('كِتابٌ','sm')} and ${ar('وَلَدٌ','sm')}, separated by a comma.`,['كُتُبٌ، أَوْلادٌ']),B:T(`Give the plurals of ${ar('قَلَمٌ','sm')} and ${ar('رَجُلٌ','sm')}, separated by a comma.`,['أَقْلامٌ، رِجالٌ'])},
  {l:21,A:T(`Write the singular of ${ar('دُرُوسٌ','sm')}.`,['دَرْسٌ']),B:T(`Write the singular of ${ar('عُمّالٌ','sm')}.`,['عامِلٌ'])},
  {l:21,A:T('Translate: <b>These are houses.</b>',['هٰذِهِ بُيُوتٌ']),B:T('Translate: <b>These are men.</b>',['هٰؤُلاءِ رِجالٌ'])},
- {l:21,A:M('Which means <b>in schools</b>?','فِي مَدارِسَ',['فِي مَدارِسَ','فِي مَدارِسٍ','فِي مَدارِسِ'],'No tanwīn; fatha for جَرٌّ.'),B:M('Which means <b>from offices</b>?','مِنْ مَكاتِبَ',['مِنْ مَكاتِبَ','مِنْ مَكاتِبٍ','مِنْ مَكاتِبِ'],'No tanwīn; fatha for جَرٌّ.')},
+ {l:21,A:M('Which means <b>in schools</b>?','فِي مَدارِسَ',['فِي مَدارِسَ','فِي مَدارِسٍ','فِي مَدارِسِ'],'No تَنْوِين; فَتْحَة for جَرٌّ.'),B:M('Which means <b>from offices</b>?','مِنْ مَكاتِبَ',['مِنْ مَكاتِبَ','مِنْ مَكاتِبٍ','مِنْ مَكاتِبِ'],'No تَنْوِين; فَتْحَة for جَرٌّ.')},
  {l:22,A:T('Write: <b>two cars</b>',['سَيّارَتانِ']),B:T('Write: <b>two engineers</b>',['مُهَنْدِسانِ'])},
  {l:22,A:T('Translate: <b>in two offices</b>',['فِي مَكْتَبَيْنِ']),B:T('Translate: <b>from two cities</b>',['مِنْ مَدِينَتَيْنِ'])},
  {l:22,A:T('Translate: <b>You two are managers.</b>',['أَنْتُما مُدِيرانِ']),B:T('Translate: <b>They two (f.) are teachers.</b>',['هُما مُعَلِّمَتانِ'])},
@@ -49,9 +49,9 @@ const MODEL=[
  {en:'My sisters are students.',ar:'أَخَواتِي طالِباتٌ',uses:'Lesson 20'},
  {en:'In my office there are two engineers.',ar:'فِي مَكْتَبِي مُهَنْدِسانِ',uses:'Lesson 22'},
  {en:'I know their father.',ar:'أَعْرِفُ أَباهُمْ',alt:['أَنا أَعْرِفُ أَباهُمْ'],uses:'Lesson 24'}];
-const CHECKS=['at least one idafa (سَيّارَةُ أَخِي، مَكْتَبُ الْمُدِيرِ)','at least one sound plural (مُهَنْدِسُونَ، طالِباتٌ)','at least one broken plural (أَوْلادٌ، كُتُبٌ)','at least one dual (أُخْتانِ)','"have" with عِنْدَ or لِـ','أَبُو / أَبا / أَبِي or أَخُو / أَخا / أَخِي with the right case letter','full vowels, including every case ending'];
+const CHECKS=['at least one إِضافَة (سَيّارَةُ أَخِي، مَكْتَبُ الْمُدِيرِ)','at least one sound plural (مُهَنْدِسُونَ، طالِباتٌ)','at least one broken plural (أَوْلادٌ، كُتُبٌ)','at least one dual (أُخْتانِ)','"have" with عِنْدَ or لِـ','أَبُو / أَبا / أَبِي or أَخُو / أَخا / أَخِي with the right case letter','full vowels, including every case ending'];
 const REVISE=[[18,'أَقْسامُ الْكَلِمَةِ and their signs','اسْمٌ · فِعْلٌ · حَرْفٌ'],[19,'Feminine with ـى، ـاءُ or no ending','صَحْراءُ · شَكْوَى · الشَّمْسُ كَبِيرَةٌ'],[20,'Sound plurals; و / ي; ـاتِ','الْمُهَنْدِسُونَ · مَعَ الْمُهَنْدِسِينَ · الْمُعَلِّماتِ'],
- [21,'Broken plurals; هٰذِهِ for things; مَفاعِلُ','كُتُبٌ · أَقْلامٌ · فِي مَدارِسَ'],[22,'The dual: ـانِ / ـَيْنِ','كِتابانِ · فِي مَكْتَبَيْنِ · أَنْتُما مُدِيرانِ'],[23,'Idafa; عِنْدَ and لِـ','مَكْتَبُ الْمُدِيرِ · عِنْدَنا سَيّارَتانِ'],[24,'The five nouns','أَبُوكَ · أَباكَ · أَبِيكَ · أَبِي']];
+ [21,'Broken plurals; هٰذِهِ for things; مَفاعِلُ','كُتُبٌ · أَقْلامٌ · فِي مَدارِسَ'],[22,'The dual: ـانِ / ـَيْنِ','كِتابانِ · فِي مَكْتَبَيْنِ · أَنْتُما مُدِيرانِ'],[23,'إِضافَة; عِنْدَ and لِـ','مَكْتَبُ الْمُدِيرِ · عِنْدَنا سَيّارَتانِ'],[24,'The five nouns','أَبُوكَ · أَباكَ · أَبِيكَ · أَبِي']];
 
 JW.build({
   id:'U3L25',unit:3,n:25,title:'Unit 3 review and test',short:'Review and test',
@@ -59,9 +59,9 @@ JW.build({
   donowLead:'Five minutes, four questions: from Lesson 24, Lesson 21 (four lessons back), Lesson 11 (fourteen back) and Lesson 3.',
   donow:[
    {label:'Q1 · Lesson 24',q:T('Translate: <b>I know her father.</b>',['أَعْرِفُ أَباها','أَنا أَعْرِفُ أَباها'],ar('أَعْرِفُ أَباها','sm')+JW.irab('أَباها','maf',{num:'five',mudaf:true}),'five')},
-   {label:'Q2 · Lesson 21',q:T(`Write the plural of ${ar('مَكْتَبٌ','sm')}.`,['مَكاتِبُ'],`${ar('مَكاتِبُ','sm')}: no tanwīn.`,'plural')},
+   {label:'Q2 · Lesson 21',q:T(`Write the plural of ${ar('مَكْتَبٌ','sm')}.`,['مَكاتِبُ'],`${ar('مَكاتِبُ','sm')}: no تَنْوِين.`,'plural')},
    {label:'Q3 · Lesson 11',q:T('Translate: <b>You two went home.</b>',['ذَهَبْتُما إِلَى الْبَيْتِ','أَنْتُما ذَهَبْتُما إِلَى الْبَيْتِ'])},
-   {label:'Q4 · Lesson 3',q:T('Write, fully vowelled: <b>the sun</b>',['الشَّمْسُ'],`${ar('الشَّمْسُ','sm')}: a sun letter takes the shadda.`)}],
+   {label:'Q4 · Lesson 3',q:T('Write, fully vowelled: <b>the sun</b>',['الشَّمْسُ'],`${ar('الشَّمْسُ','sm')}: a sun letter takes the شَدَّة.`)}],
   why:'No new grammar. Revise, describe your family or team, then take the unit test. Pass at 80% (16 of 20) to open Unit 4.',
   wordlist:LEX[25],
   los:[{noPanel:true,objective:'Write a vowelled description of your family or team: who they are and what they have.',exitText:'Unit 3 test: 20 questions, pass at 80%.'}],

@@ -63,7 +63,7 @@ G.cnMC=()=>{const m=pick(CN);return{type:'mc',prompt:`اِخْتَرْ (${m[2]})
 const MH=[{en:'Whatever happens, I will not forget you (m.).',a:['مَهْما يَحْدُثْ فَلَنْ أَنْساكَ','مَهْما حَدَثَ فَلَنْ أَنْساكَ']},{en:'Whatever you (m.) do, don’t give up!',a:['مَهْما تَفْعَلْ فَلا تَسْتَسْلِمْ','مَهْما فَعَلْتَ فَلا تَسْتَسْلِمْ']},{en:'When(ever) you (m.) arrive, we will start.',a:['مَتَى تَصِلْ نَبْدَأْ','مَتَى وَصَلْتَ بَدَأْنا']},{en:'When(ever) you (m. pl.) arrive, we will start.',a:['مَتَى تَصِلُوا نَبْدَأْ','مَتَى وَصَلْتُمْ بَدَأْنا']},{en:'Whatever you (m.) read, you will learn.',a:['ما تَقْرَأْ تَتَعَلَّمْ']}];
 G.mahma=()=>{const m=pick(MH);const a=m.a.flatMap(x=>[x,x+'.',x+'!',x.replace(/^(\S+ \S+) /,'$1، '),x.replace(/^(\S+ \S+) /,'$1، ')+'.',x.replace(/^(\S+ \S+) /,'$1، ')+'!']);return{type:'type',prompt:`تَرْجِمْ: <b>${m.en}</b>`,answers:[...new Set(a.map(N))],hint:'اسْمُ الشَّرْطِ + مَجْزُومٌ … (فَـ مَعَ لَنْ وَالنَّهْيِ)',explain:ar(m.a[0],'sm'),cat:'cond'}};
 JW.build({
-  lang:'ar',id:'U11L94',unit:11,n:94,title:'أَسْماءُ الشَّرْطِ',short:'man, mā, mahmā, aynamā, matā, kullamā',
+  lang:'ar',id:'U11L94',unit:11,n:94,title:'أَسْماءُ الشَّرْطِ',short:'مَنْ, ما, مَهْما, أَيْنَما, مَتَى, كُلَّما',
   prev:{href:'l93.html',title:'الدَّرْسُ ٩٣ · لَوْ وَلَوْلا'},next:{href:'l95.html',title:'الدَّرْسُ ٩٥ · مُنْذُ، وَيَجِبُ أَنْ'},
   cats:{cond:'الشَّرْطُ'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٣ وَ٩٠ وَ٨٠ وَ٦٩.',

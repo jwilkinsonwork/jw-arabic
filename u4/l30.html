@@ -36,7 +36,7 @@ const G={
   at(){const hh=ri(2,12),m=pick([0,15,30]);const s=clock(hh,m,'jarr');return{type:'type',prompt:`Translate: <b>at ${dig(hh,m)}</b>`,answers:[s],hint:`${ar('فِي','sm')} makes the whole phrase ${ar('مَجْرُورٌ','sm')}: ${ar('السّاعَةِ','sm')}, the ordinal, and ${ar('النِّصْفِ','sm')} / ${ar('الرُّبْعِ','sm')}.`,explain:`${ar(s,'sm')}.`+JW.irab('السّاعَةِ','majrur',{amil:'فِي'}),cat:'time'}},
   sent(){const hh=ri(2,11),m=pick([0,30]);const v=pick([['أَذْهَبُ إِلَى الْعَمَلِ','I go to work'],['يَبْدَأُ الدَّرْسُ','The lesson begins'],['رَجَعْتُ إِلَى الْبَيْتِ','I returned home'],['يَنْتَهِي الِاجْتِماعُ','The meeting ends']]);const t=clock(hh,m,'jarr');
     const s=`${v[0]} ${t}`;return{type:'type',prompt:`Translate: <b>${v[1]} at ${dig(hh,m)}.</b>`,answers:[s,`${t} ${v[0]}`],explain:`${ar(s,'sm')}.`,cat:'time'}},
-  ask(){return{type:'type',prompt:'Translate: <b>What time is it?</b>',answers:['كَمِ السّاعَةُ؟'],hint:`${ar('كَمْ','sm')} + ${ar('السّاعَةُ','sm')}, with the joining kasra.`,explain:`${ar('كَمِ السّاعَةُ؟','sm')}: ${ar('كَمْ','sm')} takes a kasra before الـ.`,cat:'time'}}
+  ask(){return{type:'type',prompt:'Translate: <b>What time is it?</b>',answers:['كَمِ السّاعَةُ؟'],hint:`${ar('كَمْ','sm')} + ${ar('السّاعَةُ','sm')}, with the joining كَسْرَة.`,explain:`${ar('كَمِ السّاعَةُ؟','sm')}: ${ar('كَمْ','sm')} takes a كَسْرَة before الـ.`,cat:'time'}}
 };
 
 JW.build({
@@ -93,8 +93,8 @@ JW.build({
       [[5,0],[5,15],[5,30],[5,45],[1,0],[11,30],[12,0]].forEach(([a,b])=>t.append(h('tr',{},h('td',{},dig(a,b)),h('td',{class:'ar sm'},clock(a,b)),h('td',{class:'ar sm'},clock(a,b,'jarr')))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Minutes.</b> Past the hour: ${ar('وَخَمْسُ دَقائِقَ','sm')}, ${ar('وَعَشْرُ دَقائِقَ','sm')}, ${ar('وَالثُّلْثُ','sm')} (20 past). To the hour: ${ar('إِلّا خَمْسَ دَقائِقَ','sm')}, ${ar('إِلّا ثُلْثًا','sm')}. ${ar('دَقِيقَةٌ','sm')} is feminine: ${ar('خَمْسُ دَقائِقَ','sm')}.`,
            `<b>a.m. and p.m.</b> ${ar('صَباحًا','sm')} (morning), ${ar('ظُهْرًا','sm')} (midday), ${ar('مَساءً','sm')} (evening), ${ar('لَيْلًا','sm')} (night): ${ar('السّاعَةُ الثّامِنَةُ مَساءً','sm')}.`,
-           `<b>11 and 12</b> keep their fathas in every case: ${ar('السّاعَةُ الْحادِيَةَ عَشْرَةَ','sm')}, ${ar('فِي السّاعَةِ الثّانِيَةَ عَشْرَةَ','sm')}.`],
-    steps:['السّاعَةُ + the feminine ordinal of the hour (one o\'clock: الْواحِدَةُ).',':15 وَالرُّبْعُ · :30 وَالنِّصْفُ · :45 next hour + إِلّا رُبْعًا.','"At": فِي السّاعَةِ … with kasras.'],
+           `<b>11 and 12</b> keep a فَتْحَة on both parts in every case: ${ar('السّاعَةُ الْحادِيَةَ عَشْرَةَ','sm')}, ${ar('فِي السّاعَةِ الثّانِيَةَ عَشْرَةَ','sm')}.`],
+    steps:['السّاعَةُ + the feminine ordinal of the hour (one o\'clock: الْواحِدَةُ).',':15 وَالرُّبْعُ · :30 وَالنِّصْفُ · :45 next hour + إِلّا رُبْعًا.','"At": فِي السّاعَةِ … with كَسْرَة.'],
     pairs:[{ex:{prompt:'Write <b>4:15</b> in words.',steps:[`${ar('السّاعَةُ الرّابِعَةُ','sm')}`,`+ ${ar('وَالرُّبْعُ','sm')}`,`Answer: ${ar(clock(4,15),'sm')}`]},yt:{...G.clock(),gen:G.clock}},
            {ex:{prompt:'Translate: <b>at 6:30</b>',steps:[`${ar('فِي السّاعَةِ','sm')}`,`${ar('السّادِسَةِ وَالنِّصْفِ','sm')}`,`Answer: ${ar(clock(6,30,'jarr'),'sm')}`]},yt:{...G.at(),gen:G.at}}],
     mis:[{en:'It is three o\'clock.',tokens:['السّاعَةُ','الثّالِثُ'],bad:1,right:'السّاعَةُ الثّالِثَةُ',why:`${ar('السّاعَةُ','sm')} is feminine.`},

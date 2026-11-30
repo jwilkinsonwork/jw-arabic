@@ -20,124 +20,125 @@ const {ar,arx,pick,shuffle,optsFrom,h}=JW;
 
 /* ---------- data ---------- */
 const SUN='تثدذرزسشصضطظلن';
-// w: stem without case ending; tr: transliteration with the -u ending (definite, subject)
+// w: stem without case ending; said / saidWa: the word written as it is said (الْكِتابَةُ الْعَرُوضِيَّةُ)
 const N=[
- {w:'شَمْس',en:'sun',tr:'shamsu'},{w:'رَجُل',en:'man',tr:'rajulu'},{w:'دَرْس',en:'lesson',tr:'darsu'},
- {w:'طالِب',en:'student',tr:'ṭālibu'},{w:'سَيّارَة',en:'car',tr:'sayyāratu'},{w:'صَباح',en:'morning',tr:'ṣabāḥu'},
- {w:'قَمَر',en:'moon',tr:'qamaru'},{w:'بَيْت',en:'house',tr:'baytu'},{w:'كِتاب',en:'book',tr:'kitābu'},
- {w:'مُدِير',en:'manager',tr:'mudīru'},{w:'مَكْتَب',en:'office',tr:'maktabu'},{w:'مَكْتَبَة',en:'library',tr:'maktabatu'},
- {w:'عَمَل',en:'work',tr:'ʿamalu'},{w:'كاتِب',en:'writer',tr:'kātibu'},{w:'عامِل',en:'worker',tr:'ʿāmilu'}];
-N.forEach(n=>{n.sun=SUN.includes(n.w[0]);n.c=n.tr.match(/^[^aeiouāīū]+/)[0];
+ {w:'شَمْس',en:'sun'},{w:'رَجُل',en:'man'},{w:'دَرْس',en:'lesson'},
+ {w:'طالِب',en:'student'},{w:'سَيّارَة',en:'car'},{w:'صَباح',en:'morning'},
+ {w:'قَمَر',en:'moon'},{w:'بَيْت',en:'house'},{w:'كِتاب',en:'book'},
+ {w:'مُدِير',en:'manager'},{w:'مَكْتَب',en:'office'},{w:'مَكْتَبَة',en:'library'},
+ {w:'عَمَل',en:'work'},{w:'كاتِب',en:'writer'},{w:'عامِل',en:'worker'}];
+N.forEach(n=>{n.sun=SUN.includes(n.w[0]);
   n.def=(n.sun?'ال'+n.w[0]+'ّ'+n.w.slice(1):'الْ'+n.w).normalize('NFC')+'ُ';
-  n.trDef=n.sun?'a'+n.c+'-'+n.tr:'al-'+n.tr; n.trWa=n.sun?'wa'+n.c+'-'+n.tr:'wal-'+n.tr; n.indef=n.w+'ٌ'});
+  const tail=(n.sun?n.w[0]+'ْ'+n.w:'لْ'+n.w)+'ُ';
+  n.said=('أَ'+tail).normalize('NFC'); n.saidWa=('وَ'+tail).normalize('NFC'); n.saidHuwa=('هُوَ'+tail).normalize('NFC'); n.indef=n.w+'ٌ'});
 const SUNS=N.filter(n=>n.sun),MOONS=N.filter(n=>!n.sun);
 const BY=Object.fromEntries(N.map(n=>[n.en,n]));
-const sukunOnL=v=>/لْ[ً-ْ]*[تثدذرزسشصضطظن]/.test(v.normalize('NFC'))?`A sun letter swallows the ${ar('ل','sm')}: no sukūn on the ${ar('ل','sm')}, and a shadda on the sun letter.`:null;
-const why=n=>n.sun?`${ar(n.w[0],'sm')} is a sun letter: the ${ar('ل','sm')} is written but not said, and ${ar(n.w[0],'sm')} takes a shadda. Read <span class="translit">${n.trDef}</span>.`
-                  :`${ar(n.w[0],'sm')} is a moon letter: the ${ar('ل','sm')} is said, with a sukūn. Read <span class="translit">${n.trDef}</span>.`;
+const sukunOnL=v=>/لْ[ً-ْ]*[تثدذرزسشصضطظن]/.test(v.normalize('NFC'))?`A sun letter swallows the ${ar('ل','sm')}: no سُكُون on the ${ar('ل','sm')}, and a شَدَّة on the sun letter.`:null;
+const why=n=>n.sun?`${ar(n.w[0],'sm')} is a sun letter: the ${ar('ل','sm')} is written but not said, and ${ar(n.w[0],'sm')} takes a شَدَّة. Said: ${ar(n.said,'sm')}.`
+                  :`${ar(n.w[0],'sm')} is a moon letter: the ${ar('ل','sm')} is said, with a سُكُون. Said: ${ar(n.said,'sm')}.`;
 const wrongs=n=>n.sun?[ 'الْ'+n.w[0]+'ّ'+n.w.slice(1)+'ُ','ال'+n.w+'ُ','ال'+n.w[0]+'ّ'+n.w.slice(1)+'ٌ' ].map(s=>s.normalize('NFC'))
                     :[ 'ال'+n.w[0]+'ّ'+n.w.slice(1)+'ُ','الْ'+n.w+'ٌ','أَلْ'+n.w+'ُ' ].map(s=>s.normalize('NFC'));
 
 /* ---------- generators ---------- */
 const G={
   classify(){const n=pick(N);return{type:'mc',arOpts:false,prompt:`${ar(n.indef,'sm')} (${n.en}) starts with ${ar(n.w[0],'sm')}. Is that a sun letter or a moon letter?`,answer:n.sun?'sun letter':'moon letter',options:['sun letter','moon letter','neither: it never takes الـ'],explain:why(n),cat:'sun'}},
-  moon(){const n=pick(MOONS);return{type:'type',prompt:`Write <b>the ${n.en}</b>, fully vowelled.`,scaffold:`${ar(n.indef,'sm')} starts with a moon letter.`,answers:[n.def],hint:`${ar('الْ','sm')} with a sukūn, then the noun with one ḍamma, no tanwīn.`,explain:why(n),cat:'sun'}},
-  sun(){const n=pick(SUNS);return{type:'type',prompt:`Write <b>the ${n.en}</b>, fully vowelled.`,scaffold:`${ar(n.indef,'sm')} starts with a sun letter.`,answers:[n.def],rejectIf:sukunOnL,hint:`${ar('ال','sm')} with no sukūn, then a shadda on ${ar(n.w[0],'sm')}.`,explain:why(n),cat:'sun'}},
+  moon(){const n=pick(MOONS);return{type:'type',prompt:`Write <b>the ${n.en}</b>, fully vowelled.`,scaffold:`${ar(n.indef,'sm')} starts with a moon letter.`,answers:[n.def],hint:`${ar('الْ','sm')} with a سُكُون, then the noun with one ضَمَّة, no تَنْوِين.`,explain:why(n),cat:'sun'}},
+  sun(){const n=pick(SUNS);return{type:'type',prompt:`Write <b>the ${n.en}</b>, fully vowelled.`,scaffold:`${ar(n.indef,'sm')} starts with a sun letter.`,answers:[n.def],rejectIf:sukunOnL,hint:`${ar('ال','sm')} with no سُكُون, then a شَدَّة on ${ar(n.w[0],'sm')}.`,explain:why(n),cat:'sun'}},
   any(){const n=pick(N);return{type:'type',prompt:`Write <b>the ${n.en}</b>, fully vowelled.`,answers:[n.def],rejectIf:sukunOnL,hint:`Is ${ar(n.w[0],'sm')} a sun letter or a moon letter?`,explain:why(n),cat:'sun'}},
-  wa(){const n=pick(N);return{type:'type',prompt:`Write <b>and the ${n.en}</b>, fully vowelled.`,answers:['وَ'+n.def],rejectIf:v=>sukunOnL(v)||(/^\s*وَ?\s*لْ/.test(v.normalize('NFC'))?'The alif of الـ is dropped in speech, but it is always written.':null),hint:`${ar('وَ','sm')} joins the next word. Keep the alif of ${ar('الـ','sm')} in writing.`,explain:`${ar('وَ'+n.def,'sm')} is read <span class="translit">${n.trWa}</span>: the alif is written but not said.`,cat:'wasl'}},
+  wa(){const n=pick(N);return{type:'type',prompt:`Write <b>and the ${n.en}</b>, fully vowelled.`,answers:['وَ'+n.def],rejectIf:v=>sukunOnL(v)||(/^\s*وَ?\s*لْ/.test(v.normalize('NFC'))?'The أَلِف of الـ is dropped in speech, but it is always written.':null),hint:`${ar('وَ','sm')} joins the next word. Keep the أَلِف of ${ar('الـ','sm')} in writing.`,explain:`${ar('وَ'+n.def,'sm')} is said ${ar(n.saidWa,'sm')}: the أَلِف is written but not said.`,cat:'wasl'}},
   read(){const people=N.filter(x=>['man','student','manager','writer','worker'].includes(x.en));const wa=Math.random()<.6;const n=wa?pick(N):pick(people);
-    const arw=(wa?'وَ':'هُوَ ')+n.def;const tail=(n.sun?n.c+'-':'l-')+n.tr;
-    const right=wa?'wa'+tail:'huwa '+tail;
-    const opts=wa?[right,'wa-al-'+n.tr,n.sun?'wal-'+n.tr:'wa'+n.c+'-'+n.tr,'wa'+tail.replace(/u$/,'un')]
-                 :[right,'huwa al-'+n.tr,'huwa '+(n.sun?'l-':n.c+'-')+n.tr,'huwa '+tail.replace(/u$/,'un')];
-    return{type:'mc',arOpts:false,prompt:`How is ${ar(arw,'sm')} (${wa?'and the '+n.en:'he is the '+n.en}) read?`,answer:right,options:[...new Set(opts)],explain:`After a vowel the alif of ${ar('الـ','sm')} is not said${n.sun?', and the sun letter swallows the ل':''}: <span class="translit">${right}</span>.`,cat:'wasl'}},
+    const arw=(wa?'وَ':'هُوَ ')+n.def;const pre=wa?'وَ':'هُوَ';
+    const right=wa?n.saidWa:n.saidHuwa;
+    const swap=(n.sun?'لْ'+n.w:n.w[0]+'ْ'+n.w)+'ُ';
+    const opts=[right,(pre+' أَلْ'+n.w+'ُ').normalize('NFC'),(pre+swap).normalize('NFC'),right.replace(/ُ$/,'ٌ')];
+    return{type:'mc',prompt:`How is ${ar(arw,'sm')} (${wa?'and the '+n.en:'he is the '+n.en}) said? (Written as said.)`,answer:right,options:[...new Set(opts)],explain:`After a vowel the أَلِف of ${ar('الـ','sm')} is not said${n.sun?', and the sun letter swallows the ل':''}: ${ar(right,'sm')}.`,cat:'wasl'}},
   spot(){const n=pick(N);const opts=[n.def,...wrongs(n)];return{type:'mc',prompt:`Which is <b>the ${n.en}</b>, correctly written?`,answer:n.def,options:[...new Set(opts)],explain:why(n),cat:'sun'}},
-  fromTr(){const n=pick(N);const wa=Math.random()<.5;const ans=(wa?'وَ':'')+n.def;return{type:'type',prompt:`Write in Arabic, fully vowelled: <span class="translit">${wa?n.trWa:n.trDef}</span> (${wa?'and ':''}the ${n.en})`,answers:[ans],rejectIf:sukunOnL,hint:wa?'Keep the alif in writing.':`Is ${ar(n.w[0],'sm')} a sun or moon letter?`,explain:ar(ans,'sm'),cat:'sun'}},
-  fix(){const n=pick(N);const bad=pick(wrongs(n));return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>the ${n.en}</b>. Type the correct form.`,answers:[n.def],rejectIf:sukunOnL,hint:/ٌ$/.test(bad)?`A noun with ${ar('الـ','sm')} never has tanwīn.`:`Sun or moon letter?`,explain:why(n)+(/ٌ$/.test(bad)?` And a noun with ${ar('الـ','sm')} never has tanwīn.`:''),cat:'sun'}}
+  fromTr(){const n=pick(N);const wa=Math.random()<.5;const ans=(wa?'وَ':'')+n.def;return{type:'type',prompt:`This is how a word is said: ${ar(wa?n.saidWa:n.said,'sm')} (${wa?'and ':''}the ${n.en}). Write it in normal spelling, fully vowelled.`,answers:[ans],rejectIf:sukunOnL,hint:wa?'Keep the أَلِف in writing.':`Is ${ar(n.w[0],'sm')} a sun or moon letter?`,explain:ar(ans,'sm'),cat:'sun'}},
+  fix(){const n=pick(N);const bad=pick(wrongs(n));return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>the ${n.en}</b>. Type the correct form.`,answers:[n.def],rejectIf:sukunOnL,hint:/ٌ$/.test(bad)?`A noun with ${ar('الـ','sm')} never has تَنْوِين.`:`Sun or moon letter?`,explain:why(n)+(/ٌ$/.test(bad)?` And a noun with ${ar('الـ','sm')} never has تَنْوِين.`:''),cat:'sun'}}
 };
-const trTable=host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Meaning'),h('th',{},'Without الـ'),h('th',{},'With الـ'),h('th',{},'Read'),h('th',{},'Letter')));
-  N.forEach(n=>t.append(h('tr',{},h('td',{},n.en),h('td',{class:'ar'},n.indef),h('td',{class:'ar'},n.def),h('td',{class:'translit'},n.trDef),h('td',{html:n.sun?'<span class="sun">sun</span>':'<span class="moon">moon</span>'}))));
+const trTable=host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Meaning'),h('th',{},'Without الـ'),h('th',{},'With الـ'),h('th',{},'Said'),h('th',{},'Letter')));
+  N.forEach(n=>t.append(h('tr',{},h('td',{},n.en),h('td',{class:'ar'},n.indef),h('td',{class:'ar'},n.def),h('td',{class:'ar'},n.said),h('td',{html:n.sun?'<span class="sun">sun</span>':'<span class="moon">moon</span>'}))));
   host.append(h('div',{style:'overflow-x:auto'},t))};
 
 JW.build({
   id:'U1L3',unit:1,n:3,title:'The article: sun and moon letters',short:'The article',
   prev:{href:'l2.html',title:'Lesson 2 · Pronouns (2)'},next:{href:'l4.html',title:'Lesson 4 · This and these'},
-  cats:{sun:'Sun and moon letters',wasl:'The alif of الـ after a vowel'},
+  cats:{sun:'Sun and moon letters',wasl:'The أَلِف of الـ after a vowel'},
   donowLead:'Five minutes, four questions: two from Lesson 2, one from Lesson 1, one from your placement test.',
   donow:[
    {label:'Q1 · Lesson 2',q:{type:'type',prompt:`Write <b>with him</b> (use ${ar('مَعَ','sm')}).`,answers:['مَعَهُ'],explain:ar('مَعَهُ','sm'),cat:'other'}},
    {label:'Q2 · Lesson 2',q:{type:'type',prompt:'Write <b>in them (m.)</b>.',answers:['فِيهِمْ'],hint:`After ${ar('ي','sm')}, ${ar('ـهُمْ','sm')} becomes ${ar('ـهِمْ','sm')}.`,explain:ar('فِيهِمْ','sm'),cat:'hi'}},
    {label:'Q3 · Lesson 1',q:{type:'type',prompt:'Translate: <b>She is a writer.</b>',answers:['هِيَ كاتِبَةٌ'],explain:ar('هِيَ كاتِبَةٌ','sm'),cat:'agree'}},
    {label:'Q4 · placement',q:{type:'mc',arOpts:false,prompt:`What does ${ar('صَغِيرٌ','sm')} mean?`,answer:'small',options:['small','big','new','difficult'],explain:`${ar('صَغِيرٌ','sm')} = small.`,cat:'vocab'}}],
-  why:`You already write ${ar('الْبَيْتُ','sm')}. Half the alphabet behaves differently after ${ar('الـ','sm')}: in ${ar('الشَّمْسُ','sm')} you write the ${ar('ل','sm')} but do not say it. And in ${ar('وَالْبَيْتُ','sm')} the alif is written but not said. Both rules matter for reading aloud, and for the Qur'an.`,
-  prereq:[`<b>1. Definite nouns have no tanwīn.</b> ${ar('بَيْتٌ','sm')} = a house; ${ar('الْبَيْتُ','sm')} = the house.`,
-    `<b>2. Transliteration on this page.</b> ā ī ū are long vowels; ʿ is ${ar('ع','sm')}; ṭ ṣ ḍ ẓ ḥ are ${ar('ط ص ض ظ ح','sm')}; sh is ${ar('ش','sm')}; q is ${ar('ق','sm')}. A hyphen joins the article to its noun.`,
-    `<b>3. Shadda doubles a letter.</b> ${ar('الشَّمْسُ','sm')} = <i>ash-shamsu</i>: the sh is said twice as long.`],
+  why:`You already write ${ar('الْبَيْتُ','sm')}. Half the alphabet behaves differently after ${ar('الـ','sm')}: in ${ar('الشَّمْسُ','sm')} you write the ${ar('ل','sm')} but do not say it. And in ${ar('وَالْبَيْتُ','sm')} the أَلِف is written but not said. Both rules matter for reading aloud, and for الْقُرْآن.`,
+  prereq:[`<b>1. Definite nouns have no تَنْوِين.</b> ${ar('بَيْتٌ','sm')} = a house; ${ar('الْبَيْتُ','sm')} = the house.`,
+    `<b>2. Written as said.</b> To show how a word is said, this page writes it with the silent letters left out and doubled letters written twice: ${ar('الشَّمْسُ','sm')} is said ${ar('أَشْشَمْسُ','sm')}. Poets use this spelling (${ar('الْكِتابَةُ الْعَرُوضِيَّةُ','sm')}) to scan verse. Use it only to check how you read; never write a sentence this way.`,
+    `<b>3. شَدَّة doubles a letter.</b> In ${ar('الشَّمْسُ','sm')} the ${ar('ش','sm')} is said twice as long.`],
   keywords:[
    {ar:'أَداةُ التَّعْرِيفِ',en:'Definite article',def:'The prefix الـ, meaning "the".',ex:'الْبَيْتُ'},
-   {ar:'الْحُرُوفُ الشَّمْسِيَّةُ',en:'Sun letters',def:'Letters that swallow the ل of الـ and take a shadda.',ex:'الشَّمْسُ'},
-   {ar:'الْحُرُوفُ الْقَمَرِيَّةُ',en:'Moon letters',def:'Letters after which the ل of الـ is said, with a sukūn.',ex:'الْقَمَرُ'},
-   {ar:'هَمْزَةُ الْوَصْلِ',en:'Connecting hamza',def:'The alif of الـ: written, but silent after a vowel.',ex:'وَالْبَيْتُ'},
+   {ar:'الْحُرُوفُ الشَّمْسِيَّةُ',en:'Sun letters',def:'Letters that swallow the ل of الـ and take a شَدَّة.',ex:'الشَّمْسُ'},
+   {ar:'الْحُرُوفُ الْقَمَرِيَّةُ',en:'Moon letters',def:'Letters after which the ل of الـ is said, with a سُكُون.',ex:'الْقَمَرُ'},
+   {ar:'هَمْزَةُ الْوَصْلِ',en:'Connecting hamza',def:'The أَلِف of الـ: written, but silent after a vowel.',ex:'وَالْبَيْتُ'},
    {ar:'مَعْرِفَةٌ',en:'Definite noun',def:'A noun that points to a particular thing, for example with الـ.',ex:'الْكِتابُ'},
-   {ar:'نَكِرَةٌ',en:'Indefinite noun',def:'A noun that means "a ...", usually with tanwīn.',ex:'كِتابٌ'},
-   {ar:'تَنْوِينٌ',en:'Tanwīn',def:'The doubled vowel on an indefinite noun, said as -un, -an, -in.',ex:'رَجُلٌ'}],
+   {ar:'نَكِرَةٌ',en:'Indefinite noun',def:'A noun that means "a ...", usually with تَنْوِين.',ex:'كِتابٌ'},
+   {ar:'تَنْوِينٌ',en:'Tanwīn',def:'The doubled vowel on an indefinite noun (ـٌ ـً ـٍ): the vowel is followed by an n sound.',ex:'رَجُلٌ'}],
   vocabLead:'Five new nouns, chosen so you have examples of sun letters.',
   vocab:[{ar:'شَمْسٌ',pl:'شُمُوسٌ',en:'sun',root:'ش م س'},{ar:'قَمَرٌ',pl:'أَقْمارٌ',en:'moon',root:'ق م ر'},{ar:'رَجُلٌ',pl:'رِجالٌ',en:'man',root:'ر ج ل'},
          {ar:'دَرْسٌ',pl:'دُرُوسٌ',en:'lesson',root:'د ر س'},{ar:'طالِبٌ',pl:'طُلّابٌ',en:'student',root:'ط ل ب'}],
   vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing; plurals are the standard forms in Hans Wehr.',
   explore:{lead:'Pick a noun. Turn "and" on or off. Watch what is written and what is said.',init(host,done){
     let n=N[0];const nb=h('div',{class:'nouns'});const wa=h('input',{type:'checkbox',id:'exWa'});
-    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Written'),h('div',{class:'ar xl',id:'exW'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'Said'),h('div',{class:'translit',style:'font-size:1.6rem;margin:14px 0',id:'exS'}),h('div',{class:'muted',id:'exL'})));
+    const out=h('div',{class:'result'},h('div',{class:'box'},h('div',{class:'lbl'},'Written'),h('div',{class:'ar xl',id:'exW'}),h('div',{class:'muted',id:'exE'})),h('div',{class:'box'},h('div',{class:'lbl'},'Said'),h('div',{class:'ar xl',id:'exS'}),h('div',{class:'muted',id:'exL'})));
     host.append(h('div',{class:'row',style:'margin-bottom:10px'},h('b',{},'Noun:'),nb),h('label',{class:'row',style:'gap:6px;margin-bottom:6px'},wa,'put ',h('span',{html:ar('وَ','sm')}),' ("and") in front'),out,h('div',{class:'card tint',id:'exHow'}));
     N.forEach(x=>{const b=h('button',{html:ar(x.indef,'sm')});b._n=x;b.onclick=()=>{n=x;draw()};nb.append(b)});wa.onchange=()=>draw();
     function draw(){nb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._n===n));const w=wa.checked;
       host.querySelector('#exW').textContent=(w?'وَ':'')+n.def;host.querySelector('#exE').textContent=(w?'and ':'')+'the '+n.en;
-      host.querySelector('#exS').textContent=w?n.trWa:n.trDef;host.querySelector('#exL').innerHTML=n.sun?'<span class="sun">sun letter</span>':'<span class="moon">moon letter</span>';
-      host.querySelector('#exHow').innerHTML=why(n)+(w?` After ${ar('وَ','sm')} the alif of ${ar('الـ','sm')} is silent, so you say <span class="translit">${n.trWa}</span>.`:'');done()}
+      host.querySelector('#exS').textContent=w?n.saidWa:n.said;host.querySelector('#exL').innerHTML=n.sun?'<span class="sun">sun letter</span>':'<span class="moon">moon letter</span>';
+      host.querySelector('#exHow').innerHTML=why(n)+(w?` After ${ar('وَ','sm')} the أَلِف of ${ar('الـ','sm')} is silent, so you say ${ar(n.saidWa,'sm')}.`:'');done()}
     draw()}},
   los:[
-   {objective:`Read and write ${ar('الـ','sm')} before sun letters, with shadda (${ar('الشَّمْسُ، الرَّجُلُ','sm')}).`,title:'Sun letters and moon letters',
+   {objective:`Read and write ${ar('الـ','sm')} before sun letters, with شَدَّة (${ar('الشَّمْسُ، الرَّجُلُ','sm')}).`,title:'Sun letters and moon letters',
     exitText:'Write with full vowels, separated by commas: <b>the man, the sun, the house</b>',
     exitA:{type:'type',prompt:'Write with full vowels, separated by commas: <b>the man, the sun, the house</b>',answers:['الرَّجُلُ، الشَّمْسُ، الْبَيْتُ'],rejectIf:sukunOnL,explain:ar('الرَّجُلُ، الشَّمْسُ، الْبَيْتُ','sm'),cat:'sun'},
     exitB:{type:'type',prompt:'Second chance. Write: <b>the moon, the lesson, the student</b>',answers:['الْقَمَرُ، الدَّرْسُ، الطّالِبُ'],rejectIf:sukunOnL,explain:ar('الْقَمَرُ، الدَّرْسُ، الطّالِبُ','sm'),cat:'sun'},
     lead:`The 14 sun letters (${ar('الْحُرُوفُ الشَّمْسِيَّةُ','sm')}) are made with the tongue near the teeth, like ${ar('ل','sm')} itself, so the ${ar('ل','sm')} melts into them. The other 14 are moon letters.`,
     table:host=>{host.append(h('div',{class:'card'},h('div',{html:'<b class="sun">Sun letters</b> '+ar([...SUN].join(' '))}),h('div',{html:'<b class="moon">Moon letters</b> '+ar('ء ب ج ح خ ع غ ف ق ك م ه و ي')})));trTable(host)},
-    notes:[`<b>How it looks.</b> Moon letter: ${ar('الْ','sm')} with a sukūn on the ${ar('ل','sm')}: ${ar('الْقَمَرُ','sm')}. Sun letter: no sukūn on the ${ar('ل','sm')}, and a shadda on the next letter: ${ar('الشَّمْسُ','sm')}. Either way, a noun with ${ar('الـ','sm')} has no tanwīn.`],
+    notes:[`<b>How it looks.</b> Moon letter: ${ar('الْ','sm')} with a سُكُون on the ${ar('ل','sm')}: ${ar('الْقَمَرُ','sm')}. Sun letter: no سُكُون on the ${ar('ل','sm')}, and a شَدَّة on the next letter: ${ar('الشَّمْسُ','sm')}. Either way, a noun with ${ar('الـ','sm')} has no تَنْوِين.`],
     small:`A memory trick: the words for sun (${ar('شَمْسٌ','sm')}) and moon (${ar('قَمَرٌ','sm')}) start with one of each, so ${ar('الشَّمْسُ','sm')} and ${ar('الْقَمَرُ','sm')} show the two patterns.`,
-    steps:[`Look at the first letter of the noun.`,`Moon letter: write ${ar('الْ','sm')} with a sukūn.`,`Sun letter: write ${ar('ال','sm')} with no sukūn, and put a shadda on the sun letter.`,`End with one ḍamma, not tanwīn.`],
-    pairs:[{ex:{prompt:'Write: <b>the man</b>',steps:[`${ar('رَجُلٌ','sm')} starts with ${ar('ر','sm')}`,`${ar('ر','sm')} is a sun letter`,`No sukūn on the ${ar('ل','sm')}; shadda on ${ar('ر','sm')}; one ḍamma at the end`,`Answer: ${ar('الرَّجُلُ','sm')}, read <span class="translit">ar-rajulu</span>`]},
+    steps:[`Look at the first letter of the noun.`,`Moon letter: write ${ar('الْ','sm')} with a سُكُون.`,`Sun letter: write ${ar('ال','sm')} with no سُكُون, and put a شَدَّة on the sun letter.`,`End with one ضَمَّة, not تَنْوِين.`],
+    pairs:[{ex:{prompt:'Write: <b>the man</b>',steps:[`${ar('رَجُلٌ','sm')} starts with ${ar('ر','sm')}`,`${ar('ر','sm')} is a sun letter`,`No سُكُون on the ${ar('ل','sm')}; شَدَّة on ${ar('ر','sm')}; one ضَمَّة at the end`,`Answer: ${ar('الرَّجُلُ','sm')}, said ${ar('أَرْرَجُلُ','sm')}`]},
             yt:{type:'type',prompt:'Write: <b>the lesson</b>',answers:[BY.lesson.def],rejectIf:sukunOnL,hint:`${ar('د','sm')} is a sun letter.`,explain:why(BY.lesson),cat:'sun',gen:G.sun}},
-           {ex:{prompt:'Write: <b>the moon</b>',steps:[`${ar('قَمَرٌ','sm')} starts with ${ar('ق','sm')}`,`${ar('ق','sm')} is a moon letter`,`Sukūn on the ${ar('ل','sm')}; one ḍamma at the end`,`Answer: ${ar('الْقَمَرُ','sm')}, read <span class="translit">al-qamaru</span>`]},
+           {ex:{prompt:'Write: <b>the moon</b>',steps:[`${ar('قَمَرٌ','sm')} starts with ${ar('ق','sm')}`,`${ar('ق','sm')} is a moon letter`,`سُكُون on the ${ar('ل','sm')}; one ضَمَّة at the end`,`Answer: ${ar('الْقَمَرُ','sm')}, said ${ar('أَلْقَمَرُ','sm')}`]},
             yt:{type:'type',prompt:'Write: <b>the office</b>',answers:[BY.office.def],hint:`${ar('م','sm')} is a moon letter.`,explain:why(BY.office),cat:'sun',gen:G.moon}}],
-    mis:[{en:'the sun and the moon',tokens:['الْشَّمْسُ','وَالْقَمَرُ'],bad:0,right:'الشَّمْسُ وَالْقَمَرُ',why:`Before a sun letter the ${ar('ل','sm')} is silent, so it takes no sukūn.`},
-         {en:'the student and the book',tokens:['الطّالِبُ','وَالْكِتابٌ'],bad:1,right:'الطّالِبُ وَالْكِتابُ',why:`A noun with ${ar('الـ','sm')} never has tanwīn: ${ar('الْكِتابُ','sm')}.`}],
+    mis:[{en:'the sun and the moon',tokens:['الْشَّمْسُ','وَالْقَمَرُ'],bad:0,right:'الشَّمْسُ وَالْقَمَرُ',why:`Before a sun letter the ${ar('ل','sm')} is silent, so it takes no سُكُون.`},
+         {en:'the student and the book',tokens:['الطّالِبُ','وَالْكِتابٌ'],bad:1,right:'الطّالِبُ وَالْكِتابُ',why:`A noun with ${ar('الـ','sm')} never has تَنْوِين: ${ar('الْكِتابُ','sm')}.`}],
     cloze:{parts:['In ',ar('الشَّمْسُ','sm'),', ',ar('ش','sm'),' is one of ',{a:'الْحُرُوفُ الشَّمْسِيَّةُ'},', so it takes a ',{a:'شَدَّةٌ'},'. In ',ar('الْقَمَرُ','sm'),', ',ar('ق','sm'),' is one of ',{a:'الْحُرُوفُ الْقَمَرِيَّةُ'},'. A noun with ',ar('الـ','sm'),' is a ',{a:'مَعْرِفَةٌ'},', so it never takes ',{a:'تَنْوِينٌ'},'.'],
            chips:['الْحُرُوفُ الشَّمْسِيَّةُ','شَدَّةٌ','الْحُرُوفُ الْقَمَرِيَّةُ','مَعْرِفَةٌ','تَنْوِينٌ','نَكِرَةٌ','هَمْزَةُ الْوَصْلِ']},
     mc:[{type:'mc',prompt:'Which is written correctly?',answer:'الرَّجُلُ',options:['الرَّجُلُ','الْرَّجُلُ','الرَجُلُ','الرَّجُلٌ'],explain:why(BY.man),cat:'sun'},
         {type:'mc',prompt:'Which of these starts with a <b>moon</b> letter?',answer:'كِتابٌ',options:['كِتابٌ','سَيّارَةٌ','دَرْسٌ','رَجُلٌ'],explain:`${ar('ك','sm')} is a moon letter; ${ar('س، د، ر','sm')} are sun letters.`,cat:'sun'}]},
-   {objective:`Drop the alif of ${ar('الـ','sm')} in speech after a vowel (${ar('وَالْبَيْتُ','sm')}: <i>wal-baytu</i>).`,title:'The silent alif after a vowel',
+   {objective:`Drop the أَلِف of ${ar('الـ','sm')} in speech after a vowel (${ar('وَالْبَيْتُ','sm')} is said ${ar('وَلْبَيْتُ','sm')}).`,title:'The silent أَلِف after a vowel',
     exitText:'Write, fully vowelled: <b>and the man</b>, <b>and the house</b>',
-    exitA:{type:'type',prompt:'Write, fully vowelled, separated by a comma: <b>and the man, and the house</b>',answers:['وَالرَّجُلُ، وَالْبَيْتُ'],rejectIf:sukunOnL,explain:`${ar('وَالرَّجُلُ، وَالْبَيْتُ','sm')}, read <span class="translit">war-rajulu, wal-baytu</span>.`,cat:'wasl'},
-    exitB:{type:'type',prompt:'Second chance. Write: <b>and the sun, and the moon</b>',answers:['وَالشَّمْسُ، وَالْقَمَرُ'],rejectIf:sukunOnL,explain:`${ar('وَالشَّمْسُ، وَالْقَمَرُ','sm')}, read <span class="translit">wash-shamsu, wal-qamaru</span>.`,cat:'wasl'},
-    lead:`At the start of a sentence you say the alif of ${ar('الـ','sm')}: <span class="translit">al-baytu</span>. After a vowel you do not: ${ar('وَالْبَيْتُ','sm')} is <span class="translit">wal-baytu</span>, not <i>wa-al-baytu</i>. This alif is a ${ar('هَمْزَةُ الْوَصْلِ','sm')}, a "connecting" hamza.`,
-    notes:[`<b>Written, not said.</b> The alif always stays in writing: ${ar('وَالْبَيْتُ','sm')}, never ${ar('وَلْبَيْتُ','sm')}. Only the voice drops it.`,
-           `<b>For the Qur'an.</b> The Qur'an marks this silent alif with a small ṣād: ${ar('ٱ','sm')}. When you see ${ar('ٱلْحَمْدُ','sm')}, the mark tells you the alif drops after a vowel. In this course you can type ${ar('ا','sm')} or ${ar('ٱ','sm')}.`],
+    exitA:{type:'type',prompt:'Write, fully vowelled, separated by a comma: <b>and the man, and the house</b>',answers:['وَالرَّجُلُ، وَالْبَيْتُ'],rejectIf:sukunOnL,explain:`${ar('وَالرَّجُلُ، وَالْبَيْتُ','sm')}, said ${ar('وَرْرَجُلُ، وَلْبَيْتُ','sm')}.`,cat:'wasl'},
+    exitB:{type:'type',prompt:'Second chance. Write: <b>and the sun, and the moon</b>',answers:['وَالشَّمْسُ، وَالْقَمَرُ'],rejectIf:sukunOnL,explain:`${ar('وَالشَّمْسُ، وَالْقَمَرُ','sm')}, said ${ar('وَشْشَمْسُ، وَلْقَمَرُ','sm')}.`,cat:'wasl'},
+    lead:`At the start of a sentence you say the أَلِف of ${ar('الـ','sm')}: ${ar('الْبَيْتُ','sm')} is said ${ar('أَلْبَيْتُ','sm')}. After a vowel you do not: ${ar('وَالْبَيْتُ','sm')} is said ${ar('وَلْبَيْتُ','sm')}, not ${ar('وَأَلْبَيْتُ','sm')}. This أَلِف is a ${ar('هَمْزَةُ الْوَصْلِ','sm')}, a "connecting" هَمْزَة.`,
+    notes:[`<b>Written, not said.</b> The أَلِف always stays in writing: ${ar('وَالْبَيْتُ','sm')}, never ${ar('وَلْبَيْتُ','sm')}. Only the voice drops it.`,
+           `<b>For الْقُرْآن.</b> الْقُرْآن marks this silent أَلِف with a small صاد: ${ar('ٱ','sm')}. When you see ${ar('ٱلْحَمْدُ','sm')}, the mark tells you the أَلِف drops after a vowel. In this course you can type ${ar('ا','sm')} or ${ar('ٱ','sm')}.`],
     steps:[`Write the word with ${ar('الـ','sm')} as usual.`,`Put ${ar('وَ','sm')} in front, joined on.`,`Read straight from the ${ar('وَ','sm')} into the ${ar('ل','sm')} (moon letter) or into the doubled sun letter.`],
-    pairs:[{ex:{prompt:'Write and read: <b>and the sun</b>',steps:[`<b>the sun</b>: ${ar('الشَّمْسُ','sm')}`,`Add ${ar('وَ','sm')}: ${ar('وَالشَّمْسُ','sm')}`,`The alif and the ${ar('ل','sm')} are both silent: <span class="translit">wash-shamsu</span>`]},
-            yt:{type:'type',prompt:'Write: <b>and the car</b>',answers:['وَ'+BY.car.def],rejectIf:sukunOnL,hint:`${ar('س','sm')} is a sun letter.`,explain:`${ar('وَ'+BY.car.def,'sm')}, read <span class="translit">${BY.car.trWa}</span>.`,cat:'wasl',gen:G.wa}},
-           {ex:{prompt:`Read: ${ar('هِيَ الْمُدِيرَةُ','sm')} (she is the manager)`,steps:[`${ar('هِيَ','sm')} ends in a vowel: <span class="translit">hiya</span>`,`So the alif of ${ar('الـ','sm')} is silent`,`Read: <span class="translit">hiya l-mudīratu</span>`]},
+    pairs:[{ex:{prompt:'Write and read: <b>and the sun</b>',steps:[`<b>the sun</b>: ${ar('الشَّمْسُ','sm')}`,`Add ${ar('وَ','sm')}: ${ar('وَالشَّمْسُ','sm')}`,`The أَلِف and the ${ar('ل','sm')} are both silent: ${ar('وَشْشَمْسُ','sm')}`]},
+            yt:{type:'type',prompt:'Write: <b>and the car</b>',answers:['وَ'+BY.car.def],rejectIf:sukunOnL,hint:`${ar('س','sm')} is a sun letter.`,explain:`${ar('وَ'+BY.car.def,'sm')}, said ${ar(BY.car.saidWa,'sm')}.`,cat:'wasl',gen:G.wa}},
+           {ex:{prompt:`Read: ${ar('هِيَ الْمُدِيرَةُ','sm')} (she is the manager)`,steps:[`${ar('هِيَ','sm')} ends in a vowel`,`So the أَلِف of ${ar('الـ','sm')} is silent`,`Said: ${ar('هِيَلْمُدِيرَةُ','sm')}`]},
             yt:{...G.read(),gen:G.read}}],
-    mis:[{en:'the man and the house',tokens:['الرَّجُلُ','وَلْبَيْتُ'],bad:1,right:'الرَّجُلُ وَالْبَيْتُ',why:`The alif of ${ar('الـ','sm')} is silent after ${ar('وَ','sm')}, but it is still written.`}],
-    cloze:{parts:['In ',ar('وَالْبَيْتُ','sm'),', the alif is a ',{a:'هَمْزَةُ الْوَصْلِ'},': written, but not said after a vowel. The prefix ',ar('الـ','sm'),' is the ',{a:'أَداةُ التَّعْرِيفِ'},'. ',ar('بَيْتٌ','sm'),', with tanwīn and no ',ar('الـ','sm'),', is a ',{a:'نَكِرَةٌ'},'.'],
+    mis:[{en:'the man and the house',tokens:['الرَّجُلُ','وَلْبَيْتُ'],bad:1,right:'الرَّجُلُ وَالْبَيْتُ',why:`The أَلِف of ${ar('الـ','sm')} is silent after ${ar('وَ','sm')}, but it is still written.`}],
+    cloze:{parts:['In ',ar('وَالْبَيْتُ','sm'),', the أَلِف is a ',{a:'هَمْزَةُ الْوَصْلِ'},': written, but not said after a vowel. The prefix ',ar('الـ','sm'),' is the ',{a:'أَداةُ التَّعْرِيفِ'},'. ',ar('بَيْتٌ','sm'),', with تَنْوِين and no ',ar('الـ','sm'),', is a ',{a:'نَكِرَةٌ'},'.'],
            chips:['هَمْزَةُ الْوَصْلِ','أَداةُ التَّعْرِيفِ','نَكِرَةٌ','مَعْرِفَةٌ','شَدَّةٌ']},
-    mc:[{type:'mc',arOpts:false,prompt:`How is ${ar('وَالْكِتابُ','sm')} read?`,answer:'wal-kitābu',options:['wal-kitābu','wa-al-kitābu','wak-kitābu','wa-l-kitābun'],explain:'The alif is silent after wa; ك is a moon letter, so the l is said.',cat:'wasl'},
-        {type:'mc',arOpts:false,prompt:`How is ${ar('هُوَ الْمُدِيرُ','sm')} (he is the manager) read?`,answer:'huwa l-mudīru',options:['huwa l-mudīru','huwa al-mudīru','huwa m-mudīru','huwal mudīrun'],explain:'huwa ends in a vowel, so the alif drops; م is a moon letter, so the l stays.',cat:'wasl'}]}],
+    mc:[{type:'mc',prompt:`How is ${ar('وَالْكِتابُ','sm')} said?`,answer:'وَلْكِتابُ',options:['وَلْكِتابُ','وَأَلْكِتابُ','وَكْكِتابُ','وَلْكِتابٌ'],explain:`The أَلِف is silent after ${ar('وَ','sm')}; ${ar('ك','sm')} is a moon letter, so the ${ar('ل','sm')} is said.`,cat:'wasl'},
+        {type:'mc',prompt:`How is ${ar('هُوَ الْمُدِيرُ','sm')} (he is the manager) said?`,answer:'هُوَلْمُدِيرُ',options:['هُوَلْمُدِيرُ','هُوَ أَلْمُدِيرُ','هُوَمْمُدِيرُ','هُوَلْمُدِيرٌ'],explain:`${ar('هُوَ','sm')} ends in a vowel, so the أَلِف drops; ${ar('م','sm')} is a moon letter, so the ${ar('ل','sm')} stays.`,cat:'wasl'}]}],
   practice:{
     green:[['G1',G.classify],['G2',G.moon],['G3',G.sun]],
     yellow:[['Y1',G.any],['Y2',G.wa],['Y3',G.read]],
     red:[['R1',G.spot],['R2',G.fromTr],['R3',G.fix]],
     ext:{easy:[G.classify,G.moon,G.sun],medium:[G.any,G.wa,G.read],hard:[G.spot,G.fromTr,G.fix]},
-    extDesc:'Easy: sun or moon, one at a time. Medium: mixed nouns, "and the", reading aloud. Hard: choose, transliterate and correct.'},
+    extDesc:'Easy: sun or moon, one at a time. Medium: mixed nouns, "and the", reading aloud. Hard: choose, convert from the said form, and correct.'},
   deck:[{id:'v:شَمْسٌ',front:'شَمْسٌ',back:'sun',extra:'الشَّمْسُ · sun letter'},{id:'v:قَمَرٌ',front:'قَمَرٌ',back:'moon',extra:'الْقَمَرُ · moon letter'},
         {id:'v:رَجُلٌ',front:'رَجُلٌ',back:'man',extra:'Plural: رِجالٌ'},{id:'v:دَرْسٌ',front:'دَرْسٌ',back:'lesson',extra:'Plural: دُرُوسٌ'},{id:'v:طالِبٌ',front:'طالِبٌ',back:'student',extra:'Plural: طُلّابٌ'}]
 });

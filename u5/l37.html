@@ -86,7 +86,7 @@ JW.build({
     lead:`Time phrases are nouns in the ${ar('مَنْصُوبٌ','sm')} case (${ar('ظَرْفُ زَمانٍ','sm')}): ${ar('غَدًا','sm')}, ${ar('الْأُسْبُوعَ الْقادِمَ','sm')}. "In a week" is "after a week": ${ar('بَعْدَ أُسْبُوعٍ','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});TIME.forEach(x=>t.append(h('tr',{},h('td',{class:'ar sm'},x[0]),h('td',{},x[1]))));host.append(t)},
     notes:[`<b>"In" a time = after it.</b> ${ar('بَعْدَ ساعَةٍ','sm')} "in an hour" (an hour from now). ${ar('فِي ساعَةٍ','sm')} would mean "within an hour".`,
-           `<b>${ar('الْأُسْبُوعَ الْقادِمَ','sm')}</b>: the noun takes a fatha (${ar('ظَرْفٌ','sm')}), and the adjective copies it.`],
+           `<b>${ar('الْأُسْبُوعَ الْقادِمَ','sm')}</b>: the noun takes a فَتْحَة (${ar('ظَرْفٌ','sm')}), and the adjective copies it.`],
     steps:['Future verb (سَـ / سَوْفَ).','The rest of the sentence.','The time phrase at the end, or at the start.'],
     pairs:[{ex:{prompt:'Translate: <b>He will open the door in an hour.</b>',steps:[`${ar('سَيَفْتَحُ الْبابَ','sm')}`,`${ar('بَعْدَ ساعَةٍ','sm')}`,`Answer: ${ar('سَيَفْتَحُ الْبابَ بَعْدَ ساعَةٍ','sm')}`]},yt:{...G.sent(),gen:G.sent}},
            {ex:{prompt:'Which means <b>next year</b>?',steps:[`Answer: ${ar('السَّنَةَ الْقادِمَةَ','sm')}`]},yt:{...G.time(),gen:G.time}}],

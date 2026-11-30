@@ -32,7 +32,7 @@ const FIVE=['أَفْعالٌ','فُعُولٌ','فُعُلٌ','فِعالٌ','�
 const PATS=[...FIVE,'مَفاعِلُ','فُعَلٌ'];
 const why=x=>`${ar(x.s,'sm')} → ${ar(x.p,'sm')}, on the pattern ${ar(x.w,'sm')}.`;
 const G={
-  toPl(){const x=pick(PL);return{type:'type',prompt:`Write the plural of ${ar(x.s,'sm')} (${x.en}).`,answers:[x.p],hint:`Pattern ${ar(x.w,'sm')}.`,explain:why(x)+(x.dip?` No tanwīn: ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}.`:''),cat:'plural'}},
+  toPl(){const x=pick(PL);return{type:'type',prompt:`Write the plural of ${ar(x.s,'sm')} (${x.en}).`,answers:[x.p],hint:`Pattern ${ar(x.w,'sm')}.`,explain:why(x)+(x.dip?` No تَنْوِين: ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}.`:''),cat:'plural'}},
   toSg(){const x=pick(PL);return{type:'type',prompt:`Write the singular of ${ar(x.p,'sm')} (${x.enp}).`,answers:[x.s],hint:'Find the three root letters, then the singular you learned with them.',explain:why(x),cat:'plural'}},
   pat(){const x=pick(PL);return{type:'mc',prompt:`${ar(x.p,'sm')} (${x.enp}) is on which pattern (${ar('وَزْنٌ','sm')})?`,answer:x.w,options:[x.w,...shuffle(PATS.filter(p=>p!==x.w)).slice(0,3)],explain:why(x),cat:'plural'}},
   plMC(){const rootOf=y=>y.s.replace(/[ًٌٍَُِّْ]/g,'').replace(/ة$/,'').replace(/[اوي]/g,'');const x=pick(PL.filter(y=>rootOf(y).length===3&&!/[أء]/.test(rootOf(y))&&!['بَحْرٌ','جَمَلٌ','شَرْطٌ','طالِبٌ'].includes(y.s)));const r=[...rootOf(x)];
@@ -41,7 +41,7 @@ const G={
   dem(){const x=pick(PL);const d=x.hu?'هٰؤُلاءِ':'هٰذِهِ';const s=`${d} ${x.p}`;
     return{type:'type',prompt:`Translate: <b>These are ${x.enp}.</b>`,answers:[s],hint:x.hu?'People: هٰؤُلاءِ.':'Things: a plural of things is treated as feminine singular.',explain:`${ar(s,'sm')}. ${x.hu?'People':'A plural of things takes '+ar('هٰذِهِ','sm')+', like a feminine singular'}.`,cat:'agree'}},
   dip(){const x=pick(PL.filter(y=>y.dip));const p=pick([['فِي','in'],['مِنْ','from']]);const w=x.p.replace(/ُ$/,'َ');const s=fix(`${p[0]} ${w}`);
-    return{type:'type',prompt:`Translate: <b>${p[1]} ${x.enp}</b> (no "the")`,answers:[s],hint:'No tanwīn, and the مَجْرُورٌ takes a fatha.',explain:`${ar(s,'sm')}.`+JW.irab(w,'majrur',{num:'mf',amil:p[0]})+` ${ar(x.w,'sm')} is ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')} (${ar('صِيغَةُ مُنْتَهَى الْجُمُوعِ','sm')}).`,cat:'irab'}}
+    return{type:'type',prompt:`Translate: <b>${p[1]} ${x.enp}</b> (no "the")`,answers:[s],hint:'No تَنْوِين, and the مَجْرُورٌ takes a فَتْحَة.',explain:`${ar(s,'sm')}.`+JW.irab(w,'majrur',{num:'mf',amil:p[0]})+` ${ar(x.w,'sm')} is ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')} (${ar('صِيغَةُ مُنْتَهَى الْجُمُوعِ','sm')}).`,cat:'irab'}}
 };
 
 JW.build({
@@ -63,7 +63,7 @@ JW.build({
    {ar:'جَمْعُ قِلَّةٍ',en:'Plural of paucity',def:'A plural for a small number, 3 to 10: أَفْعالٌ، أَفْعُلٌ، أَفْعِلَةٌ، فِعْلَةٌ.',ex:'أَشْهُرٌ'},
    {ar:'جَمْعُ كَثْرَةٍ',en:'Plural of abundance',def:'A plural for more than ten: all the other patterns.',ex:'شُهُورٌ'},
    {ar:'غَيْرُ الْعاقِلِ',en:'Non-human',def:'A plural of things is treated as feminine singular.',ex:'هٰذِهِ كُتُبٌ'},
-   {ar:'مَمْنُوعٌ مِنَ الصَّرْفِ',en:'Diptote',def:'A noun that takes no tanwīn and uses a fatha for جَرٌّ.',ex:'مَدارِسُ'}],
+   {ar:'مَمْنُوعٌ مِنَ الصَّرْفِ',en:'Diptote',def:'A noun that takes no تَنْوِين and uses a فَتْحَة for جَرٌّ.',ex:'مَدارِسُ'}],
   wordlist:LEX[21],
   explore:{lead:'Pick a pattern to see its plurals. Then pick a plural to see its singular and root.',init(host,done){
     const pb=h('div',{class:'nouns'}),list=h('div',{class:'nouns',style:'margin-top:8px'}),out=h('div',{class:'card',style:'margin-top:12px;min-height:70px'});host.append(pb,list,out);
@@ -79,11 +79,11 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Pattern'),h('th',{},'Examples')));
       PATS.forEach(w=>t.append(h('tr',{},h('td',{class:'ar sm'},w),h('td',{class:'ar sm'},PL.filter(x=>x.w===w).slice(0,4).map(x=>x.s+' ← '+x.p).join('  ·  ')))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Learn the plural with the noun.</b> The singular does not tell you which pattern its plural takes: ${ar('قَلَمٌ','sm')} → ${ar('أَقْلامٌ','sm')} but ${ar('جَمَلٌ','sm')} → ${ar('جِمالٌ','sm')}. That is why every noun in your word lists comes with its plural.`,
-           `<b>Few and many.</b> Classical grammar separates ${ar('جَمْعُ قِلَّةٍ','sm')} (3 to 10) from ${ar('جَمْعُ كَثْرَةٍ','sm')}. Some nouns have both: ${ar('أَشْهُرٌ','sm')} "a few months", ${ar('شُهُورٌ','sm')} "many months". Modern writing mostly ignores the difference, but you will see it in the Qur'an and classical prose.`],
-    small:`${ar('مَفاعِلُ','sm')} (${ar('مَكاتِبُ، مَدارِسُ','sm')}): plurals with two letters after the long ${ar('ا','sm')} take no tanwīn. L.O.2 shows what this does to the ending.`,
+           `<b>Few and many.</b> Classical grammar separates ${ar('جَمْعُ قِلَّةٍ','sm')} (3 to 10) from ${ar('جَمْعُ كَثْرَةٍ','sm')}. Some nouns have both: ${ar('أَشْهُرٌ','sm')} "a few months", ${ar('شُهُورٌ','sm')} "many months". Modern writing mostly ignores the difference, but you will see it in الْقُرْآن and classical prose.`],
+    small:`${ar('مَفاعِلُ','sm')} (${ar('مَكاتِبُ، مَدارِسُ','sm')}): plurals with two letters after the long ${ar('ا','sm')} take no تَنْوِين. L.O.2 shows what this does to the ending.`,
     steps:['Strip the plural to its three root letters.','Match the shape to a pattern: أَفْعالٌ، فُعُولٌ، فُعُلٌ، فِعالٌ، فُعّالٌ.','Recall the singular you learned with those root letters.'],
     pairs:[{ex:{prompt:`Singular of ${ar('أَطْفالٌ','sm')}`,steps:[`Root: ${ar('ط ف ل','sm')}.`,`Pattern ${ar('أَفْعالٌ','sm')}.`,`Answer: ${ar('طِفْلٌ','sm')}`]},yt:{...G.toSg(),gen:G.toSg}},
-           {ex:{prompt:`Pattern of ${ar('عُمّالٌ','sm')}`,steps:[`Root: ${ar('ع م ل','sm')}.`,`${ar('ع','sm')} with ḍamma, ${ar('م','sm')} doubled, then ${ar('ا','sm')}.`,`Answer: ${ar('فُعّالٌ','sm')}`]},yt:{...G.pat(),gen:G.pat}}],
+           {ex:{prompt:`Pattern of ${ar('عُمّالٌ','sm')}`,steps:[`Root: ${ar('ع م ل','sm')}.`,`${ar('ع','sm')} with ضَمَّة, ${ar('م','sm')} doubled, then ${ar('ا','sm')}.`,`Answer: ${ar('فُعّالٌ','sm')}`]},yt:{...G.pat(),gen:G.pat}}],
     mis:[{en:'books',tokens:['كِتابُونَ'],bad:0,right:'كُتُبٌ',why:`${ar('كِتابٌ','sm')} is not a male person: it has a broken plural, ${ar('كُتُبٌ','sm')}.`}],
     cloze:{parts:[ar('أَقْلامٌ','sm'),' is a ',{a:'جَمْعُ التَّكْسِيرِ'},' on the ',{a:'وَزْنٌ'},' أَفْعالٌ. Because it is used for 3 to 10, it is a ',{a:'جَمْعُ قِلَّةٍ'},'.'],
            chips:['جَمْعُ التَّكْسِيرِ','وَزْنٌ','جَمْعُ قِلَّةٍ','جَمْعُ كَثْرَةٍ']},
@@ -96,14 +96,14 @@ JW.build({
     lead:`A plural of things is treated as feminine singular: ${ar('هٰذِهِ كُتُبٌ','sm')}, ${ar('هِيَ','sm')} for "they". Plurals of people stay plural: ${ar('هٰؤُلاءِ رِجالٌ','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'Things'),h('th',{},'People')));
       [['These are …','هٰذِهِ كُتُبٌ','هٰؤُلاءِ رِجالٌ'],['They (pronoun)','هِيَ','هُمْ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
-    notes:[`<b>No tanwīn on ${ar('مَفاعِلُ','sm')}.</b> ${ar('مَدارِسُ','sm')} is ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}. Without الـ it takes no tanwīn, and after a preposition it takes a fatha: ${ar('فِي مَدارِسَ','sm')} "in schools". With الـ it behaves normally: ${ar('فِي الْمَدارِسِ','sm')}.`,
-           `Al-Ājurrūmiyya lists this among the signs of the genitive: ${ar('وَأَمّا الْفَتْحَةُ فَتَكُونُ عَلامَةً لِلْخَفْضِ فِي الِاسْمِ الَّذِي لا يَنْصَرِفُ','sm')} ("the fatha is the sign of the genitive in the noun that is not declined fully"). Shamela book 11371; vowels added.`],
-    steps:['Learn the plural with the noun.','Things: هٰذِهِ / هِيَ. People: هٰؤُلاءِ / هُمْ.','On مَفاعِلُ: no tanwīn, fatha after a preposition (without الـ).'],
+    notes:[`<b>No تَنْوِين on ${ar('مَفاعِلُ','sm')}.</b> ${ar('مَدارِسُ','sm')} is ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}. Without الـ it takes no تَنْوِين, and after a preposition it takes a فَتْحَة: ${ar('فِي مَدارِسَ','sm')} "in schools". With الـ it behaves normally: ${ar('فِي الْمَدارِسِ','sm')}.`,
+           `الْآجُرُّومِيَّة lists this among the signs of the genitive: ${ar('وَأَمّا الْفَتْحَةُ فَتَكُونُ عَلامَةً لِلْخَفْضِ فِي الِاسْمِ الَّذِي لا يَنْصَرِفُ','sm')} ("the فَتْحَة is the sign of the genitive in the noun that is not declined fully"). الْمَكْتَبَة الشّامِلَة, book 11371; vowels added.`],
+    steps:['Learn the plural with the noun.','Things: هٰذِهِ / هِيَ. People: هٰؤُلاءِ / هُمْ.','On مَفاعِلُ: no تَنْوِين, فَتْحَة after a preposition (without الـ).'],
     pairs:[{ex:{prompt:'Translate: <b>These are houses.</b>',steps:[`${ar('بَيْتٌ','sm')} → ${ar('بُيُوتٌ','sm')}: things.`,`Answer: ${ar('هٰذِهِ بُيُوتٌ','sm')}`]},yt:{...G.dem(),gen:G.dem}},
-           {ex:{prompt:'Translate: <b>in offices</b>',steps:[`${ar('مَكْتَبٌ','sm')} → ${ar('مَكاتِبُ','sm')}: ${ar('مَفاعِلُ','sm')}.`,`After ${ar('فِي','sm')}: fatha, no tanwīn.`,`Answer: ${ar('فِي مَكاتِبَ','sm')}`]},yt:{...G.dip(),gen:G.dip}}],
+           {ex:{prompt:'Translate: <b>in offices</b>',steps:[`${ar('مَكْتَبٌ','sm')} → ${ar('مَكاتِبُ','sm')}: ${ar('مَفاعِلُ','sm')}.`,`After ${ar('فِي','sm')}: فَتْحَة, no تَنْوِين.`,`Answer: ${ar('فِي مَكاتِبَ','sm')}`]},yt:{...G.dip(),gen:G.dip}}],
     mis:[{en:'These are books.',tokens:['هٰؤُلاءِ','كُتُبٌ'],bad:0,right:'هٰذِهِ كُتُبٌ',why:`Books are things: ${ar('هٰذِهِ','sm')}.`},
-         {en:'in schools',tokens:['فِي','مَدارِسٍ'],bad:1,right:'فِي مَدارِسَ',why:`${ar('مَدارِسُ','sm')} takes no tanwīn; its ${ar('جَرٌّ','sm')} is a fatha.`}],
-    cloze:{parts:[ar('هٰذِهِ كُتُبٌ','sm'),': books are ',{a:'غَيْرُ الْعاقِلِ'},', so the plural is treated as feminine singular. ',ar('مَدارِسُ','sm'),' takes no tanwīn: it is ',{a:'مَمْنُوعٌ مِنَ الصَّرْفِ'},'.'],
+         {en:'in schools',tokens:['فِي','مَدارِسٍ'],bad:1,right:'فِي مَدارِسَ',why:`${ar('مَدارِسُ','sm')} takes no تَنْوِين; its ${ar('جَرٌّ','sm')} is a فَتْحَة.`}],
+    cloze:{parts:[ar('هٰذِهِ كُتُبٌ','sm'),': books are ',{a:'غَيْرُ الْعاقِلِ'},', so the plural is treated as feminine singular. ',ar('مَدارِسُ','sm'),' takes no تَنْوِين: it is ',{a:'مَمْنُوعٌ مِنَ الصَّرْفِ'},'.'],
            chips:['غَيْرُ الْعاقِلِ','مَمْنُوعٌ مِنَ الصَّرْفِ','جَمْعُ قِلَّةٍ','وَزْنٌ']},
     mc:[{type:'mc',prompt:'Which means <b>These are men.</b>?',answer:'هٰؤُلاءِ رِجالٌ',options:['هٰؤُلاءِ رِجالٌ','هٰذِهِ رِجالٌ','هٰذا رِجالٌ'],explain:'People: هٰؤُلاءِ.',cat:'agree'},
         {type:'mc',prompt:'Which means <b>from mosques</b>?',answer:'مِنْ مَساجِدَ',options:['مِنْ مَساجِدَ','مِنْ مَساجِدٍ','مِنْ مَساجِدِ'],explain:JW.irab('مَساجِدَ','majrur',{num:'mf',amil:'مِنْ'}),cat:'irab'}]}],

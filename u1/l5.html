@@ -87,8 +87,8 @@ JW.build({
    {ar:'جُمْلَةٌ اسْمِيَّةٌ',en:'Nominal sentence',def:'A complete sentence with no verb "is".',ex:'هٰذا كِتابٌ'},
    {ar:'مُبْتَدَأٌ',en:'Subject',def:'What the sentence is about; it comes first.',ex:'هٰذا'},
    {ar:'خَبَرٌ',en:'Predicate',def:'What is said about the subject.',ex:'كِتابٌ'},
-   {ar:'نَكِرَةٌ',en:'Indefinite noun',def:'A noun that means "a ...", with tanwīn.',ex:'كِتابٌ'}],
-  vocabLead:`Three far demonstratives. In ${ar('أُولٰئِكَ','sm')} the ${ar('و','sm')} is written but not said: <i>ulāʾika</i>.`,
+   {ar:'نَكِرَةٌ',en:'Indefinite noun',def:'A noun that means "a ...", with تَنْوِين.',ex:'كِتابٌ'}],
+  vocabLead:`Three far demonstratives. In ${ar('أُولٰئِكَ','sm')} the ${ar('و','sm')} is written but not said: <i>أُولٰئِكَ</i>.`,
   vocab:[{ar:'ذٰلِكَ',en:'that (m.)'},{ar:'تِلْكَ',en:'that (f.); those (things)'},{ar:'أُولٰئِكَ',en:'those (people)'},{ar:'جَدِيدٌ',en:'new',root:'ج د د'},{ar:'كَبِيرٌ',en:'big',root:'ك ب ر'},{ar:'صَغِيرٌ',en:'small',root:'ص غ ر'}],
   vocabSource:'checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
   explore:{lead:'Pick a noun, near or far, and with or without الـ. Watch a sentence turn into a phrase.',init(host,done){
@@ -107,7 +107,7 @@ JW.build({
     exitB:{type:'type',prompt:'Second chance. Translate: <b>Those are managers (m.).</b>',answers:['أُولٰئِكَ مُدِيرُونَ'],explain:ar('أُولٰئِكَ مُدِيرُونَ','sm'),cat:'dem'},
     lead:`Each "this" word has a "that" partner. The rules for choosing are the same as in Lesson 4.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Use it for'),h('th',{},'Near'),h('th',{},'Far'),h('th',{},'Said')));
-      [['one masculine','m','dhālika'],['one feminine; plural of things','f','tilka'],['plural of people','hp','ulāʾika']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},NEAR[r[1]]),h('td',{class:'ar'},FAR[r[1]]),h('td',{class:'translit'},r[2]))));host.append(t)},
+      [['one masculine','m','ذالِكَ'],['one feminine; plural of things','f','تِلْكَ'],['plural of people','hp','أُلائِكَ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},NEAR[r[1]]),h('td',{class:'ar'},FAR[r[1]]),h('td',{class:'ar'},r[2]))));host.append(t)},
     notes:[`<b>Same choice, two distances.</b> ${ar('تِلْكَ سَيّاراتٌ','sm')} = Those are cars (things: feminine singular). ${ar('أُولٰئِكَ طُلّابٌ','sm')} = Those are students (people).`],
     steps:['Near or far?','One masculine → ذٰلِكَ; one feminine → تِلْكَ.','Several things → تِلْكَ; several people → أُولٰئِكَ.'],
     pairs:[{ex:{prompt:'Translate: <b>Those are cars.</b>',steps:[`Far, several, things`,`Plural of things → feminine singular → ${ar('تِلْكَ','sm')}`,`Answer: ${ar('تِلْكَ سَيّاراتٌ','sm')}`]},
@@ -147,8 +147,8 @@ JW.build({
     red:[['R1',G.spot],['R2',G.mix],['R3',G.fix]],
     ext:{easy:[G.farWord,G.farSg,G.farPl],medium:[G.which,G.phrase,G.adj],hard:[G.spot,G.mix,G.fix]},
     extDesc:'Easy: that and those. Medium: sentence or phrase, and phrase + predicate. Hard: choose, mix and correct.'},
-  deck:[{id:'v:ذٰلِكَ',front:'ذٰلِكَ',back:'that (m.)',extra:'dhālika'},{id:'v:تِلْكَ',front:'تِلْكَ',back:'that (f.); those (things)',extra:'tilka'},
-        {id:'v:أُولٰئِكَ',front:'أُولٰئِكَ',back:'those (people)',extra:'ulāʾika · و not said'},{id:'v:جَدِيدٌ',front:'جَدِيدٌ',back:'new',extra:'f. جَدِيدَةٌ'},
+  deck:[{id:'v:ذٰلِكَ',front:'ذٰلِكَ',back:'that (m.)',extra:'said ذالِكَ'},{id:'v:تِلْكَ',front:'تِلْكَ',back:'that (f.); those (things)',extra:''},
+        {id:'v:أُولٰئِكَ',front:'أُولٰئِكَ',back:'those (people)',extra:'said أُلائِكَ: و not said'},{id:'v:جَدِيدٌ',front:'جَدِيدٌ',back:'new',extra:'f. جَدِيدَةٌ'},
         {id:'v:كَبِيرٌ',front:'كَبِيرٌ',back:'big',extra:'f. كَبِيرَةٌ'},{id:'v:صَغِيرٌ',front:'صَغِيرٌ',back:'small',extra:'f. صَغِيرَةٌ'}]
 });
 window.__jw={G};

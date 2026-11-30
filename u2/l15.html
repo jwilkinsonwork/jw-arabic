@@ -105,7 +105,7 @@ JW.build({
     steps:['Prefix before the root? Yes → present. No → past.','Read the ending: it narrows the person.','If two persons share the form, use the context.'],
     pairs:[{ex:{prompt:`Decode: ${ar('رَجَعْنا','sm')}`,steps:[`No prefix: past`,`Ending ${ar('ـْنا','sm')}: we`,`<b>past · we</b> (we returned)`]},yt:{...G.parse(),gen:G.parse}},
            {ex:{prompt:`Decode: ${ar('تَسْمَعِينَ','sm')}`,steps:[`Prefix ${ar('تَـ','sm')}: present`,`Ending ${ar('ـِينَ','sm')}: you (f. sing.)`,`<b>present · you (f. sing.)</b>`]},yt:{...G.parse(),gen:G.parse}}],
-    mis:[{intro:`A learner said ${ar('كَتَبَتْ','sm')} means "I wrote". Tap the part that shows the real person.`,tokens:['كَتَبَ','ـتْ'],bad:1,right:'كَتَبَتْ',why:`${ar('ـَتْ','sm')} (sukūn on the ت) is "she". "I wrote" is ${ar('كَتَبْتُ','sm')}: sukūn on the ب, ḍamma on the ت.`}],
+    mis:[{intro:`A learner said ${ar('كَتَبَتْ','sm')} means "I wrote". Tap the part that shows the real person.`,tokens:['كَتَبَ','ـتْ'],bad:1,right:'كَتَبَتْ',why:`${ar('ـَتْ','sm')} (سُكُون on the ت) is "she". "I wrote" is ${ar('كَتَبْتُ','sm')}: سُكُون on the ب, ضَمَّة on the ت.`}],
     cloze:{parts:['A verb with a prefix is in ',{a:'الْمُضارِعُ'},'; a verb with only an ending is in ',{a:'الْماضِي'},'. ',ar('أَمْسِ','sm'),' is a ',{a:'ظَرْفُ زَمانٍ'},'.'],chips:['الْمُضارِعُ','الْماضِي','ظَرْفُ زَمانٍ','الزَّمَنُ']},
     mc:[{...G.parse()},{...G.odd()}]},
    {objective:'Translate a short paragraph that mixes past and present.',title:'Reading a paragraph',
@@ -116,7 +116,7 @@ JW.build({
       options:['I was in the office yesterday. I wrote a letter. Now I am drinking coffee.','She was in the office yesterday. She wrote a letter. Now she is drinking coffee.','I am in the office today. I am writing a letter. Then I drank coffee.','You were in the office yesterday. You wrote a letter. Now you are drinking coffee.'],explain:'كُنْتُ, كَتَبْتُ: past, I. أَشْرَبُ: present, I.',cat:'tense'},
     lead:`A time word (${ar('ظَرْفُ زَمانٍ','sm')}) often signals the tense early. Then decode each verb as in L.O.1, and follow ${ar('وَ','sm')} to see which verbs share a <span class="ar sm">فاعِلٌ</span>.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Time word'),h('th',{},'Meaning'),h('th',{},'Usual tense')));
-      TIME.forEach(x=>t.append(h('tr',{},h('td',{class:'ar'},x[0]),h('td',{},x[1].toLowerCase()),h('td',{},x[2]==='past'?'past':'present (fi ṣ-ṣabāḥ: either)'))));host.append(t)},
+      TIME.forEach(x=>t.append(h('tr',{},h('td',{class:'ar'},x[0]),h('td',{},x[1].toLowerCase()),h('td',{},x[2]==='past'?'past':'present (فِي الصَّباحِ: either)'))));host.append(t)},
     notes:[`<b>Verbs joined by ${ar('وَ','sm')} share the <span class="ar sm">فاعِلٌ</span>.</b> ${ar('يَجْلِسُ عَلَى الْكُرْسِيِّ وَيَكْتُبُ رِسالَةً','sm')}: he is sitting on the chair and writing a letter.`],
     steps:['Find the time word.','Decode every verb: tense, then person.','Translate sentence by sentence; join with "and" where Arabic has وَ.'],
     pairs:[{ex:{prompt:`Read: ${ar('أَمْسِ دَرَسْنا الدَّرْسَ فِي الْبَيْتِ.','sm')}`,steps:[`${ar('أَمْسِ','sm')} = yesterday`,`${ar('دَرَسْنا','sm')}: no prefix, ${ar('ـْنا','sm')}: past, we`,`Yesterday we studied the lesson at home.`]},yt:{...G.timeSent(),gen:G.timeSent}},

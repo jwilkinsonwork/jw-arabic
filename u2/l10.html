@@ -23,7 +23,7 @@ const NEW=['كَتَبَ','ذَهَبَ','عَمِلَ','جَلَسَ','فَتَ
 const VERBS=V.VERBS.filter(v=>NEW.includes(v.p));
 const THIRD=['huwa','hiya','hum','hunna'];
 const pEn={huwa:'He',hiya:'She',hum:'They (m.)',hunna:'They (f.)'};
-const endWhy=k=>({huwa:`"he" has the plain form, ending in ${ar('ـَ','sm')}`,hiya:`"she" adds ${ar('ـَتْ','sm')}`,hum:`"they (m.)" adds ${ar('ـُوا','sm')}; the alif is written but not said`,hunna:`"they (f.)" adds ${ar('ـْنَ','sm')}, with a sukūn before it`})[k];
+const endWhy=k=>({huwa:`"he" has the plain form, ending in ${ar('ـَ','sm')}`,hiya:`"she" adds ${ar('ـَتْ','sm')}`,hum:`"they (m.)" adds ${ar('ـُوا','sm')}; the أَلِف is written but not said`,hunna:`"they (f.)" adds ${ar('ـْنَ','sm')}, with a سُكُون before it`})[k];
 const vEx=v=>`${ar(v.p,'sm')} (${v.en[2]})`;
 // sentences
 function pronSent(v,k,withComp){const f=V.past(v,k);const c=withComp?V.comp(v):null;const ar1=fix(f+(c?' '+c[0]:''));
@@ -100,14 +100,14 @@ JW.build({
       THIRD.forEach(k=>t.append(h('tr',{},h('td',{},pEn[k]),h('td',{class:'ar sm suffix'},({huwa:'ـَ',hiya:'ـَتْ',hum:'ـُوا',hunna:'ـْنَ'})[k]),...VERBS.slice(0,3).map(v=>h('td',{class:'ar c'},V.past(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>The pronoun is optional.</b> ${ar('ذَهَبَتْ','sm')} already means "she went": the ending shows the person. ${ar('هِيَ ذَهَبَتْ','sm')} adds emphasis.`,
            `<b>The middle vowel belongs to the verb.</b> Most verbs have ${ar('ـَ','sm')} there (${ar('كَتَبَ','sm')}); some have ${ar('ـِ','sm')} (${ar('عَمِلَ','sm')}). Learn it with the verb; the endings are the same either way.`],
-    small:`${ar('ذَهَبُوا','sm')} ends in an alif that is written but not said: <span class="translit">dhahabū</span>. It is the same alif you saw on ${ar('لَيْسُوا','sm')}.`,
-    steps:['Start from the "he" form: كَتَبَ.','Choose the ending: she ـَتْ, they (m.) ـُوا, they (f.) ـْنَ.','For they (f.), the last root letter takes a sukūn: كَتَبْنَ.'],
+    small:`${ar('ذَهَبُوا','sm')} ends in an أَلِف that is written but not said: ${ar('ذَهَبُو','sm')}. It is the same أَلِف you saw on ${ar('لَيْسُوا','sm')}.`,
+    steps:['Start from the "he" form: كَتَبَ.','Choose the ending: she ـَتْ, they (m.) ـُوا, they (f.) ـْنَ.','For they (f.), the last root letter takes a سُكُون: كَتَبْنَ.'],
     pairs:[{ex:{prompt:'Write: <b>she worked</b>',steps:[`"He worked": ${ar('عَمِلَ','sm')}`,`"She" ending: ${ar('ـَتْ','sm')}`,`Answer: ${ar('عَمِلَتْ','sm')}`]},
             yt:{...G.form(),gen:G.form}},
-           {ex:{prompt:'Write: <b>they (f.) sat</b>',steps:[`"He sat": ${ar('جَلَسَ','sm')}`,`"They (f.)": sukūn, then ${ar('ـنَ','sm')}`,`Answer: ${ar('جَلَسْنَ','sm')}`]},
+           {ex:{prompt:'Write: <b>they (f.) sat</b>',steps:[`"He sat": ${ar('جَلَسَ','sm')}`,`"They (f.)": سُكُون, then ${ar('ـنَ','sm')}`,`Answer: ${ar('جَلَسْنَ','sm')}`]},
             yt:{...G.they(),gen:G.they}}],
-    mis:[{en:'They (m.) wrote.',tokens:['كَتَبُو'],bad:0,right:'كَتَبُوا',why:`The "they (m.)" ending is written with an alif: ${ar('كَتَبُوا','sm')}.`},
-         {en:'They (f.) entered.',tokens:['دَخَلَنَ'],bad:0,right:'دَخَلْنَ',why:`Before ${ar('ـنَ','sm')} the last root letter takes a sukūn: ${ar('دَخَلْنَ','sm')}.`}],
+    mis:[{en:'They (m.) wrote.',tokens:['كَتَبُو'],bad:0,right:'كَتَبُوا',why:`The "they (m.)" ending is written with an أَلِف: ${ar('كَتَبُوا','sm')}.`},
+         {en:'They (f.) entered.',tokens:['دَخَلَنَ'],bad:0,right:'دَخَلْنَ',why:`Before ${ar('ـنَ','sm')} the last root letter takes a سُكُون: ${ar('دَخَلْنَ','sm')}.`}],
     cloze:{parts:[ar('كَتَبَ','sm'),' is a ',{a:'فِعْلٌ ماضٍ'},'. Its three letters ',ar('ك ت ب','sm'),' are the ',{a:'جَذْرٌ'},'. A sentence that starts with a verb is a ',{a:'جُمْلَةٌ فِعْلِيَّةٌ'},'.'],
            chips:['فِعْلٌ ماضٍ','جَذْرٌ','جُمْلَةٌ فِعْلِيَّةٌ','جُمْلَةٌ اسْمِيَّةٌ','فاعِلٌ']},
     mc:[{type:'mc',prompt:'Which means <b>she opened</b>?',answer:'فَتَحَتْ',options:['فَتَحَتْ','فَتَحَ','فَتَحُوا','فَتَحْنَ'],explain:endWhy('hiya')+'.',cat:'past'},
@@ -118,17 +118,17 @@ JW.build({
     exitB:{type:'type',prompt:'Second chance. Translate: <b>He opened the door.</b>',answers:['فَتَحَ الْبابَ','هُوَ فَتَحَ الْبابَ'],explain:ar('فَتَحَ الْبابَ','sm'),cat:'acc'},
     lead:`The <span class="ar sm">مَفْعُولٌ بِهِ</span> (${ar('مَفْعُولٌ بِهِ','sm')}) of a verb takes the same <span class="ar sm">مَنْصُوبٌ</span> ending you learned with ${ar('لَيْسَ','sm')}: ${ar('ـًا','sm')} without ${ar('الـ','sm')}, ${ar('ـَ','sm')} with it.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'English'),h('th',{},'Arabic'),h('th',{},'مَفْعُولٌ بِهِ')));
-      [['He wrote a book.','كَتَبَ كِتابًا','ـًا'],['She wrote a letter.','كَتَبَتْ رِسالَةً','ـَةً, no extra alif'],['They (m.) opened the door.','فَتَحُوا الْبابَ','ـَ with الـ'],['They (f.) entered the house.','دَخَلْنَ الْبَيْتَ','ـَ with الـ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{},r[2]))));host.append(t)},
+      [['He wrote a book.','كَتَبَ كِتابًا','ـًا'],['She wrote a letter.','كَتَبَتْ رِسالَةً','ـَةً, no extra أَلِف'],['They (m.) opened the door.','فَتَحُوا الْبابَ','ـَ with الـ'],['They (f.) entered the house.','دَخَلْنَ الْبَيْتَ','ـَ with الـ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar'},r[1]),h('td',{},r[2]))));host.append(t)},
     notes:[`<b>How feedback reads from now on.</b> Every explanation ends with an إعراب line in Arabic: the word, its role, its case, its sign (${ar('عَلامَةُ الْإِعْرابِ','sm')}) and its ${ar('عامِلٌ','sm')}. For example: ${JW.irab('الْبابَ','maf',{amil:'فَتَحَ'})} Past verbs have no case: they are ${ar('مَبْنِيٌّ','sm')}, and the line says why the ending is fixed.`,
            `<b><span class="ar sm">مَفْعُولٌ بِهِ</span> or place?</b> Some verbs take a <span class="ar sm">مَفْعُولٌ بِهِ</span> directly (${ar('دَخَلَ الْبَيْتَ','sm')}, entered the house). Others need a preposition, and then the noun is <span class="ar sm">مَجْرُورٌ</span>: ${ar('ذَهَبَ إِلَى الْبَيْتِ','sm')} (went to the house), ${ar('خَرَجَ مِنَ الْبَيْتِ','sm')} (went out of the house). The vocabulary list tells you which: a verb that takes its object directly is ${ar('فِعْلٌ مُتَعَدٍّ','sm')}; one that needs a preposition is ${ar('فِعْلٌ لازِمٌ','sm')}.`,
-           `<b>Joining vowel.</b> A final sukūn cannot run into ${ar('الـ','sm')}, so it takes a vowel: ${ar('فَتَحَتْ','sm')} + ${ar('الْبابَ','sm')} → ${ar('فَتَحَتِ الْبابَ','sm')}. You have seen this already in ${ar('مِنَ الْبَيْتِ','sm')} and ${ar('لَيْسَتِ','sm')}.`],
+           `<b>Joining vowel.</b> A final سُكُون cannot run into ${ar('الـ','sm')}, so it takes a vowel: ${ar('فَتَحَتْ','sm')} + ${ar('الْبابَ','sm')} → ${ar('فَتَحَتِ الْبابَ','sm')}. You have seen this already in ${ar('مِنَ الْبَيْتِ','sm')} and ${ar('لَيْسَتِ','sm')}.`],
     steps:['Verb.','<span class="ar sm">مَفْعُولٌ بِهِ</span> straight after it, <span class="ar sm">مَنْصُوبٌ</span>: ـًا, ـَةً, or ـَ with الـ.','If the verb needs a preposition, use it, and put the noun in <span class="ar sm">الْجَرُّ</span> instead.'],
     pairs:[{ex:{prompt:'Translate: <b>They (m.) studied the lesson.</b>',steps:[`"They (m.) studied": ${ar('دَرَسُوا','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span> with ${ar('الـ','sm')}: ${ar('الدَّرْسَ','sm')}`,`Answer: ${ar('دَرَسُوا الدَّرْسَ','sm')}`]},
             yt:{...G.obj(),gen:G.obj}},
            {ex:{prompt:'Translate: <b>She went out of the office.</b>',steps:[`${ar('خَرَجَتْ','sm')}`,`${ar('خَرَجَ','sm')} needs ${ar('مِنْ','sm')} (out of), which joins on as ${ar('مِنَ','sm')} before ${ar('الـ','sm')}`,`<span class="ar sm">مَجْرُورٌ</span>: ${ar('مِنَ الْمَكْتَبِ','sm')}`,`Answer: ${ar('خَرَجَتْ مِنَ الْمَكْتَبِ','sm')}`]},
             yt:{...G.place(),gen:G.place}}],
     mis:[{en:'He opened the door.',tokens:['فَتَحَ','الْبابُ'],bad:1,right:'فَتَحَ الْبابَ',why:`The door is the <span class="ar sm">مَفْعُولٌ بِهِ</span>: <span class="ar sm">مَنْصُوبٌ</span> ${ar('الْبابَ','sm')}.`},
-         {en:'She wrote a letter.',tokens:['كَتَبَتْ','رِسالَةًا'],bad:1,right:'كَتَبَتْ رِسالَةً',why:`After ${ar('ة','sm')}, tanwīn with fatḥa takes no extra alif.`}],
+         {en:'She wrote a letter.',tokens:['كَتَبَتْ','رِسالَةًا'],bad:1,right:'كَتَبَتْ رِسالَةً',why:`After ${ar('ة','sm')}, تَنْوِين with فَتْحَة takes no extra أَلِف.`}],
     cloze:{parts:['In ',ar('فَتَحَ الْبابَ','sm'),', ',ar('الْبابَ','sm'),' is the ',{a:'مَفْعُولٌ بِهِ'},', so it is ',{a:'مَنْصُوبٌ'},'. The one who opened it is the ',{a:'فاعِلٌ'},'.'],
            chips:['مَفْعُولٌ بِهِ','مَنْصُوبٌ','فاعِلٌ','جَذْرٌ','مَرْفُوعٌ']},
     mc:[{type:'mc',prompt:'Which means <b>They (f.) wrote a letter</b>?',answer:'كَتَبْنَ رِسالَةً',options:['كَتَبْنَ رِسالَةً','كَتَبْنَ رِسالَةٌ','كَتَبُوا رِسالَةً','كَتَبَتْ رِسالَةً'],explain:'They (f.) + <span class="ar sm">مَنْصُوبٌ</span> <span class="ar sm">مَفْعُولٌ بِهِ</span>.',cat:'acc'},
@@ -136,12 +136,12 @@ JW.build({
    {objective:`Use verb-first order, with a singular verb before a plural <span class="ar sm">فاعِلٌ</span> (${ar('ذَهَبَ الْعُمّالُ','sm')}).`,title:'Verb first',
     exitText:'Translate, with full vowels: <b>The workers went to the office.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>The workers went to the office.</b>',answers:['ذَهَبَ الْعُمّالُ إِلَى الْمَكْتَبِ','الْعُمّالُ ذَهَبُوا إِلَى الْمَكْتَبِ'],explain:`${ar('ذَهَبَ الْعُمّالُ إِلَى الْمَكْتَبِ','sm')}: the verb comes first and stays singular.`,cat:'vso'},
-    exitB:{type:'type',prompt:'Second chance. Translate: <b>The students (f.) entered the library.</b>',answers:['دَخَلَتِ الطّالِباتُ الْمَكْتَبَةَ','الطّالِباتُ دَخَلْنَ الْمَكْتَبَةَ'],explain:`${ar('دَخَلَتِ الطّالِباتُ الْمَكْتَبَةَ','sm')}: feminine singular verb, with a kasra to join on to ${ar('الـ','sm')}.`,cat:'vso'},
+    exitB:{type:'type',prompt:'Second chance. Translate: <b>The students (f.) entered the library.</b>',answers:['دَخَلَتِ الطّالِباتُ الْمَكْتَبَةَ','الطّالِباتُ دَخَلْنَ الْمَكْتَبَةَ'],explain:`${ar('دَخَلَتِ الطّالِباتُ الْمَكْتَبَةَ','sm')}: feminine singular verb, with a كَسْرَة to join on to ${ar('الـ','sm')}.`,cat:'vso'},
     lead:`The usual Arabic order is verb, <span class="ar sm">فاعِلٌ</span> (${ar('فاعِلٌ','sm')}), then <span class="ar sm">مَفْعُولٌ بِهِ</span>: a verbal sentence (${ar('جُمْلَةٌ فِعْلِيَّةٌ','sm')}). When the verb comes first it shows only gender, never plural: ${ar('ذَهَبَ الْعُمّالُ','sm')} = the workers went.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'فاعِلٌ'),h('th',{},'Verb first'),h('th',{},'مُبْتَدَأٌ first')));
       [V.SUBJ[0],V.SUBJ[1],V.SUBJ[5],V.SUBJ[8]].forEach(s=>{const v=V.VERBS[1];t.append(h('tr',{},h('td',{},s.en),h('td',{class:'ar sm'},fix(V.vsoVerb(V.past(v,s.g==='m'?'huwa':'hiya'),s)+' '+s.ar)),h('td',{class:'ar sm'},fix(s.ar+' '+V.past(v,V.subjPerson(s))))))});host.append(t)},
-    notes:[`<b>Verb first: singular. <span class="ar sm">مُبْتَدَأٌ</span> first: full agreement.</b> ${ar('ذَهَبَ الْعُمّالُ','sm')} and ${ar('الْعُمّالُ ذَهَبُوا','sm')} mean the same. Verb first is the normal order in writing and in the Qur'an.`,
-           `<b>Joining kasra.</b> ${ar('ـَتْ','sm')} before ${ar('الـ','sm')} becomes ${ar('ـَتِ','sm')}, just like ${ar('لَيْسَتِ','sm')} in Lesson 8: ${ar('ذَهَبَتِ الْمُدِيرَةُ','sm')}.`],
+    notes:[`<b>Verb first: singular. <span class="ar sm">مُبْتَدَأٌ</span> first: full agreement.</b> ${ar('ذَهَبَ الْعُمّالُ','sm')} and ${ar('الْعُمّالُ ذَهَبُوا','sm')} mean the same. Verb first is the normal order in writing and in الْقُرْآن.`,
+           `<b>Joining كَسْرَة.</b> ${ar('ـَتْ','sm')} before ${ar('الـ','sm')} becomes ${ar('ـَتِ','sm')}, just like ${ar('لَيْسَتِ','sm')} in Lesson 8: ${ar('ذَهَبَتِ الْمُدِيرَةُ','sm')}.`],
     steps:['Verb first, in the "he" or "she" form only, to match the <span class="ar sm">فاعِلٌ</span>\'s gender.','Then the <span class="ar sm">فاعِلٌ</span>, <span class="ar sm">مَرْفُوعٌ</span>.','Then the <span class="ar sm">مَفْعُولٌ بِهِ</span> (<span class="ar sm">مَنْصُوبٌ</span>) or the place.'],
     pairs:[{ex:{prompt:'Translate: <b>The manager (f.) opened the door.</b>',steps:[`<span class="ar sm">فاعِلٌ</span> feminine → ${ar('فَتَحَتْ','sm')}`,`Before ${ar('الـ','sm')}: ${ar('فَتَحَتِ','sm')}`,`Then ${ar('الْمُدِيرَةُ','sm')}, then ${ar('الْبابَ','sm')}`,`Answer: ${ar('فَتَحَتِ الْمُدِيرَةُ الْبابَ','sm')}`]},
             yt:{...G.noun(),gen:G.noun}},
@@ -150,7 +150,7 @@ JW.build({
     mis:[{en:'The workers worked in the office.',tokens:['عَمِلُوا','الْعُمّالُ','فِي','الْمَكْتَبِ'],bad:0,right:'عَمِلَ الْعُمّالُ فِي الْمَكْتَبِ',why:'Before its <span class="ar sm">فاعِلٌ</span>, the verb stays singular: عَمِلَ.'}],
     cloze:{parts:['In ',ar('ذَهَبَ الْعُمّالُ','sm'),', ',ar('ذَهَبَ','sm'),' comes first, so this is a ',{a:'جُمْلَةٌ فِعْلِيَّةٌ'},'. ',ar('الْعُمّالُ','sm'),' is the ',{a:'فاعِلٌ'},', and it is ',{a:'مَرْفُوعٌ'},'.'],
            chips:['جُمْلَةٌ فِعْلِيَّةٌ','فاعِلٌ','مَرْفُوعٌ','مَنْصُوبٌ','مَفْعُولٌ بِهِ']},
-    mc:[{...G.pluralMC()},{type:'mc',prompt:'Which means <b>The managers (f.) sat</b>?',answer:'جَلَسَتِ الْمُدِيراتُ',options:['جَلَسَتِ الْمُدِيراتُ','جَلَسْنَ الْمُدِيراتُ','جَلَسَ الْمُدِيراتُ','جَلَسَتْ الْمُدِيراتُ'],explain:'Feminine singular verb first, with the joining kasra.',cat:'vso'}]}],
+    mc:[{...G.pluralMC()},{type:'mc',prompt:'Which means <b>The managers (f.) sat</b>?',answer:'جَلَسَتِ الْمُدِيراتُ',options:['جَلَسَتِ الْمُدِيراتُ','جَلَسْنَ الْمُدِيراتُ','جَلَسَ الْمُدِيراتُ','جَلَسَتْ الْمُدِيراتُ'],explain:'Feminine singular verb first, with the joining كَسْرَة.',cat:'vso'}]}],
   practice:{
     green:[['G1',G.formMC],['G2',G.form],['G3',G.they]],
     yellow:[['Y1',G.obj],['Y2',G.place],['Y3',G.noun]],

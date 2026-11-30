@@ -68,7 +68,7 @@ JW.build({
    {label:'Q1 · Lesson 25',q:{type:'type',prompt:'Translate: <b>My brother\'s car is new.</b>',answers:['سَيّارَةُ أَخِي جَدِيدَةٌ'],explain:ar('سَيّارَةُ أَخِي جَدِيدَةٌ','sm'),cat:'other'}},
    {label:'Q2 · Lesson 22',q:{type:'type',prompt:'Translate: <b>You two are engineers.</b>',answers:['أَنْتُما مُهَنْدِسانِ'],explain:ar('أَنْتُما مُهَنْدِسانِ','sm')+JW.irab('مُهَنْدِسانِ','khabar',{num:'d'}),cat:'other'}},
    {label:'Q3 · Lesson 12',q:{type:'type',prompt:'Translate: <b>I was a student.</b>',answers:['كُنْتُ طالِبًا','أَنا كُنْتُ طالِبًا'],explain:ar('كُنْتُ طالِبًا','sm')+JW.irab('طالِبًا','khabarK'),cat:'other'}},
-   {label:'Q4 · Lesson 3',q:{type:'type',prompt:'Write, fully vowelled: <b>the house</b>',answers:['الْبَيْتُ'],explain:`${ar('الْبَيْتُ','sm')}: a moon letter, so الْ keeps its sukūn.`,cat:'other'}}],
+   {label:'Q4 · Lesson 3',q:{type:'type',prompt:'Write, fully vowelled: <b>the house</b>',answers:['الْبَيْتُ'],explain:`${ar('الْبَيْتُ','sm')}: a moon letter, so الْ keeps its سُكُون.`,cat:'other'}}],
   why:`You have asked yes/no questions with ${ar('هَلْ','sm')} since Lesson 11. Now the open questions: who, what, where, when, how, why. They are all nouns (${ar('أَسْماءُ الِاسْتِفْهامِ','sm')}) that never change their ending, which brings in a new idea for your grammar: the case a word holds by its position, ${ar('الْمَحَلُّ الْإِعْرابِيُّ','sm')}.`,
   prereq:[`<b>1. ${ar('هَلْ','sm')} questions</b> (Lesson 11): ${ar('هَلْ فَهِمْتَ الدَّرْسَ؟','sm')}.`,`<b>2. ${ar('مَبْنِيٌّ','sm')} vs ${ar('مُعْرَبٌ','sm')}</b> (Lesson 12).`,`<b>3. Fronted predicate</b> (Lesson 7): ${ar('فِي الْبَيْتِ رَجُلٌ','sm')}.`],
   keywords:[
@@ -81,7 +81,7 @@ JW.build({
   vocabLead:'Lesson words.',
   vocab:[{ar:'حالٌ',pl:'أَحْوالٌ',en:'state; condition',root:'ح و ل'},{ar:'لِماذا',pl:null,en:'why',root:'—'},{ar:'كَيْفَ',pl:null,en:'how',root:'—'},{ar:'مَتَى',pl:null,en:'when',root:'—'},{ar:'أَيْنَ',pl:null,en:'where',root:'—'},{ar:'ماذا',pl:null,en:'what (+ verb)',root:'—'}],
   wordlist:LEX[26],
-  explore:{lead:'Tap a question word to see a question, its answer, and its iʿrāb.',init(host,done){
+  explore:{lead:'Tap a question word to see a question, its answer, and its إِعْراب.',init(host,done){
     const EX={man:['مَنْ هٰذا؟','هٰذا الْمُدِيرُ.','Who is this? This is the manager.'],ma:['ما هٰذا؟','هٰذا كِتابٌ.','What is this? This is a book.'],madha:['ماذا تَكْتُبُ؟','أَكْتُبُ رِسالَةً.','What are you writing? I am writing a letter.'],
       ayna:['أَيْنَ الْمَكْتَبَةُ؟','الْمَكْتَبَةُ فِي الْجامِعَةِ.','Where is the library? The library is in the university.'],mata:['مَتَى رَجَعْتَ؟','رَجَعْتُ أَمْسِ.','When did you return? I returned yesterday.'],
       kayfa:['كَيْفَ حالُكَ؟','بِخَيْرٍ.','How are you? Well.'],limadha:['لِماذا خَرَجْتَ؟','خَرَجْتُ إِلَى الْمَكْتَبِ.','Why did you go out? I went out to the office.'],hal:['هَلْ فَهِمْتَ؟','نَعَمْ، فَهِمْتُ.','Did you understand? Yes, I understood.']};
@@ -96,8 +96,8 @@ JW.build({
     lead:'The question word comes first; the rest of the sentence keeps its normal order. Arabic has no "do / does / did".',
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Word'),h('th',{},'Meaning'),h('th',{},'Example')));
       [['مَنْ','who','مَنْ هٰذا؟ · مَنْ كَتَبَ الرِّسالَةَ؟'],['أَيْنَ','where','أَيْنَ الْمَكْتَبُ؟'],['مَتَى','when','مَتَى رَجَعْتَ؟'],['كَيْفَ','how','كَيْفَ حالُكَ؟'],['لِماذا','why','لِماذا خَرَجْتَ؟'],['هَلْ / أَ','yes or no','هَلْ فَهِمْتَ؟ · أَفَهِمْتَ؟']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>${ar('مَبْنِيٌّ','sm')}, with a ${ar('مَحَلٌّ','sm')}.</b> Question nouns never change their ending, but each still has a job. In ${ar('أَيْنَ الْمَكْتَبُ؟','sm')}, ${ar('أَيْنَ','sm')} is the fronted predicate; in ${ar('ماذا تَكْتُبُ؟','sm')}, ${ar('ماذا','sm')} is the object. So we say: ${ar('مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ','sm')} — "built on sukūn, in the position of a ${ar('مَنْصُوبٌ','sm')}".`,
-           `<b>${ar('أَ','sm')} = ${ar('هَلْ','sm')}.</b> ${ar('أَ','sm')} is a one-letter question particle joined to the next word: ${ar('أَفَهِمْتَ؟','sm')} "Did you understand?". ${ar('هَلْ','sm')} is commoner in modern prose; ${ar('أَ','sm')} is everywhere in the Qur'an.`],
+    notes:[`<b>${ar('مَبْنِيٌّ','sm')}, with a ${ar('مَحَلٌّ','sm')}.</b> Question nouns never change their ending, but each still has a job. In ${ar('أَيْنَ الْمَكْتَبُ؟','sm')}, ${ar('أَيْنَ','sm')} is the fronted predicate; in ${ar('ماذا تَكْتُبُ؟','sm')}, ${ar('ماذا','sm')} is the object. So we say: ${ar('مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ','sm')} — "built on سُكُون, in the position of a ${ar('مَنْصُوبٌ','sm')}".`,
+           `<b>${ar('أَ','sm')} = ${ar('هَلْ','sm')}.</b> ${ar('أَ','sm')} is a one-letter question particle joined to the next word: ${ar('أَفَهِمْتَ؟','sm')} "Did you understand?". ${ar('هَلْ','sm')} is commoner in modern prose; ${ar('أَ','sm')} is everywhere in الْقُرْآن.`],
     small:`${ar('مَنْ','sm')} + a verb: the verb is "he" (masculine singular) unless you already know the answer is a woman or a group: ${ar('مَنْ كَتَبَ الرِّسالَةَ؟','sm')}.`,
     steps:['Choose the question word.','Put it first.','Add the sentence in its normal order, with ؟ at the end.'],
     pairs:[{ex:{prompt:'Translate: <b>Where is the office?</b>',steps:[`${ar('أَيْنَ','sm')}`,`${ar('الْمَكْتَبُ','sm')} (${ar('مَرْفُوعٌ','sm')})`,`Answer: ${ar('أَيْنَ الْمَكْتَبُ؟','sm')}`]},yt:{...G.where(),gen:G.where}},

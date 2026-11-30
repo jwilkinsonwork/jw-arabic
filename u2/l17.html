@@ -22,8 +22,8 @@ const T=(prompt,answers,explain,cat)=>({type:'type',prompt,answers,explain:expla
 const M=(prompt,answer,options,explain,arOpts)=>({type:'mc',prompt,answer,options,explain,arOpts,cat:'other'});
 const TEST=[
  {l:10,A:T('Translate: <b>They (f.) went.</b>',['ذَهَبْنَ','هُنَّ ذَهَبْنَ']),B:T('Translate: <b>They (m.) sat.</b>',['جَلَسُوا','هُمْ جَلَسُوا'])},
- {l:10,A:T('Translate: <b>She opened the door.</b>',['فَتَحَتِ الْبابَ','هِيَ فَتَحَتِ الْبابَ'],`${ar('فَتَحَتِ الْبابَ','sm')}: <span class="ar sm">مَنْصُوبٌ</span> <span class="ar sm">مَفْعُولٌ بِهِ</span>, and the joining kasra.`),B:T('Translate: <b>He wrote a letter.</b>',['كَتَبَ رِسالَةً','هُوَ كَتَبَ رِسالَةً'])},
- {l:10,A:M('Which means <b>The students went out</b>?','خَرَجَ الطُّلّابُ',['خَرَجَ الطُّلّابُ','خَرَجُوا الطُّلّابُ','خَرَجَتِ الطُّلّابُ','خَرَجْنَ الطُّلّابُ'],'Verb first: singular, masculine.'),B:M('Which means <b>The managers (f.) entered</b>?','دَخَلَتِ الْمُدِيراتُ',['دَخَلَتِ الْمُدِيراتُ','دَخَلْنَ الْمُدِيراتُ','دَخَلُوا الْمُدِيراتُ','دَخَلَتْ الْمُدِيراتُ'],'Verb first: feminine singular, with the joining kasra.')},
+ {l:10,A:T('Translate: <b>She opened the door.</b>',['فَتَحَتِ الْبابَ','هِيَ فَتَحَتِ الْبابَ'],`${ar('فَتَحَتِ الْبابَ','sm')}: <span class="ar sm">مَنْصُوبٌ</span> <span class="ar sm">مَفْعُولٌ بِهِ</span>, and the joining كَسْرَة.`),B:T('Translate: <b>He wrote a letter.</b>',['كَتَبَ رِسالَةً','هُوَ كَتَبَ رِسالَةً'])},
+ {l:10,A:M('Which means <b>The students went out</b>?','خَرَجَ الطُّلّابُ',['خَرَجَ الطُّلّابُ','خَرَجُوا الطُّلّابُ','خَرَجَتِ الطُّلّابُ','خَرَجْنَ الطُّلّابُ'],'Verb first: singular, masculine.'),B:M('Which means <b>The managers (f.) entered</b>?','دَخَلَتِ الْمُدِيراتُ',['دَخَلَتِ الْمُدِيراتُ','دَخَلْنَ الْمُدِيراتُ','دَخَلُوا الْمُدِيراتُ','دَخَلَتْ الْمُدِيراتُ'],'Verb first: feminine singular, with the joining كَسْرَة.')},
  {l:11,A:T('Translate: <b>I understood the lesson.</b>',['فَهِمْتُ الدَّرْسَ','أَنا فَهِمْتُ الدَّرْسَ']),B:T('Translate: <b>We heard the lesson.</b>',['سَمِعْنا الدَّرْسَ','نَحْنُ سَمِعْنا الدَّرْسَ'])},
  {l:11,A:T('Translate: <b>You (f. sing.) returned home.</b>',['رَجَعْتِ إِلَى الْبَيْتِ','أَنْتِ رَجَعْتِ إِلَى الْبَيْتِ']),B:T('Translate: <b>You (m. pl.) went to the office.</b>',['ذَهَبْتُمْ إِلَى الْمَكْتَبِ','أَنْتُمْ ذَهَبْتُمْ إِلَى الْمَكْتَبِ'])},
  {l:11,A:T('Write: <b>they two (f.) wrote</b>',['كَتَبَتا','هُما كَتَبَتا']),B:T('Write: <b>you two opened</b>',['فَتَحْتُما','أَنْتُما فَتَحْتُما'])},
@@ -56,9 +56,9 @@ JW.build({
   prev:{href:'l16.html',title:'Lesson 16 · Object pronouns'},next:{href:'../u3/l18.html',title:'Lesson 18 · Noun, verb, particle'},
   donowLead:'Five minutes, four questions: from Lesson 16, Lesson 13 (four lessons back), Lesson 3 (fourteen back) and Lesson 14.',
   donow:[
-   {label:'Q1 · Lesson 16',q:T('Translate: <b>They (m.) heard me.</b>',['سَمِعُونِي','هُمْ سَمِعُونِي'],`${ar('سَمِعُونِي','sm')}: the alif of ـُوا drops.`,'waw')},
+   {label:'Q1 · Lesson 16',q:T('Translate: <b>They (m.) heard me.</b>',['سَمِعُونِي','هُمْ سَمِعُونِي'],`${ar('سَمِعُونِي','sm')}: the أَلِف of ـُوا drops.`,'waw')},
    {label:'Q2 · Lesson 13',q:T('Write: <b>he studies, he understands, he returns</b>, separated by commas',['يَدْرُسُ، يَفْهَمُ، يَرْجِعُ'])},
-   {label:'Q3 · Lesson 3',q:T('Write, fully vowelled: <b>and the student</b>',['وَالطّالِبُ'],`${ar('وَالطّالِبُ','sm')}, read <span class="translit">waṭ-ṭālibu</span>.`,'sun')},
+   {label:'Q3 · Lesson 3',q:T('Write, fully vowelled: <b>and the student</b>',['وَالطّالِبُ'],`${ar('وَالطّالِبُ','sm')}, said ${ar('وَطْطالِبُ','sm')}.`,'sun')},
    {label:'Q4 · Lesson 14',q:T('Translate: <b>You two write.</b>',['تَكْتُبانِ','أَنْتُما تَكْتُبانِ'])}],
   why:'No new grammar. Revise, write about yesterday and today, then take the unit test. Pass at 80% (16 of 20) to open Unit 3.',
   los:[{noPanel:true,objective:'Write five vowelled sentences about yesterday and five about today.',exitText:'Unit 2 test: 20 questions, pass at 80%.'}],

@@ -35,7 +35,7 @@ const wrongVowel=(v,k)=>Object.keys(VN).filter(x=>x!==v.iv).map(x=>{const [a,b,c
 
 const G={
   prefix(){const k=pick(FOUR);return{type:'mc',prompt:`Which prefix makes the present for <b>${enP(k).toLowerCase()}</b>?`,answer:PREF[k],options:['يَـ','تَـ','أَـ','نَـ'],explain:`${enP(k)}: ${ar(PREF[k],'sm')}. The four prefixes spell ${ar('أَنَيْتُ','sm')} as a memory aid.`,cat:'pref'}},
-  given(){const v=pick(VERBS),k=pick(FOUR);return{type:'type',prompt:`The present vowel of ${ar(v.p,'sm')} is <b>${vowelOf(v)}</b>. Write <b>${enP(k).toLowerCase()} ${enV(v,k)}</b>.`,scaffold:`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1]+midAr[v.iv].slice(1,2)+v.r[2]+'ُ','sm')}`,answers:V.pronAns(V.pres(v,k),k),hint:`Prefix, sukūn on the first root letter, ${vowelOf(v)} on the second, ḍamma at the end.`,explain:why(v,k),cat:'pres'}},
+  given(){const v=pick(VERBS),k=pick(FOUR);return{type:'type',prompt:`The present vowel of ${ar(v.p,'sm')} is <b>${vowelOf(v)}</b>. Write <b>${enP(k).toLowerCase()} ${enV(v,k)}</b>.`,scaffold:`${ar(PREF[k],'sm')} + ${ar(v.r[0]+'ْ'+v.r[1]+midAr[v.iv].slice(1,2)+v.r[2]+'ُ','sm')}`,answers:V.pronAns(V.pres(v,k),k),hint:`Prefix, سُكُون on the first root letter, ${vowelOf(v)} on the second, ضَمَّة at the end.`,explain:why(v,k),cat:'pres'}},
   form(){const v=pick(VERBS),k=pick(FOUR);return{type:'type',prompt:`Write <b>${enP(k).toLowerCase()} ${enV(v,k)}</b>. The verb is ${ar(v.p,'sm')}, present ${ar(v.i,'sm')}.`,answers:V.pronAns(V.pres(v,k),k),hint:`Change only the prefix of ${ar(v.i,'sm')}.`,explain:why(v,k),cat:'pres'}},
   vowelMC(){const v=pick(VERBS);const right=v.i;const opts=[right,...wrongVowel(v,'huwa')];return{type:'mc',prompt:`What is the present ("he does") of ${ar(v.p,'sm')} (${v.en[0]})?`,answer:right,options:opts,explain:`${ar(v.i,'sm')}: present vowel <b>${vowelOf(v)}</b>, ${ar('بابُ '+babOf(v),'sm')}. It cannot be worked out from the past; learn the pair ${ar(v.p+' – '+v.i,'sm')}.`,cat:'vowel'}},
   bab(){const v=pick(VERBS);const right=babOf(v);return{type:'mc',prompt:`Which ${ar('بابٌ','sm')} is ${ar(v.p+' – '+v.i,'sm')}?`,answer:right,options:[right,...shuffle(BAB.map(b=>b[0]).filter(b=>b!==right)).slice(0,3)],explain:`Past vowel on the عين: ${({'\u064E':'a','\u0650':'i','\u064F':'u'})[v.pv]}; present: ${vowelOf(v)}. So ${ar(right,'sm')}.`,cat:'vowel'}},
@@ -63,7 +63,7 @@ JW.build({
    {label:'Q3 · Lesson 11',q:{type:'type',prompt:'Write: <b>you (f. sing.) wrote</b>',answers:['كَتَبْتِ','أَنْتِ كَتَبْتِ'],explain:ar('كَتَبْتِ','sm'),cat:'past'}},
    {label:'Q4 · Lesson 10',q:{type:'type',prompt:'Translate: <b>She opened the door.</b>',answers:['فَتَحَتِ الْبابَ','هِيَ فَتَحَتِ الْبابَ'],explain:ar('فَتَحَتِ الْبابَ','sm'),cat:'acc'}}],
   why:`Your placement test read ${ar('يَعْمَلُ','sm')} as past. Lesson 1 promised Unit 2 would fix that: here it is. The past adds endings; the present adds a prefix at the front.`,
-  prereq:[`<b>1. Roots</b>: ${ar('ك ت ب','sm')} in ${ar('كَتَبَ','sm')} (Lesson 10).`,`<b>2. Sukūn</b>: ${ar('ـْ','sm')} means no vowel.`,`<b>3. Verb-first agreement</b> (Lesson 10): singular verb before a plural <span class="ar sm">فاعِلٌ</span>.`],
+  prereq:[`<b>1. Roots</b>: ${ar('ك ت ب','sm')} in ${ar('كَتَبَ','sm')} (Lesson 10).`,`<b>2. سُكُون</b>: ${ar('ـْ','sm')} means no vowel.`,`<b>3. Verb-first agreement</b> (Lesson 10): singular verb before a plural <span class="ar sm">فاعِلٌ</span>.`],
   keywords:[
    {ar:'فِعْلٌ مُضارِعٌ',en:'Present verb',def:'A verb for now, or for what usually happens.',ex:'يَكْتُبُ'},
    {ar:'حُرُوفُ الْمُضارَعَةِ',en:'Present prefixes',def:'The four letters أ ن ي ت that start a present verb.',ex:'نَكْتُبُ'},
@@ -93,18 +93,18 @@ JW.build({
     exitText:'Translate, with full vowels: <b>We work in the house.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>We work in the house.</b>',answers:['نَعْمَلُ فِي الْبَيْتِ','نَحْنُ نَعْمَلُ فِي الْبَيْتِ'],explain:ar('نَعْمَلُ فِي الْبَيْتِ','sm'),cat:'pres'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>She sits on the chair.</b>',answers:['تَجْلِسُ عَلَى الْكُرْسِيِّ','هِيَ تَجْلِسُ عَلَى الْكُرْسِيِّ'],explain:ar('تَجْلِسُ عَلَى الْكُرْسِيِّ','sm'),cat:'pres'},
-    lead:`A present verb (${ar('فِعْلٌ مُضارِعٌ','sm')}) has a prefix for the person, a sukūn on the first root letter, the verb's own vowel on the second, and ${ar('ـُ','sm')} at the end.`,
+    lead:`A present verb (${ar('فِعْلٌ مُضارِعٌ','sm')}) has a prefix for the person, a سُكُون on the first root letter, the verb's own vowel on the second, and ${ar('ـُ','sm')} at the end.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Prefix'),...[VERBS[0],VERBS[3],VERBS[4],VERBS[2]].map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
       FOUR.forEach(k=>t.append(h('tr',{},h('td',{},enP(k)),h('td',{class:'ar sm suffix'},PREF[k]),...[VERBS[0],VERBS[3],VERBS[4],VERBS[2]].map(v=>h('td',{class:'ar c'},V.pres(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>One form, two English tenses.</b> ${ar('يَكْتُبُ','sm')} = he writes, or he is writing. Context decides.`,`<b>"She" and "you (m.)" look the same:</b> ${ar('تَكْتُبُ','sm')}. You meet "you" in Lesson 14; the pronoun or context tells them apart.`],
     small:`A memory aid: the four prefixes ${ar('أ ن ي ت','sm')} spell ${ar('أَنَيْتُ','sm')}.`,
-    steps:['Prefix: he يَـ, she تَـ, I أَـ, we نَـ.','First root letter with a sukūn.','Second root letter with the verb\'s present vowel.','Third root letter with ـُ.'],
+    steps:['Prefix: he يَـ, she تَـ, I أَـ, we نَـ.','First root letter with a سُكُون.','Second root letter with the verb\'s present vowel.','Third root letter with ـُ.'],
     pairs:[{ex:{prompt:'Write: <b>I study</b>',steps:[`Prefix for I: ${ar('أَـ','sm')}`,`Root ${ar('د ر س','sm')}, present vowel u`,`Answer: ${ar('أَدْرُسُ','sm')}`]},
             yt:{...G.form(),gen:G.form}},
            {ex:{prompt:'Translate: <b>She drinks coffee.</b>',steps:[`${ar('شَرِبَ','sm')} → present ${ar('يَشْرَبُ','sm')}`,`She: ${ar('تَشْرَبُ','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('قَهْوَةً','sm')}`,`Answer: ${ar('تَشْرَبُ قَهْوَةً','sm')}`]},
             yt:{...G.sent(),gen:G.sent}}],
     mis:[{en:'We return home.',tokens:['يَرْجِعُ','إِلَى','الْبَيْتِ'],bad:0,right:'نَرْجِعُ إِلَى الْبَيْتِ',why:`"We" takes ${ar('نَـ','sm')}: ${ar('نَرْجِعُ','sm')}.`},
-         {en:'I understand the lesson.',tokens:['أَفَهْمُ','الدَّرْسَ'],bad:0,right:'أَفْهَمُ الدَّرْسَ',why:`The first root letter takes a sukūn, the second the vowel: ${ar('أَفْهَمُ','sm')}.`}],
+         {en:'I understand the lesson.',tokens:['أَفَهْمُ','الدَّرْسَ'],bad:0,right:'أَفْهَمُ الدَّرْسَ',why:`The first root letter takes a سُكُون, the second the vowel: ${ar('أَفْهَمُ','sm')}.`}],
     cloze:{parts:[ar('يَكْتُبُ','sm'),' is a ',{a:'فِعْلٌ مُضارِعٌ'},'. Its prefix ',ar('يَـ','sm'),' is one of the ',{a:'حُرُوفُ الْمُضارَعَةِ'},'. It ends in a ',{a:'ضَمَّةٌ'},'.'],
            chips:['فِعْلٌ مُضارِعٌ','حُرُوفُ الْمُضارَعَةِ','ضَمَّةٌ','فِعْلٌ ماضٍ','جَذْرٌ']},
     mc:[{type:'mc',prompt:'Which means <b>we go out</b>?',answer:'نَخْرُجُ',options:['نَخْرُجُ','يَخْرُجُ','أَخْرُجُ','خَرَجْنا'],explain:`${ar('نَـ','sm')} = we. ${ar('خَرَجْنا','sm')} is the past.`,cat:'pref'},
@@ -124,7 +124,7 @@ JW.build({
            {ex:{prompt:`Change to the present: ${ar('دَخَلْنا الْبَيْتَ','sm')}`,steps:[`"We" → ${ar('نَـ','sm')}`,`${ar('دَخَلَ','sm')} has u: ${ar('نَدْخُلُ','sm')}`,`Answer: ${ar('نَدْخُلُ الْبَيْتَ','sm')}`]},
             yt:{...G.switchT(),gen:G.switchT}}],
     mis:[{en:'He sits on the chair.',tokens:['يَجْلُسُ','عَلَى','الْكُرْسِيِّ'],bad:0,right:'يَجْلِسُ عَلَى الْكُرْسِيِّ',why:`${ar('جَلَسَ','sm')} takes i: ${ar('يَجْلِسُ','sm')}.`}],
-    cloze:{parts:['In ',ar('يَكْتُبُ','sm'),', the ',ar('ت','sm'),' is the ',{a:'عَيْنُ الْفِعْلِ'},' and carries a ',{a:'ضَمَّةٌ'},'. In ',ar('يَفْتَحُ','sm'),' the same letter of the ',{a:'جَذْرٌ'},' carries a fatḥa.'],
+    cloze:{parts:['In ',ar('يَكْتُبُ','sm'),', the ',ar('ت','sm'),' is the ',{a:'عَيْنُ الْفِعْلِ'},' and carries a ',{a:'ضَمَّةٌ'},'. In ',ar('يَفْتَحُ','sm'),' the same letter of the ',{a:'جَذْرٌ'},' carries a فَتْحَة.'],
            chips:['عَيْنُ الْفِعْلِ','ضَمَّةٌ','جَذْرٌ','فِعْلٌ ماضٍ']},
     mc:[{...G.vowelMC()},{...G.bab()},{type:'mc',prompt:`Which verb has the present vowel <b>a</b>?`,answer:'يَسْمَعُ',options:['يَسْمَعُ','يَدْخُلُ','يَجْلِسُ','يَعْرِفُ'],explain:'سَمِعَ (i in the past) → يَسْمَعُ (a).',cat:'vowel'}]}],
   practice:{

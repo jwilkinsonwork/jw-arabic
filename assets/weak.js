@@ -239,7 +239,7 @@ WK.kit=function(list,o={}){
     past(){const v=pick(list),k=pick([...K,'antum']);const f=v.past(k);return{type:'type',prompt:Y(`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')} فِي الْماضِي.`,`Conjugate ${ar(v.p,'sm')} for ${ar(VB.P[k].ar,'sm')} in the past.`),answers:ans(f,k),hint:lab(v),explain:`${ar(f,'sm')}.`+JW.irab(f,'madi',{k}),cat:v.c}},
     pres(){const v=pick(list),k=pick([...K,'antum','antuma']);const f=v.pres(k);return{type:'type',prompt:Y(`صَرِّفْ ${ar(v.p,'sm')} مَعَ ${ar(VB.P[k].ar,'sm')} فِي الْمُضارِعِ.`,`Conjugate ${ar(v.p,'sm')} for ${ar(VB.P[k].ar,'sm')} in the present.`),answers:ans(f,k),hint:`${ar(v.i,'sm')}`,explain:`${ar(f,'sm')}.`+JW.irab(f,'mudari',{k}),cat:v.c}},
     lam(){const v=pick(list),k=pick([...K,'antum']);const f=v.pres(k,'j'),alt=v.jussAlt&&v.jussAlt(k);const a=['لَمْ '+f,...(alt?['لَمْ '+alt]:[])].flatMap(WK.alts);
-      return{type:'type',prompt:Y(`اُكْتُبْ مَعَ «لَمْ»: ${ar(v.pres(k),'sm')}`,`Rewrite with لَمْ: ${ar(v.pres(k),'sm')}`),answers:a,hint:Y('الْجَزْمُ: سُكُونٌ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ الْعِلَّةِ.','الْجَزْمُ: a sukūn, or drop the ن, or drop the weak letter.'),explain:`${ar('لَمْ '+f,'sm')}${alt?'، أَوْ '+ar('لَمْ '+alt,'sm'):''}.`+JW.irab(f,'majzum',{by:'لَمْ',k}),cat:v.c}},
+      return{type:'type',prompt:Y(`اُكْتُبْ مَعَ «لَمْ»: ${ar(v.pres(k),'sm')}`,`Rewrite with لَمْ: ${ar(v.pres(k),'sm')}`),answers:a,hint:Y('الْجَزْمُ: سُكُونٌ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ الْعِلَّةِ.','الْجَزْمُ: a سُكُون, or drop the ن, or drop the weak letter.'),explain:`${ar('لَمْ '+f,'sm')}${alt?'، أَوْ '+ar('لَمْ '+alt,'sm'):''}.`+JW.irab(f,'majzum',{by:'لَمْ',k}),cat:v.c}},
     lan(){const v=pick(list),k=pick([...K,'antum']);const f=v.pres(k,'s');return{type:'type',prompt:Y(`اُكْتُبْ مَعَ «لَنْ»: ${ar(v.pres(k),'sm')}`,`Rewrite with لَنْ: ${ar(v.pres(k),'sm')}`),answers:['لَنْ '+f].flatMap(WK.alts),explain:`${ar('لَنْ '+f,'sm')}.`+JW.irab(f,'mansub',{by:'لَنْ',k}),cat:v.c}},
     trPast(){const v=pick(T.length?T:list),k=pick(K);const f=sent(v,v.past(k));return{type:'type',prompt:Y('تَرْجِمْ: ','Translate: ')+`<b>${cap(VB.P[k].en)} ${pst(v).replace(/^was\b/,['ana','huwa','hiya'].includes(k)?'was':'were')}${tail(v)}.</b>`,answers:ans(f,k),hint:ar(v.p,'sm'),explain:`${ar(f,'sm')}.`+JW.irab(v.past(k),'madi',{k}),cat:v.c}},
     trPres(){const v=pick(T.length?T:list),k=pick(K);const neg=pick(['','lam','lan']);const vf=v.pres(k,neg==='lam'?'j':neg==='lan'?'s':'i');
@@ -251,7 +251,7 @@ WK.kit=function(list,o={}){
       return{type:'type',prompt:`${who}: <b>${cap(base(v))}${tail(v)}!</b>`,answers:WK.alts(full),hint:Y('الْأَمْرُ مِنَ الْمَجْزُومِ بِلا حَرْفِ الْمُضارَعَةِ.','الْأَمْرُ: take the jussive and drop the prefix.'),explain:`${ar(full,'sm')}.`+JW.irab(f,'amr',{k}),cat:v.c}},
     kind(){const v=pick(list);const opts=[...new Set(list.map(x=>WK.LABEL[x.c]))];const all=Object.values(WK.LABEL);const op=[WK.LABEL[v.c],...JW.shuffle(all.filter(x=>x!==WK.LABEL[v.c])).slice(0,3)];
       return{type:'mc',prompt:`${ar(v.p,'sm')}، ${ar(v.i,'sm')}: `+Y('ما نَوْعُ الْفِعْلِ؟','what kind of verb is it?'),answer:WK.LABEL[v.c],options:op,explain:`${ar(v.p,'sm')}: ${v.root} ← ${WK.LABEL[v.c]}.`,cat:v.c}},
-    mz(){const L=list.filter(v=>v.m);const v=pick(L);return{type:'type',prompt:Y(`ما مَصْدَرُ ${ar(v.p,'sm')}؟`,`What is the مَصْدَرٌ of ${ar(v.p,'sm')}?`),answers:[v.m,v.m.replace(/ٌ$/,'')],hint:v.f>1?Y('مَصْدَرٌ قِياسِيٌّ','مَصْدَرٌ قِياسِيٌّ: it follows the pattern of its form.'):Y('مَصْدَرُ الثُّلاثِيِّ سَماعِيٌّ: اِحْفَظْهُ.','Form I maṣdars are سَماعِيٌّ: learn each one.'),explain:`${ar(v.m,'sm')}.`,cat:v.c}}
+    mz(){const L=list.filter(v=>v.m);const v=pick(L);return{type:'type',prompt:Y(`ما مَصْدَرُ ${ar(v.p,'sm')}؟`,`What is the مَصْدَرٌ of ${ar(v.p,'sm')}?`),answers:[v.m,v.m.replace(/ٌ$/,'')],hint:v.f>1?Y('مَصْدَرٌ قِياسِيٌّ','مَصْدَرٌ قِياسِيٌّ: it follows the pattern of its form.'):Y('مَصْدَرُ الثُّلاثِيِّ سَماعِيٌّ: اِحْفَظْهُ.','Form I مَصادِر are سَماعِيٌّ: learn each one.'),explain:`${ar(v.m,'sm')}.`,cat:v.c}}
   };
   return G};
 
@@ -267,7 +267,7 @@ WK.explore=(list,lead,note)=>({lead,init(host,done){const {h,ar}=JW;let i=0;cons
   function draw(){r1.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b._x===i));const v=list[i];
     const T=JW.T;const row=(l,x)=>`<div style="margin:4px 0"><span class="muted">${l}:</span> ${ar(x,'sm')}</div>`;
     out.innerHTML=`<p><b>${v.root}</b> · ${WK.LABEL[v.c]} · <span class="muted" style="direction:ltr;display:inline-block">to ${v.en[0]}</span></p>`+row(T('الْماضِي','Past'),[v.past('ana'),v.past('huwa'),v.past('hum')].join('، '))+row(T('الْمُضارِعُ','Present'),[v.pres('ana'),v.pres('huwa'),v.pres('hum')].join('، '))
-      +row(T('الْمَجْزُومُ','Jussive'),'لَمْ '+v.pres('huwa','j')+'، لَمْ '+v.pres('hum','j'))+(v.imp&&!v.noImp?row(T('الْأَمْرُ','Imperative'),[v.imp('anta'),v.imp('anti'),v.imp('antum')].join('، ')):'')+(v.m?row(T('الْمَصْدَرُ','Maṣdar'),v.m):'')+(note?`<p class="muted">${note}</p>`:'');done()}
+      +row(T('الْمَجْزُومُ','Jussive'),'لَمْ '+v.pres('huwa','j')+'، لَمْ '+v.pres('hum','j'))+(v.imp&&!v.noImp?row(T('الْأَمْرُ','Imperative'),[v.imp('anta'),v.imp('anti'),v.imp('antum')].join('، ')):'')+(v.m?row(T('الْمَصْدَرُ','مَصْدَر'),v.m):'')+(note?`<p class="muted">${note}</p>`:'');done()}
   draw()}});
 window.WK=WK;
 })();

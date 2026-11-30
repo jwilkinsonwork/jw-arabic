@@ -35,7 +35,7 @@ const G={
   sent(){const v=pick(V.VERBS.filter(x=>x.prep==='إِلى')),k=pick(['ana','nahnu','huwa','hiya','hum']);const c=pick(V.PLACE['إِلى']);const p=pick([['قَبْلَ','before'],['بَعْدَ','after']]),e=pick(EVENT);
     const f=V.past(v,k);const s=fix(`${f} ${c[0]} ${p[0]} ${e[0]}`);
     return{type:'type',prompt:`Translate: <b>${V.cap(V.P[k].en)} ${v.en[2]} ${c[1]} ${p[1]} ${e[1]}.</b>`,answers:[s,fix(`${V.P[k].ar} ${s}`),fix(`${p[0]} ${e[0]} ${f} ${c[0]}`)],explain:`${ar(s,'sm')}.`,cat:'prep'}},
-  pron(){const x=pick(PRON);return{type:'type',prompt:`Write: <b>${x[1]}</b>`,answers:[x[0]],hint:/me|us/.test(x[1])?`The ${ar('ن','sm')} doubles: write a shadda.`:'No shadda here.',explain:`${ar(x[0],'sm')}.`+(/me|us/.test(x[1])?` ${ar('مِنْ','sm')} / ${ar('عَنْ','sm')} + ${ar('نِي','sm')} / ${ar('نا','sm')}: two ${ar('ن','sm')}s merge into one with a shadda.`:''),cat:'pron'}},
+  pron(){const x=pick(PRON);return{type:'type',prompt:`Write: <b>${x[1]}</b>`,answers:[x[0]],hint:/me|us/.test(x[1])?`The ${ar('ن','sm')} doubles: write a شَدَّة.`:'No شَدَّة here.',explain:`${ar(x[0],'sm')}.`+(/me|us/.test(x[1])?` ${ar('مِنْ','sm')} / ${ar('عَنْ','sm')} + ${ar('نِي','sm')} / ${ar('نا','sm')}: two ${ar('ن','sm')}s merge into one with a شَدَّة.`:''),cat:'pron'}},
   pronMC(){const x=pick([['مِنِّي','from me','مِنْنِي','مِنِي','عَنِّي'],['مِنّا','from us','مِنْنا','مِنا','عَنّا'],['عَنِّي','about me','عَنْنِي','عَنِي','مِنِّي'],['عَنّا','about us','عَنْنا','عَنا','مِنّا']]);
     return{type:'mc',prompt:`Which means <b>${x[1]}</b>?`,answer:x[0],options:[x[0],x[2],x[3],x[4]],explain:`${ar(x[0],'sm')}: the two ${ar('ن','sm')}s merge.`,cat:'pron'}},
   meaning(){const m=pick(MEAN);return{type:'mc',prompt:`In ${ar(m[0],'sm')}, what meaning does ${ar(m[1],'sm')} carry?`,answer:m[2],options:[m[2],...shuffle(MEANS.filter(x=>x!==m[2])).slice(0,3)],explain:`${ar(m[1],'sm')} here marks ${ar(m[2],'sm')} (${m[3]}).`,cat:'mean'}},
@@ -55,7 +55,7 @@ JW.build({
    {label:'Q3 · Lesson 13',q:{type:'type',prompt:'Write: <b>he goes</b>',answers:['يَذْهَبُ','هُوَ يَذْهَبُ'],explain:ar('يَذْهَبُ','sm'),cat:'other'}},
    {label:'Q4 · Lesson 4',q:{type:'type',prompt:'Translate: <b>These are students (m.).</b>',answers:['هٰؤُلاءِ طُلّابٌ'],explain:ar('هٰؤُلاءِ طُلّابٌ','sm'),cat:'other'}}],
   why:`You know the common prepositions. This lesson adds the ones for movement and time (${ar('مِنْ … إِلَى','sm')}, ${ar('قَبْلَ','sm')}, ${ar('بَعْدَ','sm')}), the doubled ${ar('ن','sm')} in ${ar('مِنِّي','sm')}, and the classical names for what each preposition means. Grammar books explain a preposition by naming its meaning: ${ar('مِنْ','sm')} ${ar('لِلِابْتِداءِ','sm')}, ${ar('إِلَى','sm')} ${ar('لِلِانْتِهاءِ','sm')}.`,
-  prereq:[`<b>1. Prepositions and the kasra</b> (Lessons 2, 7).`,`<b>2. Pronoun endings on prepositions</b> (Lesson 2): ${ar('فِيهِ، عَلَيْها','sm')}.`,`<b>3. The idafa</b> (Lesson 23).`],
+  prereq:[`<b>1. Prepositions and the كَسْرَة</b> (Lessons 2, 7).`,`<b>2. Pronoun endings on prepositions</b> (Lesson 2): ${ar('فِيهِ، عَلَيْها','sm')}.`,`<b>3. The إِضافَة</b> (Lesson 23).`],
   keywords:[
    {ar:'حَرْفُ جَرٍّ',en:'Preposition',def:'A particle that makes the next noun مَجْرُورٌ.',ex:'مِنْ'},
    {ar:'الْجارُّ وَالْمَجْرُورُ',en:'Prepositional phrase',def:'A preposition and its noun, read as one unit.',ex:'فِي الْبَيْتِ'},
@@ -82,7 +82,7 @@ JW.build({
       MEAN.forEach(m=>t.append(h('tr',{},h('td',{class:'ar sm'},m[1]),h('td',{class:'ar sm'},'حَرْفُ جَرٍّ'),h('td',{class:'ar sm'},m[2]),h('td',{class:'ar sm'},m[0]))));
       [['قَبْلَ','before','قَبْلَ الدَّرْسِ'],['بَعْدَ','after','بَعْدَ الْعَمَلِ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},'ظَرْفُ زَمانٍ'),h('td',{},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Every prepositional phrase is ${ar('مُتَعَلِّقٌ','sm')}.</b> In ${ar('ذَهَبْتُ إِلَى الْمَكْتَبِ','sm')}, ${ar('إِلَى الْمَكْتَبِ','sm')} is attached to ${ar('ذَهَبْتُ','sm')}: it completes the verb's meaning. In ${ar('الطّالِبُ فِي الْمَكْتَبَةِ','sm')} there is no verb, so grammarians say it is attached to a word left out, meaning "is (found)": ${ar('مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ','sm')}.`,
-           `<b>${ar('عَنْ','sm')} "about".</b> ${ar('سَأَلْتُ عَنِ الدَّرْسِ','sm')} "I asked about the lesson"; ${ar('تَحَدَّثَ عَنِ الْعَمَلِ','sm')} "he talked about work". It takes the joining kasra before الـ.`],
+           `<b>${ar('عَنْ','sm')} "about".</b> ${ar('سَأَلْتُ عَنِ الدَّرْسِ','sm')} "I asked about the lesson"; ${ar('تَحَدَّثَ عَنِ الْعَمَلِ','sm')} "he talked about work". It takes the joining كَسْرَة before الـ.`],
     steps:['Movement or time span: مِنْ … إِلَى.','Before / after: قَبْلَ / بَعْدَ + a noun in the مَجْرُورٌ case (مُضافٌ إِلَيْهِ).','Before الـ: مِنَ, عَنِ.'],
     pairs:[{ex:{prompt:'Translate: <b>from the school to the library</b>',steps:[`${ar('مِنَ الْمَدْرَسَةِ','sm')}`,`${ar('إِلَى الْمَكْتَبَةِ','sm')}`,`Answer: ${ar('مِنَ الْمَدْرَسَةِ إِلَى الْمَكْتَبَةِ','sm')}`]},yt:{...G.fromTo(),gen:G.fromTo}},
            {ex:{prompt:'Translate: <b>after the meeting</b>',steps:[`${ar('بَعْدَ','sm')} (a noun)`,`${ar('الِاجْتِماعِ','sm')} (${ar('مُضافٌ إِلَيْهِ','sm')})`,`Answer: ${ar('بَعْدَ الِاجْتِماعِ','sm')}`]},yt:{...G.beforeAfter(),gen:G.beforeAfter}}],
@@ -95,17 +95,17 @@ JW.build({
     exitText:'Translate, separated by a comma: <b>from me; about us</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels, separated by a comma: <b>from me; about us</b>',answers:['مِنِّي، عَنّا'],explain:ar('مِنِّي، عَنّا','sm'),cat:'pron'},
     exitB:{type:'type',prompt:'Second chance. Translate, separated by a comma: <b>about me; from us</b>',answers:['عَنِّي، مِنّا'],explain:ar('عَنِّي، مِنّا','sm'),cat:'pron'},
-    lead:`${ar('مِنْ','sm')} and ${ar('عَنْ','sm')} end in ${ar('ن','sm')}. "Me" (${ar('ـنِي','sm')}) and "us" (${ar('ـنا','sm')}) start with ${ar('ن','sm')}. The two merge into one ${ar('ن','sm')} with a shadda.`,
+    lead:`${ar('مِنْ','sm')} and ${ar('عَنْ','sm')} end in ${ar('ن','sm')}. "Me" (${ar('ـنِي','sm')}) and "us" (${ar('ـنا','sm')}) start with ${ar('ن','sm')}. The two merge into one ${ar('ن','sm')} with a شَدَّة.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'مِنْ'),h('th',{},'عَنْ')));
       [['me','مِنِّي','عَنِّي'],['us','مِنّا','عَنّا'],['you (m.)','مِنْكَ','عَنْكَ'],['him','مِنْهُ','عَنْهُ'],['her','مِنْها','عَنْها'],['them (m.)','مِنْهُمْ','عَنْهُمْ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
     notes:[`<b>The same thing happens elsewhere.</b> ${ar('إِنَّ','sm')} + ${ar('نِي','sm')} → ${ar('إِنِّي','sm')} (Unit 10). Two identical letters next to each other, the first without a vowel, merge: ${ar('الْإِدْغامُ','sm')}, which you will study in Unit 9.`],
-    steps:['Is the ending ـنِي (me) or ـنا (us)?','If so, write one ن with a shadda: مِنِّي، عَنّا.','Other endings attach normally: مِنْكَ، عَنْهُ.'],
+    steps:['Is the ending ـنِي (me) or ـنا (us)?','If so, write one ن with a شَدَّة: مِنِّي، عَنّا.','Other endings attach normally: مِنْكَ، عَنْهُ.'],
     pairs:[{ex:{prompt:'Write: <b>from us</b>',steps:[`${ar('مِنْ','sm')} + ${ar('نا','sm')}`,'The two ن merge.',`Answer: ${ar('مِنّا','sm')}`]},yt:{...G.pron(),gen:G.pron}},
            {ex:{prompt:'Which means <b>about me</b>?',steps:[`${ar('عَنْ','sm')} + ${ar('نِي','sm')}`,`Answer: ${ar('عَنِّي','sm')}`]},yt:{...G.pronMC(),gen:G.pronMC}}],
     mis:[{en:'He asked about me.',tokens:['سَأَلَ','عَنْنِي'],bad:1,right:'سَأَلَ عَنِّي',why:`The two ${ar('ن','sm')}s merge: ${ar('عَنِّي','sm')}.`}],
     cloze:{parts:[ar('مِنْ','sm'),' + ',ar('نِي','sm'),' = ',{a:'مِنِّي'},'. ',ar('عَنْ','sm'),' + ',ar('نا','sm'),' = ',{a:'عَنّا'},'.'],chips:['مِنِّي','عَنّا','مِنْنِي','عَنْنا']},
     mc:[{type:'mc',prompt:'Which means <b>from them (m.)</b>?',answer:'مِنْهُمْ',options:['مِنْهُمْ','مِنُّهُمْ','مِنّاهُمْ'],explain:'No merging: هُمْ does not start with ن.',cat:'pron'},
-        {type:'mc',prompt:'Which means <b>about us</b>?',answer:'عَنّا',options:['عَنّا','عَنْنا','عَنا'],explain:'One ن with a shadda.',cat:'pron'}]}],
+        {type:'mc',prompt:'Which means <b>about us</b>?',answer:'عَنّا',options:['عَنّا','عَنْنا','عَنا'],explain:'One ن with a شَدَّة.',cat:'pron'}]}],
   practice:{
     green:[['G1',G.pron],['G2',G.pronMC],['G3',G.beforeAfter]],
     yellow:[['Y1',G.fromTo],['Y2',G.meaning],['Y3',G.bi]],

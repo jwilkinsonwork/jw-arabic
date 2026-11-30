@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="J. Wilkinson">
 <meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
-<title>JW Arabic · Unit 10 Lesson 80 · Kāna: iʿrāb and kāna + present</title>
+<title>JW Arabic · Unit 10 Lesson 80 · كانَ: إِعْراب and كانَ + present</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@ const PL=[['الطُّلّابُ','فِي الْمَكْتَبَةِ','m'],['ا�
 G.shibh=()=>{const x=pick(PL),k=pick(KANA.filter(y=>['كانَ','ما زالَ','لَيْسَ','ظَلَّ'].includes(y.m)));const f=VB.wasl(N((x[2]==='f'?k.f:k.m)+' '+x[0]+' '+x[1]));const right=`شِبْهُ جُمْلَةٍ فِي مَحَلِّ نَصْبٍ خَبَرُ ${k.m}`;
   return{type:'mc',prompt:`${ar(f,'sm')}: ما إِعْرابُ ${ar(x[1],'sm')}؟`,answer:right,options:[right,`خَبَرُ ${k.m} مَنْصُوبٌ بِالْفَتْحَةِ`,`اسْمُ ${k.m} مَرْفُوعٌ`,'مَفْعُولٌ بِهِ'],explain:`${ar(x[1],'sm')}: جارٌّ وَمَجْرُورٌ، أَوْ ظَرْفٌ وَمُضافٌ إِلَيْهِ؛ شِبْهُ جُمْلَةٍ خَبَرٌ.`,cat:'kana'}};
 JW.build({
-  lang:'ar',id:'U10L80',unit:10,n:80,title:'إِعْرابُ كانَ وَأَخَواتِها، وَكانَ مَعَ الْمُضارِعِ',short:'Kāna: iʿrāb, kāna + present',
+  lang:'ar',id:'U10L80',unit:10,n:80,title:'إِعْرابُ كانَ وَأَخَواتِها، وَكانَ مَعَ الْمُضارِعِ',short:'كانَ: إِعْراب, كانَ + present',
   prev:{href:'l79.html',title:'الدَّرْسُ ٧٩ · كانَ وَأَخَواتُها'},next:{href:'l81.html',title:'الدَّرْسُ ٨١ · إِنَّ وَأَنَّ'},
   cats:{kana:'كانَ وَأَخَواتُها'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٧٩ وَ٧٦ وَ٦٦ وَ٥٥.',

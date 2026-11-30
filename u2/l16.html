@@ -28,8 +28,8 @@ const OBJ=[['الدَّرْسَ','m','the lesson','كَتَبَ دَرَسَ ف�
 const enSubj=k=>k==='ana'?'I':cap(V.P[k].en);
 const enVerb=(v,k,tense)=>tense==='past'?v.en[2]:(V.isThird(k)?v.en[1]:v.en[0]);
 const why=(f,o,res)=>{let w=`${ar(f,'sm')} + ${ar('ـ'+o.ar,'sm')} = ${ar(res,'sm')}.`;
-  if(/ُوا$/.test(f))w+=` The alif of ${ar('ـُوا','sm')} drops before the ending.`;
-  if(o.k==='me')w+=` "Me" on a verb is ${ar('ـنِي','sm')}, with a nūn.`;
+  if(/ُوا$/.test(f))w+=` The أَلِف of ${ar('ـُوا','sm')} drops before the ending.`;
+  if(o.k==='me')w+=` "Me" on a verb is ${ar('ـنِي','sm')}, with a نُون.`;
   if(/هِ/.test(res)&&!/هِ/.test(o.ar))w+=` After i, ${ar('ـهُ','sm')} becomes ${ar('ـهِ','sm')} (Lesson 2).`;return w+JW.irab('ـ'+(/هِ/.test(res)&&!/هِ/.test(o.ar)?o.ar.replace('هُ','هِ'):o.ar),'objpron',{amil:f})};
 function item(tense,ks,os){let v,k,o;do{v=pick(TV);k=pick(ks||SUBJK);o=pick(os?V.OBJ.filter(x=>os.includes(x.k)):V.OBJ)}while(!V.objOK(k,o));
   const f=tense==='past'?V.past(v,k):V.pres(v,k);const res=V.withObj(f,o);const en=`${enSubj(k)} ${enVerb(v,k,tense)} ${o.en.replace(' / it (m.)','').replace(' / it (f.)','')}.`;
@@ -46,13 +46,13 @@ const G={
   pres:()=>{const it=item('pres');return tq(it,'obj')},
   question(){const it=item('pres',['anta','anti','antunna'],['him','her','themm','me','us']);const q=fix('هَلْ '+it.res+'؟');
     return{type:'type',prompt:`Translate: <b>Do ${V.P[it.k].en} ${it.v.en[0]} ${it.o.en.replace(' / it (m.)','').replace(' / it (f.)','')}?</b>`,answers:[q,fix('هَلْ '+V.P[it.k].ar+' '+it.res+'؟')],hint:`${ar('هَلْ','sm')} + verb + ending.`,explain:`${ar(q,'sm')}. ${it.why}`,cat:'obj'}},
-  waw:()=>{const it=item('past',['hum']);return tq(it,'waw',{hint:`Drop the alif of ${ar('ـُوا','sm')}, then add the ending.`})},
+  waw:()=>{const it=item('past',['hum']);return tq(it,'waw',{hint:`Drop the أَلِف of ${ar('ـُوا','sm')}, then add the ending.`})},
   wawMC(){const it=item('past',['hum']);const bad1=fix(it.f+it.o.ar),bad2=fix(V.past(it.v,'huwa')+it.o.ar);
     return{type:'mc',prompt:`Which means <b>${it.en}</b>?`,answer:it.res,options:[...new Set([it.res,bad1,bad2,V.withObj(V.past(it.v,'hunna'),it.o)])],explain:it.why,cat:'waw'}},
   fix(){if(Math.random()<.5){const it=item('past',['huwa','hiya'],['me']);const bad=fix(it.f.normalize('NFD').replace(/[\u064E\u0652]$/,'')+'ِي');
-      return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct form.`,answers:it.answers,hint:'"Me" on a verb needs a nūn.',explain:`${ar(it.res,'sm')}. ${it.why}`,cat:'obj'}}
+      return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct form.`,answers:it.answers,hint:'"Me" on a verb needs a نُون.',explain:`${ar(it.res,'sm')}. ${it.why}`,cat:'obj'}}
     const it=item('past',['hum'],['him','her','me','us','themm']);const bad=fix(it.f+it.o.ar);
-    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct form.`,answers:it.answers,hint:`What happens to the alif of ${ar('ـُوا','sm')}?`,explain:`${ar(it.res,'sm')}. ${it.why}`,cat:'waw'}}
+    return{type:'type',prompt:`A learner wrote ${ar(bad,'sm')} for <b>${it.en}</b>. Type the correct form.`,answers:it.answers,hint:`What happens to the أَلِف of ${ar('ـُوا','sm')}?`,explain:`${ar(it.res,'sm')}. ${it.why}`,cat:'waw'}}
 };
 
 JW.build({
@@ -73,7 +73,7 @@ JW.build({
    {ar:'نُونُ الْوِقايَةِ',en:'The protecting nūn',def:'The ن placed before ـي "me" on a verb.',ex:'فَهِمَنِي'},
    {ar:'ياءُ الْمُتَكَلِّمِ',en:'The "me / my" ending',def:'The ending ـي.',ex:'كِتابِي'},
    {ar:'واوُ الْجَماعَةِ',en:'The plural wāw',def:'The و of ـُوا for a group of men.',ex:'كَتَبُوا'},
-   {ar:'الْأَلِفُ الْفارِقَةُ',en:'The separating alif',def:'The silent alif after ـُوا; it drops when an ending is added.',ex:'كَتَبُوهُ'}],
+   {ar:'الْأَلِفُ الْفارِقَةُ',en:'The separating alif',def:'The silent أَلِف after ـُوا; it drops when an ending is added.',ex:'كَتَبُوهُ'}],
   vocabLead:'No new words. The <span class="ar sm">مَفْعُولٌ بِهِ</span> endings are the ones you already know, plus ـنِي.',vocab:[],
   explore:{lead:'Pick a verb form and a <span class="ar sm">مَفْعُولٌ بِهِ</span>. Watch the ending attach, and the spelling adjust.',init(host,done){
     let v=TV[0],k='huwa',tense='past',o=O.him;const vb=h('div',{class:'nouns'}),kb=h('div',{class:'pgrid'}),ob=h('div',{class:'nouns'}),tb=h('div',{class:'nouns'});
@@ -106,27 +106,27 @@ JW.build({
     mis:[{en:'He understood me.',tokens:['فَهِمَي'],bad:0,right:'فَهِمَنِي',why:`"Me" on a verb is ${ar('ـنِي','sm')}.`},{en:'my book',tokens:['كِتابُنِي'],bad:0,right:'كِتابِي',why:`${ar('ـنِي','sm')} is for verbs only. On a noun, "my" is ${ar('ـِي','sm')}.`}],
     cloze:{parts:['In ',ar('فَهِمَنِي','sm'),', the ',ar('ن','sm'),' is the ',{a:'نُونُ الْوِقايَةِ'},' and ',ar('ـي','sm'),' is the ',{a:'ياءُ الْمُتَكَلِّمِ'},'. The whole ending is the ',{a:'مَفْعُولٌ بِهِ'},'.'],chips:['نُونُ الْوِقايَةِ','ياءُ الْمُتَكَلِّمِ','مَفْعُولٌ بِهِ','واوُ الْجَماعَةِ']},
     mc:[{...G.meMC()},{type:'mc',prompt:'Which means <b>We know her</b>?',answer:'نَعْرِفُها',options:['نَعْرِفُها','نَعْرِفُهُ','عَرَفْناها','يَعْرِفُها'],explain:'Present, we, + ـها.',cat:'obj'}]},
-   {objective:`Drop the alif of ${ar('ـوا','sm')} before an ending (${ar('كَتَبُوهُ','sm')}).`,title:`${ar('كَتَبُوا','sm')} + ${ar('ـهُ','sm')} = ${ar('كَتَبُوهُ','sm')}`,
+   {objective:`Drop the أَلِف of ${ar('ـوا','sm')} before an ending (${ar('كَتَبُوهُ','sm')}).`,title:`${ar('كَتَبُوا','sm')} + ${ar('ـهُ','sm')} = ${ar('كَتَبُوهُ','sm')}`,
     exitText:'Translate, with full vowels: <b>They (m.) wrote it.</b>',
-    exitA:{type:'type',prompt:'Translate, with full vowels: <b>They (m.) wrote it.</b>',answers:['كَتَبُوهُ','هُمْ كَتَبُوهُ','كَتَبُوها','هُمْ كَتَبُوها'],explain:`${ar('كَتَبُوهُ','sm')} (or ${ar('كَتَبُوها','sm')} for a feminine "it"): the alif drops.`,cat:'waw'},
+    exitA:{type:'type',prompt:'Translate, with full vowels: <b>They (m.) wrote it.</b>',answers:['كَتَبُوهُ','هُمْ كَتَبُوهُ','كَتَبُوها','هُمْ كَتَبُوها'],explain:`${ar('كَتَبُوهُ','sm')} (or ${ar('كَتَبُوها','sm')} for a feminine "it"): the أَلِف drops.`,cat:'waw'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>They (m.) opened it (the door).</b>',answers:['فَتَحُوهُ','هُمْ فَتَحُوهُ'],explain:ar('فَتَحُوهُ','sm'),cat:'waw'},
-    lead:`The alif at the end of ${ar('كَتَبُوا','sm')} (${ar('الْأَلِفُ الْفارِقَةُ','sm')}) is only there to mark the end of the word. When an ending follows, the word has not ended, so the alif goes: ${ar('كَتَبُوهُ، فَهِمُونا، عَرَفُوها','sm')}.`,
+    lead:`The أَلِف at the end of ${ar('كَتَبُوا','sm')} (${ar('الْأَلِفُ الْفارِقَةُ','sm')}) is only there to mark the end of the word. When an ending follows, the word has not ended, so the أَلِف goes: ${ar('كَتَبُوهُ، فَهِمُونا، عَرَفُوها','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Without مَفْعُولٌ بِهِ'),h('th',{},'+ ـهُ'),h('th',{},'+ ـنِي')));
       TV.slice(0,4).forEach(v=>{const f=V.past(v,'hum');t.append(h('tr',{},h('td',{class:'ar'},f),h('td',{class:'ar'},V.withObj(f,O.him)),h('td',{class:'ar'},V.withObj(f,O.me))))});host.append(t)},
-    notes:[`<b>Only the alif goes.</b> The ${ar('و','sm')} stays and is still said: <span class="translit">katabūhu</span>.`,`<b>The present is unaffected:</b> ${ar('يَكْتُبُونَهُ','sm')} keeps everything, because ${ar('ـُونَ','sm')} has no extra alif.`],
-    steps:['They (m.), past: كَتَبُوا.','Remove the final alif: كَتَبُو.','Add the ending: كَتَبُوهُ.'],
-    pairs:[{ex:{prompt:'Translate: <b>They (m.) heard me.</b>',steps:[`${ar('سَمِعُوا','sm')}`,`Drop the alif: ${ar('سَمِعُو','sm')}`,`+ ${ar('ـنِي','sm')}: ${ar('سَمِعُونِي','sm')}`]},yt:{...G.waw(),gen:G.waw}},
-           {ex:{prompt:'Translate: <b>They (m.) know it (the book).</b>',steps:[`Present: ${ar('يَعْرِفُونَ','sm')}`,`No alif to drop`,`+ ${ar('ـهُ','sm')}: ${ar('يَعْرِفُونَهُ','sm')}`]},yt:{...G.wawMC(),gen:G.wawMC}}],
-    mis:[{en:'They (m.) understood us.',tokens:['فَهِمُوانا'],bad:0,right:'فَهِمُونا',why:'The alif of ـُوا drops before an ending.'}],
-    cloze:{parts:['In ',ar('كَتَبُوا','sm'),', the ',ar('و','sm'),' is the ',{a:'واوُ الْجَماعَةِ'},' and the final alif is ',{a:'الْأَلِفُ الْفارِقَةُ'},'. Before a ',{a:'ضَمِيرٌ مُتَّصِلٌ'},' the alif drops.'],chips:['واوُ الْجَماعَةِ','الْأَلِفُ الْفارِقَةُ','ضَمِيرٌ مُتَّصِلٌ','نُونُ الْوِقايَةِ']},
-    mc:[{...G.wawMC()},{type:'mc',prompt:'Which means <b>They (m.) know us</b>?',answer:'يَعْرِفُونَنا',options:['يَعْرِفُونَنا','يَعْرِفُونا','عَرَفُونا','يَعْرِفُنا'],explain:'Present: ـُونَ keeps its nūn, then ـنا.',cat:'waw'}]}],
+    notes:[`<b>Only the أَلِف goes.</b> The ${ar('و','sm')} stays and is still said: ${ar('كَتَبُوهُ','sm')}.`,`<b>The present is unaffected:</b> ${ar('يَكْتُبُونَهُ','sm')} keeps everything, because ${ar('ـُونَ','sm')} has no extra أَلِف.`],
+    steps:['They (m.), past: كَتَبُوا.','Remove the final أَلِف: كَتَبُو.','Add the ending: كَتَبُوهُ.'],
+    pairs:[{ex:{prompt:'Translate: <b>They (m.) heard me.</b>',steps:[`${ar('سَمِعُوا','sm')}`,`Drop the أَلِف: ${ar('سَمِعُو','sm')}`,`+ ${ar('ـنِي','sm')}: ${ar('سَمِعُونِي','sm')}`]},yt:{...G.waw(),gen:G.waw}},
+           {ex:{prompt:'Translate: <b>They (m.) know it (the book).</b>',steps:[`Present: ${ar('يَعْرِفُونَ','sm')}`,`No أَلِف to drop`,`+ ${ar('ـهُ','sm')}: ${ar('يَعْرِفُونَهُ','sm')}`]},yt:{...G.wawMC(),gen:G.wawMC}}],
+    mis:[{en:'They (m.) understood us.',tokens:['فَهِمُوانا'],bad:0,right:'فَهِمُونا',why:'The أَلِف of ـُوا drops before an ending.'}],
+    cloze:{parts:['In ',ar('كَتَبُوا','sm'),', the ',ar('و','sm'),' is the ',{a:'واوُ الْجَماعَةِ'},' and the final أَلِف is ',{a:'الْأَلِفُ الْفارِقَةُ'},'. Before a ',{a:'ضَمِيرٌ مُتَّصِلٌ'},' the أَلِف drops.'],chips:['واوُ الْجَماعَةِ','الْأَلِفُ الْفارِقَةُ','ضَمِيرٌ مُتَّصِلٌ','نُونُ الْوِقايَةِ']},
+    mc:[{...G.wawMC()},{type:'mc',prompt:'Which means <b>They (m.) know us</b>?',answer:'يَعْرِفُونَنا',options:['يَعْرِفُونَنا','يَعْرِفُونا','عَرَفُونا','يَعْرِفُنا'],explain:'Present: ـُونَ keeps its نُون, then ـنا.',cat:'waw'}]}],
   practice:{
     green:[['G1',G.meMC],['G2',G.me],['G3',G.third]],
     yellow:[['Y1',G.replace],['Y2',G.pres],['Y3',G.question]],
     red:[['R1',G.waw],['R2',G.wawMC],['R3',G.fix]],
     ext:{easy:[G.meMC,G.me,G.third],medium:[G.replace,G.pres,G.question],hard:[G.waw,G.wawMC,G.fix]},
     extDesc:'Easy: me, us, him, her. Medium: replace the <span class="ar sm">مَفْعُولٌ بِهِ</span>, present tense, questions. Hard: ـُوا + ending, corrections.'},
-  deck:[{id:'f:فَهِمَنِي',front:'فَهِمَنِي',back:'he understood me',extra:'ـنِي on verbs'},{id:'f:كَتَبُوهُ',front:'كَتَبُوهُ',back:'they (m.) wrote it',extra:'alif of ـُوا drops'},{id:'f:يَعْرِفُها',front:'يَعْرِفُها',back:'he knows her',extra:''}]
+  deck:[{id:'f:فَهِمَنِي',front:'فَهِمَنِي',back:'he understood me',extra:'ـنِي on verbs'},{id:'f:كَتَبُوهُ',front:'كَتَبُوهُ',back:'they (m.) wrote it',extra:'أَلِف of ـُوا drops'},{id:'f:يَعْرِفُها',front:'يَعْرِفُها',back:'he knows her',extra:''}]
 });
 window.__jw={G};
 })();

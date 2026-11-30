@@ -25,7 +25,7 @@ const SPEAK=['ana','nahnu','anta','anti','antum','antunna'];   // L.O.1
 const DUAL=['antuma','humam','humaf'];                           // L.O.2
 const END=V.PAST_END;
 const endAr=k=>'ـ'+END[k];
-const simpleWhy=(v,k)=>`${ar(V.past(v,k),'sm')}: ${V.P[k].en} → ${ar(endAr(k),'sm')}${['ana','nahnu','anta','anti','antum','antunna','antuma','hunna'].includes(k)?', with a sukūn on the last root letter':''}.`+JW.irab(V.past(v,k),'madi',{k});
+const simpleWhy=(v,k)=>`${ar(V.past(v,k),'sm')}: ${V.P[k].en} → ${ar(endAr(k),'sm')}${['ana','nahnu','anta','anti','antum','antunna','antuma','hunna'].includes(k)?', with a سُكُون on the last root letter':''}.`+JW.irab(V.past(v,k),'madi',{k});
 function sent(v,k,withComp=true){const f=V.past(v,k);const c=withComp?V.comp(v):null;const a=fix(f+(c?' '+c[0]:''));
   return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${cap(V.P[k].en)} ${v.en[2]}${c?' '+c[1]:''}.`,why:simpleWhy(v,k)}}
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
@@ -34,7 +34,7 @@ const badSukun=f=>f.replace(/ْ(?=(تُ|تَ|تِ|نا|تُمْ|تُنَّ|تُ�
 const G={
   formMC(){const v=pick(VERBS),k=pick(SPEAK);const f=V.past(v,k);const opts=shuffle(SPEAK.filter(x=>x!==k)).slice(0,3).map(x=>V.past(v,x));
     return{type:'mc',prompt:`Which form of ${ar(v.p,'sm')} means <b>${V.P[k].en} ${v.en[2]}</b>?`,answer:f,options:[f,...opts],explain:simpleWhy(v,k),cat:'past'}},
-  form(){const v=pick(VERBS),k=pick(SPEAK);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[2]}</b>. The verb is ${ar(v.p,'sm')}.`,answers:V.pronAns(V.past(v,k),k),hint:`Ending ${ar(endAr(k),'sm')}, with a sukūn before it.`,explain:simpleWhy(v,k),cat:'past'}},
+  form(){const v=pick(VERBS),k=pick(SPEAK);return{type:'type',prompt:`Write <b>${V.P[k].en} ${v.en[2]}</b>. The verb is ${ar(v.p,'sm')}.`,answers:V.pronAns(V.past(v,k),k),hint:`Ending ${ar(endAr(k),'sm')}, with a سُكُون before it.`,explain:simpleWhy(v,k),cat:'past'}},
   who(){const v=pick(VERBS),k=pick([...SPEAK,'huwa','hiya','hum','hunna']);const f=V.past(v,k);const right=`${V.P[k].en} ${v.en[2]}`;
     const others=shuffle(['ana','anta','anti','hiya','nahnu','antum','antunna','hunna','hum'].filter(x=>x!==k&&V.past(v,x)!==f)).slice(0,3).map(x=>`${V.P[x].en} ${v.en[2]}`);
     return{type:'mc',arOpts:false,prompt:`What does ${ar(f,'sm')} mean?`,answer:right,options:[right,...others],explain:simpleWhy(v,k)+(k==='ana'||k==='anta'||k==='anti'?` Watch the last vowel: ${ar('ـْتُ','sm')} I, ${ar('ـْتَ','sm')} you (m.), ${ar('ـْتِ','sm')} you (f.).`:''),cat:'past'}},
@@ -84,18 +84,18 @@ JW.build({
     exitText:'Translate, with full vowels: <b>You (f. pl.) worked in the library.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>You (f. pl.) worked in the library.</b>',answers:['عَمِلْتُنَّ فِي الْمَكْتَبَةِ','أَنْتُنَّ عَمِلْتُنَّ فِي الْمَكْتَبَةِ'],explain:ar('عَمِلْتُنَّ فِي الْمَكْتَبَةِ','sm'),cat:'past'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>I wrote a letter.</b>',answers:['كَتَبْتُ رِسالَةً','أَنا كَتَبْتُ رِسالَةً'],explain:ar('كَتَبْتُ رِسالَةً','sm'),cat:'past'},
-    lead:`Every one of these endings starts with a consonant (${ar('ت','sm')} or ${ar('ن','sm')}), so the last root letter takes a sukūn: ${ar('كَتَبْـ','sm')} + ending.`,
+    lead:`Every one of these endings starts with a consonant (${ar('ت','sm')} or ${ar('ن','sm')}), so the last root letter takes a سُكُون: ${ar('كَتَبْـ','sm')} + ending.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...[VERBS[0],VERBS[2],VERBS[6]].map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
       [...SPEAK,'huwa','hiya','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},endAr(k)),...[VERBS[0],VERBS[2],VERBS[6]].map(v=>h('td',{class:'ar c'},V.past(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>Three look-alikes.</b> ${ar('كَتَبْتُ','sm')} (I), ${ar('كَتَبْتَ','sm')} (you, m.), ${ar('كَتَبْتِ','sm')} (you, f.). Only the last vowel tells them apart, and ${ar('كَتَبَتْ','sm')} (she) differs only by where the sukūn sits. This is why full vowels matter.`],
+    notes:[`<b>Three look-alikes.</b> ${ar('كَتَبْتُ','sm')} (I), ${ar('كَتَبْتَ','sm')} (you, m.), ${ar('كَتَبْتِ','sm')} (you, f.). Only the last vowel tells them apart, and ${ar('كَتَبَتْ','sm')} (she) differs only by where the سُكُون sits. This is why full vowels matter.`],
     small:`Questions: ${ar('هَلْ','sm')} + the verb. ${ar('هَلْ فَهِمْتَ الدَّرْسَ؟','sm')} = Did you understand the lesson? English adds "did"; Arabic does not.`,
-    steps:['Take the "he" form: كَتَبَ.','Put a sukūn on the last root letter: كَتَبْـ.','Add the ending: ـتُ, ـنا, ـتَ, ـتِ, ـتُمْ or ـتُنَّ.'],
+    steps:['Take the "he" form: كَتَبَ.','Put a سُكُون on the last root letter: كَتَبْـ.','Add the ending: ـتُ, ـنا, ـتَ, ـتِ, ـتُمْ or ـتُنَّ.'],
     pairs:[{ex:{prompt:'Write: <b>we understood</b>',steps:[`${ar('فَهِمَ','sm')} → ${ar('فَهِمْـ','sm')}`,`+ ${ar('ـنا','sm')}`,`Answer: ${ar('فَهِمْنا','sm')}`]},
             yt:{...G.form(),gen:G.form}},
            {ex:{prompt:'Translate: <b>Did you (f. sing.) drink the coffee?</b>',steps:[`${ar('هَلْ','sm')}`,`"you (f.) drank": ${ar('شَرِبْتِ','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('الْقَهْوَةَ','sm')}`,`Answer: ${ar('هَلْ شَرِبْتِ الْقَهْوَةَ؟','sm')}`]},
             yt:{...G.question(),gen:G.question}}],
-    mis:[{en:'I returned home.',tokens:['رَجَعَتُ','إِلَى','الْبَيْتِ'],bad:0,right:'رَجَعْتُ إِلَى الْبَيْتِ',why:`Before ${ar('ـتُ','sm')} the last root letter takes a sukūn: ${ar('رَجَعْتُ','sm')}.`},
-         {en:'You (f. sing.) heard the lesson.',tokens:['سَمِعْتَ','الدَّرْسَ'],bad:0,right:'سَمِعْتِ الدَّرْسَ',why:`For a woman, "you" ends in a kasra: ${ar('سَمِعْتِ','sm')}.`}],
+    mis:[{en:'I returned home.',tokens:['رَجَعَتُ','إِلَى','الْبَيْتِ'],bad:0,right:'رَجَعْتُ إِلَى الْبَيْتِ',why:`Before ${ar('ـتُ','sm')} the last root letter takes a سُكُون: ${ar('رَجَعْتُ','sm')}.`},
+         {en:'You (f. sing.) heard the lesson.',tokens:['سَمِعْتَ','الدَّرْسَ'],bad:0,right:'سَمِعْتِ الدَّرْسَ',why:`For a woman, "you" ends in a كَسْرَة: ${ar('سَمِعْتِ','sm')}.`}],
     cloze:{parts:[ar('كَتَبْتُ','sm'),' is ',{a:'الْمُتَكَلِّمُ'},' ("I"). ',ar('كَتَبْتَ','sm'),' is ',{a:'الْمُخاطَبُ'},' ("you"). ',ar('كَتَبَ','sm'),' is ',{a:'الْغائِبُ'},' ("he"). Before ',ar('ـتُ','sm'),' the ',ar('ب','sm'),' takes a ',{a:'سُكُونٌ'},'.'],
            chips:['الْمُتَكَلِّمُ','الْمُخاطَبُ','الْغائِبُ','سُكُونٌ','الْمُثَنّى']},
     mc:[{type:'mc',arOpts:false,prompt:`What does ${ar('عَرَفْتِ','sm')} mean?`,answer:'you (f. sing.) knew',options:['you (f. sing.) knew','I knew','you (m. sing.) knew','she knew'],explain:'ـْتِ = you (f. sing.).',cat:'past'},
@@ -104,17 +104,17 @@ JW.build({
     exitText:'Translate, with full vowels: <b>They (two, m.) wrote.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>They (two, m.) wrote.</b>',answers:['كَتَبا','هُما كَتَبا'],explain:ar('كَتَبا','sm'),cat:'dual'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>You two went home.</b>',answers:['ذَهَبْتُما إِلَى الْبَيْتِ','أَنْتُما ذَهَبْتُما إِلَى الْبَيْتِ'],explain:ar('ذَهَبْتُما إِلَى الْبَيْتِ','sm'),cat:'dual'},
-    lead:`Arabic has a separate form for exactly two (${ar('الْمُثَنّى','sm')}). In the past it adds an alif: ${ar('كَتَبا','sm')} (they two, m.), ${ar('كَتَبَتا','sm')} (they two, f.), ${ar('كَتَبْتُما','sm')} (you two).`,
+    lead:`Arabic has a separate form for exactly two (${ar('الْمُثَنّى','sm')}). In the past it adds an أَلِف: ${ar('كَتَبا','sm')} (they two, m.), ${ar('كَتَبَتا','sm')} (they two, f.), ${ar('كَتَبْتُما','sm')} (you two).`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...[VERBS[0],VERBS[1],VERBS[6]].map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
       DUAL.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},endAr(k)),...[VERBS[0],VERBS[1],VERBS[6]].map(v=>h('td',{class:'ar c'},V.past(v,k))))));host.append(t)},
-    notes:[`<b>Built on forms you know.</b> ${ar('كَتَبا','sm')} is ${ar('كَتَبَ','sm')} + alif; ${ar('كَتَبَتا','sm')} is ${ar('كَتَبَتْ','sm')} + alif; ${ar('كَتَبْتُما','sm')} is ${ar('كَتَبْتُمْ','sm')} with ${ar('ـما','sm')}.`],
+    notes:[`<b>Built on forms you know.</b> ${ar('كَتَبا','sm')} is ${ar('كَتَبَ','sm')} + أَلِف; ${ar('كَتَبَتا','sm')} is ${ar('كَتَبَتْ','sm')} + أَلِف; ${ar('كَتَبْتُما','sm')} is ${ar('كَتَبْتُمْ','sm')} with ${ar('ـما','sm')}.`],
     small:'Dual nouns ("two books") come in Unit 3. For now, use the dual with pronouns.',
     steps:['They two (m.): add ـا to the "he" form.','They two (f.): add ـا to the "she" form: ـَتا.','You two: ـْتُما.'],
-    pairs:[{ex:{prompt:'Write: <b>they two (f.) understood</b>',steps:[`"She understood": ${ar('فَهِمَتْ','sm')}`,`Add the alif: ${ar('فَهِمَتا','sm')}`]},
+    pairs:[{ex:{prompt:'Write: <b>they two (f.) understood</b>',steps:[`"She understood": ${ar('فَهِمَتْ','sm')}`,`Add the أَلِف: ${ar('فَهِمَتا','sm')}`]},
             yt:{...G.dual(),gen:G.dual}},
            {ex:{prompt:'Translate: <b>You two opened the door.</b>',steps:[`${ar('فَتَحْتُما','sm')}`,`${ar('الْبابَ','sm')}`,`Answer: ${ar('فَتَحْتُما الْبابَ','sm')}`]},
             yt:{...G.dualSent(),gen:G.dualSent}}],
-    mis:[{en:'They two (f.) sat.',tokens:['جَلَسا'],bad:0,right:'جَلَسَتا',why:`For two women, add the alif to the "she" form: ${ar('جَلَسَتا','sm')}.`}],
+    mis:[{en:'They two (f.) sat.',tokens:['جَلَسا'],bad:0,right:'جَلَسَتا',why:`For two women, add the أَلِف to the "she" form: ${ar('جَلَسَتا','sm')}.`}],
     cloze:{parts:[ar('كَتَبا','sm'),' is the ',{a:'الْمُثَنّى'},' of ',{a:'الْغائِبُ'},'. ',ar('كَتَبْتُما','sm'),' is the dual of ',{a:'الْمُخاطَبُ'},'.'],
            chips:['الْمُثَنّى','الْغائِبُ','الْمُخاطَبُ','الْمُتَكَلِّمُ','سُكُونٌ']},
     mc:[{type:'mc',prompt:'Which means <b>you two heard</b>?',answer:'سَمِعْتُما',options:['سَمِعْتُما','سَمِعا','سَمِعَتا','سَمِعْتُمْ'],explain:'ـْتُما = you two.',cat:'dual'},

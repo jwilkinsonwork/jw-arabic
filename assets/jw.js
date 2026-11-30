@@ -433,7 +433,7 @@ const WCRIT={
    ['2–3',{en:'Frequent errors; meaning still clear.',ar:'أَخْطاءٌ كَثِيرَةٌ، وَالْمَعْنَى واضِحٌ.'}],
    ['1',{en:'Errors often block meaning.',ar:'الْأَخْطاءُ تَمْنَعُ الْفَهْمَ كَثِيرًا.'}],
    ['0',{en:'No language that can be credited.',ar:'لا لُغَةَ تَسْتَحِقُّ الدَّرَجَةَ.'}]]]]};
-const WERR={case:{en:'Case ending (iʿrāb)',ar:'الْإِعْرابُ'},verb:{en:'Verb form',ar:'صِيغَةُ الْفِعْلِ'},agr:{en:'Agreement',ar:'الْمُطابَقَةُ'},sp:{en:'Spelling (imlāʾ)',ar:'الْإِمْلاءُ'},wc:{en:'Word choice',ar:'اخْتِيارُ الْكَلِمَةِ'},wo:{en:'Word order',ar:'تَرْتِيبُ الْكَلِماتِ'},link:{en:'Linking',ar:'الرَّبْطُ'}};
+const WERR={case:{en:'Case ending (إِعْراب)',ar:'الْإِعْرابُ'},verb:{en:'Verb form',ar:'صِيغَةُ الْفِعْلِ'},agr:{en:'Agreement',ar:'الْمُطابَقَةُ'},sp:{en:'Spelling (إِمْلاء)',ar:'الْإِمْلاءُ'},wc:{en:'Word choice',ar:'اخْتِيارُ الْكَلِمَةِ'},wo:{en:'Word order',ar:'تَرْتِيبُ الْكَلِماتِ'},link:{en:'Linking',ar:'الرَّبْطُ'}};
 Object.keys(WERR).forEach(k=>{CATS['w_'+k]=WERR[k].en+' (writing)'});
 const L2=o=>C.lang==='ar'?o.ar:o.en;
 function parseCode(code){const c=String(code||'').trim();const id=(c.match(/U\d+L\d+/i)||[''])[0].toUpperCase();const sc={},er={};
@@ -576,7 +576,7 @@ function renderErr(){const log=store.get('errlog',[]);const t=$('#errTable');if(
 /* ---------- on-screen Arabic keyboard ---------- */
 function makeKB(){const kb=$('#kb');let target=null;
   const rows=[['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د'],['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],['ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ','ذ'],['أ','إ','آ','ٰ','،','؟']];
-  const dia=[['َ','fatha'],['ِ','kasra'],['ُ','damma'],['ْ','sukun'],['ّ','shadda'],['ً','tanwin a'],['ٍ','tanwin i'],['ٌ','tanwin u']];
+  const dia=[['َ','فَتْحَة'],['ِ','كَسْرَة'],['ُ','ضَمَّة'],['ْ','سُكُون'],['ّ','شَدَّة'],['ً','تَنْوِينُ الْفَتْحِ'],['ٍ','تَنْوِينُ الْكَسْرِ'],['ٌ','تَنْوِينُ الضَّمِّ']];
   function key(label,val,cls){const b=h('button',{class:cls||'',type:'button'},label);b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>ins(val);return b}
   function ins(v){if(!target||target.disabled)return;const s=target.selectionStart??target.value.length,e=target.selectionEnd??s;
     if(v==='BS'){if(s===e&&s>0){target.value=target.value.slice(0,s-1)+target.value.slice(e);target.setSelectionRange(s-1,s-1)}else{target.value=target.value.slice(0,s)+target.value.slice(e);target.setSelectionRange(s,s)}}

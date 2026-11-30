@@ -57,7 +57,7 @@ JW.build({
    {ar:'عَلامَةُ التَّأْنِيثِ',en:'Feminine ending',def:'The ending that marks a noun as feminine: ة, ـى or ـاء.',ex:'مَدِينَةٌ'},
    {ar:'التّاءُ الْمَرْبُوطَةُ',en:'Tāʾ marbūṭa',def:'ة: the commonest feminine ending.',ex:'سَيّارَةٌ'},
    {ar:'الْأَلِفُ الْمَقْصُورَةُ',en:'Short alif (ـى)',def:'A feminine ending in ـى on some nouns and adjectives.',ex:'شَكْوَى'},
-   {ar:'الْأَلِفُ الْمَمْدُودَةُ',en:'Long alif + hamza (ـاء)',def:'A feminine ending in ـاءُ; such nouns take no tanwīn.',ex:'صَحْراءُ'},
+   {ar:'الْأَلِفُ الْمَمْدُودَةُ',en:'Long alif + hamza (ـاء)',def:'A feminine ending in ـاءُ; such nouns take no تَنْوِين.',ex:'صَحْراءُ'},
    {ar:'مُؤَنَّثٌ حَقِيقِيٌّ',en:'"Real" feminine',def:'A female person or animal.',ex:'أُمٌّ'},
    {ar:'مُؤَنَّثٌ مَجازِيٌّ',en:'Grammatical feminine',def:'A thing that is feminine in grammar only.',ex:'شَمْسٌ'},
    {ar:'مُؤَنَّثٌ لَفْظِيٌّ',en:'Feminine by form',def:'Feminine because it has a feminine ending.',ex:'مَدِينَةٌ'},
@@ -81,7 +81,7 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Ending'),h('th',{},'Name'),h('th',{},'Examples')));
       [['ـَة','التّاءُ الْمَرْبُوطَةُ','مَدِينَةٌ، سَيّارَةٌ، صُورَةٌ'],['ـَى','الْأَلِفُ الْمَقْصُورَةُ','شَكْوَى، حَلْوَى، كُبْرَى'],['ـاءُ','الْأَلِفُ الْمَمْدُودَةُ','صَحْراءُ'],['—','by meaning','أُمٌّ، بِنْتٌ، أُخْتٌ']].forEach(r=>t.append(h('tr',{},h('td',{class:'ar sm'},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
     notes:[`<b>Look-alikes.</b> ${ar('مُسْتَشْفًى','sm')} (hospital) and ${ar('مَعْنًى','sm')} (meaning) end in ${ar('ى','sm')}, and ${ar('ماءٌ','sm')} (water) ends in ${ar('ـاءٌ','sm')}, but all three are masculine: the letter belongs to the root. A real feminine ending is added on top of a full root: ${ar('صَحْراءُ','sm')} is ${ar('ص ح ر','sm')} + ${ar('ـاءُ','sm')}.`,
-           `<b>${ar('صَحْراءُ','sm')} takes no tanwīn.</b> Nouns with the feminine ${ar('ـاءُ','sm')} are ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}: "a desert" is ${ar('صَحْراءُ','sm')}, not ${ar('صَحْراءٌ','sm')}. You will meet this group properly in Units 5 and 12.`],
+           `<b>${ar('صَحْراءُ','sm')} takes no تَنْوِين.</b> Nouns with the feminine ${ar('ـاءُ','sm')} are ${ar('مَمْنُوعٌ مِنَ الصَّرْفِ','sm')}: "a desert" is ${ar('صَحْراءُ','sm')}, not ${ar('صَحْراءٌ','sm')}. You will meet this group properly in Units 5 and 12.`],
     small:`${ar('حَقِيقِيٌّ','sm')} or ${ar('مَجازِيٌّ','sm')}? A female being is a "real" feminine (${ar('أُمٌّ','sm')}); a thing is feminine by grammar only (${ar('سَيّارَةٌ','sm')}). It matters later, in Unit 6, for when a verb may skip its ${ar('تْ','sm')}.`,
     steps:['Does it end in ة, ـى or ـاءُ added to a full root? → feminine.','Does it name a female? → feminine.','Otherwise, check the list of feminines with no ending (L.O.2), or call it masculine.'],
     pairs:[{ex:{prompt:`Is ${ar('الصَّحْراءُ','sm')} masculine or feminine?`,steps:[`Root ${ar('ص ح ر','sm')}, then ${ar('ـاءُ','sm')} added.`,`That is ${ar('الْأَلِفُ الْمَمْدُودَةُ','sm')}.`,`Answer: ${ar('مُؤَنَّثٌ','sm')}`]},yt:{...G.mf(),gen:G.mf}},
@@ -116,7 +116,7 @@ JW.build({
     extDesc:'Easy: name the gender, pick the demonstrative. Medium: write the sentence. Hard: fix the agreement on the tricky nouns.'},
   deck:[{id:'w:عَيْنٌ',front:'عَيْنٌ',back:'eye (f.)',extra:'pl. عُيُونٌ'},{id:'w:نارٌ',front:'نارٌ',back:'fire (f.)',extra:'pl. نِيرانٌ'},{id:'w:حَرْبٌ',front:'حَرْبٌ',back:'war (f.)',extra:'pl. حُرُوبٌ'},{id:'w:دارٌ',front:'دارٌ',back:'house (f.)',extra:'pl. دُورٌ'},
         {id:'w:أُمٌّ',front:'أُمٌّ',back:'mother',extra:'pl. أُمَّهاتٌ'},{id:'w:بِنْتٌ',front:'بِنْتٌ',back:'girl; daughter',extra:'pl. بَناتٌ'},{id:'w:أُخْتٌ',front:'أُخْتٌ',back:'sister',extra:'pl. أَخَواتٌ'},
-        {id:'w:صَحْراءُ',front:'صَحْراءُ',back:'desert (f.)',extra:'no tanwīn · pl. صَحارٍ'},{id:'w:شَكْوَى',front:'شَكْوَى',back:'complaint (f.)',extra:'pl. شَكاوَى'},{id:'w:حَلْوَى',front:'حَلْوَى',back:'dessert; sweets (f.)',extra:''},
+        {id:'w:صَحْراءُ',front:'صَحْراءُ',back:'desert (f.)',extra:'no تَنْوِين · pl. صَحارٍ'},{id:'w:شَكْوَى',front:'شَكْوَى',back:'complaint (f.)',extra:'pl. شَكاوَى'},{id:'w:حَلْوَى',front:'حَلْوَى',back:'dessert; sweets (f.)',extra:''},
         {id:'g:عَلاماتُ التَّأْنِيثِ',front:'عَلاماتُ التَّأْنِيثِ',back:'the feminine endings',extra:'ة · ـى · ـاءُ'},{id:'g:مُؤَنَّثٌ مَجازِيٌّ',front:'مُؤَنَّثٌ مَجازِيٌّ',back:'feminine by grammar only (a thing)',extra:'شَمْسٌ'}]
 });
 window.__jw=Object.assign(window.__jw||{},{G});

@@ -88,7 +88,7 @@ JW.build({
     lead:`A plural of things (${ar('جَمْعُ غَيْرِ الْعاقِلِ','sm')}) is treated as feminine singular, so its adjective is feminine singular: ${ar('كُتُبٌ جَدِيدَةٌ','sm')}, ${ar('السَّيّاراتُ الْجَدِيدَةُ','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Noun'),h('th',{},'"new …"'),h('th',{},'"the new …"')));const a=NB.adjBy('جَدِيدٌ');
       ['كِتابٌ','سَيّارَةٌ','مَكْتَبٌ','مَدِينَةٌ'].map(NB.by).forEach(n=>{['s','p'].forEach(num=>t.append(h('tr',{},h('td',{},num==='s'?n.en[0]:n.en[1]),h('td',{class:'ar sm'},phrase(n,a,num,'raf','ind')),h('td',{class:'ar sm'},phrase(n,a,num,'raf','def')))))});host.append(t)},
-    notes:[`<b>Diptote plurals still take a tanwīn adjective.</b> ${ar('مَكاتِبُ جَدِيدَةٌ','sm')} "new offices": the noun has no tanwīn, but the adjective has its own.`],
+    notes:[`<b>Diptote plurals still take a تَنْوِين adjective.</b> ${ar('مَكاتِبُ جَدِيدَةٌ','sm')} "new offices": the noun has no تَنْوِين, but the adjective has its own.`],
     steps:['Is the noun a plural of things? Then the adjective is feminine singular.','Copy الـ from the noun.','Copy the case.'],
     pairs:[{ex:{prompt:'Translate: <b>the old houses</b>',steps:[`${ar('الْبُيُوتُ','sm')}: things.`,`${ar('قَدِيمٌ','sm')} → ${ar('الْقَدِيمَةُ','sm')}`,`Answer: ${ar('الْبُيُوتُ الْقَدِيمَةُ','sm')}`]},yt:{...G.thingsPl(),gen:G.thingsPl}},
            {ex:{prompt:'Which means <b>the new cars</b>?',steps:['Things: feminine singular adjective with الـ.',`Answer: ${ar('السَّيّاراتُ الْجَدِيدَةُ','sm')}`]},yt:{...G.mc(),gen:G.mc}}],
@@ -104,7 +104,7 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Adjective'),h('th',{},'Men (pl.)'),h('th',{},'Women (pl.)')));
       ADJP.forEach(a=>t.append(h('tr',{},h('td',{class:'ar sm'},a.m),h('td',{class:'ar sm'},NB.adj(a,NB.by('مُدِيرٌ'),'p','raf','ind')),h('td',{class:'ar sm'},NB.adj(a,NB.by('مُدِيرَةٌ'),'p','raf','ind')))));host.append(t)},
     notes:[`<b>Dual.</b> The adjective takes the dual too: ${ar('الْمُهَنْدِسانِ الْجَدِيدانِ','sm')}, ${ar('سَيّارَتانِ جَدِيدَتانِ','sm')}. Duals are always in full agreement, people or things.`,
-           `<b>${ar('سُعَداءُ','sm')} takes no tanwīn</b> (pattern ${ar('فُعَلاءُ','sm')}): ${ar('طُلّابٌ سُعَداءُ','sm')}.`],
+           `<b>${ar('سُعَداءُ','sm')} takes no تَنْوِين</b> (pattern ${ar('فُعَلاءُ','sm')}): ${ar('طُلّابٌ سُعَداءُ','sm')}.`],
     steps:['People? Use the adjective\'s plural.','Men: ـُونَ or the broken plural; women: ـاتٌ.','Copy الـ and case.'],
     pairs:[{ex:{prompt:'Translate: <b>happy students</b> (men)',steps:[`${ar('طُلّابٌ','sm')}: people.`,`${ar('سَعِيدٌ','sm')} → ${ar('سُعَداءُ','sm')}`,`Answer: ${ar('طُلّابٌ سُعَداءُ','sm')}`]},yt:{...G.peoplePl(),gen:G.peoplePl}},
            {ex:{prompt:'Which means <b>the famous engineers</b> (men)?',steps:['People: plural adjective.',`Answer: ${ar('الْمُهَنْدِسُونَ الْمَشْهُورُونَ','sm')}`]},yt:{...G.mc(),gen:G.mc}}],
@@ -126,7 +126,7 @@ JW.build({
     mis:[{en:'in the big house',tokens:['فِي','الْبَيْتِ','الْكَبِيرُ'],bad:2,right:'فِي الْبَيْتِ الْكَبِيرِ',why:`The ${ar('نَعْتٌ','sm')} copies the case of its noun: ${ar('مَجْرُورٌ','sm')}.`}],
     cloze:{parts:['The ',{a:'النَّعْتُ الْحَقِيقِيُّ'},' copies its noun in case, definiteness, gender and number.'],chips:['النَّعْتُ الْحَقِيقِيُّ','الْمَنْعُوتُ','التَّوابِعُ']},
     mc:[{type:'mc',prompt:'Which means <b>from the small room</b>?',answer:'مِنَ الْغُرْفَةِ الصَّغِيرَةِ',options:['مِنَ الْغُرْفَةِ الصَّغِيرَةِ','مِنَ الْغُرْفَةِ الصَّغِيرَةُ','مِنَ الْغُرْفَةِ صَغِيرَةٍ'],explain:'Same case, same الـ.',cat:'case'},
-        {type:'mc',prompt:'Which means <b>I know the busy managers (women)</b>?',answer:'أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتِ',options:['أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتِ','أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتُ','أَعْرِفُ الْمُدِيراتِ الْمَشْغُولَةَ'],explain:'Both مَنْصُوبٌ by the kasra.',cat:'case'}]}],
+        {type:'mc',prompt:'Which means <b>I know the busy managers (women)</b>?',answer:'أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتِ',options:['أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتِ','أَعْرِفُ الْمُدِيراتِ الْمَشْغُولاتُ','أَعْرِفُ الْمُدِيراتِ الْمَشْغُولَةَ'],explain:'Both مَنْصُوبٌ by the كَسْرَة.',cat:'case'}]}],
   practice:{
     green:[['G1',G.thingsPl],['G2',G.mc],['G3',G.peoplePl]],
     yellow:[['Y1',G.caseAdj],['Y2',G.peoplePl],['Y3',G.four]],

@@ -48,7 +48,7 @@ const G={
     return{type:'mc',prompt:`Which form of ${ar(v.i,'sm')} means <b>${V.P[k].en} ${V.isThird(k)?v.en[1]:v.en[0]}</b>?`,answer:f,options:opts,explain:why(v,k),cat:'pres'}},
   fix(){const v=pick(VERBS),k=pick(['hum','anti','antum','hunna','antunna','humam','antuma']);const f=V.pres(v,k);
     const bads={hum:fix(f.replace(/ُونَ$/,'ُوا')),anti:fix(f.replace(/ِينَ$/,'ِي')),antum:fix(f.replace(/ُونَ$/,'ُوا')),hunna:fix(f.replace(/ْنَ$/,'ُنَ')),antunna:fix(f.replace(/ْنَ$/,'ُنَ')),humam:fix(f.replace(/انِ$/,'ا')),antuma:fix(f.replace(/انِ$/,'ا'))};
-    return{type:'type',prompt:`A learner wrote ${ar(bads[k],'sm')} for <b>${V.P[k].en} ${v.en[0]}</b>. Type the correct form.`,answers:V.pronAns(f,k),hint:'On their own, present endings keep their nūn: ـُونَ, ـِينَ, ـْنَ, ـانِ.',explain:why(v,k)+(['hum','anti','antum','humam','antuma'].includes(k)?' The form without nūn exists only after particles such as لَنْ and لَمْ (Unit 5).':''),cat:'pres'}}
+    return{type:'type',prompt:`A learner wrote ${ar(bads[k],'sm')} for <b>${V.P[k].en} ${v.en[0]}</b>. Type the correct form.`,answers:V.pronAns(f,k),hint:'On their own, present endings keep their نُون: ـُونَ, ـِينَ, ـْنَ, ـانِ.',explain:why(v,k)+(['hum','anti','antum','humam','antuma'].includes(k)?' The form without نُون exists only after particles such as لَنْ and لَمْ (Unit 5).':''),cat:'pres'}}
 };
 
 JW.build({
@@ -68,7 +68,7 @@ JW.build({
    {ar:'نُونُ النِّسْوَةِ',en:'The feminine-plural nūn',def:'The ن of ـْنَ for a group of women.',ex:'يَكْتُبْنَ'},
    {ar:'ياءُ الْمُخاطَبَةِ',en:'The yā\' of "you (f.)"',def:'The ي of ـِينَ, for one woman.',ex:'تَكْتُبِينَ'},
    {ar:'أَلِفُ الِاثْنَيْنِ',en:'The dual alif',def:'The ا of ـانِ, for two.',ex:'يَكْتُبانِ'},
-   {ar:'الْأَفْعالُ الْخَمْسَةُ',en:'The five verbs',def:'The present forms ending in ـانِ، ـُونَ، ـِينَ, which keep a nūn.',ex:'تَكْتُبُونَ'},
+   {ar:'الْأَفْعالُ الْخَمْسَةُ',en:'The five verbs',def:'The present forms ending in ـانِ، ـُونَ، ـِينَ, which keep a نُون.',ex:'تَكْتُبُونَ'},
    {ar:'فِعْلٌ مُضارِعٌ',en:'Present verb',def:'A verb for now, or for what usually happens.',ex:'يَكْتُبُ'},
    {ar:'عَلامَةٌ أَصْلِيَّةٌ',en:'Original sign',def:'The basic sign of a case: ضمة for رفع, فتحة for نصب, كسرة for جر.',ex:'يَكْتُبُ'},
    {ar:'عَلامَةٌ فَرْعِيَّةٌ',en:'Secondary sign',def:'A sign that stands in for the original one.',ex:'يَكْتُبُونَ'}],
@@ -89,9 +89,9 @@ JW.build({
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Ending'),...VERBS.slice(0,4).map(v=>h('th',{class:'c',html:ar(v.p,'sm')}))));
       ['huwa','hum','hunna'].forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar sm suffix'},END[k]),...VERBS.slice(0,4).map(v=>h('td',{class:'ar c'},V.pres(v,k))))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>Two kinds of sign.</b> In ${ar('يَكْتُبُ','sm')} the رفع shows as ${ar('الضَّمَّةُ','sm')}, the ${ar('عَلامَةٌ أَصْلِيَّةٌ','sm')}. In ${ar('يَكْتُبُونَ','sm')} it shows as ${ar('ثُبُوتُ النُّونِ','sm')}, a ${ar('عَلامَةٌ فَرْعِيَّةٌ','sm')} standing in for the ضمة. ${ar('يَكْتُبْنَ','sm')} has no إعراب at all: with ${ar('نُونُ النِّسْوَةِ','sm')} the verb is ${ar('مَبْنِيٌّ','sm')}.`,
-           `<b>Past and present plurals compared.</b> ${ar('كَتَبُوا','sm')} → ${ar('يَكْتُبُونَ','sm')} (the alif becomes ${ar('نَ','sm')}); ${ar('كَتَبْنَ','sm')} → ${ar('يَكْتُبْنَ','sm')} (same ending).`,
+           `<b>Past and present plurals compared.</b> ${ar('كَتَبُوا','sm')} → ${ar('يَكْتُبُونَ','sm')} (the أَلِف becomes ${ar('نَ','sm')}); ${ar('كَتَبْنَ','sm')} → ${ar('يَكْتُبْنَ','sm')} (same ending).`,
            `<b>Verb first, still singular:</b> ${ar('يَكْتُبُ الطُّلّابُ','sm')}. <b><span class="ar sm">مُبْتَدَأٌ</span> first, full agreement:</b> ${ar('الطُّلّابُ يَكْتُبُونَ','sm')}.`],
-    steps:['Prefix يَـ.','Middle vowel as for the verb.','Men: ـُونَ. Women: sukūn, then ـنَ.'],
+    steps:['Prefix يَـ.','Middle vowel as for the verb.','Men: ـُونَ. Women: سُكُون, then ـنَ.'],
     pairs:[{ex:{prompt:'Write: <b>they (m.) study</b>',steps:[`${ar('يَدْرُسُ','sm')}`,`${ar('ـُ','sm')} → ${ar('ـُونَ','sm')}`,`Answer: ${ar('يَدْرُسُونَ','sm')}`]},
             yt:{...G.plForm(),gen:G.plForm}},
            {ex:{prompt:'Translate, <span class="ar sm">مُبْتَدَأٌ</span> first: <b>The students (f.) drink coffee.</b>',steps:[`${ar('الطّالِباتُ','sm')}`,`<span class="ar sm">مُبْتَدَأٌ</span> first, so "they (f.)": ${ar('يَشْرَبْنَ','sm')}`,`Answer: ${ar('الطّالِباتُ يَشْرَبْنَ قَهْوَةً','sm')}`]},
@@ -114,15 +114,15 @@ JW.build({
             yt:{...G.youForm(),gen:G.youForm}},
            {ex:{prompt:'Translate: <b>Do you (f. pl.) know the manager?</b>',steps:[`${ar('هَلْ','sm')}`,`${ar('تَعْرِفْنَ','sm')}`,`<span class="ar sm">مَفْعُولٌ بِهِ</span>: ${ar('الْمُدِيرَ','sm')}`,`Answer: ${ar('هَلْ تَعْرِفْنَ الْمُدِيرَ؟','sm')}`]},
             yt:{...G.youQ(),gen:G.youQ}}],
-    mis:[{en:'Do you (f. sing.) drink coffee?',tokens:['هَلْ','تَشْرَبِي','قَهْوَةً؟'],bad:1,right:'هَلْ تَشْرَبِينَ قَهْوَةً؟',why:`The ending is ${ar('ـِينَ','sm')}, with its nūn: ${ar('تَشْرَبِينَ','sm')}. (The form without nūn exists, after certain particles; you meet it in Unit 5.)`}],
-    cloze:{parts:['In ',ar('تَكْتُبِينَ','sm'),' the ',ar('ي','sm'),' is the ',{a:'ياءُ الْمُخاطَبَةِ'},'. ',ar('تَكْتُبِينَ','sm'),' and ',ar('تَكْتُبُونَ','sm'),' are two of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},', which end in a nūn.'],
+    mis:[{en:'Do you (f. sing.) drink coffee?',tokens:['هَلْ','تَشْرَبِي','قَهْوَةً؟'],bad:1,right:'هَلْ تَشْرَبِينَ قَهْوَةً؟',why:`The ending is ${ar('ـِينَ','sm')}, with its نُون: ${ar('تَشْرَبِينَ','sm')}. (The form without نُون exists, after certain particles; you meet it in Unit 5.)`}],
+    cloze:{parts:['In ',ar('تَكْتُبِينَ','sm'),' the ',ar('ي','sm'),' is the ',{a:'ياءُ الْمُخاطَبَةِ'},'. ',ar('تَكْتُبِينَ','sm'),' and ',ar('تَكْتُبُونَ','sm'),' are two of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},', which end in a نُون.'],
            chips:['ياءُ الْمُخاطَبَةِ','الْأَفْعالُ الْخَمْسَةُ','واوُ الْجَماعَةِ','نُونُ النِّسْوَةِ']},
     mc:[{type:'mc',prompt:'Which means <b>you (m. pl.) sit</b>?',answer:'تَجْلِسُونَ',options:['تَجْلِسُونَ','يَجْلِسُونَ','تَجْلِسْنَ','جَلَسْتُمْ'],explain:'تَـ … ـُونَ.',cat:'you'},{...G.table()}]},
    {objective:`Form the dual with ${ar('ـانِ','sm')}.`,title:'The dual: ـانِ',
     exitText:'Translate, with full vowels: <b>You two write.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>You two write.</b>',answers:['تَكْتُبانِ','أَنْتُما تَكْتُبانِ'],explain:why(VERBS[0],'antuma'),cat:'dual'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>They two (m.) go home.</b>',answers:['يَذْهَبانِ إِلَى الْبَيْتِ','هُما يَذْهَبانِ إِلَى الْبَيْتِ'],explain:ar('يَذْهَبانِ إِلَى الْبَيْتِ','sm'),cat:'dual'},
-    lead:`The dual adds ${ar('ـانِ','sm')} (${ar('أَلِفُ الِاثْنَيْنِ','sm')} + nūn). The prefix shows who: ${ar('يَـ','sm')} for two men, ${ar('تَـ','sm')} for two women and for "you two".`,
+    lead:`The dual adds ${ar('ـانِ','sm')} (${ar('أَلِفُ الِاثْنَيْنِ','sm')} + نُون). The prefix shows who: ${ar('يَـ','sm')} for two men, ${ar('تَـ','sm')} for two women and for "you two".`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Form'),h('th',{},'Past')));
       DUAL.forEach(k=>t.append(h('tr',{},h('td',{},V.P[k].en),h('td',{class:'ar'},V.pres(VERBS[0],k)),h('td',{class:'ar sm muted'},V.past(VERBS[0],k)))));host.append(t)},
     notes:[`<b>Three persons, two shapes.</b> ${ar('تَكْتُبانِ','sm')} means both "you two write" and "they two (f.) write". ${ar('يَكْتُبانِ','sm')} is "they two (m.) write".`],
@@ -131,7 +131,7 @@ JW.build({
             yt:{...G.dual(),gen:G.dual}},
            {ex:{prompt:'Write: <b>they two (m.) hear</b>',steps:[`Two men: ${ar('يَـ','sm')}`,`Answer: ${ar('يَسْمَعانِ','sm')}`]},
             yt:{...G.dual(),gen:G.dual}}],
-    mis:[{en:'You two understand.',tokens:['تَفْهَما'],bad:0,right:'تَفْهَمانِ',why:`On its own, the present dual keeps its nūn: ${ar('تَفْهَمانِ','sm')}. (${ar('تَفْهَما','sm')} only appears after particles such as ${ar('لَنْ','sm')} and ${ar('لَمْ','sm')}, in Unit 5.)`}],
+    mis:[{en:'You two understand.',tokens:['تَفْهَما'],bad:0,right:'تَفْهَمانِ',why:`On its own, the present dual keeps its نُون: ${ar('تَفْهَمانِ','sm')}. (${ar('تَفْهَما','sm')} only appears after particles such as ${ar('لَنْ','sm')} and ${ar('لَمْ','sm')}, in Unit 5.)`}],
     cloze:{parts:['In ',ar('يَكْتُبانِ','sm'),', the ',ar('ا','sm'),' is the ',{a:'أَلِفُ الِاثْنَيْنِ'},'. With ',ar('يَكْتُبُونَ','sm'),' and ',ar('تَكْتُبِينَ','sm'),' it is one of ',{a:'الْأَفْعالُ الْخَمْسَةُ'},'.'],chips:['أَلِفُ الِاثْنَيْنِ','الْأَفْعالُ الْخَمْسَةُ','واوُ الْجَماعَةِ','نُونُ النِّسْوَةِ']},
     mc:[{type:'mc',prompt:'Which means <b>they two (m.) work</b>?',answer:'يَعْمَلانِ',options:['يَعْمَلانِ','تَعْمَلانِ','عَمِلا','يَعْمَلُونَ'],explain:'يَـ … ـانِ.',cat:'dual'},{type:'mc',arOpts:false,prompt:`${ar('تَدْخُلانِ','sm')} can mean…`,answer:'you two enter, or they two (f.) enter',options:['you two enter, or they two (f.) enter','they two (m.) enter','you (m. pl.) enter','they two entered'],explain:'تَـ + ـانِ serves both.',cat:'dual'}]}],
   practice:{

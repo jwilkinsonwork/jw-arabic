@@ -23,7 +23,6 @@ const K=V.KANA;const SUN='تثدذرزسشصضطظلن';
 const art=stem=>fix(SUN.includes(stem[0])?'ال'+stem[0]+'ّ'+stem.slice(1):'الْ'+stem);
 const was=k=>['ana','huwa','hiya'].includes(k)?'was':'were';
 const PERS=V.PERS.filter(p=>!['antuma','humam','humaf'].includes(p.k));
-const TR={ana:'kuntu',nahnu:'kunnā',anta:'kunta',anti:'kunti',antuma:'kuntumā',antum:'kuntum',antunna:'kuntunna',huwa:'kāna',hiya:'kānat',humam:'kānā',humaf:'kānatā',hum:'kānū',hunna:'kunna'};
 // jobs: <span class="ar sm">مَنْصُوبٌ</span> by gender/number (same data as Lesson 8)
 const JOBS=[{en:'manager',enpl:'managers',acc:{m:'مُدِيرًا',f:'مُدِيرَةً',mpl:'مُدِيرِينَ',fpl:'مُدِيراتٍ'},nom:{m:'مُدِيرٌ',f:'مُدِيرَةٌ',mpl:'مُدِيرُونَ',fpl:'مُدِيراتٌ'}},
  {en:'student',enpl:'students',acc:{m:'طالِبًا',f:'طالِبَةً',mpl:'طُلّابًا',fpl:'طالِباتٍ'},nom:{m:'طالِبٌ',f:'طالِبَةٌ',mpl:'طُلّابٌ',fpl:'طالِباتٌ'}},
@@ -35,7 +34,7 @@ const ADJ={'كَبِير':'big','صَغِير':'small','جَدِيد':'new','ق�
 const NOUNS=[{s:'بَيْت',f:0,en:'house',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},{s:'دَرْس',f:0,en:'lesson',a:['صَعْب','سَهْل','جَدِيد']},{s:'كِتاب',f:0,en:'book',a:['صَعْب','سَهْل','جَدِيد','قَدِيم']},
  {s:'عَمَل',f:0,en:'job',a:['صَعْب','سَهْل','جَدِيد']},{s:'سَيّارَة',f:1,en:'car',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']},{s:'مَكْتَبَة',f:1,en:'library',a:['كَبِير','صَغِير','جَدِيد','قَدِيم','جَمِيل']}];
 const PLACES=[['فِي الْبَيْتِ','at home'],['فِي الْمَكْتَبِ','in the office'],['فِي الْمَكْتَبَةِ','in the library'],['هُنا','here'],['هُناكَ','there']];
-const accWhy=w=>/ِينَ$/.test(w)?`${ar('ـُونَ','sm')} → ${ar('ـِينَ','sm')}.`:/اتٍ$/.test(w)?`${ar('ـاتٌ','sm')} → ${ar('ـاتٍ','sm')} (kasra).`:/ةً$/.test(w)?`${ar('ـَةً','sm')}, no extra alif.`:`${ar('ـًا','sm')}.`;
+const accWhy=w=>/ِينَ$/.test(w)?`${ar('ـُونَ','sm')} → ${ar('ـِينَ','sm')}.`:/اتٍ$/.test(w)?`${ar('ـاتٌ','sm')} → ${ar('ـاتٍ','sm')} (كَسْرَة).`:/ةً$/.test(w)?`${ar('ـَةً','sm')}, no extra أَلِف.`:`${ar('ـًا','sm')}.`;
 function pron(type){const p=pick(type==='place'?PG.filter(x=>!(x.k==='ana'&&x.g==='f')):PG);const k=p.k;
   if(type==='place'){const pl=pick(PLACES);const a=fix(K[k]+' '+pl[0]);return{answers:[a,fix(V.P[k].ar+' '+a)],en:`${p.en.replace(' (a man)','')} ${was(k)} ${pl[1]}.`,why:`${ar(K[k],'sm')} = ${V.P[k].en} ${was(k)}. A place phrase has no ending to change.`+(/^فِي/.test(pl[0])?JW.irab(pl[0],'shibh'):'')}}
   const j=pick(JOBS);const w=j.acc[p.g];const a=fix(K[k]+' '+w);const enJ=p.g==='m'||p.g==='f'?(/^[aeiou]/.test(j.en)?'an ':'a ')+j.en:j.enpl;
@@ -47,8 +46,8 @@ function plural(){const s=pick(V.SUBJ.filter(x=>x.n==='pl'));const pl=pick(PLACE
 const tq=(it,cat,extra={})=>({type:'type',prompt:`Translate: <b>${it.en}</b>`,answers:it.answers,explain:`${ar(it.answers[0],'sm')}. ${it.why}`,cat,...extra});
 
 const G={
-  formMC(){const p=pick(PERS);return{type:'mc',prompt:`Which form of ${ar('كانَ','sm')} means <b>${V.P[p.k].en} ${was(p.k)}</b>?`,answer:K[p.k],options:[K[p.k],...shuffle(PERS.filter(x=>K[x.k]!==K[p.k]).map(x=>K[x.k])).slice(0,3)],explain:`${ar(K[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>).`,cat:'kana'}},
-  form(){const p=pick(PERS);return{type:'type',prompt:`Write <b>${V.P[p.k].en} ${was(p.k)}</b> with one form of ${ar('كانَ','sm')}.`,answers:[K[p.k]],hint:['ana','nahnu','anta','anti','antum','antunna','hunna'].includes(p.k)?`The stem shortens to ${ar('كُنْـ','sm')}.`:`The stem stays ${ar('كانـ','sm')}.`,explain:`${ar(K[p.k],'sm')} (<span class="translit">${TR[p.k]}</span>).`,cat:'kana'}},
+  formMC(){const p=pick(PERS);return{type:'mc',prompt:`Which form of ${ar('كانَ','sm')} means <b>${V.P[p.k].en} ${was(p.k)}</b>?`,answer:K[p.k],options:[K[p.k],...shuffle(PERS.filter(x=>K[x.k]!==K[p.k]).map(x=>K[x.k])).slice(0,3)],explain:`${ar(K[p.k],'sm')}.`,cat:'kana'}},
+  form(){const p=pick(PERS);return{type:'type',prompt:`Write <b>${V.P[p.k].en} ${was(p.k)}</b> with one form of ${ar('كانَ','sm')}.`,answers:[K[p.k]],hint:['ana','nahnu','anta','anti','antum','antunna','hunna'].includes(p.k)?`The stem shortens to ${ar('كُنْـ','sm')}.`:`The stem stays ${ar('كانـ','sm')}.`,explain:`${ar(K[p.k],'sm')}.`,cat:'kana'}},
   place:()=>tq(pron('place'),'kana'),
   job:()=>tq(pron('job'),'acc'),
   adj:()=>tq(noun(),'acc'),
@@ -66,7 +65,7 @@ const G={
 JW.build({
   id:'U2L12',unit:2,n:12,title:'كانَ: "was"',short:'Kana',
   prev:{href:'l11.html',title:'Lesson 11 · Past tense (2)'},next:{href:'l13.html',title:'Lesson 13 · Present tense (1)'},
-  cats:{kana:'صِيغَةُ كانَ (form of kāna)',acc:'نَصْبُ خَبَرِ كانَ'},
+  cats:{kana:'صِيغَةُ كانَ (form of كانَ)',acc:'نَصْبُ خَبَرِ كانَ'},
   donowLead:'Five minutes, four questions: from Lesson 11, Lesson 8 (four lessons back), Lesson 10 and Lesson 6.',
   donow:[
    {label:'Q1 · Lesson 11',q:{type:'type',prompt:'Translate: <b>We understood the lesson.</b>',answers:['فَهِمْنا الدَّرْسَ','نَحْنُ فَهِمْنا الدَّرْسَ'],explain:ar('فَهِمْنا الدَّرْسَ','sm'),cat:'past'}},
@@ -84,7 +83,7 @@ JW.build({
    {ar:'مَنْصُوبٌ',en:'Accusative',def:'The case after كانَ and لَيْسَ: ـَ or ـًا.',ex:'مُدِيرًا'},
    {ar:'مُعْرَبٌ',en:'Declinable',def:'A word whose ending changes with its عامل.',ex:'الْبَيْتُ / الْبَيْتَ'},
    {ar:'مَبْنِيٌّ',en:'Fixed (built)',def:'A word whose ending never changes for case.',ex:'كانَ'}],
-  vocabLead:`One verb, thirteen forms. The middle letter of ${ar('كانَ','sm')} is weak, so it drops before consonant endings: ${ar('كُنْتُ','sm')}, not "kāntu".`,
+  vocabLead:`One verb, thirteen forms. The middle letter of ${ar('كانَ','sm')} is weak, so it drops before consonant endings: ${ar('كُنْتُ','sm')}, not ${ar('كانْتُ','sm')}.`,
   vocab:V.PERS.map(p=>({ar:K[p.k],en:V.P[p.k].en+' '+was(p.k),pl:null,root:p.k==='huwa'?'ك و ن':null})),
   vocabSource:'standard paradigm of كانَ; every form checked by morphological analysis (CAMeL Tools, MSA database) before publishing.',
   explore:{lead:'Take a present sentence and turn it into the past, or into the negative. Watch the <span class="ar sm">خَبَرُ كانَ</span> change.',init(host,done){
@@ -104,11 +103,11 @@ JW.build({
     exitText:'Translate, with full vowels: <b>We were in the library.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>We were in the library.</b>',answers:['كُنّا فِي الْمَكْتَبَةِ','نَحْنُ كُنّا فِي الْمَكْتَبَةِ'],explain:ar('كُنّا فِي الْمَكْتَبَةِ','sm'),cat:'kana'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>She was at home.</b>',answers:['كانَتْ فِي الْبَيْتِ','هِيَ كانَتْ فِي الْبَيْتِ'],explain:ar('كانَتْ فِي الْبَيْتِ','sm'),cat:'kana'},
-    lead:`${ar('كانَ','sm')} takes the past endings you know. Before an ending that starts with a consonant, the long ā drops and the vowel becomes u: ${ar('كانَ','sm')} → ${ar('كُنْتُ','sm')}.`,
+    lead:`${ar('كانَ','sm')} takes the past endings you know. Before an ending that starts with a consonant, the أَلِف drops and the فَتْحَة becomes a ضَمَّة: ${ar('كانَ','sm')} → ${ar('كُنْتُ','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Who'),h('th',{},'Form'),h('th',{},'Said'),h('th',{},'Compare لَيْسَ')));
       const L={ana:'لَسْتُ',nahnu:'لَسْنا',anta:'لَسْتَ',anti:'لَسْتِ',antuma:'لَسْتُما',antum:'لَسْتُمْ',antunna:'لَسْتُنَّ',huwa:'لَيْسَ',hiya:'لَيْسَتْ',humam:'لَيْسا',humaf:'لَيْسَتا',hum:'لَيْسُوا',hunna:'لَسْنَ'};
-      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en+' '+was(p.k)),h('td',{class:'ar'},K[p.k]),h('td',{class:'translit'},TR[p.k]),h('td',{class:'ar sm'},L[p.k]))));host.append(h('div',{style:'overflow-x:auto'},t))},
-    notes:[`<b>Same pattern as لَيْسَ.</b> Long stem (${ar('كانَ، كانَتْ، كانُوا','sm')}) before a vowel ending; short stem (${ar('كُنْـ','sm')}) before a consonant ending. ${ar('كُنّا','sm')} has a shadda because ${ar('كُنْ','sm')} + ${ar('نا','sm')} puts two ${ar('ن','sm')} together.`],
+      V.PERS.forEach(p=>t.append(h('tr',{},h('td',{},p.en+' '+was(p.k)),h('td',{class:'ar'},K[p.k]),h('td',{class:'ar'},K[p.k].replace(/وا$/,'و')),h('td',{class:'ar sm'},L[p.k]))));host.append(h('div',{style:'overflow-x:auto'},t))},
+    notes:[`<b>Same pattern as لَيْسَ.</b> Long stem (${ar('كانَ، كانَتْ، كانُوا','sm')}) before a vowel ending; short stem (${ar('كُنْـ','sm')}) before a consonant ending. ${ar('كُنّا','sm')} has a شَدَّة because ${ar('كُنْ','sm')} + ${ar('نا','sm')} puts two ${ar('ن','sm')} together.`],
     small:`Verb first, ${ar('كانَ','sm')} is singular like any verb: ${ar('كانَ الطُّلّابُ فِي الْمَكْتَبَةِ','sm')} = The students were in the library.`,
     steps:['Find the person.','Vowel ending (he, she, they m., dual)? كانَ، كانَتْ، كانُوا، كانا.','Consonant ending? كُنْـ + ending: كُنْتُ، كُنّا، كُنْتَ، كُنَّ …'],
     pairs:[{ex:{prompt:'Translate: <b>They (m.) were here.</b>',steps:[`"They (m.)": a vowel ending, ${ar('ـُوا','sm')}`,`${ar('كانُوا','sm')}`,`Answer: ${ar('كانُوا هُنا','sm')}`]},
@@ -118,7 +117,7 @@ JW.build({
     mis:[{en:'I was in the office.',tokens:['كانْتُ','فِي','الْمَكْتَبِ'],bad:0,right:'كُنْتُ فِي الْمَكْتَبِ',why:`Before ${ar('ـتُ','sm')} the stem is ${ar('كُنْـ','sm')}: ${ar('كُنْتُ','sm')}.`}],
     cloze:{parts:[ar('كانَ','sm'),' and ',ar('لَيْسَ','sm'),' belong to ',{a:'كانَ وَأَخَواتُها'},'. ',ar('كانَ','sm'),' is a ',{a:'فِعْلٌ ناقِصٌ'},': ',ar('كانَ الْبَيْتُ','sm'),' alone says nothing.'],
            chips:['كانَ وَأَخَواتُها','فِعْلٌ ناقِصٌ','اسْمُ كانَ','خَبَرُ كانَ']},
-    mc:[{...G.formMC()},{type:'mc',prompt:'Which means <b>they (f.) were</b>?',answer:'كُنَّ',options:['كُنَّ','كانُوا','كُنّا','كانَتْ'],explain:`${ar('كُنَّ','sm')} (<span class="translit">kunna</span>); ${ar('كُنّا','sm')} is "we were".`,cat:'kana'}]},
+    mc:[{...G.formMC()},{type:'mc',prompt:'Which means <b>they (f.) were</b>?',answer:'كُنَّ',options:['كُنَّ','كانُوا','كُنّا','كانَتْ'],explain:`${ar('كُنَّ','sm')}; ${ar('كُنّا','sm')} is "we were".`,cat:'kana'}]},
    {objective:`Put its <span class="ar sm">خَبَرُ كانَ</span> in <span class="ar sm">النَّصْبِ</span>, as with ${ar('لَيْسَ','sm')} (${ar('كانَ مُدِيرًا','sm')}).`,title:'The <span class="ar sm">خَبَرُ كانَ</span> goes <span class="ar sm">مَنْصُوبٌ</span>',
     exitText:'Translate, with full vowels: <b>I (a man) was a manager.</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>I (a man) was a manager.</b>',answers:['كُنْتُ مُدِيرًا','أَنا كُنْتُ مُدِيرًا'],explain:ar('كُنْتُ مُدِيرًا','sm'),cat:'acc'},
@@ -128,7 +127,7 @@ JW.build({
       [['هُوَ مُدِيرٌ','لَيْسَ مُدِيرًا','كانَ مُدِيرًا'],['هِيَ مُدِيرَةٌ','لَيْسَتْ مُدِيرَةً','كانَتْ مُدِيرَةً'],['هُمْ مُدِيرُونَ','لَيْسُوا مُدِيرِينَ','كانُوا مُدِيرِينَ'],['هُنَّ طالِباتٌ','لَسْنَ طالِباتٍ','كُنَّ طالِباتٍ'],['الْبَيْتُ كَبِيرٌ','الْبَيْتُ لَيْسَ كَبِيرًا','الْبَيْتُ كانَ كَبِيرًا']]
         .forEach(r=>t.append(h('tr',{},...r.map(x=>h('td',{class:'ar sm'},x)))));host.append(h('div',{style:'overflow-x:auto'},t))},
     notes:[`<b>مُعْرَبٌ or مَبْنِيٌّ?</b> ${ar('كانَ','sm')} is a past verb, so it is ${ar('مَبْنِيٌّ','sm')}: its ending never changes for case. Its اسم and خبر are ${ar('مُعْرَبٌ','sm')}: their endings change because ${ar('كانَ','sm')} is their عامل. In ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')}, compare ${ar('الْبَيْتُ كَبِيرٌ','sm')}: same words, a new عامل, a new ending.`,
-           `<b>Word order.</b> ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')} and ${ar('الْبَيْتُ كانَ كَبِيرًا','sm')} both mean "The house was big". ${ar('كانَتْ','sm')} before ${ar('الـ','sm')} takes the joining kasra: ${ar('كانَتِ السَّيّارَةُ جَدِيدَةً','sm')}.`],
+           `<b>Word order.</b> ${ar('كانَ الْبَيْتُ كَبِيرًا','sm')} and ${ar('الْبَيْتُ كانَ كَبِيرًا','sm')} both mean "The house was big". ${ar('كانَتْ','sm')} before ${ar('الـ','sm')} takes the joining كَسْرَة: ${ar('كانَتِ السَّيّارَةُ جَدِيدَةً','sm')}.`],
     steps:['Choose the form of كانَ for the <span class="ar sm">اسْمُ كانَ</span>.','Keep the <span class="ar sm">اسْمُ كانَ</span> <span class="ar sm">مَرْفُوعٌ</span>.','Put the <span class="ar sm">خَبَرُ كانَ</span> in <span class="ar sm">النَّصْبِ</span>: ـًا, ـَةً, ـِينَ or ـاتٍ. A place phrase does not change.'],
     pairs:[{ex:{prompt:'Translate: <b>You (f. sing.) were a student.</b>',steps:[`${ar('كُنْتِ','sm')}`,`${ar('طالِبَةٌ','sm')} → ${ar('طالِبَةً','sm')}`,`Answer: ${ar('كُنْتِ طالِبَةً','sm')}`]},
             yt:{...G.job(),gen:G.job}},
@@ -146,8 +145,8 @@ JW.build({
     red:[['R1',G.plural],['R2',G.contrast],['R3',G.fix]],
     ext:{easy:[G.formMC,G.form,G.place],medium:[G.job,G.adj,G.accMC],hard:[G.plural,G.contrast,G.fix]},
     extDesc:'Easy: the forms of كانَ. Medium: <span class="ar sm">النَّصْبُ</span> <span class="ar sm">خَبَرُ كانَ</span>. Hard: plural subjects, is / is not / was, corrections.'},
-  deck:[{id:'v:كانَ',front:'كانَ',back:'he / it was',extra:'+ <span class="ar sm">مَنْصُوبٌ</span>: كانَ مُدِيرًا'},{id:'f:كُنْتُ',front:'كُنْتُ',back:'I was',extra:'kuntu'},{id:'f:كانَتْ',front:'كانَتْ',back:'she / it was',extra:'kānat'},
-        {id:'f:كُنّا',front:'كُنّا',back:'we were',extra:'kunnā'},{id:'f:كانُوا',front:'كانُوا',back:'they (m.) were',extra:'kānū'},{id:'f:كُنَّ',front:'كُنَّ',back:'they (f.) were',extra:'kunna'}]
+  deck:[{id:'v:كانَ',front:'كانَ',back:'he / it was',extra:'+ <span class="ar sm">مَنْصُوبٌ</span>: كانَ مُدِيرًا'},{id:'f:كُنْتُ',front:'كُنْتُ',back:'I was',extra:''},{id:'f:كانَتْ',front:'كانَتْ',back:'she / it was',extra:''},
+        {id:'f:كُنّا',front:'كُنّا',back:'we were',extra:''},{id:'f:كانُوا',front:'كانُوا',back:'they (m.) were',extra:'said كانُو: the أَلِف is silent'},{id:'f:كُنَّ',front:'كُنَّ',back:'they (f.) were',extra:''}]
 });
 window.__jw={G};
 })();

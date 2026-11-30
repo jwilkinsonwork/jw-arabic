@@ -35,7 +35,7 @@ const G={
   femMC(){const it=pick([['الْأُخْتُ','الْكُبْرَى','الْأَكْبَرُ','the eldest sister'],['الْبِنْتُ','الصُّغْرَى','الْأَصْغَرُ','the youngest girl'],['الْمَرَّةُ','الْأُولَى','الْأَوَّلُ','the first time'],['الْمَدِينَةُ','الْكُبْرَى','الْأَكْبَرُ','the greatest city']]);
     return{type:'mc',prompt:`Which means <b>${it[3]}</b>?`,answer:`${it[0]} ${it[1]}`,options:[`${it[0]} ${it[1]}`,`${it[0]} ${it[2]}`,`${it[0]} ${it[1].replace(/^ال(.)([َُِ]?)ّ/,'$1$2').replace(/^الْ/,'')}`],explain:`With الـ, the superlative agrees: feminine ${ar('فُعْلَى','sm')}.`,cat:'sup'}},
   kind(){const it=pick([['أَكْبَرُ مِنَ الْمَكْتَبِ','bigger than the office','الْمُجَرَّدُ'],['أَكْبَرُ مَدِينَةٍ','the biggest city','الْمُضافُ'],['أُخْتِي الْكُبْرَى','my eldest sister','الْمُحَلَّى بِأَلْ']]);
-    return{type:'mc',prompt:`${ar(it[0],'sm')} (${it[1]}): which kind of ${ar('اسْمُ التَّفْضِيلِ','sm')}?`,answer:it[2],options:['الْمُجَرَّدُ','الْمُضافُ','الْمُحَلَّى بِأَلْ'],explain:{'الْمُجَرَّدُ':'Bare: with مِنْ, it never changes.','الْمُضافُ':'In an idafa: with an indefinite noun it never changes.','الْمُحَلَّى بِأَلْ':'With الـ: it agrees with its noun.'}[it[2]],cat:'sup'}}
+    return{type:'mc',prompt:`${ar(it[0],'sm')} (${it[1]}): which kind of ${ar('اسْمُ التَّفْضِيلِ','sm')}?`,answer:it[2],options:['الْمُجَرَّدُ','الْمُضافُ','الْمُحَلَّى بِأَلْ'],explain:{'الْمُجَرَّدُ':'Bare: with مِنْ, it never changes.','الْمُضافُ':'In an إِضافَة: with an indefinite noun it never changes.','الْمُحَلَّى بِأَلْ':'With الـ: it agrees with its noun.'}[it[2]],cat:'sup'}}
 };
 
 JW.build({
@@ -48,10 +48,10 @@ JW.build({
    {label:'Q2 · Lesson 32',q:{type:'type',prompt:'Translate: <b>At ten o\'clock.</b>',answers:['فِي السّاعَةِ الْعاشِرَةِ'],explain:ar('فِي السّاعَةِ الْعاشِرَةِ','sm'),cat:'other'}},
    {label:'Q3 · Lesson 22',q:{type:'type',prompt:'Translate: <b>in two offices</b>',answers:['فِي مَكْتَبَيْنِ'],explain:ar('فِي مَكْتَبَيْنِ','sm'),cat:'other'}},
    {label:'Q4 · Lesson 11',q:{type:'type',prompt:'Translate: <b>We understood the lesson.</b>',answers:['فَهِمْنا الدَّرْسَ','نَحْنُ فَهِمْنا الدَّرْسَ'],explain:ar('فَهِمْنا الدَّرْسَ','sm'),cat:'other'}}],
-  why:`Arabic has no separate superlative form: ${ar('أَكْبَرُ','sm')} means both "bigger" and "biggest". The construction decides. With ${ar('مِنْ','sm')} it compares; as the first noun of an idafa (${ar('أَكْبَرُ مَدِينَةٍ','sm')}) or with الـ after a noun (${ar('أَخِي الْأَكْبَرُ','sm')}) it is a superlative. Classical grammar names these three uses.`,
-  prereq:[`<b>1. أَفْعَلُ</b> (Lesson 35).`,`<b>2. The idafa</b> (Lesson 23).`,`<b>3. Feminine in ـى</b> (Lesson 19): ${ar('الْأَلِفُ الْمَقْصُورَةُ','sm')}.`],
+  why:`Arabic has no separate superlative form: ${ar('أَكْبَرُ','sm')} means both "bigger" and "biggest". The construction decides. With ${ar('مِنْ','sm')} it compares; as the first noun of an إِضافَة (${ar('أَكْبَرُ مَدِينَةٍ','sm')}) or with الـ after a noun (${ar('أَخِي الْأَكْبَرُ','sm')}) it is a superlative. Classical grammar names these three uses.`,
+  prereq:[`<b>1. أَفْعَلُ</b> (Lesson 35).`,`<b>2. The إِضافَة</b> (Lesson 23).`,`<b>3. Feminine in ـى</b> (Lesson 19): ${ar('الْأَلِفُ الْمَقْصُورَةُ','sm')}.`],
   keywords:[
-   {ar:'الْمُجَرَّدُ',en:'Bare',def:'أَفْعَلُ with no الـ and no idafa, followed by مِنْ: never changes.',ex:'أَكْبَرُ مِنْ'},
+   {ar:'الْمُجَرَّدُ',en:'Bare',def:'أَفْعَلُ with no الـ and no إِضافَة, followed by مِنْ: never changes.',ex:'أَكْبَرُ مِنْ'},
    {ar:'الْمُضافُ',en:'In an idafa',def:'أَفْعَلُ + a noun: the superlative.',ex:'أَكْبَرُ مَدِينَةٍ'},
    {ar:'الْمُحَلَّى بِأَلْ',en:'With الـ',def:'الْأَفْعَلُ after a noun: agrees with it in gender and number.',ex:'الْأَخُ الْأَكْبَرُ'},
    {ar:'فُعْلَى',en:'Feminine superlative',def:'The feminine of أَفْعَلُ: كُبْرَى، صُغْرَى، أُولَى.',ex:'الْكُبْرَى'}],
@@ -67,11 +67,11 @@ JW.build({
     exitText:'Translate, with full vowels: <b>the biggest city</b>',
     exitA:{type:'type',prompt:'Translate, with full vowels: <b>the biggest city</b>',answers:['أَكْبَرُ مَدِينَةٍ'],explain:ar('أَكْبَرُ مَدِينَةٍ','sm')+JW.irab('مَدِينَةٍ','mudafIlayh'),cat:'sup'},
     exitB:{type:'type',prompt:'Second chance. Translate: <b>the most important lesson</b>',answers:['أَهَمُّ دَرْسٍ'],explain:ar('أَهَمُّ دَرْسٍ','sm'),cat:'sup'},
-    lead:`${ar('أَفْعَلُ','sm')} + a singular indefinite noun in an idafa means "the most …". It is definite in meaning, though neither word has الـ. With a definite plural it means "the most … of the …": ${ar('أَكْبَرُ الْمُدُنِ','sm')}.`,
+    lead:`${ar('أَفْعَلُ','sm')} + a singular indefinite noun in an إِضافَة means "the most …". It is definite in meaning, though neither word has الـ. With a definite plural it means "the most … of the …": ${ar('أَكْبَرُ الْمُدُنِ','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},''),h('th',{},'+ indefinite singular'),h('th',{},'+ definite plural')));
       [['the biggest city','أَكْبَرُ مَدِينَةٍ','أَكْبَرُ الْمُدُنِ'],['the best engineer','أَفْضَلُ مُهَنْدِسٍ','أَفْضَلُ الْمُهَنْدِسِينَ'],['the longest street','أَطْوَلُ شارِعٍ','أَطْوَلُ الشَّوارِعِ']].forEach(r=>t.append(h('tr',{},h('td',{},r[0]),h('td',{class:'ar sm'},r[1]),h('td',{class:'ar sm'},r[2]))));host.append(t)},
     notes:[`<b>No feminine here either.</b> ${ar('دُبَيُّ أَكْبَرُ مَدِينَةٍ فِي الْإِماراتِ','sm')} "Dubai is the biggest city in the Emirates": ${ar('أَكْبَرُ','sm')}, not ${ar('كُبْرَى','sm')}, because it is ${ar('مُضافٌ','sm')} to an indefinite noun.`],
-    steps:['Comparative form: أَكْبَرُ.','Add a singular indefinite noun with a kasra: مَدِينَةٍ.','Or a definite plural: الْمُدُنِ.'],
+    steps:['Comparative form: أَكْبَرُ.','Add a singular indefinite noun with a كَسْرَة: مَدِينَةٍ.','Or a definite plural: الْمُدُنِ.'],
     pairs:[{ex:{prompt:'Translate: <b>the oldest university</b>',steps:[`${ar('أَقْدَمُ','sm')}`,`${ar('جامِعَةٍ','sm')}`,`Answer: ${ar('أَقْدَمُ جامِعَةٍ','sm')}`]},yt:{...G.indef(),gen:G.indef}},
            {ex:{prompt:'Translate: <b>This is the biggest company.</b>',steps:[`${ar('هٰذِهِ','sm')} (company is feminine)`,`${ar('أَكْبَرُ شَرِكَةٍ','sm')}`,`Answer: ${ar('هٰذِهِ أَكْبَرُ شَرِكَةٍ','sm')}`]},yt:{...G.sent(),gen:G.sent}}],
     mis:[{en:'the biggest city',tokens:['الْأَكْبَرُ','مَدِينَةٍ'],bad:0,right:'أَكْبَرُ مَدِينَةٍ',why:`The ${ar('مُضافٌ','sm')} never takes الـ.`}],

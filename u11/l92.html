@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="J. Wilkinson">
 <meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
-<title>JW Arabic · Unit 11 Lesson 92 · idha</title>
+<title>JW Arabic · Unit 11 Lesson 92 · إِذا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@ const IF=[{en:'When you (m.) finish, tell me!',a:['إِذا انْتَهَيْت
   {en:'When you (m. pl.) arrive, call us!',a:['إِذا وَصَلْتُمْ فَاتَّصِلُوا بِنا']},{en:'When summer comes, we will travel.',a:['إِذا جاءَ الصَّيْفُ فَسَنُسافِرُ','إِذا جاءَ الصَّيْفُ سافَرْنا','إِذا جاءَ الصَّيْفُ نُسافِرُ']},{en:'If you (m.) are tired, don’t go out!',a:['إِذا تَعِبْتَ فَلا تَخْرُجْ','إِذا كُنْتَ مُتْعَبًا فَلا تَخْرُجْ']}];
 G.idhaFa=()=>{const f=pick(IF);const a=f.a.flatMap(x=>[x,x+'.',x+'!',x.replace(/ (فَ|خَرَجْنا|نَخْرُجُ|سافَرْنا|نُسافِرُ)/,'،$&'),x.replace(/ (فَ|خَرَجْنا|نَخْرُجُ|سافَرْنا|نُسافِرُ)/,'،$&')+'!',x.replace(/ (فَ|خَرَجْنا|نَخْرُجُ|سافَرْنا|نُسافِرُ)/,'،$&')+'.']).map(N);return{type:'type',prompt:`تَرْجِمْ: <b>${f.en}</b>`,answers:[...new Set(a)],hint:'إِذا + الْماضِي … فَـ (مَعَ الْأَمْرِ وَالنَّهْيِ وَالسِّينِ)',explain:ar(f.a[0],'sm'),cat:'cond'}};
 JW.build({
-  lang:'ar',id:'U11L92',unit:11,n:92,title:'إِذا',short:'idhā (when, if)',
+  lang:'ar',id:'U11L92',unit:11,n:92,title:'إِذا',short:'إِذا (when, if)',
   prev:{href:'l91.html',title:'الدَّرْسُ ٩١ · إِنْ وَجَوابُ الشَّرْطِ'},next:{href:'l93.html',title:'الدَّرْسُ ٩٣ · لَوْ وَلَوْلا'},
   cats:{cond:'الشَّرْطُ'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩١ وَ٨٨ وَ٧٨ وَ٦٧.',
@@ -125,7 +125,7 @@ JW.build({
     extDesc:'سَهْلٌ: إِنْ أَمْ إِذا؟ مُتَوَسِّطٌ: حَوِّلْ. صَعْبٌ: تَرْجِمْ.'},
   writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ عاداتِكَ فِي الْفُصُولِ: ماذا تَفْعَلُ إِذا جاءَ الصَّيْفُ؟ إِذا بَرَدَ الْجَوُّ؟ إِذا تَعِبْتَ؟ وَأَضِفْ جُمْلَةً بِـ إِنْ لِشَيْءٍ لَسْتَ مُتَأَكِّدًا مِنْهُ.</p>`,words:[40,60],scheme:'short',
     checks:['أَرْبَعُ جُمَلٍ بِـ إِذا + الْماضِي','الْفاءُ مَعَ الْأَمْرِ أَوِ النَّهْيِ أَوِ السِّينِ','جُمْلَةٌ بِـ إِنْ (مَجْزُومَةٌ)','لا جَزْمَ بَعْدَ إِذا']},
-  deck:[{id:'g:إذا',front:'إِذا وَصَلْتَ فَاتَّصِلْ بِي · إِذا جاءَ الصَّيْفُ سافَرْنا',back:'idhā + past: when/if (expected); no jussive; fa as with in',extra:'إِنْ = if (doubtful), jussive'}]
+  deck:[{id:'g:إذا',front:'إِذا وَصَلْتَ فَاتَّصِلْ بِي · إِذا جاءَ الصَّيْفُ سافَرْنا',back:'إِذا + past: when/if (expected); no jussive; fa as with in',extra:'إِنْ = if (doubtful), jussive'}]
 });
 window.__jw=Object.assign(window.__jw||{},{G});
 })();

@@ -41,18 +41,18 @@ const G={
   duOrPl(){const n=pick(HUM_SM);const c=pick(['nasb','jarr']);const d=NB.du(n,c,'def'),p=NB.pl(n,c,'def');const wantDual=Math.random()<.5;
     const ctx=c==='nasb'?['أَعْرِفُ','I know the']:['مَعَ','with the'];
     return{type:'mc',prompt:`Which means <b>${ctx[1]} ${wantDual?'two '+n.en[1]:n.en[1]}</b>?`,answer:fix(ctx[0]+' '+(wantDual?d:p)),options:[fix(ctx[0]+' '+d),fix(ctx[0]+' '+p),fix(ctx[0]+' '+NB.du(n,'raf','def'))],
-      explain:`Dual ${ar('ـَيْنِ','sm')} (fatha before the ي, kasra on the ن); plural ${ar('ـِينَ','sm')} (kasra before the ي, fatha on the ن).`,cat:'dual'}},
+      explain:`Dual ${ar('ـَيْنِ','sm')} (فَتْحَة before the ي, كَسْرَة on the ن); plural ${ar('ـِينَ','sm')} (كَسْرَة before the ي, فَتْحَة on the ن).`,cat:'dual'}},
   sign(){const n=pick(ALL);const c=pick(['raf','nasb','jarr']);const w=NB.du(n,c,'def');const ans=c==='raf'?'الْأَلِفُ':'الْياءُ';const role={raf:'فاعِلٌ',nasb:'مَفْعُولٌ بِهِ',jarr:'اسْمٌ مَجْرُورٌ'}[c];
     return{type:'mc',prompt:`${ar(w,'sm')} is ${ar(role,'sm')}. What is its ${ar('عَلامَةُ الْإِعْرابِ','sm')}?`,answer:ans,options:['الْأَلِفُ','الْياءُ','الضَّمَّةُ','الْكَسْرَةُ'],explain:iD(w,c==='raf'?'fail':c==='nasb'?'maf':'majrur'),cat:'irab'}}
 };
 
 JW.build({
   id:'U3L22',unit:3,n:22,title:'الْمُثَنّى: the dual',short:'The dual',
-  prev:{href:'l21.html',title:'Lesson 21 · Broken plurals'},next:{href:'l23.html',title:'Lesson 23 · Idafa and "to have"'},
+  prev:{href:'l21.html',title:'Lesson 21 · Broken plurals'},next:{href:'l23.html',title:'Lesson 23 · إِضافَة and "to have"'},
   cats:{dual:'الْمُثَنّى (dual)',irab:'عَلامَةُ الْإِعْرابِ (case sign)'},
   donowLead:'Five minutes, four questions: from Lesson 21, Lesson 18 (four lessons back), Lesson 8 (fourteen back) and Lesson 2.',
   donow:[
-   {label:'Q1 · Lesson 21',q:{type:'type',prompt:`Write the plural of ${ar('مَدْرَسَةٌ','sm')}.`,answers:['مَدارِسُ'],explain:`${ar('مَدارِسُ','sm')}: no tanwīn.`,cat:'plural'}},
+   {label:'Q1 · Lesson 21',q:{type:'type',prompt:`Write the plural of ${ar('مَدْرَسَةٌ','sm')}.`,answers:['مَدارِسُ'],explain:`${ar('مَدارِسُ','sm')}: no تَنْوِين.`,cat:'plural'}},
    {label:'Q2 · Lesson 18',q:{type:'mc',prompt:`What kind of word is ${ar('هُوَ','sm')}?`,answer:'اسْمٌ',options:['اسْمٌ','فِعْلٌ','حَرْفٌ'],explain:'Pronouns are nouns.',cat:'kind'}},
    {label:'Q3 · Lesson 8',q:{type:'type',prompt:'Translate: <b>The house is not big.</b>',answers:['لَيْسَ الْبَيْتُ كَبِيرًا','الْبَيْتُ لَيْسَ كَبِيرًا'],explain:ar('لَيْسَ الْبَيْتُ كَبِيرًا','sm')+JW.irab('كَبِيرًا','khabarK',{of:'لَيْسَ'}),cat:'other'}},
    {label:'Q4 · Lesson 2',q:{type:'type',prompt:'Translate: <b>with me</b>',answers:['مَعِي'],explain:ar('مَعِي','sm'),cat:'other'}}],
@@ -63,7 +63,7 @@ JW.build({
    {ar:'الْمُفْرَدُ',en:'Singular',def:'One.',ex:'كِتابٌ'},
    {ar:'الْأَلِفُ',en:'The alif (sign)',def:'The sign of رَفْعٌ in the dual.',ex:'الْمُهَنْدِسانِ'},
    {ar:'الْياءُ',en:'The yāʾ (sign)',def:'The sign of نَصْبٌ and جَرٌّ in the dual.',ex:'الْمُهَنْدِسَيْنِ'},
-   {ar:'نُونُ الْمُثَنّى',en:'The nūn of the dual',def:'The final ن of ـانِ / ـَيْنِ, always with a kasra. It drops in an idafa.',ex:'كِتابانِ'},
+   {ar:'نُونُ الْمُثَنّى',en:'The nūn of the dual',def:'The final ن of ـانِ / ـَيْنِ, always with a كَسْرَة. It drops in an إِضافَة.',ex:'كِتابانِ'},
    {ar:'عَلامَةٌ فَرْعِيَّةٌ',en:'Secondary sign',def:'A case sign other than the three vowels: و، ا، ي، ن.',ex:'الْمُهَنْدِسانِ'}],
   wordlist:LEX[22],
   explore:{lead:'Pick a noun and a case: singular, dual and plural side by side.',init(host,done){
@@ -82,9 +82,9 @@ JW.build({
     lead:`Every noun makes its dual the same way, from the singular: ${ar('ـانِ','sm')} when ${ar('مَرْفُوعٌ','sm')}, ${ar('ـَيْنِ','sm')} when ${ar('مَنْصُوبٌ','sm')} or ${ar('مَجْرُورٌ','sm')}. The ${ar('ة','sm')} opens into ${ar('ت','sm')}.`,
     table:host=>{const t=h('table',{class:'pron'});t.append(h('tr',{},h('th',{},'Singular'),h('th',{},'Dual, مَرْفُوعٌ'),h('th',{},'Dual, مَنْصُوبٌ / مَجْرُورٌ')));
       ['كِتابٌ','سَيّارَةٌ','مُهَنْدِسٌ','مُهَنْدِسَةٌ','رَجُلٌ'].forEach(s=>{const n=NB.by(s);t.append(h('tr',{},h('td',{class:'ar sm'},s),h('td',{class:'ar sm'},NB.du(n)),h('td',{class:'ar sm'},NB.du(n,'jarr'))))});host.append(t)},
-    notes:[`<b>The sign is a letter.</b> ${ar('الْأَلِفُ','sm')} marks ${ar('رَفْعٌ','sm')}, ${ar('الْياءُ','sm')} marks ${ar('نَصْبٌ','sm')} and ${ar('جَرٌّ','sm')}: both are ${ar('عَلامَةٌ فَرْعِيَّةٌ','sm')}. The ${ar('نِ','sm')} at the end keeps its kasra in every case.`,
+    notes:[`<b>The sign is a letter.</b> ${ar('الْأَلِفُ','sm')} marks ${ar('رَفْعٌ','sm')}, ${ar('الْياءُ','sm')} marks ${ar('نَصْبٌ','sm')} and ${ar('جَرٌّ','sm')}: both are ${ar('عَلامَةٌ فَرْعِيَّةٌ','sm')}. The ${ar('نِ','sm')} at the end keeps its كَسْرَة in every case.`,
            `<b>No "two" needed.</b> ${ar('كِتابانِ','sm')} already means "two books". ${ar('اثْنانِ','sm')} can follow for emphasis (Unit 4).`],
-    steps:['Start from the singular, without tanwīn.','ة → ت.','Add ـانِ (مَرْفُوعٌ) or ـَيْنِ (مَنْصُوبٌ, مَجْرُورٌ).'],
+    steps:['Start from the singular, without تَنْوِين.','ة → ت.','Add ـانِ (مَرْفُوعٌ) or ـَيْنِ (مَنْصُوبٌ, مَجْرُورٌ).'],
     pairs:[{ex:{prompt:'Write: <b>two libraries</b>',steps:[`${ar('مَكْتَبَةٌ','sm')} → ${ar('مَكْتَبَت','sm')}`,`+ ${ar('ـانِ','sm')}`,`Answer: ${ar('مَكْتَبَتانِ','sm')}`]},yt:{...G.du(),gen:G.du}},
            {ex:{prompt:'Translate: <b>in two rooms</b>',steps:[`${ar('غُرْفَةٌ','sm')} → ${ar('غُرْفَت','sm')}`,`After ${ar('فِي','sm')}: ${ar('ـَيْنِ','sm')}`,`Answer: ${ar('فِي غُرْفَتَيْنِ','sm')}`]},yt:{...G.prepDu(),gen:G.prepDu}}],
     mis:[{en:'two cars',tokens:['سَيّارَةانِ'],bad:0,right:'سَيّارَتانِ',why:`${ar('ة','sm')} opens into ${ar('ت','sm')} before an ending: ${ar('سَيّارَتانِ','sm')}.`}],
@@ -106,10 +106,10 @@ JW.build({
            {ex:{prompt:'Translate: <b>The two students (f.) returned to the university.</b>',steps:[`Verb first: ${ar('رَجَعَتِ','sm')}`,`${ar('فاعِلٌ','sm')}: ${ar('الطّالِبَتانِ','sm')}`,`Answer: ${ar('رَجَعَتِ الطّالِبَتانِ إِلَى الْجامِعَةِ','sm')}`]},yt:{...G.vso(),gen:G.vso}}],
     mis:[{en:'I know the two teachers.',tokens:['أَعْرِفُ','الْمُعَلِّمانِ'],bad:1,right:'أَعْرِفُ الْمُعَلِّمَيْنِ',why:`${ar('مَفْعُولٌ بِهِ','sm')}: ${ar('مَنْصُوبٌ','sm')}, so ${ar('ـَيْنِ','sm')}.`},
          {en:'The two engineers went.',tokens:['ذَهَبا','الْمُهَنْدِسانِ'],bad:0,right:'ذَهَبَ الْمُهَنْدِسانِ',why:'Verb first: the verb stays singular.'}],
-    cloze:{parts:['In ',ar('أَنْتُما مُدِيرانِ','sm'),', ',ar('مُدِيرانِ','sm'),' is the ',{a:'خَبَرٌ'},', ',{a:'مَرْفُوعٌ'},' with ',{a:'الْأَلِفُ'},'. Its ',{a:'نُونُ الْمُثَنّى'},' keeps a kasra.'],
+    cloze:{parts:['In ',ar('أَنْتُما مُدِيرانِ','sm'),', ',ar('مُدِيرانِ','sm'),' is the ',{a:'خَبَرٌ'},', ',{a:'مَرْفُوعٌ'},' with ',{a:'الْأَلِفُ'},'. Its ',{a:'نُونُ الْمُثَنّى'},' keeps a كَسْرَة.'],
            chips:['خَبَرٌ','مَرْفُوعٌ','الْأَلِفُ','نُونُ الْمُثَنّى','الْياءُ']},
-    mc:[{type:'mc',prompt:'Which means <b>with the teachers</b> (more than two)?',answer:'مَعَ الْمُعَلِّمِينَ',options:['مَعَ الْمُعَلِّمِينَ','مَعَ الْمُعَلِّمَيْنِ','مَعَ الْمُعَلِّمانِ'],explain:'Plural: kasra before the ي, fatha on the ن.',cat:'dual'},
-        {type:'mc',prompt:'Which means <b>The two girls went out.</b> (verb first)',answer:'خَرَجَتِ الْبِنْتانِ',options:['خَرَجَتِ الْبِنْتانِ','خَرَجَتا الْبِنْتانِ','خَرَجَ الْبِنْتانِ'],explain:'Verb first: singular, feminine, joining kasra.',cat:'dual'}]}],
+    mc:[{type:'mc',prompt:'Which means <b>with the teachers</b> (more than two)?',answer:'مَعَ الْمُعَلِّمِينَ',options:['مَعَ الْمُعَلِّمِينَ','مَعَ الْمُعَلِّمَيْنِ','مَعَ الْمُعَلِّمانِ'],explain:'Plural: كَسْرَة before the ي, فَتْحَة on the ن.',cat:'dual'},
+        {type:'mc',prompt:'Which means <b>The two girls went out.</b> (verb first)',answer:'خَرَجَتِ الْبِنْتانِ',options:['خَرَجَتِ الْبِنْتانِ','خَرَجَتا الْبِنْتانِ','خَرَجَ الْبِنْتانِ'],explain:'Verb first: singular, feminine, joining كَسْرَة.',cat:'dual'}]}],
   practice:{
     green:[['G1',G.du],['G2',G.pron],['G3',G.sign]],
     yellow:[['Y1',G.prepDu],['Y2',G.obj],['Y3',G.vso]],

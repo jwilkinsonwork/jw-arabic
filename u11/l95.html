@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="J. Wilkinson">
 <meta name="copyright" content="© J. Wilkinson 2026. All rights reserved.">
-<title>JW Arabic · Unit 11 Lesson 95 · must, should, can; mundhu</title>
+<title>JW Arabic · Unit 11 Lesson 95 · must, should, can; مُنْذُ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@ G.mnNeg=()=>{const m=pick(MN);return{type:'type',prompt:`تَرْجِمْ: <b>${
 const MQ=[['____ أَنْ تَنامَ مُبَكِّرًا.','يَجِبُ','must'],['____ أَنْ نَصِلَ قَبْلَ الْعاشِرَةِ.','يُمْكِنُ','can'],['____ أَنْ تَقْرَأَ هٰذا الْكِتابَ.','يَنْبَغِي','should'],['أَدْرُسُ الْعَرَبِيَّةَ ____ سَنَتَيْنِ.','مُنْذُ','for'],['____ أَنْ تَدْرُسُوا لِلِامْتِحانِ.','عَلَيْكُمْ','you must'],['لَمْ أَرَها ____ الصَّيْفِ.','مُنْذُ','since']];
 G.mq=()=>{const m=pick(MQ);return{type:'mc',prompt:`اِخْتَرْ (${m[2]}): ${ar(m[0],'sm')}`,answer:m[1],options:[m[1],...shuffle(['يَجِبُ','يُمْكِنُ','يَنْبَغِي','مُنْذُ','عَلَيْكُمْ'].filter(x=>x!==m[1])).slice(0,3)],explain:ar(N(m[0].replace('____',m[1])),'sm'),cat:'mood'}};
 JW.build({
-  lang:'ar',id:'U11L95',unit:11,n:95,title:'يَجِبُ أَنْ، وَمُنْذُ',short:'must, should, can; mundhu',
+  lang:'ar',id:'U11L95',unit:11,n:95,title:'يَجِبُ أَنْ، وَمُنْذُ',short:'must, should, can; مُنْذُ',
   prev:{href:'l94.html',title:'الدَّرْسُ ٩٤ · أَسْماءُ الشَّرْطِ'},next:{href:'l96.html',title:'الدَّرْسُ ٩٦ · أَدَواتُ الرَّبْطِ'},
   cats:{mood:'الْمَنْصُوبُ وَالْمَجْزُومُ',time:'الزَّمَنُ'},
   donowLead:'خَمْسُ دَقائِقَ: أَرْبَعَةُ أَسْئِلَةٍ مِنَ الدُّرُوسِ ٩٤ وَ٩١ وَ٨١ وَ٧٠.',
@@ -126,7 +126,7 @@ JW.build({
     extDesc:'سَهْلٌ: اِخْتَرْ. مُتَوَسِّطٌ: يَجِبُ وَيُمْكِنُ. صَعْبٌ: مُنْذُ وَالشَّرْطُ.'},
   writing:{task:`<p>اُكْتُبْ فَقْرَةً (٤٠–٦٠ كَلِمَةً) عَنْ نَفْسِكَ وَالْعَرَبِيَّةِ: مُنْذُ مَتَى تَدْرُسُها؟ ماذا يُمْكِنُكَ أَنْ تَفْعَلَ الْآنَ؟ ماذا يَجِبُ أَنْ تَتَعَلَّمَ بَعْدُ؟ ماذا يَنْبَغِي لِطالِبٍ جَدِيدٍ أَنْ يَفْعَلَ؟</p>`,words:[40,60],scheme:'short',
     checks:['مُنْذُ + الْمُضارِعُ مَرَّةً عَلَى الْأَقَلِّ','يَجِبُ وَيَنْبَغِي وَيُمْكِنُ + أَنْ','الْفِعْلُ بَعْدَ أَنْ مَنْصُوبٌ وَيُطابِقُ الْفاعِلَ','يُمْكِنُنِي / عَلَيَّ بِالضَّمِيرِ مَرَّةً']},
-  deck:[{id:'g:يجب أن',front:'يَجِبُ أَنْ · يَنْبَغِي أَنْ · يُمْكِنُ أَنْ · عَلَيْكَ أَنْ',back:'must · should · can · you must (+ subjunctive)',extra:'يَجِبُ أَلّا = must not'},{id:'g:منذ',front:'أَدْرُسُ مُنْذُ سَنَتَيْنِ · لَمْ أَرَهُ مُنْذُ أُسْبُوعٍ',back:'present + mundhu = have been …ing for; lam + mundhu = haven’t … for',extra:'مُنْذُ أَنْ وَصَلَ'}]
+  deck:[{id:'g:يجب أن',front:'يَجِبُ أَنْ · يَنْبَغِي أَنْ · يُمْكِنُ أَنْ · عَلَيْكَ أَنْ',back:'must · should · can · you must (+ subjunctive)',extra:'يَجِبُ أَلّا = must not'},{id:'g:منذ',front:'أَدْرُسُ مُنْذُ سَنَتَيْنِ · لَمْ أَرَهُ مُنْذُ أُسْبُوعٍ',back:'present + مُنْذُ = have been …ing for; لَمْ + مُنْذُ = haven’t … for',extra:'مُنْذُ أَنْ وَصَلَ'}]
 });
 window.__jw=Object.assign(window.__jw||{},{G});
 })();
