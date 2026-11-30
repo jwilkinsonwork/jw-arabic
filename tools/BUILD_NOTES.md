@@ -149,3 +149,12 @@
 - Material under analysis stays Arabic in English mode: a sentence the student must parse is shown in Arabic and only the instruction around it is translated (e.g. L123 Do Now: «لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ…»: «يُحِبَّ» is subjunctive because of…).
 - en2 keys are stored without edge punctuation (jw.js EDGE_RE strips it before lookup). Identity entries (key = value) mark Arabic that should stay Arabic; rules.tsv has a rule for spaced root letters (ر ت ب).
 - Check: coverage.js on Units 7–15 = 488 untranslated nodes (was 519 before this pass).
+
+## Phase 4 and Unit 18 (L222–; extended reading)
+- J's decisions (2026-11-30): no exam board; Unit 18 mixes (a) whole public-domain texts printed in the lessons, (b) reading guides for in-copyright set works (no reproduction; facts checked on the web before writing), (c) news-style and own-field texts written for the course.
+- Phase 4 is split into Units 18–22 (essay; story and autobiography; news and argument; poetry and own fields; review and Gate 4). Plan and progress: scratch plan18.md.
+- Texts: OpenITI modern repos (1325AH, 1350AH, 1375AH; Hindawi and Shamela editions), cloned blobless at /home/claude/openiti. Public-domain test: author died in or before 1955. Scratch txtchk18.js checks every segment of YTX against its OpenITI essay, in order, ignoring vowels; it must print "mismatches 0" and no gaps. The edition's spelling is kept even where another reading is likely (L222: «صفحة الفقير», «يهنئ»; L224: «فضلا صحيحا»).
+- Lesson shape: tab «النَّصُّ» (rdTab/rdCard: tap a segment for an Arabic gloss), LO1 reading (idea, guessing from context), LO2 language from the text with full iʿrāb, a written response. Banks Y{n}A (comprehension), Y{n}V (words in context), Y{n}B (iʿrāb); GL18 map; Do Now via YDN(n) = n−1, n−4, n−14, n−25.
+- Kit: scratch b18/kit.js = b17 kit + b18/u18part.js (consts prefixed Y…). qb18.sh, b18.sh (CAMeL verify), mk18.py, titles18.txt. L221's next link now goes to u18/l222.html. YLAST in u18part.js is the last built lesson (its next link goes to the index).
+- Built: 222–224 (المنفلوطي, «الغني والفقير», whole essay, 572 words). LEX 222–224 holds only words not already in the lexicon.
+
