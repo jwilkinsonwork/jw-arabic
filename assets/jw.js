@@ -626,8 +626,10 @@ JW.build=function(config){
   if(C.keywords)buildKeywords();
   if(C.wordlist&&C.wordlist.length)buildWords();
   if(C.explore)buildExplore();
+  const mkCustom=cp=>{const s=panel(cp.id,cp.tab,cp.lo);cp.init(s,()=>markDone(cp.id));if(cp.onShow)s._onShow=cp.onShow};
+  (C.custom||[]).filter(cp=>cp.pre).forEach(mkCustom);
   (C.los||[]).forEach((lo,i)=>{if(!lo.noPanel)buildLO(lo,i)});
-  (C.custom||[]).forEach(cp=>{const s=panel(cp.id,cp.tab,cp.lo);cp.init(s,()=>markDone(cp.id));if(cp.onShow)s._onShow=cp.onShow});
+  (C.custom||[]).filter(cp=>!cp.pre).forEach(mkCustom);
   if(C.practice)buildPractice();
   if(C.writing)buildWriting();
   if(C.test)buildTest();
