@@ -23,3 +23,33 @@ Every line of the poem and all of Ibn ʿAqīl's text; chapter is the unit; one l
 
 ## After the Alfiyya (J, 2026-12-06; order not final)
 Rhetoric (+ logic/uṣūl primer) → Mughnī al-Labīb → second pass with the four glosses in full, side by side (al-Khuḍarī; al-Ushmūnī + al-Ṣabbān; al-Taṣrīḥ + Yāsīn; al-Makūdī + Ibn Ḥamdūn) → bridging unit → Sībawayh. Typed texts found for all but Yāsīn and Ibn Ḥamdūn (scans only). Al-Khuḍarī: ketabonline book 21166 data zip. Rough size of the whole course: ~2,200 lessons.
+
+## Checkers rebuilt 2027-01-01 (run all of them before publishing a lesson)
+
+| Command | What it proves |
+|---|---|
+| `python3 build.py N` | syntax check, writes `alf/lN.html` |
+| `node check.js N` | page loads without errors, tabs, overflow at 1280/390, link targets, spelling rules |
+| `node selftest.js N` | every question: answer among distinct options, cloze answers in chips, `mis` index valid, generators sampled 30×, deck ids |
+| `node bankchk.js Z3nnA,…` | bank items well-formed |
+| `node exp.js "<expr>" > /tmp/tx.json` | export kit data (consts live inside the kit closure). Standard expr: `({srcf:U23SRCF,tx:Object.fromEntries(Object.keys(U23SRCF).map(k=>[k,YTX[k]]))})` |
+| `python3 txtchk.py /tmp/tx.json ~/openiti/txt [keys] [--suggest]` | every transcribed segment is letter-for-letter in its source (after `fixes.json`). Must print `pieces not matching: 0` |
+| `python3 txtdiff.py /tmp/tx.json ~/openiti/txt "aq3[2]"` | word-level view of a segment that does not match |
+| `python3 coverage.py /tmp/tx.json ~/openiti/txt FILE FROM TO` | source lines in a range NOT yet transcribed (the "all of Ibn ʿAqīl" rule). 188–1483 = only the 9 chapter headings uncovered |
+| `python3 morph.py N [--accept]` | second opinion on vowelling from CAMeL Tools; `morph_ok.txt` = flags already reviewed |
+| `python3 lexchk.py كلمة … [--rows N]` | IN/NEW against assets/lexicon.js |
+| `bash sources.sh [dir]` | re-fetch every source text (nothing in `~/openiti` survives a workspace reset) |
+
+`fixes.json`: per-segment `[course reading, source reading]` pairs (normalised letters). Each one is a reviewed edition misprint,
+a Qur'anic spelling, or an omitted bracketed reference. A new entry needs the same review, a note in the lesson where it is a
+misprint, and never a silent change.
+
+`morph.py` limits: the MSA analyser does not know most passives, many imperatives, مُعْرَب (it wants مُعَرَّب), verse-scansion
+spellings (كِلْمَتُنْ) or the grammarians' pattern words (فَعْلان). All flags for 313–317 were read one by one on 2027-01-01 and
+none was an error; from 318 on a run shows only new words, and each new flag is to be judged, not bulk-accepted.
+
+Source files (`~/openiti/txt`): Ibn ʿAqīl = OpenITI 0775AH …Shamela0009904; Awḍaḥ AY = …ShamAY0034698 (clean);
+Awḍaḥ Shamela0011825 (editor footnotes: readings only); Alfiyya = 0675AH …Shamela0008522; Jurjānī = 0475AH …Shamela0011562;
+Shadhā = Shamela epub 11243 via `epub2txt.py` (not in OpenITI; `old.shamela.ws` is not on the allowed list, so `sources.sh`
+falls back to J's uploaded copy; if that is gone too, ask J to re-upload it); al-Khuḍarī = ketabonline book 21166 (1,003 pages).
+Setup once per workspace: `pip install --break-system-packages camel-tools playwright && camel_data -i morphology-db-msa-r13`.
