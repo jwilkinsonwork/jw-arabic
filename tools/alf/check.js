@@ -18,7 +18,7 @@ for(const vp of [{width:1280,height:800},{width:390,height:800}]){
 console.log('errors',JSON.stringify(errs));await b.close();
 const D=__dirname;const src=fs.readFileSync(path.join(D,'l'+n+'.js'),'utf8')+(fs.existsSync(path.join(D,'add'+n+'.js'))?fs.readFileSync(path.join(D,'add'+n+'.js'),'utf8'):'');
 const flags=[];const add=(k,re)=>{let m;while((m=re.exec(src)))flags.push(k+': …'+src.slice(Math.max(0,m.index-25),m.index+25).replace(/\n/g,' ')+'…')};
-add('fatha before alif',/(?<=[\u0621-\u064a][\u064b-\u0652]*[\u0621-\u064a]\u0651?)\u064e\u0627(?![\u064b])/g);add('Persian ya',/\u06cc/g);add('alif maqsura + vowel',/\u0649[\u064e\u064f\u0650\u0652]/g);
+add('fatha before alif',/(?<=[\u0621-\u064a][\u064b-\u0652]*[\u0621-\u064a]\u0651?)\u064e\u0627(?![\u064b])(?<!\u0643\u064e\u0627(?=\u0644))/g);add('Persian ya',/\u06cc/g);add('alif maqsura + vowel',/\u0649[\u064e\u064f\u0650\u0652]/g);
 add('mid-sentence vowelled wasl',/[\u0621-\u064a\u064b-\u0652»،؛] +\u0627[\u064f\u0650][\u0621-\u064a]/g);add('tanwin after alif',/\u0627\u064b/g);
 console.log('spelling flags',flags.length);flags.slice(0,40).forEach(f=>console.log('  '+f));
 })();
