@@ -50,3 +50,21 @@ def renum(t,extra=None):
     mp=dict(RN); mp.update(extra or {})
     return re.sub(r'(?<![٠-٩])٣[١٢٣][٠-٩](?![٠-٩])',lambda k:mp.get(k.group(0),k.group(0)),t)
 def nofatha(t): return re.sub(r'([\u0621-\u064a])(?:\u064e\u0651|\u0651\u064e)\u0627(?![\u064b])',lambda x:x.group(1)+'\u0651\u0627',t)
+_strip=lambda s:re.sub('[\u064b-\u0652\u0670]','',s)
+def cloze(text,blanks,extra):
+    """Build a cloze object from a verbatim (vowelled) source stretch; blanks are unvowelled words, in order."""
+    ws=text.split(' '); parts=[]; buf=[]; bl=list(blanks); chips=[]
+    for w in ws:
+        if bl and _strip(w).strip('،.؛:«»')==bl[0]:
+            if buf: parts.append("ar('%s','sm')"%' '.join(buf)); buf=[]
+            core=w.strip('،.؛:«»'); parts.append("' '"); parts.append("{a:'%s'}"%core); chips.append(core)
+            pre=w[:w.index(core)]; tail=w[w.index(core)+len(core):]
+            if pre: parts.insert(len(parts)-1,"ar('%s','sm')"%pre)
+            parts.append("ar('%s','sm')"%tail if tail else "' '")
+            if tail: parts.append("' '")
+            bl.pop(0)
+        else: buf.append(w)
+    if buf: parts.append("ar('%s','sm')"%' '.join(buf))
+    assert not bl,bl
+    while parts and parts[-1]=="' '": parts.pop()
+    return '{parts:['+','.join(parts)+'],chips:['+','.join("'%s'"%c for c in chips+extra)+']}'
