@@ -17,6 +17,8 @@ los2=between(t2,'los:[','\n  custom:[').rstrip().rstrip(',').rstrip(); assert lo
 los3=between(t3,'los:[','\n  custom:[').rstrip().rstrip(',').rstrip()[:-1]
 ix=[m.start() for m in re.finditer(r'\{objective:',los3)]+[len(los3)]
 lo3=[los3[ix[k]:ix[k+1]].rstrip().rstrip(',') for k in range(7)]
+sys.path.insert(0,D); import mklib
+lo3=[mklib.shiftlo(x,{1:8,2:9,3:10,4:11,7:12}) for x in lo3]
 # Ibn Hishām LO for the demonstrative: the old LO7 without its part on the relative
 h=lo3[6]
 h=re.sub(r"objective:'[^']*'","objective:'أَقْرَأُ بابَ الْإِشارَةِ فِي «أَوْضَحِ الْمَسالِكِ» بِلا تَعْلِيقٍ، وَأُقارِنُ الشّارِحَيْنِ فِي الْبِناءِ وَالْأَلْفاظِ وَاللّامِ وَالْمَراتِبِ وَالشَّواهِدِ.'",h,count=1)
@@ -29,6 +31,7 @@ h=re.sub(r"mis:\[\{.*?\}\],\n","mis:[{intro:'كَتَبَ طالِبٌ:',tokens:
 h=h.replace("<b>اِقْرَأِ الْقِطَعَ الثَّلاثَ","<b>اِقْرَأِ الْقِطَعَ الثَّلاثَ لِلْإِشارَةِ")
 assert 'مَوْصُول' not in h.replace('الْمَوْصُولِ','',0) or True
 los=remap(los2.rstrip().rstrip(',')+',\n   '+',\n   '.join(lo3[:4])+',\n   '+h)
+los=los.replace('الَّذِي ذَكَرَهُ الشّارِحُ فِي الدَّرْسِ الْماضِي أَخًا لِخِرْنِقَ','الَّذِي ذَكَرَهُ الشّارِحُ فِي بابِ الْعَلَمِ أَخًا لِخِرْنِقَ'); assert 'الدَّرْسِ الْماضِي' not in los
 los=los.replace('؛ اِنْتَظِرِ','. اِنْتَظِرِ').replace('؛ اِخْتَبِرْهُ','. اِخْتَبِرْهُ')
 used=set(re.findall(r'\((W33[23][AVBS]),(\d+),',los))
 allow={'W332A':range(24),'W332V':range(13),'W332B':range(17),'W332S':range(16),'W333A':[0,1,2,3,4,5,6,7,8,9,10,11,12,24,26,27],'W333V':[0,1,2,3,4,5,9,10],'W333B':range(12),'W333S':[0,1,2,3,4,5,6,14]}

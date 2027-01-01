@@ -21,7 +21,7 @@ h=L4[6]
 # Ibn Hishām: add the opening of his chapter (six ḥarfī relatives), moved here from the old 333 LO7
 a=h.find('lead:`'); assert a>0
 h=h[:a+6]+'<b>(٠) أَوَّلُ الْبابِ عِنْدَهُ</b>: ${ar(\'وَهُوَ ضَرْبانِ: حَرْفِيٌّ وَاسْمِيٌّ\',\'sm\')}. وَالْحَرْفِيُّ عِنْدَهُ ${ar(\'سِتَّةٌ\',\'sm\')}: يَزِيدُ «الَّذِي» عَلَى خَمْسَةِ ابْنِ عَقِيلٍ. خِلافٌ فِي الْعَدِّ؛ سَجِّلْهُ وَلا تَحْكُمْ فِيهِ مِنْ هٰذا الدَّرْسِ. '+h[a+6:]
-los=remap(',\n   '.join(L3[4:6]+L4[:6]+[h]))
+los=remap(',\n   '.join(L3[4:6]+[m.shiftlo(x,2) for x in L4[:6]+[h]]))
 allow={'V333A':[13,14,15,16,17,18,19,20,21,22,23,25],'V333V':[6,7,8,11,12],'V333B':range(12,20),'V333S':range(7,14),'V334A':range(30),'V334V':range(13),'V334B':range(18),'V334S':range(15)}
 un=m.unused(los,allow,'V33[34]')
 mc=[f"Q333(Z322A,{i},'read')" for i in (43,45,46)]+m.mcs(un[:27],'Q333')

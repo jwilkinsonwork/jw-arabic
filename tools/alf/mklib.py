@@ -38,3 +38,15 @@ def fill(tplname,outname,parts):
     for k,v in parts.items(): assert k in tpl,k; tpl=tpl.replace(k,v)
     assert '/*' not in tpl.replace('/*ADDA*/',''),re.findall(r'/\*\w+\*/',tpl)
     open(os.path.join(D,outname),'w',encoding='utf8').write(tpl); print('wrote',outname,len(tpl))
+ORD={'الْأَوَّل':1,'الثّانِي':2,'الثّالِث':3,'الرّابِع':4,'الْخامِس':5,'السّادِس':6,'السّابِع':7}
+def ardig(n): return ''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] for c in str(n))
+def shiftlo(x,mp):
+    """Re-point «الهدف الثالث»-style cross-references after LOs are renumbered. mp: int offset or {old:new}."""
+    f=(lambda n:n+mp) if isinstance(mp,int) else (lambda n:mp[n])
+    return re.sub(r'(الْهَدَف[ُِ]) ('+'|'.join(ORD)+r')[ُِ]?',lambda k:k.group(1)+' '+ardig(f(ORD[k.group(2)])),x)
+RN={'٣١٧':'٣١٤','٣١٨':'٣١٤','٣١٩':'٣١٤','٣٢٠':'٣١٥','٣٢١':'٣١٥','٣٢٢':'٣١٥','٣٢٣':'٣١٦','٣٢٤':'٣١٦','٣٢٥':'٣١٦','٣٢٦':'٣١٦','٣٢٩':'٣١٧','٣٣٠':'٣١٩','٣٣١':'٣٢٠','٣٣٢':'٣٢١','٣٣٣':'٣٢٢','٣٣٤':'٣٢٢'}
+def renum(t,extra=None):
+    """One-pass old→new lesson numbers (old numbers overlap new ones, so never chain replaces)."""
+    mp=dict(RN); mp.update(extra or {})
+    return re.sub(r'(?<![٠-٩])٣[١٢٣][٠-٩](?![٠-٩])',lambda k:mp.get(k.group(0),k.group(0)),t)
+def nofatha(t): return re.sub(r'([\u0621-\u064a])(?:\u064e\u0651|\u0651\u064e)\u0627(?![\u064b])',lambda x:x.group(1)+'\u0651\u0627',t)
