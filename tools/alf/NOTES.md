@@ -91,3 +91,9 @@ Setup once per workspace: `pip install --break-system-packages camel-tools playw
 - FIX: aq91[1] (ونظهر -> وتظهر, ShamAY copy).
 - NO second text yet: Ibn Hisham's chapter (Awdah AY from line 1105) has not been compared; add ih selections + an LO note if he differs. The lesson says so (LO8 note).
 - NEXT: 334 = إن وأخواتها from line 174, Ibn ʿAqīl source from line 2339. Split at the poem's joints per phase5_plan.md.
+
+## 334 DONE (lines 174-182, إن وأخواتها part 1)
+- 8 LOs, 72 page questions, shawahid 95-98 (running total 98), objections still 13. New running list "defences of the poem's wording": 2 (lines 177, 178).
+- No FIX entries (txtchk 0 mismatches). aq95[1]: source «منصوبة» read as «منصوبه» (noted in lesson).
+- NO second text yet for 333 or 334 (Ibn Hisham not compared).
+- NEXT: 335 = from line 183 (لام الابتداء), Ibn ʿAqīl source from line 2455. Shawahid continue at 99.
