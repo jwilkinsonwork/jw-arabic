@@ -78,3 +78,10 @@ Awḍaḥ Shamela0011825 (editor footnotes: readings only); Alfiyya = 0675AH …
 Shadhā = Shamela epub 11243 via `epub2txt.py` (not in OpenITI; `old.shamela.ws` is not on the allowed list, so `sources.sh`
 falls back to J's uploaded copy; if that is gone too, ask J to re-upload it); al-Khuḍarī = ketabonline book 21166 (1,003 pages).
 Setup once per workspace: `pip install --break-system-packages camel-tools playwright && camel_data -i morphology-db-msa-r13`.
+
+## 332 DONE (lines 158-163, whole section ما ولا ولات وإن)
+- 8 LOs, 77 page questions, shawahid 75-83 (running total 83), objections to the poem's wording still 11.
+- FIX entries: aq81[3] (مكتنفون -> متكنفون, two other copies + metre), aq84[11] (ينصب -> بنصب, context only, NOT confirmed in a second copy; noted in lesson), aq84[17] (وبفي -> وبقي, ShamAY copy), ih39[4] (لانزاد -> لا تزاد, other Awdah copy).
+- ih38 now starts at AY line 1048 (the بل/لكن sentence) so the LO7 quote is in YTX.
+- New tool: quotechk.js N (every ar('…','sm') literal must be in YTX; lists joined by · are own examples).
+- NEXT: 333 = أفعال المقاربة 164-173, Ibn ʿAqīl source from line 2199.
