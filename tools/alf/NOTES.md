@@ -85,3 +85,9 @@ Setup once per workspace: `pip install --break-system-packages camel-tools playw
 - ih38 now starts at AY line 1048 (the بل/لكن sentence) so the LO7 quote is in YTX.
 - New tool: quotechk.js N (every ar('…','sm') literal must be in YTX; lists joined by · are own examples).
 - NEXT: 333 = أفعال المقاربة 164-173, Ibn ʿAqīl source from line 2199.
+
+## 333 DONE (lines 164-173, whole chapter أفعال المقاربة)
+- 8 LOs, 80 page questions, shawahid 84-94 (running total 94), objections to the poem's wording now 13 (#12 line 164 «إيهام», #13 line 170 «وقد يشعر… وليس كذلك»).
+- FIX: aq91[1] (ونظهر -> وتظهر, ShamAY copy).
+- NO second text yet: Ibn Hisham's chapter (Awdah AY from line 1105) has not been compared; add ih selections + an LO note if he differs. The lesson says so (LO8 note).
+- NEXT: 334 = إن وأخواتها from line 174, Ibn ʿAqīl source from line 2339. Split at the poem's joints per phase5_plan.md.
