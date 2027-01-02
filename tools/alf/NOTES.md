@@ -97,3 +97,7 @@ Setup once per workspace: `pip install --break-system-packages camel-tools playw
 - No FIX entries (txtchk 0 mismatches). aq95[1]: source «منصوبة» read as «منصوبه» (noted in lesson).
 - NO second text yet for 333 or 334 (Ibn Hisham not compared).
 - NEXT: 335 = from line 183 (لام الابتداء), Ibn ʿAqīl source from line 2455. Shawahid continue at 99.
+
+## 335 IN PROGRESS
+- add335.js (spliced into alfpart.js) holds ONLY line 183: alf98, aq98 (source 2455-2474), txtchk 0 mismatches, coverage 0 uncovered. Shawahid 99-101 scanned by hand: 99 tawil, 100 basit, 101 rajaz.
+- To continue: extend add335.js with lines 184 onward (source from 2475), keeping the /*BANKS335*/ marker last; then the usual routine.
